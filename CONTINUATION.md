@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-11-28T19:56:36Z
+    Last-Updated: 2026-11-29T12:00:00Z
     Synced-Commit: 399fd08
     Authority-Root: submodules/constitution
 
@@ -52,6 +52,8 @@ quoted from `submodules/constitution/Constitution.md`:
 > **2026-11-24 qa bump (HelixQA PR #11):** `submodules/qa` 4c72af7224b2 -> e19f9ab01ca7 (ff-only; strictly explicit credentials: no built-in admin pair, no credential in LLM prompts, bank credentials via `HELIX_TEST_USER` / `HELIX_TEST_PASSWORD`; unset => step Blocked, nothing sent). Pushed to all four upstreams, `ls-remote` equal. `helix-deps.yaml` ref moved in the same change.
 
 > **2026-11-24 launcher `--runner` matrix** (`docs/qa/launchers/launcher-runner-matrix-2026-11-24/`): 16 of 18 launcher rows PASS on real runs. OPEN: workshop `status.sh` / `run-isolated.sh` lack the flag on workshop main; fix is committed on workshop branch `pr/status-runner-flag` (not pushed: the workshop materials pre-push gate blocks it; operator decision). `submodules/containers` gitlink + helix-deps ref bumped to eb70e05439f3 (cmd/boot exits 2 for an absent forced runner).
+
+> **2026-11-29 spec-kit-epic third-party exclusion (governance cascade C1/C6 fix):** `helix-deps.yaml` third-party comment block gained `submodules/spec-kit-epic -> git@github.com:pmckeown/spec-kit-epic.git` pinned `0c5e76f677f3676ba315f4f9d688c89ee15ce753`, classified as outside every operator-listed org (milos85vasic, vasic-digital, HelixDevelopment). `bash scripts/verify-governance-cascade.sh` now 12 PASS / 0 FAIL / 0 ENV / 9 NOTE (was 10 PASS / 2 FAIL on C1 FLEET-CLASSIFIED + C6 MANIFEST-FLEET-SYNC). `bash scripts/verify-manifest-pins.sh` rc 0 (job_seeker MATCH). No gitlink moved; helix-deps.yaml ref unchanged for all deps.
 
 **Path note (honest boundary, §11.4.6).** §12.10's protection 1 is internally
 inconsistent: it names `docs/CONTINUATION.md` but requires it "at the project

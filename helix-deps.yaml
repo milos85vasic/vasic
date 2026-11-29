@@ -621,6 +621,12 @@ language_specific_subtree: false
 #     .specify/extensions/superspec/ — are known-excluded propagation-gate
 #     findings; see Constitution.md -> "Known-excluded gate findings".
 #
+#   submodules/spec-kit-epic -> git@github.com:pmckeown/spec-kit-epic.git
+#     Pinned 0c5e76f677f3676ba315f4f9d688c89ee15ce753. The pmckeown account is
+#     outside every operator-listed org (milos85vasic, vasic-digital,
+#     HelixDevelopment). Receives: no §4 tag, no §11.4.157 carrier, no
+#     §11.4.156 CI action (out of scope per §11.4.156(C)).
+#
 #   milosvasic.ru/Upstreamable -> git@github.com:red-elf/Upstreamable.git
 #     A gitlink OF the milosvasic.ru submodule (a fourth-level repository), not
 #     of this root. Its AGENTS.md and CLAUDE.md are the other two

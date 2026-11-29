@@ -71,3 +71,6 @@
 [submodule "submodules/_private"]
 	path = submodules/_private
 	url = git@github.com:vasic-digital/milosvasic_ru_private.git
+[submodule "submodules/spec-kit-epic"]
+	path = submodules/spec-kit-epic
+	url = git@github.com:pmckeown/spec-kit-epic.git
