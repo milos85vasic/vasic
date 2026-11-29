@@ -18,6 +18,24 @@
       },
       "registered_skills": [],
       "installed_at": "2026-09-15T09:45:56.454249+00:00"
+    },
+    "epic": {
+      "version": "0.1.5",
+      "source": "local",
+      "manifest_hash": "sha256:1a881a42fe95b1c6fea64be7adf08802e39bf96c5dbbcda9efb47925a45229ea",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "pi": [
+          "speckit.epic.specify",
+          "speckit.epic.plan",
+          "speckit.epic.cut",
+          "speckit.epic.review",
+          "speckit.epic.close"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-11-29T19:29:23.406971+00:00"
     }
   }
 }

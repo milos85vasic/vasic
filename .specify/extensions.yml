@@ -1,4 +1,5 @@
 installed:
+- epic
 - superspec
 settings:
   auto_execute_hooks: true

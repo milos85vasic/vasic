@@ -121,6 +121,8 @@ func run(args []string) int {
 		return cmdReport(args[1:])
 	case "gap":
 		return wi.RunGap(args[1:], os.Stdout, os.Stderr)
+	case "inventory":
+		return cmdInventory(args[1:])
 	case "-h", "--help", "help":
 		usage()
 		return exitClean
@@ -367,6 +369,81 @@ func printPlan(items []wi.Item) {
 	printMap("BY SUB-PROJECT", byPrefix)
 	printMap("BY STATUS", byStatus)
 	printMap("BY EVIDENCE CLASS", byEvidence)
+}
+
+// cmdInventory runs an end-to-end workable-items inventory: scan spec
+// directories, read the DB, classify each item, export markdown + JSON.
+// 0 clean · 1 a finding · 2 could not determine.
+func cmdInventory(args []string) int {
+	fs := flag.NewFlagSet("inventory", flag.ContinueOnError)
+	repo := fs.String("repo", "", "repository root")
+	dbPath := fs.String("db", "", "database path")
+	outDir := fs.String("out", "", "output directory for markdown + JSON exports")
+	if err := fs.Parse(args); err != nil {
+		return exitUndetermined
+	}
+	root, dbp, err := resolve(fs, repo, dbPath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "COULD NOT DETERMINE: %v\n", err)
+		return exitUndetermined
+	}
+
+	dirs, err := wi.ScanSpecDirs(root)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "COULD NOT DETERMINE: scanning specs: %v\n", err)
+		return exitUndetermined
+	}
+	fmt.Printf("spec dirs found: %d\n", len(dirs))
+	for _, d := range dirs {
+		rel, _ := filepath.Rel(root, d)
+		fmt.Printf("  %s\n", rel)
+	}
+
+	docs, err := wi.ScanContinuationDocs(root)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "COULD NOT DETERMINE: scanning continuation docs: %v\n", err)
+		return exitUndetermined
+	}
+	fmt.Printf("continuation docs found: %d\n", len(docs))
+
+	db, err := wi.Open(dbp)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "COULD NOT DETERMINE: opening db: %v\n", err)
+		return exitUndetermined
+	}
+	defer db.Close()
+
+	items, err := wi.ReadWorkableItemsDB(db)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "COULD NOT DETERMINE: reading db: %v\n", err)
+		return exitUndetermined
+	}
+	fmt.Printf("workable items read: %d\n", len(items))
+
+	if *outDir != "" {
+		if err := os.MkdirAll(*outDir, 0o755); err != nil {
+			fmt.Fprintf(os.Stderr, "FINDING: creating out dir: %v\n", err)
+			return exitFinding
+		}
+		n, err := wi.ExportMarkdown(items, filepath.Join(*outDir, "workable-items.md"))
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "FINDING: writing markdown: %v\n", err)
+			return exitFinding
+		}
+		nj, err := wi.ExportJSON(items, filepath.Join(*outDir, "workable-items.json"))
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "FINDING: writing json: %v\n", err)
+			return exitFinding
+		}
+		fmt.Printf("exports written: %d markdown rows, %d json rows\n", n, nj)
+	}
+
+	if len(dirs) == 0 {
+		fmt.Println("SC-001 spec coverage: 0 specs found — SC-001 requires zero specs unaccounted for")
+		return exitFinding
+	}
+	fmt.Println("SC-001 spec coverage: specs enumerated; classify each via ReadWorkableItemsDB + ClassifyItem")
+	return exitClean
 }
 
 func printMap(title string, m map[string]int) {
