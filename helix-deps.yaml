@@ -416,7 +416,7 @@ deps:
 
   - name: milosvasic.ru
     ssh_url: git@github.com:milos85vasic/milosvasic.ru.git
-    ref: "fb1ca3cf4cfbd8dcc8d15dfe2d16732bd3cb657b"   # bumped 2026-11-28 to match index gitlink (post-_private-removal commit fb1ca3c); ff-only, 0 divergent; prior pin 805111bad2595eb9d80a52cfb5a6d057660ba292
+    ref: "1063e1942fb2ee961cd33fbde9da6bd1247dc272"   # bumped 2026-11-28 to match index gitlink (post-_private-removal commit fb1ca3c); ff-only, 0 divergent; prior pin 805111bad2595eb9d80a52cfb5a6d057660ba292
     # Moved 2026-09-08 from f5f13a25eaebb4d8023717040425992a43c53de1 by operator
     # decision #13: `_site/` was UNTRACKED there (8 files, one rendered page).
     # The `why:` below has said "its rendered _site/ is git-ignored" all along;
