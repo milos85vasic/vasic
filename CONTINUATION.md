@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-01T16:57:29Z
+    Last-Updated: 2026-12-01T17:17:45Z
     Synced-Commit: d279fe51cad5
     Authority-Root: submodules/constitution
 
@@ -26,6 +26,8 @@ quoted from `submodules/constitution/Constitution.md`:
 >    any CLI agent.
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
+
+> **2026-12-01 containers pin (branch `task/containers-pin-37f9d2f-b`; Roadmap-Item VSC-436).** `submodules/containers` ec32935dbed6 -> 37f9d2faf3e9, ff-only, 7 commits, 0 divergent: containers PR 9 (host-direct Android emulator teardown and macOS cleanup) and PR 8 (pkg/imagebuild). Read back on GitHub and GitLab. `verify-manifest-pins.sh` 23 MATCH; `_tools/containers` build, vet and test passed on Linux. The cascade check was rc 2 (undetermined) in the sparse clone used.
 
 > **2026-12-01 back-to-top flake (branch `task/back-to-top-poll-2026-12-01`; Roadmap-Item VSC-436).** The live spec case "back-to-top appears on scroll" sampled once after a fixed 600 ms and failed 20 of 60 live runs on three browsers; it now polls for the reveal (up to 10 s): 120 of 120 passed, and a mutation that keeps the control hidden failed 6 of 6. Evidence: `docs/qa/back-to-top-2026-12-01/`. Correction to the gate G note below (found by the PR #138 reviewer): a corrupt repository whose branch exists only in `packed-refs` and names a missing object reads as "no commit yet" and exits 0, not UNDETERMINED; only the loose-ref form is covered by U4. A push cannot carry that state.
 
