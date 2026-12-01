@@ -1,0 +1,27 @@
+## RED: live config before the change
+playwright test --config=playwright.live.config.js milosvasic-ru-unpublished --list -> Error: No tests found; full list: 88 tests in 4 files
+## GREEN: after
+  [chromium] › milosvasic-ru-unpublished-files.spec.js:13:3 › milosvasic.ru does not publish repository-only files › the milosvasic.ru build is served (positive control)
+  [chromium] › milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /CLAUDE.md is not published
+  [chromium] › milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /AGENTS.md is not published
+  [chromium] › milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /QWEN.md is not published
+  [chromium] › milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /GEMINI.md is not published
+  [chromium] › milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /CONTINUATION.md is not published
+  [chromium] › milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /VERSION is not published
+Total: 95 tests in 5 files
+## LIVE read-only run against https://milosvasic.ru (2026-12-01, GET only, nothing deployed)
+
+Running 7 tests using 7 workers
+
+  ✓  2 [chromium] › tests/milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /QWEN.md is not published (127ms)
+  ✓  4 [chromium] › tests/milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /VERSION is not published (115ms)
+  ✓  3 [chromium] › tests/milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /CONTINUATION.md is not published (139ms)
+  ✓  5 [chromium] › tests/milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /CLAUDE.md is not published (122ms)
+  ✓  6 [chromium] › tests/milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /AGENTS.md is not published (118ms)
+  ✓  7 [chromium] › tests/milosvasic-ru-unpublished-files.spec.js:21:5 › milosvasic.ru does not publish repository-only files › /GEMINI.md is not published (119ms)
+  ✓  1 [chromium] › tests/milosvasic-ru-unpublished-files.spec.js:13:3 › milosvasic.ru does not publish repository-only files › the milosvasic.ru build is served (positive control) (418ms)
+
+  7 passed (2.0s)
+## SYNTHETIC mutation (local server that publishes a CLAUDE.md; not acceptance evidence)
+  1 failed
+  6 passed (1.2s)
