@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-01T15:55:15Z
+    Last-Updated: 2026-12-01T16:57:29Z
     Synced-Commit: d279fe51cad5
     Authority-Root: submodules/constitution
 
@@ -507,6 +507,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-01 (workable-items re-checks; branch `task/wi-rechecks-2026-12-01`; VSC-436)
+
+Elapsed-date items were re-checked (coordinator instruction: never move a date just to pass). Record: `docs/operator/workable-items-recheck-2026-12-01.md`. No item was re-affirmed or closed, no date was edited, and the database is unchanged. `bash scripts/verify-workable-items.sh` stays RED (53 umbrella validator findings). Several recorded blocks no longer match the facts and several items are closure candidates; both lists are in the record. The 14 hash-sealed evidence files keep the hardcoded-path check red by coordinator decision of 2026-12-01.
 
 ## UPDATE 2026-12-01 (housekeeping, C3 resync; branch `task/housekeeping-2026-12-01`; VSC-436)
 
