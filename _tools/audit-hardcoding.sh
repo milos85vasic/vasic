@@ -138,6 +138,8 @@ footer_scan() {
 # -----------------------------------------------------------------------------
 run_checks() {
   local OUT="$1" l f p h n_html n_index n_prod FOOTERS STRAY leak2 leak3 leak4
+  # "DIR/" must behave like "DIR": per-language records are matched by path prefix.
+  while [ "${OUT%/}" != "$OUT" ] && [ "$OUT" != "/" ]; do OUT="${OUT%/}"; done
 
   echo "[audit] 0. build produced real output (asserted BEFORE any content check)"
   for l in "${LANGS[@]}"; do
@@ -374,6 +376,9 @@ if [ "$PROVE" -eq 1 ]; then
 
   mk_fixture "$F" "$REAL"
   PERL_UNICODE=SD expect "CONTROL with PERL_UNICODE" 0 "$F"
+
+  mk_fixture "$F" "$REAL"
+  expect "CONTROL trailing slash" 0 "$F/"
 
   rm -rf "$F"; mkdir -p "$F"
   expect "M6 empty output tree" 2 "$F"
