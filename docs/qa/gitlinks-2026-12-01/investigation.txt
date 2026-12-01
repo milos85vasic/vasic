@@ -21,14 +21,13 @@ Relation to the canonical submodules
   object, no dirty, untracked or ignored file in either main working tree.
 
 Consumers of the DIRECTORIES (they must stay on disk)
-  job_seeker worktrees under the umbrella root hold .deps/qa and .deps/challenges symlinks that point at
-  them. HelixQA is the main repository of two linked worktrees outside the umbrella (each with one ignored
+  25 job_seeker worktrees under the umbrella root hold .deps/qa and .deps/challenges symlinks that point
+  at them. HelixQA is the main repository of two linked worktrees outside the umbrella (each with one ignored
   build output, bin/helixqa). HelixQA/go.mod replaces digital.vasic.challenges with ../challenges.
 
 Consumers of the INDEX ENTRIES
-  None found that needs them. They broke git submodule status/foreach/update (rc 128); they made the
-  carrier claim "23 gitlinks" measure 25 (claim-ledger row carriers-gitlink-count); and a fresh worktree
-  received two empty directories. job_seeker resolves a dependency from <repo>/../submodules/<name>
+  None found that needs them. They broke git submodule status/foreach/update (rc 128), and a fresh
+  worktree received two empty directories. job_seeker resolves a dependency from <repo>/../submodules/<name>
   before the sibling directory.
 
 Choice
