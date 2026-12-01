@@ -94,6 +94,13 @@ EN_PHRASES=('self-hostable media collection' 'for the free world')
 EN_HEADS=('Why we built it' 'Short description' 'Long description' 'The problem we set out to solve')
 declare -A TRANSLIT=([hi]='लिनक्स' [ko]='리눅스' [ar]='لينكس')
 
+# Print every "© YYYY" found inside any <footer>...</footer> under a directory,
+# one per line. Elements may span lines; text outside a footer is ignored.
+footer_years() {
+  find "$1" -type f -name '*.html' -exec perl -0777 -ne \
+    'while (/<footer\b[^>]*>(.*?)<\/footer>/sg) { my $f = $1; while ($f =~ /\xc2\xa9 ([0-9]{4})/g) { print "\xc2\xa9 $1\n" } }' {} +
+}
+
 # -----------------------------------------------------------------------------
 # run_checks <output-dir>
 # Checks 0-4 against an ALREADY-PRODUCED generator output tree. Returns 0 when
@@ -122,12 +129,19 @@ run_checks() {
   ok "all ${#LANGS[@]} language builds non-empty (>= $MIN_HTML_PER_LANG HTML each; >= $MIN_PRODUCT_PAGES localized product pages per non-EN lang)"
 
   echo "[audit] 1. footer © year is generated (2099 sentinel), never hardcoded"
-  # Positive control: the pattern this check asserts on must appear at all,
-  # otherwise "no stray years" would be true only because there are no footers.
-  FOOTERS=$(grep -rhoE '<footer[^>]*>© [0-9]{4}' "$OUT" 2>/dev/null | wc -l | tr -d '[:space:]')
-  [ "$FOOTERS" -ge 1 ] \
-    || die "check 1 matched no '<footer ...>© YYYY' anywhere in the build — the assertion has no subject"
-  STRAY=$(grep -rhoE '<footer[^>]*>© [0-9]{4}' "$OUT" 2>/dev/null | grep -oE '© [0-9]{4}' | grep -v '© 2099' | sort -u)
+  # The generator wraps the © text in a span inside <footer> (to sit beside the
+  # version badge, _tools/gen/i18n.go footerHTML), so the year is searched in the
+  # WHOLE footer element, not only directly after the opening tag.
+  command -v perl >/dev/null 2>&1 || die "perl is required to read <footer> elements"
+  # Positive control, PER LANGUAGE: a build whose footers carry no © year would
+  # otherwise satisfy "no stray years" only because there is nothing to read.
+  for l in "${LANGS[@]}"; do
+    FOOTERS=$(footer_years "$OUT/$l") || die "could not read the HTML of lang '$l'"
+    [ -n "$FOOTERS" ] \
+      || die "check 1 matched no '© YYYY' inside any <footer> in the '$l' build — the assertion has no subject"
+  done
+  FOOTERS=$(footer_years "$OUT") || die "could not read the built HTML"
+  STRAY=$(printf '%s\n' "$FOOTERS" | grep -v '^© 2099$' | sort -u)
   if [ -n "$STRAY" ]; then fail "hardcoded footer year(s) found in a 2099 build: $STRAY"; else ok "all footers render the generated year (© 2099)"; fi
 
   echo "[audit] 2. no English product summary/tagline leak on non-EN product pages"
@@ -256,6 +270,28 @@ if [ "$PROVE" -eq 1 ]; then
   mk_fixture "$F" ""
   expect "M5 no footer subject at all" 2 "$F"
 
+  # --- the shape the generator really emits: the © text sits in a span inside
+  #     <footer>, followed by the version badge (_tools/gen/i18n.go footerHTML)
+  REAL='<footer class="od-footer"><span class="od-footer__copy" data-i18n="footer.text">© 2099 X</span><span class="site-version">v1</span></footer>'
+  mk_fixture "$F" "$REAL"
+  expect "CONTROL real generator markup" 0 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' "${REAL/© 2099/© 2024}" >>"$F/de/page3.html"
+  expect "M10 hardcoded year in span" 1 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<footer class="od-footer"><span>© 2099 X</span><small>© 2023 Y</small></footer>' >>"$F/ru/page4.html"
+  expect "M11 second hardcoded year" 1 "$F"
+
+  mk_fixture "$F" "$REAL"
+  for f in "$F/hi/"*.html "$F/hi/products/hi/"*.html; do printf '<html><body>Linux</body></html>\n' >"$f"; done
+  expect "M12 one lang without footer" 2 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<p>© 2001 quoted outside any footer</p>' >>"$F/de/page5.html"
+  expect "CONTROL year outside footer" 0 "$F"
+
   rm -rf "$F"; mkdir -p "$F"
   expect "M6 empty output tree" 2 "$F"
 
@@ -278,7 +314,7 @@ if [ "$PROVE" -eq 1 ]; then
     exit 1
   fi
   echo "✅ AUDIT-HARDCODING §1.1 MUTATION PROOF: PASS — a synthetic control passed twice and"
-  echo "   9 mutations were each caught with the right THREE-VALUED verdict: a content"
+  echo "   12 mutations were each caught with the right THREE-VALUED verdict: a content"
   echo "   violation as rc 1, and an unauditable tree as rc 2 — never as a pass, and never"
   echo "   as an accusation about the content."
   exit 0
