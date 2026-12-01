@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-01T18:05:33Z
+    Last-Updated: 2026-12-01T18:57:45Z
     Synced-Commit: d279fe51cad5
     Authority-Root: submodules/constitution
 
@@ -26,6 +26,8 @@ quoted from `submodules/constitution/Constitution.md`:
 >    any CLI agent.
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
+
+> **2026-12-01 containers pin, emulator ownership fix (branch `task/containers-pin-68e6ca8`; Roadmap-Item VSC-436).** `submodules/containers` 37f9d2faf3e9 -> 68e6ca86d8f4, ff-only, 0 divergent: containers PR 12 (the host-direct emulator code now signals only processes its own run launched), PR 10 (neutral test paths) and PR 11 (imagebuild). Read back on GitHub and GitLab. Host-direct emulator runs with an older pin must not run Teardown where another emulator exists.
 
 > **2026-12-01 containers pin (branch `task/containers-pin-37f9d2f-b`; Roadmap-Item VSC-436).** `submodules/containers` ec32935dbed6 -> 37f9d2faf3e9, ff-only, 7 commits, 0 divergent: containers PR 9 (host-direct Android emulator teardown and macOS cleanup) and PR 8 (pkg/imagebuild). Read back on GitHub and GitLab. `verify-manifest-pins.sh` 23 MATCH; `_tools/containers` build, vet and test passed on Linux. The cascade check was rc 2 (undetermined) in the sparse clone used.
 
