@@ -1,7 +1,7 @@
 # Lumen Semantic Index Cleanup Report
 
-**Repository:** `/home/milosvasic/Projects/vasic`  
-**Index root:** `/home/milosvasic/.local/share/lumen/`  
+**Repository:** `<repo>`  
+**Index root:** `<home>/.local/share/lumen/`  
 **Report type:** Cleanup assessment — report only, no deletions performed  
 **Status:** Draft — awaiting operator decision on orphan removal  
 
@@ -9,7 +9,7 @@
 
 ## 1. Executive summary
 
-The Lumen semantic index root at `/home/milosvasic/.local/share/lumen/` contains **32 index directories**, each carrying an `index.db` SQLite vector index, none nested deeper than one level. Total disk usage measured in the preceding investigation was **19G**.
+The Lumen semantic index root at `<home>/.local/share/lumen/` contains **32 index directories**, each carrying an `index.db` SQLite vector index, none nested deeper than one level. Total disk usage measured in the preceding investigation was **19G**.
 
 One directory is the active index (`b75ce15456b7b206`) serving the `vasic` umbrella plus two Claude worktrees. **Four directories are flagged for cleanup:**
 
@@ -26,7 +26,7 @@ One directory is the active index (`b75ce15456b7b206`) serving the `vasic` umbre
 
 ## 2. Scope and method
 
-- Enumerated every directory under `/home/milosvasic/.local/share/lumen/`.
+- Enumerated every directory under `<home>/.local/share/lumen/`.
 - Confirmed each contains an `index.db` (SQLite, FTS/vec0 vector store).
 - Verified none are nested deeper than one level beneath the index root.
 - Cross-referenced each `index.db`'s `project_meta.project_path` against the live filesystem to determine orphaned vs. active status.
@@ -36,7 +36,7 @@ One directory is the active index (`b75ce15456b7b206`) serving the `vasic` umbre
 
 ## 3. `.lumenignore` contents
 
-Path: `/home/milosvasic/Projects/vasic/.lumenignore`
+Path: `<repo>/.lumenignore`
 
 ```text
 # Lumen semantic-index exclusions.
@@ -78,7 +78,7 @@ All 32 directories, each with an `index.db`, none deeper than one level.
 
 | # | Directory | Live size | Status | Project path (from `index.db`) |
 | --- | --- | --- | --- | --- |
-| 1 | `04dcda8e25fb461c` | 544M | **Fully orphaned** | `/home/milosvasic/Projects/medic-obfuscator` (gone) |
+| 1 | `04dcda8e25fb461c` | 544M | **Fully orphaned** | `<home>/Projects/medic-obfuscator` (gone) |
 | 2 | `08425aced1d2e6c6` | 16M | Active (other project) | not mapped in this investigation |
 | 3 | `15981622924091de` | 40M | Active (other project) | not mapped in this investigation |
 | 4 | `1916d239d0fa13bc` | 6.9M | Active (other project) | not mapped in this investigation |
@@ -89,7 +89,7 @@ All 32 directories, each with an `index.db`, none deeper than one level.
 | 9 | `59c5cc0091eba4c2` | 539M | Active (other project) | not mapped in this investigation |
 | 10 | `6275552ab2a13425` | 595M | Active (other project) | not mapped in this investigation |
 | 11 | `6307294c760bc9f6` | 1.1M | Active (other project) | not mapped in this investigation |
-| 12 | `63e19da117f02cf5` | 332M | **Fully orphaned** | `/home/milosvasic/Projects/atmosphere` (gone) |
+| 12 | `63e19da117f02cf5` | 332M | **Fully orphaned** | `<home>/Projects/atmosphere` (gone) |
 | 13 | `70b08e385bce7bd9` | 110M | Active (other project) | not mapped in this investigation |
 | 14 | `7aebdfb1e19821b3` | 41M | Active (other project) | not mapped in this investigation |
 | 15 | `81035c518777ad86` | 14M | Active (other project) | not mapped in this investigation |
@@ -98,7 +98,7 @@ All 32 directories, each with an `index.db`, none deeper than one level.
 | 18 | `915beebe3ca2b355` | 746M | Active (other project) | not mapped in this investigation |
 | 19 | `9d52bfc6404beabe` | 2.1M | Active (other project) | not mapped in this investigation |
 | 20 | `a2fc9fad3c4f41ab` | 936K | Active (other project) | not mapped in this investigation |
-| 21 | `a39908b52508949c` | 100K | **Fully orphaned** | `/home/milosvasic/.cache/claude-tmp/remember-summarizer-cwd-8xa_mc96` (gone; 0 chunks) |
+| 21 | `a39908b52508949c` | 100K | **Fully orphaned** | `<home>/.cache/claude-tmp/remember-summarizer-cwd-8xa_mc96` (gone; 0 chunks) |
 | 22 | `a5861dcfaf1cea7a` | 131M | **Partially orphaned** | mixed — see §6 |
 | 23 | `b75ce15456b7b206` | 7.3G | **ACTIVE** | `vasic` + 2 worktrees — see §7 |
 | 24 | `bc8d3b4141b0f3c9` | 100K | Active (other project) | not mapped in this investigation |
@@ -121,9 +121,9 @@ Non-index files also present in the root: `.last-cleanup` (20B), `debug.log` (2.
 
 | Directory | Size | Recorded project path | Filesystem status | Chunks | Rationale |
 | --- | --- | --- | --- | --- | --- |
-| `04dcda8e25fb461c` | 544M | `/home/milosvasic/Projects/medic-obfuscator` | **GONE** | indexed | Source project deleted; index serves nothing. |
-| `63e19da117f02cf5` | 332M | `/home/milosvasic/Projects/atmosphere` | **GONE** | indexed | Source project deleted; index serves nothing. |
-| `a39908b52508949c` | 100K | `/home/milosvasic/.cache/claude-tmp/remember-summarizer-cwd-8xa_mc96` | **GONE** | 0 (empty) | Temp Claude cache index; empty and source gone. |
+| `04dcda8e25fb461c` | 544M | `<home>/Projects/medic-obfuscator` | **GONE** | indexed | Source project deleted; index serves nothing. |
+| `63e19da117f02cf5` | 332M | `<home>/Projects/atmosphere` | **GONE** | indexed | Source project deleted; index serves nothing. |
+| `a39908b52508949c` | 100K | `<home>/.cache/claude-tmp/remember-summarizer-cwd-8xa_mc96` | **GONE** | 0 (empty) | Temp Claude cache index; empty and source gone. |
 
 Combined reclaimable: **~876M**. These three are safe to remove — their source directories no longer exist, so nothing references them.
 
@@ -144,9 +144,9 @@ Combined reclaimable if removed: **~131M**. Because part of this index still ref
 | Directory | `b75ce15456b7b206` |
 | Size | ~7.3G |
 | Projects indexed | 3 |
-| 1. `/home/milosvasic/Projects/vasic` | 46,711 files, last indexed `2026-11-27T23:51:28Z` |
-| 2. `/home/milosvasic/Projects/vasic/.claude/worktrees/agent-a3add1f4608f0694d` | 5,698 files |
-| 3. `/home/milosvasic/Projects/vasic/.claude/worktrees/agent-a91158766c4f8dbce` | 4,938 files |
+| 1. `<repo>` | 46,711 files, last indexed `2026-11-27T23:51:28Z` |
+| 2. `<repo>/.claude/worktrees/agent-a3add1f4608f0694d` | 5,698 files |
+| 3. `<repo>/.claude/worktrees/agent-a91158766c4f8dbce` | 4,938 files |
 | Embedding model | `ordis/jina-embeddings-v2-base-code` |
 | Vector dimensions | 768 (`int8` storage) |
 | Schema version | 1 |
@@ -180,14 +180,14 @@ Combined reclaimable if removed: **~131M**. Because part of this index still ref
 
 ## 9. Deletions performed
 
-**None.** This report is assessment only. No files or directories under `/home/milosvasic/.local/share/lumen/` were deleted, moved, or modified. Any removal must be executed by the operator after reviewing this report, e.g.:
+**None.** This report is assessment only. No files or directories under `<home>/.local/share/lumen/` were deleted, moved, or modified. Any removal must be executed by the operator after reviewing this report, e.g.:
 
 ```bash
 # Preview (dry run) — do not execute without operator approval
-rm -ri /home/milosvasic/.local/share/lumen/04dcda8e25fb461c \
-       /home/milosvasic/.local/share/lumen/63e19da117f02cf5 \
-       /home/milosvasic/.local/share/lumen/a39908b52508949c \
-       /home/milosvasic/.local/share/lumen/a5861dcfaf1cea7a
+rm -ri <home>/.local/share/lumen/04dcda8e25fb461c \
+       <home>/.local/share/lumen/63e19da117f02cf5 \
+       <home>/.local/share/lumen/a39908b52508949c \
+       <home>/.local/share/lumen/a5861dcfaf1cea7a
 ```
 
 ---

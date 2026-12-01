@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- Repository root: `/home/milosvasic/Projects/vasic`
+- Repository root: `<repo>`
 - Toolchains measured on this host: Go 1.26.0, Node 26.8.1, system Python 3.14.4, ffmpeg 8.0.1, podman
 - Constitution v1.7.0 at `.specify/memory/constitution.md`
 - Workable-items tool built: `_tools/workable-items/workable-items-vsc` (binary present)

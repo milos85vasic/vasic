@@ -2,7 +2,7 @@
 
 **Goal:** Break the forbidden own-org nesting chain flagged by cascade check C7 by hoisting the nested gitlink `milosvasic.ru/_private` to the umbrella root as `submodules/_private`, declaring it in root `.gitmodules` and root `helix-deps.yaml`, and cleaning up the now-dangling references inside `milosvasic.ru`.
 
-**Repository:** `/home/milosvasic/Projects/vasic` (branch `pr/root-fixes-2026-11-27`, HEAD `a9f71a5`)
+**Repository:** `<repo>` (branch `pr/root-fixes-2026-11-27`, HEAD `a9f71a5`)
 **Mode:** PLAN ONLY. This file documents exact commands. Per the constraint, no repo file is edited, committed, or pushed here. Steps marked **AGENT** can be executed by an agent; steps marked **OPERATOR** require an operator decision (commit authoring, gitlink bumps, private-repo changes).
 
 ---
@@ -48,7 +48,7 @@ Gate rules that shape the plan:
 Create the root-level gitlink `submodules/_private` at commit `8abff3de…` and register it in root `.gitmodules`. `git submodule add` clones the remote at HEAD (which is `8abff3de…`) into `submodules/_private`, stages the gitlink, and writes the `[submodule "submodules/_private"]` block into root `.gitmodules` (covering step 2 as well).
 
 ```bash
-cd /home/milosvasic/Projects/vasic
+cd <repo>
 git submodule add git@github.com:vasic-digital/milosvasic_ru_private.git submodules/_private
 ```
 
@@ -66,8 +66,8 @@ Notes:
 Verify the block was added by `git submodule add`:
 
 ```bash
-git -C /home/milosvasic/Projects/vasic config -f .gitmodules --get-regexp 'submodule\("submodules/_private"\)'
-git -C /home/milosvasic/Projects/vasic ls-files -s | grep 'submodules/_private'
+git -C <repo> config -f .gitmodules --get-regexp 'submodule\("submodules/_private"\)'
+git -C <repo> ls-files -s | grep 'submodules/_private'
 ```
 
 Expected:
@@ -118,7 +118,7 @@ Inside the `milosvasic.ru` submodule:
 
 **4d. Drop the gitlink from the `milosvasic.ru` index** — `_private` is uninitialized (empty dir), so:
 ```bash
-cd /home/milosvasic/Projects/vasic/milosvasic.ru
+cd <repo>/milosvasic.ru
 git rm --cached _private          # removes the mode-160000 gitlink from the index
 rmdir _private                    # now-empty directory
 git add .gitmodules               # re-stage the edited .gitmodules
@@ -133,9 +133,9 @@ git add .gitmodules               # re-stage the edited .gitmodules
 Commit the `milosvasic.ru` changes (`.gitmodules`, `.github/workflows/pages.yml`, optionally `_config.yml`, plus the de-registered `_private` gitlink) to a new commit `M2`, then bump the umbrella's `milosvasic.ru` gitlink from `805111ba…` to `M2`.
 
 ```bash
-cd /home/milosvasic/Projects/vasic/milosvasic.ru
+cd <repo>/milosvasic.ru
 git commit -m "chore(milosvasic.ru): de-register nested _private gitlink (hoisted to umbrella root as submodules/_private)"   # operator: message/authoring
-cd /home/milosvasic/Projects/vasic
+cd <repo>
 git add milosvasic.ru                 # stage the new gitlink M2
 # operator: include this gitlink bump in the root commit; do NOT force-push (§11.4.113 absolute)
 ```
@@ -153,10 +153,10 @@ Because `_private` is now an **owned** root submodule (namespace `vasic-digital`
 
 Check after step 1's clone:
 ```bash
-ls /home/milosvasic/Projects/vasic/submodules/_private/AGENTS.md \
-   /home/milosvasic/Projects/vasic/submodules/_private/CLAUDE.md \
-   /home/milosvasic/Projects/vasic/submodules/_private/QWEN.md \
-   /home/milosvasic/Projects/vasic/submodules/_private/GEMINI.md
+ls <repo>/submodules/_private/AGENTS.md \
+   <repo>/submodules/_private/CLAUDE.md \
+   <repo>/submodules/_private/QWEN.md \
+   <repo>/submodules/_private/GEMINI.md
 ```
 
 If missing, the operator must:

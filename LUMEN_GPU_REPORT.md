@@ -6,10 +6,10 @@
 
 ---
 
-## 1. Ollama server log — `cat /home/milosvasic/.ollama/logs/server.log`
+## 1. Ollama server log — `cat <home>/.ollama/logs/server.log`
 
 ```
-cat: /home/milosvasic/.ollama/logs/server.log: No such file or directory
+cat: <home>/.ollama/logs/server.log: No such file or directory
 ```
 **Exit code:** 0
 
@@ -28,10 +28,10 @@ The ollama service started on 2026-11-27 at 12:50:38 CET and has been running fo
 
 ---
 
-## 3. `grep library= /home/milosvasic/.ollama/logs/server.log`
+## 3. `grep library= <home>/.ollama/logs/server.log`
 
 ```
-/usr/bin/grep: /home/milosvasic/.ollama/logs/server.log: No such file or directory
+/usr/bin/grep: <home>/.ollama/logs/server.log: No such file or directory
 ```
 **Exit code:** 2
 

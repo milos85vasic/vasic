@@ -1,10 +1,10 @@
 # Lumen Reindex Audit — vasic project
 
 **Date:** 2026-11-27  
-**Project:** /home/milosvasic/Projects/vasic  
+**Project:** <repo>  
 **Branch:** pr/root-fixes-2026-11-27  
-**Lumen binary:** /home/milosvasic/go/bin/lumen  
-**Index path:** /home/milosvasic/.local/share/lumen/b75ce15456b7b206/index.db
+**Lumen binary:** <home>/go/bin/lumen  
+**Index path:** <home>/.local/share/lumen/b75ce15456b7b206/index.db
 
 ---
 
@@ -22,11 +22,11 @@ Command: `pgrep -a lumen`
 
 ## Step 2 — Run lumen index with 300-second timeout
 
-Command: `timeout 300 /home/milosvasic/go/bin/lumen index /home/milosvasic/Projects/vasic --force`
+Command: `timeout 300 <home>/go/bin/lumen index <repo> --force`
 
 **Output:**
 ```
-INFO: Indexing /home/milosvasic/Projects/vasic (model: ordis/jina-embeddings-v2-base-code, dims: 768)
+INFO: Indexing <repo> (model: ordis/jina-embeddings-v2-base-code, dims: 768)
 ```
 
 **Exit code:** 143 (128 + SIGTERM(15)) — killed by `timeout` at the 300-second (5-minute) boundary.
@@ -45,13 +45,13 @@ As anticipated, the index run hit the 300-second timeout and produced only the s
 
 Commands:
 ```
-ls -la "/home/milosvasic/.local/share/lumen/b75ce15456b7b206/index.db"
-sqlite3 "file:/home/milosvasic/.local/share/lumen/b75ce15456b7b206/index.db?mode=ro" "SELECT COUNT(*) FROM chunk_defs; SELECT COUNT(*) FROM vector_keys;"
+ls -la "<home>/.local/share/lumen/b75ce15456b7b206/index.db"
+sqlite3 "file:<home>/.local/share/lumen/b75ce15456b7b206/index.db?mode=ro" "SELECT COUNT(*) FROM chunk_defs; SELECT COUNT(*) FROM vector_keys;"
 ```
 
 **Output:**
 ```
-644  /home/milosvasic/.local/share/lumen/b75ce15456b7b206/index.db  7393.8M
+644  <home>/.local/share/lumen/b75ce15456b7b206/index.db  7393.8M
 3260333
 3241305
 ```
@@ -69,7 +69,7 @@ These counts indicate a substantial index was already present before/around this
 
 ## Step 5 — Test lumen search
 
-Command: `timeout 30 /home/milosvasic/go/bin/lumen search "git submodule" --cwd /home/milosvasic/Projects/vasic -p /home/milosvasic/Projects/vasic -n 5 --summary`
+Command: `timeout 30 <home>/go/bin/lumen search "git submodule" --cwd <repo> -p <repo> -n 5 --summary`
 
 **Output:** (empty — no results printed within the window)
 
