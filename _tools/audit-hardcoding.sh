@@ -9,7 +9,8 @@
 #      assert every page has a footer and every copyright notice in it reads
 #      "© 2099"; a stray "© <other year>" in a footer means the year was
 #      hardcoded somewhere (regression of the v1.7.1 fix). Four-digit numbers
-#      outside a copyright notice are not judged; a page without a footer, or a
+#      outside a copyright notice are not judged, so a bare year after a notice has
+#      ended (no ©, "Copyright" or "(c)" before it) passes; a page without a footer, or a
 #      footer or notice without a readable year, is UNDETERMINED (rc 2).
 #   2. No English product summary/tagline phrases leak onto non-EN product pages.
 #   3. No English creative section headings on non-EN product pages.
@@ -102,8 +103,8 @@ EN_HEADS=('Why we built it' 'Short description' 'Long description' 'The problem 
 declare -A TRANSLIT=([hi]='लिनक्स' [ko]='리눅스' [ar]='لينكس')
 
 # Read EVERY <footer> of every HTML file under a directory; every page must have
-# one. A COPYRIGHT NOTICE starts at a © sign (literal or entity) and ends at the
-# first of: another ©, <br>, the end of a span/p/div/small/li/section element,
+# one. A COPYRIGHT NOTICE starts at a © sign (literal or entity), the word
+# "Copyright" or "(c)" (adjacent marks are one) and ends at the first of: another mark, <br>, the end of a span/p/div/small/li/section element,
 # "|", a middle dot or bullet, or a full stop followed by space. Only a 19xx-21xx
 # number inside a notice is a copyright year; other numbers in a footer (a
 # version, "since 2015", ISO 9001) are not judged. A footer with no notice, and a
@@ -134,7 +135,7 @@ footer_scan() {
         $f =~ s/<(?:br\b[^>]*|\/(?:span|p|div|small|li|section)\s*)>/\x01/gi;
         $f =~ s/<[^>]*>/ /g;
         $f =~ s/&#(?:[0-9]+|[xX][0-9a-fA-F]+);/ /g;
-        my (undef, @notices) = split /\xC2\xA9/, $f, -1;
+        my (undef, @notices) = split /(?:(?:\xC2\xA9|\bcopyright\b|\(c\))\s*)+/i, $f, -1;
         print "N - $file\n" unless @notices;
         for my $n (@notices) {
           $n =~ s/(?:\x01|\||\xC2\xB7|\xE2\x80\xA2|\.(?=\s|\z)).*//s;
@@ -427,6 +428,18 @@ if [ "$PROVE" -eq 1 ]; then
   mk_fixture "$F" "$REAL"
   printf '%s\n' '<footer>&#xA9; <a href="#">Brand</a> 2024 X</footer>' >>"$F/de/page13.html"
   expect "M30 linked brand stray year" 1 "$F"
+
+  # --- "Copyright" and "(c)" open a notice too, alone or next to the © sign ----
+  n=31
+  for bad in '<span>© 2099 X.</span><span>Copyright 2024 Y</span>' \
+             '<span>© 2099 X.</span> (c) 2024 Y' \
+             '© 2099 X. COPYRIGHT © 2024 Y'; do
+    mk_fixture "$F" "$REAL"
+    printf '<footer>%s</footer>\n' "$bad" >>"$F/de/page14.html"
+    expect "M$n stray worded notice" 1 "$F"; n=$((n+1))
+  done
+  mk_fixture "$F" '<footer><span>Copyright © 2099 X (c) 2099 Y</span></footer>'
+  expect "CONTROL adjacent marks" 0 "$F"
 
   rm -rf "$F"; mkdir -p "$F"
   expect "M6 empty output tree" 2 "$F"
