@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-11-29T12:00:00Z
-    Synced-Commit: 399fd08
+    Last-Updated: 2026-12-01T10:42:29Z
+    Synced-Commit: d279fe51cad5
     Authority-Root: submodules/constitution
 
 
@@ -26,6 +26,8 @@ quoted from `submodules/constitution/Constitution.md`:
 >    any CLI agent.
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
+
+> **2026-12-01 housekeeping and C3 resync (branch `task/housekeeping-2026-12-01`; Roadmap-Item VSC-436).** Details in the §3 update of the same date. In short: the operator order of 2026-12-01 is recorded (`docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md`, item VSC-436); Synced-Commit advanced from `399fd08` to `d279fe51cad5`, which accounts for the six commits C3 named (`f7d6eaf`, `674c3ab`, `6eb4877`, `a35f2d3`, `76ba4e2`, `47d1030`), each of which changed `helix-deps.yaml` without changing this file; `/WORK_LOG.md` and new `.pi/todos/` files are ignored.
 
 > **2026-11-25 worktree bootstrap (PR pr/wt-bootstrap-2026-11-25):** new `scripts/worktree-bootstrap.sh` initialises every declared submodule of a fresh worktree at its index pin (optional `--reference` and `--link-node-modules`), exit 0 only when none is left uninitialised, else 2; registered `exempt` in `scripts/check-registry.tsv`. Gap register B5 (UG-06, UG-09 partly, UG-14) now has a one-command bootstrap; `docs_chain` still needs building.
 
@@ -492,6 +494,43 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-01 (housekeeping, C3 resync; branch `task/housekeeping-2026-12-01`; VSC-436)
+
+**Active order (IN PROGRESS, VSC-436).** The operator ordered an exhaustive check, then continuation of the Pi agent's stopped work to full completion for `milosvasic.ru` and `job_seeker` (recorded answer: "MVP plus product"). `ai_interviewing` and `workshop` are not to be touched; `milosvasic.ru` is live production. Record with the verbatim text: `docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md`. No completion is claimed here. Cite `Roadmap-Item: VSC-436`.
+
+**Commits between the old Synced-Commit `399fd08` and `d279fe51cad5`** (`git log 399fd08..d279fe5`: 30 commits). The six that changed `helix-deps.yaml` without this file, read with `git diff` on each:
+
+| Commit | Date | What its diff changed |
+|---|---|---|
+| `f7d6eaf` | 2026-11-30 | `helix-deps.yaml` workshop ref `364850d3` -> `bde788e0` (the gitlink had moved in `837c609`, 2026-11-29); `milosvasic.ru` gitlink `fb1ca3c` -> `1063e19` |
+| `674c3ab` | 2026-11-30 | `milosvasic.ru` ref `fb1ca3c` -> `1063e19` |
+| `6eb4877` | 2026-11-30 | `job_seeker` ref `6e3e482` -> `232de7f` (gitlink in `0cb0025`) |
+| `a35f2d3` | 2026-11-30 | `job_seeker` ref `232de7f` -> `c4aa311` (gitlink in `3e4ee11`) |
+| `76ba4e2` | 2026-11-30 | `job_seeker` ref `c4aa311` -> `fe99066` (gitlink in `9458c6a`) |
+| `47d1030` | 2026-12-01 | `milosvasic.ru` `1063e19` -> `9b2e728` and `vasic.digital` `b63a3c7` -> `3d7ccb3`, gitlinks and refs together (PR #132) |
+
+The order of 2026-12-01 speaks of work a Pi agent stopped; commit metadata does not name an agent, so which of these commits that agent made is UNCONFIRMED. They are recorded as found; no gitlink or ref is moved by this change.
+
+**Pull requests merged 2026-12-01** (state, time and file list read with `gh pr view`; test results quoted in their bodies were not re-run for this update):
+- #129 (`1d6fbe9`, 09:59:02Z): removes a dead repository link from `_content/portfolio/portfolio.json` and the `HelixConstitution.md` content sources.
+- #132 (`baf77c0`, 10:22:21Z): the `milosvasic.ru` and `vasic.digital` pin bump in the table above.
+- #131 (`19a1fa9`, 10:25:11Z): adds `_tests/tests/milosvasic-ru-unpublished-files.spec.js` and corrects `docs/operator/open-operator-items-2026-11-25.md`.
+- #130 (`d279fe5`, 10:30:59Z): changes `_tools/audit-hardcoding.sh` (footer check).
+
+**Measured 2026-12-01 at `d279fe51cad5`.**
+- `bash scripts/verify-manifest-pins.sh`: exit 0, 23 MATCH / 0 DRIFT / 0 UNDETERMINED.
+- `bash scripts/verify-governance-cascade.sh` (initialised checkout): 12 PASS / 0 FAIL / 0 ENV / 9 NOTE.
+- `bash scripts/continuation-check.sh` (initialised checkout, before this change): exit 1; the only DRIFT was C3 with the six commits above. A fresh worktree with no submodules initialised reports many more C5 DRIFT and C2/C8 UNDET rows; those come from the empty submodule directories.
+- `bash scripts/verify-upstream-sync.sh`: exit 1 with 16 findings before, exit 1 with 2 findings after the pushes below.
+
+**Upstream pushes made 2026-12-01** (fast-forward only, 0 divergent, each read back with `git ls-remote`; the commit was already on another branch of the same repository). `submodules/LLMProvider` / `submodules/llm_provider` and `submodules/vision_engine`: the repositories read have default branch `master`, holding the pinned commit, while `main` was 2 commits behind and 0 divergent; `main` now equals `master` (`97af6f0c7ef4`, `9deea37bcb99`) on the GitHub and GitLab upstreams. `submodules/doc_processor`: `master` on two GitLab upstreams was 4 commits behind; it now carries `01084c9ef060`. Nothing keeps the two branch names level, so a later merge to `master` only would reopen the finding.
+
+**Left open (2 findings).** (1) `submodules/constitution/submodules/continuum`: the GitLab `main` is 1 commit behind (`9d95651` vs `213ad07`, fast-forward); not pushed, as it sits inside the constitution tree and was not among the repositories named for this task. (2) `job_seeker`: the m3w remote is 3 commits behind (`232de7f` vs `fe99066`, fast-forward); not pushed, because another session was pushing `job_seeker` at that time and that repository has its own pre-push hook.
+
+**Undeclared gitlinks `HelixQA` and `challenges` (operator decision needed; §11.4.122).** Commit `2cf23df` (2026-11-29, a "commit remaining pre-existing working-tree changes" sweep) recorded two root gitlinks, `HelixQA` (`dc25b8a`) and `challenges` (`04d5c31`), with no `.gitmodules` entry, so `git submodule status` exits 128 (`no submodule mapping found`). In the primary checkout both directories are standalone clones of the repositories already declared at `submodules/qa` and `submodules/challenges`; each gitlink commit is an ancestor of the declared pin (27 and 9 commits behind). The root `HelixQA` clone also holds local state: one commit on a local branch that no fetched remote ref contains, and two linked worktrees outside this tree. Nothing was changed or deleted. Options: (a) remove the two gitlinks from the index only (`git rm --cached`), keep the directories and ignore them; (b) declare them, which adds a second copy of two declared submodules at older pins and brings them into the manifest and carrier rules. Related, measured in a fresh worktree: `scripts/worktree-bootstrap.sh` counts uninitialised submodules with `git submodule status 2>/dev/null | grep -c '^-'`, which prints 0 while the command aborts, even with none initialised, so its post-condition cannot be trusted until this is resolved.
+
+**Resume.** `bash scripts/continuation-check.sh`, `bash scripts/verify-upstream-sync.sh`, then continue VSC-436.
 
 ## UPDATE 2026-11-28 (Lumen index rebuild on clean CPU backend; C7 _private hoist complete; all governance gates PASS; branch `pr/docs-lumen-investigation-2026-11-27`)
 
