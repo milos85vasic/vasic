@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-01T15:38:05Z
+    Last-Updated: 2026-12-01T15:55:15Z
     Synced-Commit: d279fe51cad5
     Authority-Root: submodules/constitution
 
@@ -26,6 +26,8 @@ quoted from `submodules/constitution/Constitution.md`:
 >    any CLI agent.
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
+
+> **2026-12-01 back-to-top flake (branch `task/back-to-top-poll-2026-12-01`; Roadmap-Item VSC-436).** The live spec case "back-to-top appears on scroll" sampled once after a fixed 600 ms and failed 20 of 60 live runs on three browsers; it now polls for the reveal (up to 10 s): 120 of 120 passed, and a mutation that keeps the control hidden failed 6 of 6. Evidence: `docs/qa/back-to-top-2026-12-01/`. Correction to the gate G note below (found by the PR #138 reviewer): a corrupt repository whose branch exists only in `packed-refs` and names a missing object reads as "no commit yet" and exits 0, not UNDETERMINED; only the loose-ref form is covered by U4. A push cannot carry that state.
 
 > **2026-12-01 gate G reads HEAD too (branch `task/gitlink-gate-head-2026-12-01`; Roadmap-Item VSC-436).** `scripts/verify-gitlink-declarations.sh` judged only the index, so a committed stray gitlink followed by an uncommitted `git rm --cached` passed. It now judges the index and HEAD (HEAD findings are prefixed `HEAD:`; a HEAD naming no readable commit is UNDETERMINED). `--prove-failure` covers M1-M8 and U1-U4; evidence `docs/qa/gitlinks-2026-12-01/gate-head.txt`. Limit: it judges HEAD, not every commit in a pushed range. The four root carriers now record that PR #135 removed the two entries, which closes the "carriers are outdated" remark in the note below and the section 3 entry.
 
