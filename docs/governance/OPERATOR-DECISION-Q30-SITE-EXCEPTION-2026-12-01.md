@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Revision | 1 |
+| Revision | 2 (review finding on section 4 corrected before merge) |
 | Recorded | 2026-12-01 |
 | Decision date | 2026-12-01 (operator asked directly in session; turn identifier UNCONFIRMED) |
 | Canon | `submodules/constitution/Constitution.md` §11.4.298 |
@@ -46,8 +46,9 @@ describes is also in the public repository.
 
 ## 3. Evidence
 
-The author's evidence; the pre-merge items were rechecked by an independent read-only reviewer (GO, no blocking
-findings) except where section 5 says otherwise.
+The author's evidence. Before the merge an independent read-only reviewer gave GO (no blocking findings) on head
+`f4eae6a33ea8`; it recomputed the two build manifests and their differences against the production artifact. It did
+not check the spec or preflight rows below.
 
 | Check | Result |
 |---|---|
@@ -70,8 +71,10 @@ Deleted 2026-12-01T18:23:27Z: read-only deploy key id `171079854` on `vasic-digi
 
 - Provider `last_used`: 2026-11-25T11:04:11Z. Limit: runs up to 2026-11-25T11:22Z also used the key, so this field
   is not exact to the minute. It shows no use on a later day.
-- The only known consumer was a checkout step in `pages.yml`, removed in site commit `fb1ca3c`. Every Pages run on
-  `main` from that commit on ran without it, including run `46713715842` above.
+- Known consumers, both ended: (a) a checkout step in `pages.yml`, removed in site commit `fb1ca3c`; every Pages run
+  on `main` from that commit on ran without it, including run `46713715842` above; (b) the temporary workflow
+  `private-vault-proof.yml` on two proof branches (runs `45600890856` and `45602267441`, 2026-11-25), removed in
+  `f82c93f`. No branch of the site repository listed on the provider carries that file now.
 - The old step is still in the stale branch `pr/pin-setup-ruby`. Its workflow starts only on a push to `main` or by
   manual dispatch, and the secret's environment admits only `main`.
 - GitHub code search over the two owners found the secret name only in two umbrella documents. None of the three
