@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Revision | 1 |
+| Revision | 2 |
 | Created | 2026-11-25 |
 | Scope | Items only the operator can unblock (credentials, hosts, decisions). Nothing here has been acted on by an agent |
 | Secrets | none recorded; credentials are named by variable or file NAME only, never by value |
@@ -49,7 +49,7 @@ Record each result under `docs/qa/` with the command, rc and output.
 | 5 | LLMProvider pin bump | Decide whether to move the `submodules/LLMProvider` gitlink to its current upstream main (per-bump operator decision; not covered by the constitution standing authorization) |
 | 6 | VSC-398 and WSP-151 | Need `gap close-by-decision` tooling before they can be closed from the recorded decision |
 | 7 | CON-002, HLP-001, LLP-001 | Need fresh pins plus recorded closure records (CON-002: pin now equals remote HEAD per `docs/operator/workable-items-gate-2026-11-25.md`; closure needs an independent verifier verdict) |
-| 8 | Five ungated GitHub Actions pins in `milosvasic.ru/.github/workflows/pages.yml` | Unpinned action references; `pages.yml` is the sole publish path and must not be disabled, so pinning is a separate reviewed change |
+| 8 | Four unpinned GitHub Actions in `milosvasic.ru/.github/workflows/pages.yml` | CLOSED 2026-12-01. The earlier count of five was stale: `ruby/setup-ruby` was already pinned (milosvasic.ru PR #7), so four were unpinned. milosvasic.ru PR #9 pinned them to full commit SHAs; the Pages run and the live-site check passed after the merge |
 | 9 | Deploy-key private half | The private half of the deploy key sits in the agent scratchpad directory `dk/` and must be deleted after its use is confirmed finished |
 | 10 | First `issues_sync_pipeline.sh pull --write` | Makes the post-merge hook stop failing closed (see `docs/governance/ISSUE-SYNC-FACADE-WIRING-2026-11-25.md`); reads trackers and writes proposals, so its timing is the operator's |
 
