@@ -72,6 +72,10 @@ while [[ $# -gt 0 ]]; do
 done
 
 FAILS=0
+UNDETS=0
+# A part of the audit could not be evaluated; keep going, so that a confirmed
+# finding elsewhere is still reported (1 outranks 2, and 2 outranks 0).
+undet(){ echo "  ◍ $1"; UNDETS=$((UNDETS+1)); }
 fail(){ echo "  ❌ $1"; FAILS=$((FAILS+1)); }
 ok(){   echo "  ✅ $1"; }
 # Hard stop: the gate has no usable input, so ZERO content assertions were
@@ -94,6 +98,38 @@ EN_PHRASES=('self-hostable media collection' 'for the free world')
 EN_HEADS=('Why we built it' 'Short description' 'Long description' 'The problem we set out to solve')
 declare -A TRANSLIT=([hi]='लिनक्स' [ko]='리눅스' [ar]='لينكس')
 
+# Read EVERY <footer> of every HTML file under a directory. Tags (and so URLs),
+# comments, scripts and numeric entities are removed first; every standalone
+# 4-digit number left in a footer counts as a year, so the form of the © sign
+# (entity, no space, ranges, brand name in between) does not matter. Output, one
+# record per line:
+#   Y <year> <file>   a year found in a footer
+#   N - <file>        a footer with no year at all
+#   U - <file>        a <footer> that is never closed
+#   E - <file>        a file that could not be opened or read
+# -C0 keeps the input as bytes whatever PERL_UNICODE says.
+footer_scan() {
+  find "$1" -type f -name '*.html' -exec perl -C0 -e '
+    for my $file (@ARGV) {
+      my ($h, $s);
+      unless (open($h, "<:raw", $file)) { print "E - $file\n"; next }
+      { local $/; $s = <$h>; }
+      unless (defined $s && close($h)) { print "E - $file\n"; next }
+      $s =~ s/<!--.*?-->//sg;
+      $s =~ s/<(script|style)\b[^>]*>.*?<\/\1\s*>//sgi;
+      my $open = () = $s =~ /<footer\b/gi;
+      my $closed = 0;
+      while ($s =~ /<footer\b[^>]*>(.*?)<\/footer\s*>/sgi) {
+        my $f = $1; $closed++;
+        $f =~ s/<[^>]*>/ /g;
+        $f =~ s/&#(?:[0-9]+|[xX][0-9a-fA-F]+);/ /g;
+        my @years = $f =~ /(?<![0-9])([0-9]{4})(?![0-9])/g;
+        if (@years) { print "Y $_ $file\n" for @years } else { print "N - $file\n" }
+      }
+      print "U - $file\n" if $open != $closed;
+    }' {} +
+}
+
 # -----------------------------------------------------------------------------
 # run_checks <output-dir>
 # Checks 0-4 against an ALREADY-PRODUCED generator output tree. Returns 0 when
@@ -102,6 +138,8 @@ declare -A TRANSLIT=([hi]='लिनक्स' [ko]='리눅스' [ar]='لينكس
 # -----------------------------------------------------------------------------
 run_checks() {
   local OUT="$1" l f p h n_html n_index n_prod FOOTERS STRAY leak2 leak3 leak4
+  # "DIR/" must behave like "DIR": per-language records are matched by path prefix.
+  while [ "${OUT%/}" != "$OUT" ] && [ "$OUT" != "/" ]; do OUT="${OUT%/}"; done
 
   echo "[audit] 0. build produced real output (asserted BEFORE any content check)"
   for l in "${LANGS[@]}"; do
@@ -122,13 +160,25 @@ run_checks() {
   ok "all ${#LANGS[@]} language builds non-empty (>= $MIN_HTML_PER_LANG HTML each; >= $MIN_PRODUCT_PAGES localized product pages per non-EN lang)"
 
   echo "[audit] 1. footer © year is generated (2099 sentinel), never hardcoded"
-  # Positive control: the pattern this check asserts on must appear at all,
-  # otherwise "no stray years" would be true only because there are no footers.
-  FOOTERS=$(grep -rhoE '<footer[^>]*>© [0-9]{4}' "$OUT" 2>/dev/null | wc -l | tr -d '[:space:]')
-  [ "$FOOTERS" -ge 1 ] \
-    || die "check 1 matched no '<footer ...>© YYYY' anywhere in the build — the assertion has no subject"
-  STRAY=$(grep -rhoE '<footer[^>]*>© [0-9]{4}' "$OUT" 2>/dev/null | grep -oE '© [0-9]{4}' | grep -v '© 2099' | sort -u)
-  if [ -n "$STRAY" ]; then fail "hardcoded footer year(s) found in a 2099 build: $STRAY"; else ok "all footers render the generated year (© 2099)"; fi
+  # The generator wraps the © text in a span inside <footer> (to sit beside the
+  # version badge, _tools/gen/i18n.go footerHTML), so the WHOLE footer element is
+  # read, and EVERY footer must yield a readable year.
+  command -v perl >/dev/null 2>&1 || die "perl is required to read <footer> elements"
+  SCAN=$(footer_scan "$OUT") || die "the footer scan did not run to completion"
+  before=$UNDETS
+  # Positive control, PER LANGUAGE: a build whose footers carry no year would
+  # otherwise satisfy "no stray years" only because there is nothing to read.
+  for l in "${LANGS[@]}"; do
+    printf '%s\n' "$SCAN" | awk -v p="$OUT/$l/" '$1=="Y" && index($0,p) {f=1} END {exit !f}' \
+      || undet "check 1 found no year inside any <footer> in the '$l' build — the assertion has no subject"
+  done
+  for kind in "N:footer(s) with no readable year" "U:file(s) with an unclosed <footer>" "E:HTML file(s) that could not be read"; do
+    n=$(printf '%s\n' "$SCAN" | grep -c "^${kind%%:*} ")
+    [ "$n" -eq 0 ] || undet "check 1: $n ${kind#*:}, e.g. $(printf '%s\n' "$SCAN" | grep -m1 "^${kind%%:*} " | cut -d' ' -f3- | sed "s|^$OUT/||")"
+  done
+  STRAY=$(printf '%s\n' "$SCAN" | awk '$1=="Y" && $2!="2099" {print $2}' | sort -u | tr '\n' ' ')
+  if [ -n "$STRAY" ]; then fail "hardcoded footer year(s) found in a 2099 build: $STRAY"
+  elif [ "$UNDETS" -eq "$before" ]; then ok "all footers render the generated year (2099)"; fi
 
   echo "[audit] 2. no English product summary/tagline leak on non-EN product pages"
   leak2=0
@@ -162,12 +212,16 @@ run_checks() {
   [ "$leak4" -eq 0 ] && ok "no transliterated Linux in localized output"
 
   echo ""
-  if [ "$FAILS" -eq 0 ]; then
-    echo "[audit] ✅ PASS — no hardcoded-content violations"
-    return 0
+  if [ "$FAILS" -gt 0 ]; then
+    echo "[audit] ❌ FAIL [DEFECT] — $FAILS violation(s)"
+    return 1
   fi
-  echo "[audit] ❌ FAIL [DEFECT] — $FAILS violation(s)"
-  return 1
+  if [ "$UNDETS" -gt 0 ]; then
+    echo "[audit] ◍ UNDETERMINED — $UNDETS part(s) of the audit could not be evaluated"
+    return 2
+  fi
+  echo "[audit] ✅ PASS — no hardcoded-content violations"
+  return 0
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -256,6 +310,76 @@ if [ "$PROVE" -eq 1 ]; then
   mk_fixture "$F" ""
   expect "M5 no footer subject at all" 2 "$F"
 
+  # --- the shape the generator really emits: the © text sits in a span inside
+  #     <footer>, followed by the version badge (_tools/gen/i18n.go footerHTML)
+  REAL='<footer class="od-footer"><span class="od-footer__copy" data-i18n="footer.text">© 2099 X</span><span class="site-version">v1</span></footer>'
+  mk_fixture "$F" "$REAL"
+  expect "CONTROL real generator markup" 0 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' "${REAL/© 2099/© 2024}" >>"$F/de/page3.html"
+  expect "M10 hardcoded year in span" 1 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<footer class="od-footer"><span>© 2099 X</span><small>© 2023 Y</small></footer>' >>"$F/ru/page4.html"
+  expect "M11 second hardcoded year" 1 "$F"
+
+  mk_fixture "$F" "$REAL"
+  for f in "$F/hi/"*.html "$F/hi/products/hi/"*.html; do printf '<html><body>Linux</body></html>\n' >"$f"; done
+  expect "M12 one lang without footer" 2 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<p>© 2001 quoted outside any footer</p>' >>"$F/de/page5.html"
+  expect "CONTROL year outside footer" 0 "$F"
+
+  # --- every footer must be readable, in whatever form the © or the tag takes
+  n=13
+  for bad in '<footer>&copy; 2024 X</footer>' '<footer>&#169; 2024 X</footer>' \
+             '<footer>©2024 X</footer>' '<footer>©&nbsp;2024 X</footer>' \
+             '<footer>© Brand 2024</footer>' '<FOOTER>© 2024 X</FOOTER >' \
+             '<footer>© 2099–2024 X</footer>'; do
+    mk_fixture "$F" "$REAL"
+    for f in "$F/de/products/de/"*.html; do printf '<html><body>%s</body></html>\n' "$bad" >"$f"; done
+    expect "M$n unusual stray year form" 1 "$F"; n=$((n+1))
+  done
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<footer>no year here</footer>' >>"$F/de/page6.html"
+  expect "M20 one footer without a year" 2 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<footer>© 2024 never closed' >>"$F/de/page7.html"
+  expect "M21 unclosed footer" 2 "$F"
+
+  # An unreadable page cannot be simulated for a user that can read everything.
+  mk_fixture "$F" "$REAL"; chmod 000 "$F/de/page8.html"
+  if [ -r "$F/de/page8.html" ]; then
+    echo "UNDETERMINED: this user can read a mode-000 file; M22/M23 cannot run." >&2; exit 2; fi
+  expect "M22 unreadable page" 2 "$F"
+  printf '%s\n' '<footer>© 2024 X</footer>' >>"$F/ru/page4.html"
+  expect "M23 finding beats unreadable" 1 "$F"
+  chmod 644 "$F/de/page8.html"
+
+  # --- a confirmed finding outranks could-not-determine (header: 1 outranks 2)
+  mk_fixture "$F" "$REAL"
+  for f in "$F/hi/"*.html "$F/hi/products/hi/"*.html; do printf '<html><body>Linux</body></html>\n' >"$f"; done
+  printf '%s\n' '<footer>© 2024 X</footer>' >>"$F/en/page3.html"
+  expect "M24 stray year beats no-subject" 1 "$F"
+
+  mk_fixture "$F" "$REAL"
+  for f in "$F/hi/"*.html "$F/hi/products/hi/"*.html; do printf '<html><body>Linux</body></html>\n' >"$f"; done
+  printf '%s\n' "${EN_PHRASES[0]}" >>"$F/de/products/de/p1.html"
+  expect "M25 EN leak beats no-subject" 1 "$F"
+
+  mk_fixture "$F" '<footer><a href="/x/2001">v</a><!-- 2002 -->&#8212; © 2099 X</footer>'
+  expect "CONTROL digits in markup" 0 "$F"
+
+  mk_fixture "$F" "$REAL"
+  PERL_UNICODE=SD expect "CONTROL with PERL_UNICODE" 0 "$F"
+
+  mk_fixture "$F" "$REAL"
+  expect "CONTROL trailing slash" 0 "$F/"
+
   rm -rf "$F"; mkdir -p "$F"
   expect "M6 empty output tree" 2 "$F"
 
@@ -277,8 +401,8 @@ if [ "$PROVE" -eq 1 ]; then
     echo "❌ AUDIT-HARDCODING §1.1 PROOF: FAIL — $P_FAIL of $((P_PASS + P_FAIL)) case(s) did not behave as required."
     exit 1
   fi
-  echo "✅ AUDIT-HARDCODING §1.1 MUTATION PROOF: PASS — a synthetic control passed twice and"
-  echo "   9 mutations were each caught with the right THREE-VALUED verdict: a content"
+  echo "✅ AUDIT-HARDCODING §1.1 MUTATION PROOF: PASS — every green control passed and"
+  echo "   every mutation was caught with the right THREE-VALUED verdict: a content"
   echo "   violation as rc 1, and an unauditable tree as rc 2 — never as a pass, and never"
   echo "   as an accusation about the content."
   exit 0
