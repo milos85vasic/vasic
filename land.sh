@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # usage: land.sh branch pr
 set -e
-cd /home/milosvasic/Projects/vasic/job_seeker-wt-w2r
+cd "${LAND_WORKTREE:?set LAND_WORKTREE to the job_seeker worktree to land from}"
 git fetch -q github
 git checkout -q -B "$1" "github/$1"
 git merge -q github/main -m "Merge github/main into $1" 2>&1 | tail -2 || true

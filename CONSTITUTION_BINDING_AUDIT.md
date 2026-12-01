@@ -1,6 +1,6 @@
 # Constitution Binding Audit — vasic umbrella repository
 
-**Repository:** `/home/milosvasic/Projects/vasic`
+**Repository:** `<repo>`
 **Branch:** `pr/root-fixes-2026-11-27`
 **Method:** read-only inspection of `.gitmodules`, `helix-deps.yaml`, the four root carriers, `scripts/verify-governance-cascade.sh`, and the `submodules/constitution` gitlink/working tree. No files edited. `workshop` and `ai_interviewing` were read only, never touched.
 
@@ -85,7 +85,7 @@ This matches the standing authorization context: the constitution pin equals its
 ## verify-governance-cascade.sh output (full)
 
 ```
-CM-GOVERNANCE-CASCADE: verifying the governance cascade under /home/milosvasic/Projects/vasic
+CM-GOVERNANCE-CASCADE: verifying the governance cascade under <repo>
   §11.4.32 step 1 · predicate reused by reference from submodules/constitution/scripts/gates/lib/pointer_carrier.sh
 ----------------------------------------------------------------------
 ✅ PASS  C0 PREDICATE-NOT-BLIND — pointer_carrier.sh selftest: PASS (5/5) (§11.4.201(7)(b))
@@ -119,7 +119,7 @@ REPORT — known-unclearable third-party carriers (NOT a verdict input)
    present  .specify/extensions/superspec/examples/static-landing-page/CLAUDE.md  owned by WangX0111/superspec (vendored spec-kit extension copy)
    4 present, 0 absent. ... They are still reported as FAILs by the propagation-gate family inside scripts/verify-all-constitution-rules.sh — excluded here means not double-counted, never suppressed (§11.4.6).
 ----------------------------------------------------------------------
-CM-GOVERNANCE-CASCADE: 11 PASS, 1 FAIL, 0 ENV, 8 NOTE  (root /home/milosvasic/Projects/vasic)
+CM-GOVERNANCE-CASCADE: 11 PASS, 1 FAIL, 0 ENV, 8 NOTE  (root <repo>)
 ❌ CM-GOVERNANCE-CASCADE: FAIL — 1 real cascade violation(s)
 ```
 
@@ -146,7 +146,7 @@ CM-GOVERNANCE-CASCADE: 11 PASS, 1 FAIL, 0 ENV, 8 NOTE  (root /home/milosvasic/Pr
 
 ## Confirmation
 
-- Audit file written: `/home/milosvasic/Projects/vasic/CONSTITUTION_BINDING_AUDIT.md`
+- Audit file written: `<repo>/CONSTITUTION_BINDING_AUDIT.md`
 - Total submodules audited: **23**
 - Missing carriers: **none**
 - Out-of-lockstep carriers: **none**

@@ -20,10 +20,10 @@
 
 Done 2026-11-25 (test level, PROVISIONAL): on mistborn.local (bash 3.2.57) runner-flag.test.sh 45/0, portable-helpers.test.sh 50 OK (5/5 mutants killed), runner-prepare.test.sh 39/0, after fixing a real macOS defect (BSD realpath -m -s and readlink -m in run-isolated.sh, GNU timeout in start.sh). Evidence: docs/qa/evidence/runner-macos-2026-11-25/. NOT done: start.sh live on the Mac, the reboot case and the docker/colima cases.
 
-Operator reboot test, to run on the Mac once it is back up (checkout /Volumes/T7/Projects/vasic/workshop):
+Operator reboot test, to run on the Mac once it is back up (checkout <mac-checkout>/workshop):
 
 ```
-cd /Volumes/T7/Projects/vasic/workshop
+cd <mac-checkout>/workshop
 env -i HOME=$HOME PATH=/usr/bin:/bin:/usr/sbin:/sbin bash scripts/start.sh --runner=podman; echo rc=$?
 bash scripts/status.sh --runner=podman; echo rc=$?
 env -i HOME=$HOME PATH=/usr/bin:/bin:/usr/sbin:/sbin bash scripts/start.sh --runner=podman; echo rc=$?
