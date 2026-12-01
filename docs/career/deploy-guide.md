@@ -168,7 +168,7 @@ After a successful push the script waits `LIVE_VALIDATE_GRACE` seconds, probes `
 (cd _tests && npx playwright test --config=playwright.live.config.js)
 ```
 
-with `VD_BASE`, `MV_BASE`, `VASIC_BASE`, `MILOS_BASE` pointed at production. Specs run: `all-languages-link-integrity`, `restyle-seo-regression`, `v170-fixes`, `v171-hardcoding` (read-only, chromium). Domains come from `vasic.digital/CNAME` and `milosvasic.ru/_site/CNAME` (else `milosvasic.ru/CNAME`).
+with `VD_BASE`, `MV_BASE`, `VASIC_BASE`, `MILOS_BASE` pointed at production. Specs run: `all-languages-link-integrity`, `restyle-seo-regression`, `v170-fixes`, `v171-hardcoding`, `milosvasic-ru-unpublished-files` (read-only, chromium). Domains come from `vasic.digital/CNAME` and `milosvasic.ru/_site/CNAME` (else `milosvasic.ru/CNAME`).
 
 The result is classified: PASS (exit 0), FAIL (exit 1: real assertion failures), or UNVERIFIED (exit 2: toolchain missing, or every failure is a transport fault). Re-run validation alone, with no deploy:
 

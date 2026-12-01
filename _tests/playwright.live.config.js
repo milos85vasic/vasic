@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 // =============================================================================
-// LIVE-PRODUCTION config — the four permanent suites that assert against what
+// LIVE-PRODUCTION config — the five permanent suites that assert against what
 // is ACTUALLY SHIPPED, read-only, over the public internet:
 //
 //   restyle-seo-regression.spec.js   v1.6.1 shipped-state regression
@@ -11,6 +11,9 @@ const path = require('path');
 //   v171-hardcoding.spec.js          v1.7.1 hardcoded-content regression
 //   all-languages-link-integrity.spec.js
 //                                    exhaustive sitemap/link crawl, all 15 langs
+//   milosvasic-ru-unpublished-files.spec.js
+//                                    repository-only files answer 404 on
+//                                    milosvasic.ru (also runs in the local suite)
 //
 // No webServer: we intentionally do NOT spin up local http.server instances, so
 // the suite is a pure external smoke of what is deployed. Chromium only.
@@ -78,7 +81,7 @@ process.env.MV_BASE    = process.env.MV_BASE    || MILOS_ORIGIN;
 
 module.exports = defineConfig({
   testDir: './tests',
-  testMatch: /(restyle-seo-regression|v170-fixes|v171-hardcoding|all-languages-link-integrity)\.spec\.js/,
+  testMatch: /(restyle-seo-regression|v170-fixes|v171-hardcoding|all-languages-link-integrity|milosvasic-ru-unpublished-files)\.spec\.js/,
   timeout: 60000,
   expect: { timeout: 10000 },
   fullyParallel: true,
