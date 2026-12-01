@@ -204,7 +204,8 @@ prove() {
     "${G[@]}" init -q -b main "$t/unborn"
     expect "control: unborn HEAD is judged on the index alone" 0 "no commit yet" "$t/unborn"
 
-    fresh; echo 0000000000000000000000000000000000000001 >"$t/m/.git/refs/heads/main"
+    # an object id that this repository does not hold: the id of content that is hashed but never stored
+    fresh; echo 'never stored' | "${G[@]}" -C "$t/m" hash-object --stdin >"$t/m/.git/$("${G[@]}" -C "$t/m" symbolic-ref HEAD)"
     expect "U4 HEAD names a missing commit" 2 "COULD NOT DETERMINE" "$t/m"
 
     if [ "$bad" -eq 0 ]; then echo "PROVE-FAILURE: PASS (mutations M1-M8 caught, U1-U4 undetermined, controls green)"; return 0; fi
