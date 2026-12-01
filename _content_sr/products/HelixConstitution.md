@@ -16,7 +16,6 @@ tech:
   - Multi-format export (md/html/pdf/docx)
 repos:
   - https://github.com/HelixDevelopment/HelixConstitution
-  - https://github.com/vasic-digital/HelixConstitution
 diagrams:
   - Constitution inheritance layers — a three-tier stack (universal base submodule → project layer → subdirectory overrides) with arrows showing "extend, never weaken."
   - Fleet propagation — one Constitution repo at the centre, submodule links radiating to 140+ consuming repos, each stamped with a green CM-COVENANT-…-PROPAGATION check.

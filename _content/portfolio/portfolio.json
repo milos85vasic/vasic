@@ -517,8 +517,7 @@
         "Multi-format export (md/html/pdf/docx)"
       ],
       "repos": [
-        "https://github.com/HelixDevelopment/HelixConstitution",
-        "https://github.com/vasic-digital/HelixConstitution"
+        "https://github.com/HelixDevelopment/HelixConstitution"
       ],
       "summary": "HelixConstitution is the single, project-agnostic rulebook — added as a Git submodule by every Helix/vasic-digital project — that encodes non-negotiable engineering discipline (anti-bluff, evidence-only validation, data/host safety, documentation and test coverage) and propagates it to a fleet of 140+ repositories. It is the governance backbone that makes the whole family coherent.",
       "tagline": "The universal engineering constitution every project inherits — anti-bluff law, enforced mechanically, shared as one Git submodule.",
