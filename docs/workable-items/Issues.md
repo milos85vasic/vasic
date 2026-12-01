@@ -4329,3 +4329,12 @@ WHAT: _tests/playwright.config.js testIgnore defers three specs to playwright.li
 
 WHAT: one-way fresh-history snapshot of vasic-digital/job_seeker (publish_snapshot.sh, PR job_seeker #82; AUDIT-GO + evidence job_seeker PR #94). Public (provider-reported 2026-11-24): https://github.com/vasic-digital/job_seeker_public , https://gitlab.com/vasic-digital/job_seeker_public , https://codeberg.org/vasic-digital/job_seeker_public , https://gitverse.ru/vasic-digital/job_seeker_public . m3w https://git.m3w.org/vasic-digital/job_seeker_public private by decision. GitFlic https://gitflic.ru/project/milosvasic/job_seeker_public still private: documented API cannot change visibility, operator must switch it in the project settings. Remaining: next snapshot after job_seeker gitlink removal lands; licences for containers/challenges/security are operator decisions. Acceptance: GitFlic public, updated snapshot, anonymous clone proof on every public host.
 
+## VSC-436 — Continue milosvasic.ru and job_seeker work to full completion after an exhaustive check
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+
+WHAT: operator order of 2026-12-01 to run an exhaustive check first, then continue where the Pi agent stopped, to full completion of all work for milosvasic.ru and job_seeker (recorded answer: MVP plus product). Constraint: ai_interviewing and workshop stay untouched; milosvasic.ru is live production. Record: docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md. Acceptance: the work for both is complete with captured evidence and independent review, with neither excluded submodule changed.
+
