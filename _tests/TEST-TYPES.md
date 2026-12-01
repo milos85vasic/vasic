@@ -70,7 +70,8 @@ node _tests/tools/validate.mutation.test.mjs
 ( cd _tests && npx playwright test )
 
 # LIVE production specs (restyle-seo-regression, v170-fixes, v171-hardcoding,
-# all-languages-link-integrity) — chromium only, asserts against the deployed
+# all-languages-link-integrity, milosvasic-ru-unpublished-files; the last one
+# also runs in the local suite) — chromium only, asserts against the deployed
 # sites over the public internet, so it needs working DNS/egress. The
 # all-language crawl additionally needs VD_BASE/MV_BASE, which default to
 # localhost:8401/8082 and are set by _tools/deploy-langs.sh at deploy time;

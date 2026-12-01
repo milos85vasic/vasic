@@ -1,0 +1,95 @@
+## RED: new proof cases against the previous footer scanner
+AUDIT-HARDCODING §1.1 PAIRED MUTATION PROOF
+----------------------------------------------------------------------
+✅ CONTROL clean fixture          rc=0 as required
+✅ M1 hardcoded footer year       rc=1 as required
+✅ M2 EN summary on non-EN page   rc=1 as required
+✅ M3 EN heading on non-EN page   rc=1 as required
+✅ M4 transliterated Linux        rc=1 as required
+✅ M5 no footer subject at all    rc=2 as required
+✅ CONTROL real generator markup  rc=0 as required
+✅ M10 hardcoded year in span     rc=1 as required
+✅ M11 second hardcoded year      rc=1 as required
+✅ M12 one lang without footer    rc=2 as required
+✅ CONTROL year outside footer    rc=0 as required
+✅ M13 unusual stray year form    rc=1 as required
+✅ M14 unusual stray year form    rc=1 as required
+✅ M15 unusual stray year form    rc=1 as required
+✅ M16 unusual stray year form    rc=1 as required
+✅ M17 unusual stray year form    rc=1 as required
+✅ M18 unusual stray year form    rc=1 as required
+✅ M19 unusual stray year form    rc=1 as required
+✅ M20 one footer without a year  rc=2 as required
+✅ M21 unclosed footer            rc=2 as required
+✅ M22 unreadable page            rc=2 as required
+✅ M23 finding beats unreadable   rc=1 as required
+✅ M24 stray year beats no-subject rc=1 as required
+✅ M25 EN leak beats no-subject   rc=1 as required
+✅ CONTROL digits in markup       rc=0 as required
+✅ CONTROL with PERL_UNICODE      rc=0 as required
+✅ CONTROL trailing slash         rc=0 as required
+❌ M26 one page without a footer  expected rc=2, got rc=0 — 
+❌ CONTROL other number 1         expected rc=0, got rc=1 —   ❌ hardcoded footer year(s) found in a 2099 build: 2024 
+❌ CONTROL other number 2         expected rc=0, got rc=1 —   ❌ hardcoded footer year(s) found in a 2099 build: 2015 
+❌ CONTROL other number 3         expected rc=0, got rc=1 —   ❌ hardcoded footer year(s) found in a 2099 build: 2001 8080 9001 
+❌ CONTROL other number 4         expected rc=0, got rc=1 —   ❌ hardcoded footer year(s) found in a 2099 build: 1984 2048 
+❌ M27 year without a notice      expected rc=2, got rc=1 —   ❌ hardcoded footer year(s) found in a 2099 build: 2024 
+❌ M28 notice without a year      expected rc=2, got rc=1 —   ❌ hardcoded footer year(s) found in a 2099 build: 2024 
+❌ M29 second notice unreadable   expected rc=2, got rc=1 —   ❌ hardcoded footer year(s) found in a 2099 build: 2024 
+✅ M30 linked brand stray year    rc=1 as required
+✅ M6 empty output tree           rc=2 as required
+✅ M7 no localized product page   rc=2 as required
+✅ M8 empty sitemap               rc=2 as required
+✅ M9 output tree absent          rc=2 as required
+✅ CONTROL restored               rc=0 as required
+----------------------------------------------------------------------
+❌ AUDIT-HARDCODING §1.1 PROOF: FAIL — 8 of 41 case(s) did not behave as required.
+## GREEN: same cases, new scanner
+AUDIT-HARDCODING §1.1 PAIRED MUTATION PROOF
+----------------------------------------------------------------------
+✅ CONTROL clean fixture          rc=0 as required
+✅ M1 hardcoded footer year       rc=1 as required
+✅ M2 EN summary on non-EN page   rc=1 as required
+✅ M3 EN heading on non-EN page   rc=1 as required
+✅ M4 transliterated Linux        rc=1 as required
+✅ M5 no footer subject at all    rc=2 as required
+✅ CONTROL real generator markup  rc=0 as required
+✅ M10 hardcoded year in span     rc=1 as required
+✅ M11 second hardcoded year      rc=1 as required
+✅ M12 one lang without footer    rc=2 as required
+✅ CONTROL year outside footer    rc=0 as required
+✅ M13 unusual stray year form    rc=1 as required
+✅ M14 unusual stray year form    rc=1 as required
+✅ M15 unusual stray year form    rc=1 as required
+✅ M16 unusual stray year form    rc=1 as required
+✅ M17 unusual stray year form    rc=1 as required
+✅ M18 unusual stray year form    rc=1 as required
+✅ M19 unusual stray year form    rc=1 as required
+✅ M20 one footer without a year  rc=2 as required
+✅ M21 unclosed footer            rc=2 as required
+✅ M22 unreadable page            rc=2 as required
+✅ M23 finding beats unreadable   rc=1 as required
+✅ M24 stray year beats no-subject rc=1 as required
+✅ M25 EN leak beats no-subject   rc=1 as required
+✅ CONTROL digits in markup       rc=0 as required
+✅ CONTROL with PERL_UNICODE      rc=0 as required
+✅ CONTROL trailing slash         rc=0 as required
+✅ M26 one page without a footer  rc=2 as required
+✅ CONTROL other number 1         rc=0 as required
+✅ CONTROL other number 2         rc=0 as required
+✅ CONTROL other number 3         rc=0 as required
+✅ CONTROL other number 4         rc=0 as required
+✅ M27 year without a notice      rc=2 as required
+✅ M28 notice without a year      rc=2 as required
+✅ M29 second notice unreadable   rc=2 as required
+✅ M30 linked brand stray year    rc=1 as required
+✅ M6 empty output tree           rc=2 as required
+✅ M7 no localized product page   rc=2 as required
+✅ M8 empty sitemap               rc=2 as required
+✅ M9 output tree absent          rc=2 as required
+✅ CONTROL restored               rc=0 as required
+----------------------------------------------------------------------
+✅ AUDIT-HARDCODING §1.1 MUTATION PROOF: PASS — every green control passed and
+   every mutation was caught with the right THREE-VALUED verdict: a content
+   violation as rc 1, and an unauditable tree as rc 2 — never as a pass, and never
+   as an accusation about the content.

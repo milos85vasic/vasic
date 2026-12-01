@@ -1,0 +1,143 @@
+## before (main 93d1e15, shared checkout, read-only run)
+workable-items gate — §11.4.93 / §11.4.95 / §11.4.148
+
+OK       G1 database present at docs/workable_items.db (3031040 bytes)
+OK       G2 docs/workable_items.db is NOT gitignored (§11.4.95)
+OK       G3 docs/workable_items.db is tracked by git
+UNDET    G4 roster: COULD NOT DETERMINE — 2 declared submodule(s) carry no identifier: submodules/_private, submodules/spec-kit-epic
+FINDING  G5 umbrella validate: 53 integrity violation(s)
+           FINDING  V-G1                         WSP-169      every zero-gap column was wiped outside the gap commands (history still marks it a gap item); restore kind/category/disposition
+           FINDING  V-G10                        AII-002      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        CON-002      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        HQA-001      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        MON-001      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        PSG-007      plan_due 2026-10-29 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        VSC-028      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        VSC-349      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        VSC-351      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        VSC-354      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  G6 canonical validate: validate: 11 violation(s):
+             - HLP-001: Operator-blocked unblock_condition has no enumerated unblock CHOICES (§11.4.148 D3): "- bump now (cost: consumers of the module rebuilt/re-tested) - hold (cost: finding recurs in every sweep, duplicate-module question stays open)"
+             - LLP-001: Operator-blocked unblock_condition has no enumerated unblock CHOICES (§11.4.148 D3): "- bump now (cost: consumers of the module rebuilt/re-tested) - hold (cost: finding recurs in every sweep)"
+             - VSC-387: Operator-blocked unblock_condition has no enumerated unblock CHOICES (§11.4.148 D3): "- rotate both passwords everywhere they are accepted (cost: re-seed accounts, update private test fixtures) - keep them (cost: a published credential stays valid if live) Either way, redact the working tree and record an incident note."
+             - VSC-389: Operator-blocked unblock_condition has no enumerated unblock CHOICES (§11.4.148 D3): "- do nothing (cost: signal keeps degrading) - allow-list classes B and C (cost: hides rows from the next reader, pardons name rows with them) - judge the surviving rows (cost: largest reading effort, over private material, but the only option that can find a new disclosure)"
+             - VSC-390: Operator-blocked unblock_condition has no enumerated unblock CHOICES (§11.4.148 D3): "- do nothing (cost: signal keeps degrading) - allow-list this group (cost: hides its rows from the next reader, pardons any name rows with them) - judge this group's surviving rows (cost: reading effort over private material, the only option that can find a new disclosure)"
+             - VSC-391: Operator-blocked unblock_condition has no enumerated unblock CHOICES (§11.4.148 D3): "- do nothing (cost: signal keeps degrading) - allow-list this group (cost: hides its rows from the next reader, pardons any name rows with them) - judge this group's surviving rows (cost: reading effort over private material, the only option that can find a new disclosure)"
+             - VSC-392: Operator-blocked unblock_condition has no enumerated unblock CHOICES (§11.4.148 D3): "- do nothing (cost: signal keeps degrading) - allow-list this group (cost: hides its rows from the next reader, pardons any name rows with them) - judge this group's surviving rows (cost: reading effort over private material, the only option that can find a new disclosure)"
+
+❌ workable-items: 2 finding(s), 1 undetermined.
+
+## format repair log
+block: HLP-001 set Operator-blocked in Issues (WHAT:Decide whether to fast-forward submodules/llm_provider now or hold, and whether the LLP/HLP duplicate-module question needs resolving)
+block: LLP-001 set Operator-blocked in Issues (WHAT:Decide whether to fast-forward submodules/LLMProvider now or hold)
+block: VSC-387 set Operator-blocked in Issues (WHAT:Decide whether to rotate the exposed credentials or accept the current exposure)
+block: VSC-389 set Operator-blocked in Issues (WHAT:Choose a remediation option from the CLAUDE.md content-boundary re-baseline decision packet)
+block: VSC-390 set Operator-blocked in Issues (WHAT:Apply the G-content-boundary-rows-01 operator decision to this group's rows once made)
+block: VSC-391 set Operator-blocked in Issues (WHAT:Apply the G-content-boundary-rows-01 operator decision to this group's rows once made)
+block: VSC-392 set Operator-blocked in Issues (WHAT:Apply the G-content-boundary-rows-01 operator decision to this group's rows once made)
+block: VSC-393 set Operator-blocked in Issues (WHAT:Apply the G-content-boundary-rows-01 operator decision to this group's rows once made)
+block: VSC-394 set Operator-blocked in Issues (WHAT:Apply the G-content-boundary-rows-01 operator decision to this group's rows once made)
+block: VSC-395 set Operator-blocked in Issues (WHAT:Apply the G-content-boundary-rows-01 operator decision to this group's rows once made)
+block: VSC-397 set Operator-blocked in Issues (WHAT:Run the rotation for the milosvasic and <participant-handle> accounts in workshop and ai_interviewing and confirm the old values are rejected)
+HLP-001 2 choices
+LLP-001 2 choices
+VSC-387 2 choices
+VSC-389 3 choices
+VSC-390 3 choices
+VSC-391 3 choices
+VSC-392 3 choices
+VSC-393 3 choices
+VSC-394 3 choices
+VSC-395 3 choices
+VSC-397 3 choices
+## after
+workable-items gate — §11.4.93 / §11.4.95 / §11.4.148
+
+OK       G1 database present at docs/workable_items.db (3035136 bytes)
+OK       G2 docs/workable_items.db is NOT gitignored (§11.4.95)
+OK       G3 docs/workable_items.db is tracked by git
+UNDET    G4 roster: COULD NOT DETERMINE — 2 declared submodule(s) carry no identifier: submodules/_private, submodules/spec-kit-epic
+FINDING  G5 umbrella validate: 53 integrity violation(s)
+           FINDING  V-G1                         WSP-169      every zero-gap column was wiped outside the gap commands (history still marks it a gap item); restore kind/category/disposition
+           FINDING  V-G10                        AII-002      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        CON-002      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        HQA-001      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        MON-001      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        PSG-007      plan_due 2026-10-29 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        VSC-028      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        VSC-349      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        VSC-351      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+           FINDING  V-G10                        VSC-354      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+OK       G6 canonical validate (independent verifier): validate: note — reproduction closure gate NOT armed (run `states freeze`); closed Bugs without a reproduction record are not checked
+
+❌ workable-items: 1 finding(s), 1 undetermined.
+## full G5 list after (53)
+as-of: 2026-12-01 (default: today, UTC)
+NOTE     V-G1..V-G12 evaluated over 94 gap item(s) at as-of 2026-12-01
+FINDING  V-G1                         WSP-169      every zero-gap column was wiped outside the gap commands (history still marks it a gap item); restore kind/category/disposition
+FINDING  V-G10                        AII-002      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        CON-002      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        HQA-001      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        MON-001      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        PSG-007      plan_due 2026-10-29 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-028      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-349      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-351      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-354      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-356      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-357      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-358      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-378      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-379      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-380      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        VSC-396      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        WSP-151      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        WSP-165      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G10                        WSP-166      plan_due 2026-10-10 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         AII-003      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         AII-004      classification recheck 2026-10-15 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         AII-005      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         LMV-002      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         LMV-003      classification recheck 2026-10-15 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-070      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-078      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-079      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-125      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-285      classification recheck 2026-11-08 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-293      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-300      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-301      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-362      classification recheck 2026-11-08 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-367      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-368      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-369      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-370      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-371      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         VSC-398      classification recheck 2026-10-15 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-028      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-042      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-054      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-060      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-062      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-066      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-068      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-125      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-167      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G2                         WSP-168      classification recheck 2026-10-22 has elapsed at --as-of 2026-12-01
+FINDING  V-G6                         WSP-169      left frozen cycle 1 after its freeze; a frozen cycle's items are never dropped (FR-026)
+FINDING  V-G8                         (no id)      declared submodule submodules/_private carries no roster identifier in docs/workable-items/sub-projects.tsv
+FINDING  V-G8                         (no id)      declared submodule submodules/spec-kit-epic carries no roster identifier in docs/workable-items/sub-projects.tsv
+UNDET    2 declared submodule(s) carry no roster row: submodules/_private, submodules/spec-kit-epic
+FAIL — 665 item(s), 53 finding(s).
+## paired proof: 8 passed / 1 failed with BOTH the old and the new database; the failing case is CONTROL, which needs a clean live database
+FAIL  CONTROL well-formed copy validates clean       want rc=0 got rc=1
+PASS  M1 prefix not in the roster                    rc=1
+PASS  M2 gap in the id sequence                      rc=1
+PASS  M3 closure status mismatched to type           rc=1
+PASS  M4 description below the §11.4.91 floor       rc=1
+PASS  M5 item with no provenance row                 rc=1
+PASS  M6 control: DB with no ignore rule             not-ignored recognised
+PASS  M6 gitignored DB                               gitignored DB detected
+PASS  M7 canonical verifier goes red on bad evidence rc=1
+
+prove-failure: 8 passed / 1 failed

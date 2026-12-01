@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-01T10:42:29Z
+    Last-Updated: 2026-12-01T13:41:46Z
     Synced-Commit: d279fe51cad5
     Authority-Root: submodules/constitution
 
@@ -26,6 +26,8 @@ quoted from `submodules/constitution/Constitution.md`:
 >    any CLI agent.
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
+
+> **2026-12-01 follow-ups (branch `task/followups-2026-12-01`; Roadmap-Item VSC-436).** Evidence in `docs/qa/followups-2026-12-01/`. (1) `scripts/worktree-bootstrap.sh` now checks the exit status of `git submodule status` and exits 2, naming the index gitlinks that have no `.gitmodules` entry. While `HelixQA` and `challenges` stay undeclared (operator decision pending; both untouched) it therefore ends 2 on this tree even when every declared submodule initialised; read its `post-condition` line. (2) `_tools/audit-hardcoding.sh` check 1: a page with no `<footer>` is now UNDETERMINED, and only 19xx-21xx numbers inside a copyright notice are judged. (3) `milosvasic-ru-unpublished-files.spec.js` is in the live Playwright config and in `LIVE_SPECS`; read-only live run 7 passed; nothing deployed. (4) `verify-workable-items.sh`: the 11 canonical-validator findings were one record-format error (enumerated unblock choices stored on one line) and were repaired with the canonical `block` command, whitespace between choices only; that leg is now OK. STILL RED, left open on purpose: 53 umbrella findings (19 elapsed `plan_due`, 30 elapsed classification rechecks, which need new plans or fresh per-item evidence; WSP-169 twice, a workshop item; `submodules/_private` and `submodules/spec-kit-epic` have no identifier, a naming decision) and the G4 UNDETERMINED for those two. Its `--prove-failure` reads 8 passed / 1 failed with both the old and new database (the CONTROL case needs a clean live database).
 
 > **2026-12-01 housekeeping and C3 resync (branch `task/housekeeping-2026-12-01`; Roadmap-Item VSC-436).** Details in the §3 update of the same date. In short: the operator order of 2026-12-01 is recorded (`docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md`, item VSC-436); Synced-Commit advanced from `399fd08` to `d279fe51cad5`, which accounts for the six commits C3 named (`f7d6eaf`, `674c3ab`, `6eb4877`, `a35f2d3`, `76ba4e2`, `47d1030`), each of which changed `helix-deps.yaml` without changing this file; `/WORK_LOG.md` and new `.pi/todos/` files are ignored.
 
