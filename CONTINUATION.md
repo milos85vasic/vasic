@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-01T17:17:45Z
+    Last-Updated: 2026-12-01T18:05:33Z
     Synced-Commit: d279fe51cad5
     Authority-Root: submodules/constitution
 
@@ -509,6 +509,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-01 (macOS baseline red checks; branch `task/macos-baseline-2026-12-01`; VSC-436)
+
+From a macOS run at `cd2ce0d`. Fixed: gate Z1 (`docs/zero-gap/third-party.tsv` gains the derived `submodules/spec-kit-epic` row, third-party / refuse); the gate C precondition in `scripts/pre-push-gates.sh` now SKIPs when `git submodule status` itself fails (proof case M11g); `scripts/continuation-check.sh` parses the timestamp with the BSD form first, then the GNU one; one wrong script path in this document is corrected. Also fixed: the unborn/missing-commit fixture added to `scripts/verify-gitlink-declarations.sh` earlier today had added a GITREF finding to the environment-assumption audit (literal branch ref); it now derives the ref and the missing object id. That audit still reports other findings. The BSD date check was run against a synthetic stand-in `date` on Linux, not on macOS. Still open: `scripts/agent-admit.sh` needs `/proc`, so gates 1 and 6 stay undetermined on macOS. The hardcoded-path hits the macOS run listed in root `LUMEN_*` and `C7_PRIVATE_HOIST_PLAN.md` files do not appear on current `main`; the umbrella-only audit there is red on 14 hash-sealed evidence files only.
 
 ## UPDATE 2026-12-01 (workable-items re-checks; branch `task/wi-rechecks-2026-12-01`; VSC-436)
 
@@ -11581,7 +11585,7 @@ verified 2026-09-02 in its own log:
 endpoints in fixtures`, and `fix(settings): the frozen-default class was 3x
 bigger than the MODEL column`. **That is not the same as LLMProvider being
 clean**: it still contributes **14 files to the 728-row BASELINE** (13 under
-`pkg/providers/`, plus `challenges/challenges/scripts/host_no_auto_suspend_challenge.sh`).
+`pkg/providers/`, plus `submodules/LLMProvider/challenges/scripts/host_no_auto_suspend_challenge.sh`).
 A finding fixed upstream and a baselined debt row are different states, and the
 audit prints them in different sections — do not read the empty findings list as
 a clean submodule. Then the 728-row baseline, worked down file by file, deriving
