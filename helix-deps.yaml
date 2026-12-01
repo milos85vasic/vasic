@@ -410,13 +410,13 @@ deps:
   # ─── Owned product submodules (flat layout, <root>/<name>/) ─────────────
   - name: vasic.digital
     ssh_url: git@github.com:vasic-digital/vasic-digital.github.io.git
-    ref: "b63a3c7d23b777b7628b69510096054c5ed6d6a4"   # D2 section-title overflow-wrap fix (PR #4) -- prior: i18n review fixes (VSC-423, PR #3) after v1.9.0 merge 3e86312
+    ref: "3d7ccb3d2bb41ee8ec76fa72871cedea3908bdb2"   # 2026-12-01 ff-only, 0 divergent: dead HelixConstitution mirror link removed (PR #5); prior pin b63a3c7d23b7
     why: "Site submodule — committed static HTML served as-is, no build step. Rendered into by _tools/gen and deployed by _tools/deploy-langs.sh; served directly by the _tests Playwright suite."
     layout: flat
 
   - name: milosvasic.ru
     ssh_url: git@github.com:milos85vasic/milosvasic.ru.git
-    ref: "1063e1942fb2ee961cd33fbde9da6bd1247dc272"   # bumped 2026-11-28 to match index gitlink (post-_private-removal commit fb1ca3c); ff-only, 0 divergent; prior pin 805111bad2595eb9d80a52cfb5a6d057660ba292
+    ref: "9b2e7287ad4eb3099c22e0c6a69f77bb193241c6"   # 2026-12-01 ff-only, 0 divergent: unpublish repo-only files (#8), pin Pages actions (#9), dead link (#10), CONTINUATION rewrite (#11); prior pin 1063e1942fb2
     # Moved 2026-09-08 from f5f13a25eaebb4d8023717040425992a43c53de1 by operator
     # decision #13: `_site/` was UNTRACKED there (8 files, one rendered page).
     # The `why:` below has said "its rendered _site/ is git-ignored" all along;
