@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-01T14:39:49Z
+    Last-Updated: 2026-12-01T15:03:08Z
     Synced-Commit: d279fe51cad5
     Authority-Root: submodules/constitution
 
@@ -26,6 +26,8 @@ quoted from `submodules/constitution/Constitution.md`:
 >    any CLI agent.
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
+
+> **2026-12-01 claim-ledger repair (branch `task/claim-ledger-2026-12-01`; Roadmap-Item VSC-436).** `verify-claim-ledger.sh` read 2 FALSE (declared gitlink count 23 against 25; constitution pin `0d9e638f69d9` against `2c0b3ad16a12`) and now reads 11 VERIFIED. The four root carriers were edited identically (shared region digest count 1); `Constitution.md` figures were re-measured at the index pin and the dated five-pin reading refreshed. No gitlink moved. Evidence: `docs/qa/claim-ledger-2026-12-01/`.
 
 > **2026-12-01 follow-ups (branch `task/followups-2026-12-01`; Roadmap-Item VSC-436).** Evidence in `docs/qa/followups-2026-12-01/`. (1) `scripts/worktree-bootstrap.sh` now checks the exit status of `git submodule status` and exits 2, naming the index gitlinks that have no `.gitmodules` entry. While `HelixQA` and `challenges` stay undeclared (operator decision pending; both untouched) it therefore ends 2 on this tree even when every declared submodule initialised; read its `post-condition` line. (2) `_tools/audit-hardcoding.sh` check 1: a page with no `<footer>` is now UNDETERMINED, and only 19xx-21xx numbers inside a copyright notice (opened by the © sign, "Copyright" or "(c)") are judged. Remaining gap, found by the reviewer: when a correct notice is present, a bare hardcoded year with none of those marks, or after the notice has ended (for example after its full stop), passes; judging it would again fail legitimate numbers such as "since 2015". The generator emits a single © notice shape. (3) `milosvasic-ru-unpublished-files.spec.js` is in the live Playwright config and in `LIVE_SPECS`; read-only live run 7 passed; nothing deployed. (4) `verify-workable-items.sh`: the 11 canonical-validator findings were one record-format error (enumerated unblock choices stored on one line) and were repaired with the canonical `block` command. Within the unblock choices only whitespace changed; the command also added the rendered block-details line to each item body, set `last_modified`, trimmed a trailing space in `who` and appended one history row per item. That leg is now OK. STILL RED, left open on purpose: 53 umbrella findings (19 elapsed `plan_due`, 30 elapsed classification rechecks, which need new plans or fresh per-item evidence; WSP-169 twice, a workshop item; `submodules/_private` and `submodules/spec-kit-epic` have no identifier, a naming decision) and the G4 UNDETERMINED for those two. Its `--prove-failure` reads 8 passed / 1 failed with both the old and new database (the CONTROL case needs a clean live database).
 
