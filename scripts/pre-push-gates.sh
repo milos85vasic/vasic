@@ -273,8 +273,14 @@ ensure_site_built() {
 precondition() {
     case "$1" in
         C)
-            local _unin
-            _unin="$(git -C "$ROOT" submodule status 2>/dev/null | sed -n 's/^-[0-9a-f]* \([^ ]*\).*/\1/p' | tr '\n' ' ')"
+            local _unin _st
+            # A failing `git submodule status` (e.g. a gitlink .gitmodules does not declare) leaves the
+            # list unknown or partial: that is not "everything is initialised".
+            if ! _st="$(git -C "$ROOT" submodule status 2>&1)"; then
+                echo "git submodule status failed, so whether every submodule is initialised cannot be determined: $(printf '%s\n' "$_st" | grep -m1 -i 'fatal' || true)"
+                return 1
+            fi
+            _unin="$(printf '%s\n' "$_st" | sed -n 's/^-[0-9a-f]* \([^ ]*\).*/\1/p' | tr '\n' ' ')"
             if [[ -n "$_unin" ]]; then
                 echo "submodule(s) not initialised, so continuation-check's entry-point check (C5) cannot judge the document: ${_unin}— run: git submodule update --init"
                 return 1
@@ -1193,6 +1199,11 @@ STUBCC
     assert "M11f uninit-strict-fails   " 1 "PREPUSH_STRICT=1 and the gate cannot run" PREPUSH_ONLY="C" PREPUSH_STRICT=1 --
     sgit -C "$SPEC" update-index --force-remove uninit >/dev/null 2>&1
     sgit -C "$SPEC" checkout -q -- .gitmodules >/dev/null 2>&1
+    # a gitlink that .gitmodules does not declare makes `git submodule status` itself fail: the list of
+    # uninitialised submodules is then unknown, so the precondition must say so and not run the gate.
+    sgit -C "$SPEC" update-index --add --cacheinfo 160000,2222222222222222222222222222222222222222,undeclared >/dev/null 2>&1
+    assert "M11g status-fails-SKIPs     " 0 "git submodule status failed" PREPUSH_ONLY="C" --
+    sgit -C "$SPEC" update-index --force-remove undeclared >/dev/null 2>&1
     rm -f "$SPEC/scripts/continuation-check.sh" "$SPEC/scripts/continuation-check.sh.rc"
 
     # ---- M8  the runner cannot create its workspace -> rc 2, never 0 --------
