@@ -1,0 +1,43 @@
+## RED: new cases against the index-only script
+  ok   control: declared submodule, path with a space (rc=0)
+  ok   M1 nested clone swept in by 'add -A' (rc=1)
+  ok   M1 fixture really breaks git submodule status
+  ok   M2 gitlink with no staged .gitmodules at all (rc=1)
+  ok   M3 declaration present only UNSTAGED (rc=1)
+  ok   M3 control: the same declaration staged (rc=0)
+  ok   M4 section without url (rc=1)
+  ok   M5 declaration without a gitlink (rc=1)
+  ok   M6 two sections for one path (rc=1)
+  ok   U1 unparseable .gitmodules (rc=2)
+  ok   U2 not a git work tree (rc=2)
+  ok   U3 a directory inside another repository (rc=2)
+  BAD  M7 stray gitlink committed, removal only staged: want rc=1 containing 'HEAD: UNDECLARED gitlink 'HelixQA'', got rc=0
+         PASS: 1 index gitlink(s), 1 .gitmodules declaration(s), both directions agree.
+  ok   M7 control: the removal committed (rc=0)
+  BAD  M8 committed ORPHAN, gitlink only restored in the index: want rc=1 containing 'HEAD: ORPHAN', got rc=0
+         PASS: 1 index gitlink(s), 1 .gitmodules declaration(s), both directions agree.
+  BAD  control: unborn HEAD is judged on the index alone: want rc=0 containing 'no commit yet', got rc=0
+         PASS: 0 index gitlink(s), 0 .gitmodules declaration(s), both directions agree.
+  BAD  U4 HEAD names a missing commit: want rc=2 containing 'COULD NOT DETERMINE', got rc=0
+         PASS: 1 index gitlink(s), 1 .gitmodules declaration(s), both directions agree.
+PROVE-FAILURE: FAIL
+
+## GREEN
+  ok   control: declared submodule, path with a space (rc=0)
+  ok   M1 nested clone swept in by 'add -A' (rc=1)
+  ok   M1 fixture really breaks git submodule status
+  ok   M2 gitlink with no staged .gitmodules at all (rc=1)
+  ok   M3 declaration present only UNSTAGED (rc=1)
+  ok   M3 control: the same declaration staged (rc=0)
+  ok   M4 section without url (rc=1)
+  ok   M5 declaration without a gitlink (rc=1)
+  ok   M6 two sections for one path (rc=1)
+  ok   U1 unparseable .gitmodules (rc=2)
+  ok   U2 not a git work tree (rc=2)
+  ok   U3 a directory inside another repository (rc=2)
+  ok   M7 stray gitlink committed, removal only staged (rc=1)
+  ok   M7 control: the removal committed (rc=0)
+  ok   M8 committed ORPHAN, gitlink only restored in the index (rc=1)
+  ok   control: unborn HEAD is judged on the index alone (rc=0)
+  ok   U4 HEAD names a missing commit (rc=2)
+PROVE-FAILURE: PASS (mutations M1-M8 caught, U1-U4 undetermined, controls green)

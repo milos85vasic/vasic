@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# verify-gitlink-declarations.sh - every gitlink in the INDEX is declared in the INDEX
-# .gitmodules, and every .gitmodules declaration has a gitlink.
+# verify-gitlink-declarations.sh - every gitlink is declared in .gitmodules and every
+# .gitmodules declaration has a gitlink, in the INDEX and in HEAD.
 #
 # WHY (VSC-436): commit 2cf23df committed two nested clones (HelixQA/, challenges/) with a
 # blanket add. git recorded them as mode-160000 entries with no .gitmodules section, so
@@ -9,8 +9,9 @@
 # .gitmodules: verify-governance-cascade.sh C6 and verify-manifest-pins.sh both start
 # from the declarations, so an undeclared gitlink is invisible to them.
 #
-# Checked (both sides are read from the index, i.e. from what would be committed; an
-# unstaged .gitmodules edit does not count):
+# Checked, twice: the index against the staged .gitmodules (what would be committed; an
+# unstaged .gitmodules edit does not count), and HEAD against HEAD's .gitmodules (what a
+# push carries; lines are prefixed "HEAD:"). A repository with no commit yet has no HEAD.
 #   UNDECLARED  a gitlink whose path no .gitmodules section names
 #   NO-URL      a .gitmodules section with a path and no url
 #   ORPHAN      a declared path that has no gitlink
@@ -48,21 +49,62 @@ check() {
     # shellcheck disable=SC2064
     trap "rm -rf -- '$tmp'" EXIT
 
+    # The index is what would be committed; HEAD is what a push carries. A stray entry
+    # that is committed and then only un-staged is clean in one and present in the other.
     git -C "$real" ls-files -s -z >"$tmp/index" 2>"$tmp/err" || undet "git ls-files failed: $(cat "$tmp/err")"
-    declare -A link=() declared=() url=() secpath=()
-    local rec meta path stage links=0
+    local rec stage
     while IFS= read -r -d '' rec; do
-        meta="${rec%%$'\t'*}"; path="${rec#*$'\t'}"
-        stage="${meta##* }"
-        [ "$stage" = 0 ] || undet "the index has unmerged entries (first: $path)"
-        if [ "${meta%% *}" = 160000 ]; then link["$path"]=1; links=$((links + 1)); fi
+        stage="${rec%%$'\t'*}"; stage="${stage##* }"
+        [ "$stage" = 0 ] || undet "the index has unmerged entries (first: ${rec#*$'\t'})"
     done <"$tmp/index"
 
-    local have=0
-    if git -C "$real" cat-file -e :.gitmodules 2>/dev/null; then
+    local head=1 ref
+    if ! git -C "$real" rev-parse -q --verify 'HEAD^{commit}' >/dev/null 2>&1; then
+        # Only a branch that does not exist yet is "no commit"; anything else is unreadable.
+        ref="$(git -C "$real" symbolic-ref -q HEAD)" || undet "HEAD does not resolve to a commit"
+        git -C "$real" show-ref -q --verify "$ref" 2>/dev/null && undet "HEAD does not resolve to a commit"
+        [ ! -e "$(git -C "$real" rev-parse --path-format=absolute --git-path "$ref")" ] \
+            || undet "HEAD does not resolve to a commit"
+        head=0
+    fi
+
+    local bad=0 links=0 mods=0 summary
+    judge "" "$tmp/index" ':.gitmodules'
+    local index_links=$links index_mods=$mods
+    summary="no commit yet, so only the index was judged"
+    if [ "$head" -eq 1 ]; then
+        git -C "$real" ls-tree -r -z HEAD >"$tmp/head" 2>"$tmp/err" || undet "git ls-tree HEAD failed: $(cat "$tmp/err")"
+        judge "HEAD: " "$tmp/head" 'HEAD:.gitmodules'
+        summary="HEAD agrees too ($links gitlink(s), $mods declaration(s))"
+    fi
+
+    if [ "$bad" -ne 0 ]; then
+        echo "FAIL: gitlinks and .gitmodules disagree (lines marked HEAD: are in the commit; others are staged)."
+        echo "      A nested clone added by mistake: git rm --cached <path>, ignore the path, and commit."
+        echo "      A real submodule: add it with 'git submodule add', plus its helix-deps.yaml entry."
+        return 1
+    fi
+    echo "PASS: $index_links index gitlink(s), $index_mods .gitmodules declaration(s), both directions agree; $summary."
+    return 0
+}
+
+# judge PREFIX LISTING GITMODULES-BLOB: compares one tree (NUL-separated "<mode> ...\t<path>")
+# with the .gitmodules of that same tree. Uses check()'s locals: real, tmp, bad, links, mods.
+judge() {
+    local prefix="$1" listing="$2" blob="$3"
+    declare -A link=() declared=() url=() secpath=()
+    local rec meta path
+    links=0
+    while IFS= read -r -d '' rec; do
+        meta="${rec%%$'\t'*}"; path="${rec#*$'\t'}"
+        if [ "${meta%% *}" = 160000 ]; then link["$path"]=1; links=$((links + 1)); fi
+    done <"$listing"
+
+    local have=0 found=0
+    if git -C "$real" cat-file -e "$blob" 2>/dev/null; then
         have=1
-        git -C "$real" config --blob :.gitmodules --null --list >"$tmp/mods" 2>"$tmp/err" \
-            || undet "the staged .gitmodules does not parse: $(cat "$tmp/err")"
+        git -C "$real" config --blob "$blob" --null --list >"$tmp/mods" 2>"$tmp/err" \
+            || undet "${prefix}.gitmodules does not parse: $(cat "$tmp/err")"
         local kv key val name
         while IFS= read -r -d '' kv; do
             key="${kv%%$'\n'*}"; val="${kv#*$'\n'}"
@@ -72,30 +114,23 @@ check() {
             esac
         done <"$tmp/mods"
     fi
+    mods=${#secpath[@]}
 
-    local bad=0 n
+    local n
     for n in "${!secpath[@]}"; do
         path="${secpath[$n]}"
         if [ -n "${declared[$path]:-}" ]; then
-            echo "DUPLICATE  path '$path' is declared by sections '${declared[$path]}' and '$n'"; bad=1
+            echo "${prefix}DUPLICATE  path '$path' is declared by sections '${declared[$path]}' and '$n'"; found=1
         fi
         declared["$path"]="$n"
-        [ -n "${url[$n]:-}" ] || { echo "NO-URL     section '$n' (path '$path') has no url"; bad=1; }
-        [ -n "${link[$path]:-}" ] || { echo "ORPHAN     path '$path' is declared in .gitmodules but the index has no gitlink there"; bad=1; }
+        [ -n "${url[$n]:-}" ] || { echo "${prefix}NO-URL     section '$n' (path '$path') has no url"; found=1; }
+        [ -n "${link[$path]:-}" ] || { echo "${prefix}ORPHAN     path '$path' is declared in .gitmodules but has no gitlink there"; found=1; }
     done
     for path in "${!link[@]}"; do
-        [ -n "${declared[$path]:-}" ] || { echo "UNDECLARED gitlink '$path' has no .gitmodules entry (git submodule status aborts)"; bad=1; }
+        [ -n "${declared[$path]:-}" ] || { echo "${prefix}UNDECLARED gitlink '$path' has no .gitmodules entry (git submodule status aborts)"; found=1; }
     done
-
-    if [ "$bad" -ne 0 ]; then
-        echo "FAIL: index gitlinks and the staged .gitmodules disagree."
-        echo "      A nested clone added by mistake: git rm --cached <path>, then ignore the path."
-        echo "      A real submodule: add it with 'git submodule add', plus its helix-deps.yaml entry."
-        return 1
-    fi
-    [ "$have" -eq 1 ] || [ "$links" -eq 0 ] || undet "internal: gitlinks without .gitmodules produced no finding"
-    echo "PASS: $links index gitlink(s), ${#secpath[@]} .gitmodules declaration(s), both directions agree."
-    return 0
+    if [ "$found" -ne 0 ]; then bad=1
+    elif [ "$have" -eq 0 ] && [ "$links" -ne 0 ]; then undet "internal: ${prefix}gitlinks without .gitmodules produced no finding"; fi
 }
 
 prove() {
@@ -155,7 +190,24 @@ prove() {
     mkdir -p "$t/base/emptydir"
     expect "U3 a directory inside another repository" 2 "not the top level" "$t/base/emptydir"
 
-    if [ "$bad" -eq 0 ]; then echo "PROVE-FAILURE: PASS (mutations M1-M6 caught, U1-U3 undetermined, controls green)"; return 0; fi
+    # --- HEAD is what a push carries: a clean index must not hide a bad commit ----------------
+    fresh; "${G[@]}" clone -q "$t/up" "$t/m/HelixQA" 2>/dev/null; "${G[@]}" -C "$t/m" add -A 2>/dev/null
+    "${G[@]}" -C "$t/m" commit -qm stray; "${G[@]}" -C "$t/m" rm -q --cached HelixQA
+    expect "M7 stray gitlink committed, removal only staged" 1 "HEAD: UNDECLARED gitlink 'HelixQA'" "$t/m"
+    "${G[@]}" -C "$t/m" commit -qm removed
+    expect "M7 control: the removal committed" 0 "PASS: 1 index gitlink(s)" "$t/m"
+
+    fresh; "${G[@]}" -C "$t/m" rm -q --cached 'sub/real one'; "${G[@]}" -C "$t/m" commit -qm orphan
+    "${G[@]}" -C "$t/m" reset -q HEAD~1 -- 'sub/real one'
+    expect "M8 committed ORPHAN, gitlink only restored in the index" 1 "HEAD: ORPHAN" "$t/m"
+
+    "${G[@]}" init -q -b main "$t/unborn"
+    expect "control: unborn HEAD is judged on the index alone" 0 "no commit yet" "$t/unborn"
+
+    fresh; echo 0000000000000000000000000000000000000001 >"$t/m/.git/refs/heads/main"
+    expect "U4 HEAD names a missing commit" 2 "COULD NOT DETERMINE" "$t/m"
+
+    if [ "$bad" -eq 0 ]; then echo "PROVE-FAILURE: PASS (mutations M1-M8 caught, U1-U4 undetermined, controls green)"; return 0; fi
     echo "PROVE-FAILURE: FAIL"; return 1
 }
 
