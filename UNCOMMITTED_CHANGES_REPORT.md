@@ -1,7 +1,7 @@
 # Uncommitted Changes Report — `vasic` umbrella monorepo
 
 **Generated:** investigation session (2026-11-28)
-**Repository:** /home/milosvasic/Projects/vasic
+**Repository:** <repo>
 **Current branch:** `main`
 **HEAD commit:** d5fc795 Merge branch 'pr/root-fixes-2026-11-27' into main
 **Nothing was committed.** The operator decides what to commit and when.

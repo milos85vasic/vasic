@@ -14,7 +14,7 @@ loadable. The fixed doctor was then run against the vasic project.
 ## Command run
 
 ```bash
-bash scripts/lumen-index-doctor.sh /home/milosvasic/Projects/vasic
+bash scripts/lumen-index-doctor.sh <repo>
 ```
 
 The index is opened read-only (`mode=ro`); the real index is never written.
@@ -22,7 +22,7 @@ The index is opened read-only (`mode=ro`); the real index is never written.
 ## Output from the fixed doctor (vasic project)
 
 ```
-index: /home/milosvasic/.local/share/lumen/b75ce15456b7b206/index.db
+index: <home>/.local/share/lumen/b75ce15456b7b206/index.db
 model: ordis/jina-embeddings-v2-base-code
 backend: ollama at http://localhost:11434 (reachable: yes)
 integrity_check: SKIPPED (7 GB exceeds LUMEN_DOCTOR_MAX_INTEGRITY_GB=2.0 GB)
@@ -36,7 +36,7 @@ per-vector: NaN/Inf n/a (int8), 0 all-zero, 0 off-scale (max|component| != 127; 
 ✅ index healthy
 ```
 
-The file/chunk counts now reflect **project 1 (`/home/milosvasic/Projects/vasic`)**
+The file/chunk counts now reflect **project 1 (`<repo>`)**
 only (verified against `project_files`/`file_revisions`/`chunk_defs` directly),
 rather than returning `0` (bugs 2/3) or aggregating across all 3 projects in
 the index.db (bugs 1/6).

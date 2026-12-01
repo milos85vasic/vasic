@@ -1,6 +1,6 @@
 # T038 Briefing — Passage-contract review checkpoint
 
-**Source repo:** `/home/milosvasic/Projects/vasic` (umbrella `vasic`), branch `pr/root-fixes-2026-11-27`
+**Source repo:** `<repo>` (umbrella `vasic`), branch `pr/root-fixes-2026-11-27`
 **Spec:** `specs/008-unified-workshop-platform` (the ACTIVE unified spec, supersedes specs/001–007)
 **Task id:** `T038` (was: `001/T022`)
 **Status:** `[ ]` open — human-review checkpoint, **not self-approvable**, owner: **human reviewer**

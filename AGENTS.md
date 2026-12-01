@@ -798,7 +798,7 @@ agent does not have to guess. The authoritative source for each is `README.md`.
 
 ### Owned submodules
 
-`.gitmodules` declares **25** gitlinks (re-measured 2026-12-01; the index also holds two gitlinks it does not declare, `HelixQA` and `challenges`, pending an operator decision; 23 on 2026-11-24 SUPERSEDED; 22 on 2026-09-22 SUPERSEDED; the 14 measured 2026-09-01 is SUPERSEDED, and the roster sentence that follows is the 2026-09-01 roster — re-derive the current one with the commands below rather than reading it). **11** are owned
+`.gitmodules` declares **25** gitlinks (re-measured 2026-12-01; the two undeclared index gitlinks `HelixQA` and `challenges` were removed on 2026-12-01 (PR #135, VSC-436); pre-push gate G watches for recurrence; 23 on 2026-11-24 SUPERSEDED; 22 on 2026-09-22 SUPERSEDED; the 14 measured 2026-09-01 is SUPERSEDED, and the roster sentence that follows is the 2026-09-01 roster — re-derive the current one with the commands below rather than reading it). **11** are owned
 consumers of the governance cascade: `milosvasic.ru`, `vasic.digital`,
 `design-toolkit`, `ai_interviewing`, `monetization`, `workshop`,
 `submodules/containers`, `submodules/LLMProvider`, `submodules/RAG`,

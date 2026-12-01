@@ -1,0 +1,18 @@
+# gate with its UNDECLARED finding removed: the proof must FAIL
+  ok   control: declared submodule, path with a space (rc=0)
+  BAD  M1 nested clone swept in by 'add -A': want rc=1 containing 'UNDECLARED gitlink 'HelixQA'', got rc=0
+         PASS: 2 index gitlink(s), 1 .gitmodules declaration(s), both directions agree.
+  ok   M1 fixture really breaks git submodule status
+  BAD  M2 gitlink with no staged .gitmodules at all: want rc=1 containing 'UNDECLARED gitlink 'sub/real one'', got rc=2
+         COULD NOT DETERMINE - internal: gitlinks without .gitmodules produced no finding
+  BAD  M3 declaration present only UNSTAGED: want rc=1 containing 'UNDECLARED gitlink 'late'', got rc=0
+         PASS: 2 index gitlink(s), 1 .gitmodules declaration(s), both directions agree.
+  ok   M3 control: the same declaration staged (rc=0)
+  ok   M4 section without url (rc=1)
+  ok   M5 declaration without a gitlink (rc=1)
+  ok   M6 two sections for one path (rc=1)
+  ok   U1 unparseable .gitmodules (rc=2)
+  ok   U2 not a git work tree (rc=2)
+  ok   U3 a directory inside another repository (rc=2)
+PROVE-FAILURE: FAIL
+rc=1
