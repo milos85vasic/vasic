@@ -201,6 +201,7 @@ exempt	_tools/helixtranslate-container/run.sh	remote-host entrypoint: the file i
 check	constitution-inheritance	tests/test_constitution_inheritance.sh	flag	--prove-failure	--root /nonexistent
 check	governance-cascade	scripts/verify-governance-cascade.sh	flag	--prove-failure	--root /nonexistent
 check	manifest-pins	scripts/verify-manifest-pins.sh	flag	--prove-failure	--root /nonexistent
+check	gitlink-declarations	scripts/verify-gitlink-declarations.sh	flag	--prove-failure	--root /nonexistent
 check	continuation-sync	scripts/continuation-check.sh	flag	--prove-failure	/nonexistent
 check	provider-ci	scripts/verify-provider-ci.sh	flag	--selftest	--root /nonexistent
 check	check-registry	scripts/verify-check-registry.sh	flag	--prove-failure	--root /nonexistent

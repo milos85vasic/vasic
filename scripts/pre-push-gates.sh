@@ -46,7 +46,7 @@
 #                         a §11.4.40 pre-tag sweep, where a SKIP is not good
 #                         enough)
 #   PREPUSH_ONLY="E 0 1"  run only the listed gate ids (debugging / mutation
-#                         proofs); ids are E Z0 Z1 C 0 1 2 3 4 5 6
+#                         proofs); ids are E Z0 Z1 G C 0 1 2 3 4 5 6
 #
 #   There is deliberately NO switch that skips gate E. §11.4.156 states: "No
 #   escape hatch — no --allow-ci, --enable-workflow, --keep-pipeline,
@@ -171,12 +171,13 @@ CI_PROBE_RE='^\.github/workflows/.*\.ya?ml$|^\.gitlab-ci\.yml$'
 
 # ---- Gate table --------------------------------------------------------------
 # id | short name | provenance
-GATE_IDS=(E Z0 Z1 C 0 1 2 3 4 5 6)
+GATE_IDS=(E Z0 Z1 G C 0 1 2 3 4 5 6)
 gate_name() {
     case "$1" in
         E) echo "§11.4.156(E) no active root CI config" ;;
         Z0) echo "zero-gap: no check weakened (FR-023)" ;;
         Z1) echo "zero-gap: no third-party edit (FR-021)" ;;
+        G) echo "every index gitlink is declared in .gitmodules" ;;
         C) echo "CONTINUATION.md in sync (§12.10)" ;;
         0) echo "hardcoded path audit" ;;
         1) echo "Go unit tests (_tools/gen)" ;;
@@ -193,6 +194,7 @@ gate_cmd_text() {
         E) echo "git ls-files | grep -E '${CI_PROBE_RE}'   (must be EMPTY)" ;;
         Z0) echo "bash scripts/zero-gap-guard-checks.sh" ;;
         Z1) echo "bash scripts/zero-gap-third-party-guard.sh" ;;
+        G) echo "bash scripts/verify-gitlink-declarations.sh" ;;
         C) echo "bash scripts/continuation-check.sh" ;;
         0) echo "./scripts/audit-hardcoded-paths.sh" ;;
         1) echo "cd _tools/gen && go test ./..." ;;
@@ -530,6 +532,10 @@ gate_Z0() { bash "$ROOT/scripts/zero-gap-guard-checks.sh" --root "$ROOT"; }
 # classified third-party in docs/zero-gap/third-party.tsv (derived from .gitmodules + helix-deps.yaml) is
 # refused. Same three-valued contract as Z0; rc 2 (e.g. classification data absent from HEAD) is UNDET.
 gate_Z1() { bash "$ROOT/scripts/zero-gap-third-party-guard.sh" --root "$ROOT"; }
+
+# Gate G (VSC-436): an index gitlink with no .gitmodules entry makes `git submodule status` abort for the
+# whole repository; commit 2cf23df landed two that way. Three-valued; rc 2 is UNDET in run_gate.
+gate_G() { bash "$ROOT/scripts/verify-gitlink-declarations.sh" --root "$ROOT"; }
 
 # Gate C — §12.10 protection 2: CONTINUATION.md must move with every watched
 # governance change. scripts/continuation-check.sh (0 in sync / 1 drift / 2 could

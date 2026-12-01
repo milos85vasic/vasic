@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-01T10:42:29Z
+    Last-Updated: 2026-12-01T14:44:17Z
     Synced-Commit: d279fe51cad5
     Authority-Root: submodules/constitution
 
@@ -26,6 +26,8 @@ quoted from `submodules/constitution/Constitution.md`:
 >    any CLI agent.
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
+
+> **2026-12-01 undeclared gitlinks removed (branch `task/undeclared-gitlinks-2026-12-01`; Roadmap-Item VSC-436).** `HelixQA` and `challenges` at the root were nested clones that commit `2cf23df` swept into the index with no `.gitmodules` entry, so `git submodule status` exited 128. They are untracked from the index and ignored by root-anchored rules. **The directories stay on disk and must not be deleted:** `job_seeker` worktrees link `.deps/qa` and `.deps/challenges` to them, and `HelixQA` is the main repository of two linked worktrees. The umbrella's copies remain `submodules/qa` and `submodules/challenges`. New gate G (`scripts/verify-gitlink-declarations.sh`, registry id `gitlink-declarations`) compares index gitlinks with `.gitmodules` in both directions. Because the two paths are now ignored, `git clean -ffdx` at the root would delete them. Evidence: `docs/qa/gitlinks-2026-12-01/`.
 
 > **2026-12-01 housekeeping and C3 resync (branch `task/housekeeping-2026-12-01`; Roadmap-Item VSC-436).** Details in the §3 update of the same date. In short: the operator order of 2026-12-01 is recorded (`docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md`, item VSC-436); Synced-Commit advanced from `399fd08` to `d279fe51cad5`, which accounts for the six commits C3 named (`f7d6eaf`, `674c3ab`, `6eb4877`, `a35f2d3`, `76ba4e2`, `47d1030`), each of which changed `helix-deps.yaml` without changing this file; `/WORK_LOG.md` and new `.pi/todos/` files are ignored.
 
@@ -12417,6 +12419,7 @@ inert, in `.github/workflows/ci.yml.disabled`; the runnable replacement is
 | E | `git ls-files \| grep -E '^\.github/workflows/.*\.ya?ml$\|^\.gitlab-ci\.yml$'` (must be EMPTY) |
 | Z0 | `bash scripts/zero-gap-guard-checks.sh` | Refuses a push whose diff weakens a registered check: removed or weakened registry rows, deleted check scripts, or new exempt/debt rows or allow-list lines without a paired waiver in `docs/zero-gap/guard-waivers.tsv` (FR-023, T040). |
 | Z1 | `bash scripts/zero-gap-third-party-guard.sh` | Refuses a push that edits files under a third-party gitlink or moves its pointer; the classification data is `docs/zero-gap/third-party.tsv`, read from `HEAD`, so it returns UNDET (could not determine, never a pass) until that file is committed (FR-021, T041). |
+| G | `bash scripts/verify-gitlink-declarations.sh` | Every index gitlink has a `.gitmodules` section with a url, and every section has a gitlink; both read from the index. rc 1 finding, rc 2 UNDET. Paired proof `--prove-failure` (VSC-436). |
 | C | `bash scripts/continuation-check.sh` | §12.10 protection 2 as a push gate (added 2026-11-25; the check existed and was registered as `continuation-sync` but no gate ran it, so drift went unenforced). Its rc maps onto the runner's verdicts (1 FAIL, 2 UNDET). SKIPs with a stated reason while any submodule is uninitialised, because C5 reads entry points inside submodules. |
 | 0 | `./scripts/audit-hardcoded-paths.sh` |
 | 1 | `cd _tools/gen && go test ./...` |
