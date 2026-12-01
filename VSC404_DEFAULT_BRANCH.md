@@ -1,6 +1,6 @@
 # VSC-404 Investigation — GitHub default branch `master` → `main`
 
-**Umbrella repo:** `vasic` at `/home/milosvasic/Projects/vasic`
+**Umbrella repo:** `vasic` at `<repo>`
 **Branch:** `pr/root-fixes-2026-11-27`, HEAD `a9f71a5`
 **Investigation type:** read-only investigation (no edits, no commits, no pushes, no GitHub changes)
 **Status:** INVESTIGATION COMPLETE — ready for operator action

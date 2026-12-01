@@ -1,30 +1,30 @@
 # Lumen Index Doctor Report — vasic project
 
-**Project:** `/home/milosvasic/Projects/vasic`
-**Index store:** `/home/milosvasic/.local/share/lumen/`
-**Doctor script:** `/home/milosvasic/Projects/vasic/scripts/lumen-index-doctor.sh`
+**Project:** `<repo>`
+**Index store:** `<home>/.local/share/lumen/`
+**Doctor script:** `<repo>/scripts/lumen-index-doctor.sh`
 **Date:** 2026-11-27
 
 ---
 
 ## 1. `lumen-index-doctor.sh <project-path>` — full output and exit code
 
-**Command:** `timeout 300 bash /home/milosvasic/Projects/vasic/scripts/lumen-index-doctor.sh /home/milosvasic/Projects/vasic`
+**Command:** `timeout 300 bash <repo>/scripts/lumen-index-doctor.sh <repo>`
 
 **Output:**
 ```
-❌ no Lumen index found for /home/milosvasic/Projects/vasic under /home/milosvasic/.local/share/lumen
+❌ no Lumen index found for <repo> under <home>/.local/share/lumen
 ```
 
 **Exit code:** `2` (could not inspect)
 
-**Finding:** The doctor could not find a matching index for the vasic project, even though an index clearly exists at `/home/milosvasic/.local/share/lumen/b75ce15456b7b206/index.db` with `project_path = /home/milosvasic/Projects/vasic`. This is a **schema mismatch bug** in the script (see section 7 below): the script's `SELECT key, value FROM project_meta` without a `project_id` filter collapses duplicate keys across the 3 projects stored in that single database file, so `rows.get("project_path")` returns an unpredictable value rather than `/home/milosvasic/Projects/vasic`.
+**Finding:** The doctor could not find a matching index for the vasic project, even though an index clearly exists at `<home>/.local/share/lumen/b75ce15456b7b206/index.db` with `project_path = <repo>`. This is a **schema mismatch bug** in the script (see section 7 below): the script's `SELECT key, value FROM project_meta` without a `project_id` filter collapses duplicate keys across the 3 projects stored in that single database file, so `rows.get("project_path")` returns an unpredictable value rather than `<repo>`.
 
 ---
 
 ## 2. `lumen-index-doctor.sh <project-path> --prove-failure` — full output and exit code
 
-**Command:** `timeout 300 bash /home/milosvasic/Projects/vasic/scripts/lumen-index-doctor.sh /home/milosvasic/Projects/vasic --prove-failure`
+**Command:** `timeout 300 bash <repo>/scripts/lumen-index-doctor.sh <repo> --prove-failure`
 
 **Output:**
 ```
@@ -32,7 +32,7 @@ LUMEN-INDEX-DOCTOR §1.1 PAIRED MUTATION PROOF
 ----------------------------------------------------------------------
 ℹ PRE-FLIGHT live-run            the real instrument RAN and returned rc=2 (could not inspect). REPORTED,
                                  NOT GATING — the battery below uses a synthetic control.
-  sandbox: /home/milosvasic/.cache/claude-tmp/lumen-doctor-proof.L6us6s
+  sandbox: <home>/.cache/claude-tmp/lumen-doctor-proof.L6us6s
 ✅ CONTROL synthetic-healthy      rc=0, and it named 'index healthy'
 ✅ M1 stale-duplicate-vectors     rc=1, and it named 'duplicate-vector group'
 ✅ M2 NaN-vector                  rc=1, and it named 'NaN/Inf'
@@ -85,7 +85,7 @@ LUMEN-INDEX-DOCTOR §1.1 PAIRED MUTATION PROOF
 
 ## 3. `lumen-index-doctor.sh --help` — full output
 
-**Command:** `bash /home/milosvasic/Projects/vasic/scripts/lumen-index-doctor.sh --help`
+**Command:** `bash <repo>/scripts/lumen-index-doctor.sh --help`
 
 **Output:**
 ```
@@ -194,7 +194,7 @@ inspect" (exit 2) instead.
 
 **Output:**
 ```
-/home/milosvasic/Android/Sdk/platform-tools/sqlite3
+<home>/Android/Sdk/platform-tools/sqlite3
 3.50.6 2025-09-22 18:50:24 9cc554372371e07bf01d8070a64d461ac85b91be6eef0e642ed129a0c7fa8105 (64-bit)
 ```
 
@@ -206,15 +206,15 @@ inspect" (exit 2) instead.
 
 ## 5. vasic index.db schema
 
-**Index.db path:** `/home/milosvasic/.local/share/lumen/b75ce15456b7b206/index.db`
+**Index.db path:** `<home>/.local/share/lumen/b75ce15456b7b206/index.db`
 
 This database contains **3 projects** (not just vasic):
 
 | id | path | created_at | last_accessed_at |
 |----|------|------------|------------------|
-| 1 | /home/milosvasic/Projects/vasic | 2026-09-05T13:41:37Z | 2026-11-27T22:45:15Z |
-| 3 | /home/milosvasic/Projects/vasic/.claude/worktrees/agent-a3add1f4608f0694d | 2026-10-27T19:01:32Z | 2026-10-27T19:01:34Z |
-| 5 | /home/milosvasic/Projects/vasic/.claude/worktrees/agent-a91158766c4f8dbce | 2026-10-27T22:37:18Z | 2026-10-27T22:37:22Z |
+| 1 | <repo> | 2026-09-05T13:41:37Z | 2026-11-27T22:45:15Z |
+| 3 | <repo>/.claude/worktrees/agent-a3add1f4608f0694d | 2026-10-27T19:01:32Z | 2026-10-27T19:01:34Z |
+| 5 | <repo>/.claude/worktrees/agent-a91158766c4f8dbce | 2026-10-27T22:37:18Z | 2026-10-27T22:37:22Z |
 
 **Full schema (`.schema`):**
 
@@ -286,7 +286,7 @@ CREATE TABLE sqlite_stat1(tbl,idx,stat);
 | 1 | embedding_model | ordis/jina-embeddings-v2-base-code |
 | 1 | last_index_error | (empty) |
 | 1 | last_indexed_at | 2026-11-27T16:08:09Z |
-| 1 | project_path | /home/milosvasic/Projects/vasic |
+| 1 | project_path | <repo> |
 | 1 | root_hash | 6d6cc1e4f7e3071ff691a56e13251c2f5bd39bee9e5c00ec0eb77d8399e5e661 |
 | 1 | total_files | 180551 |
 | 1 | vector_storage | int8 |
@@ -339,7 +339,7 @@ CREATE TABLE project_meta (
 ) WITHOUT ROWID
 ```
 
-Three projects share one `project_meta` table. `SELECT key, value FROM project_meta` returns duplicate keys (e.g. `project_path` appears 3 times with different values). Python's `dict()` collapses duplicates, keeping only the last value in iteration order — which is unpredictable and is **not** `/home/milosvasic/Projects/vasic`. Result: `matches` is empty, the script prints "no Lumen index found" and exits rc=2.
+Three projects share one `project_meta` table. `SELECT key, value FROM project_meta` returns duplicate keys (e.g. `project_path` appears 3 times with different values). Python's `dict()` collapses duplicates, keeping only the last value in iteration order — which is unpredictable and is **not** `<repo>`. Result: `matches` is empty, the script prints "no Lumen index found" and exits rc=2.
 
 **Fix:** Query with `WHERE project_id = (SELECT id FROM projects WHERE path = ?)` or iterate rows and match each project_path individually.
 
@@ -365,7 +365,7 @@ Because all 3 projects share one `project_meta` table, `dict(c.execute("SELECT k
 
 ### Bug 7: No `vec0` module in the available sqlite3
 
-The `sqlite3` binary at `/home/milosvasic/Android/Sdk/platform-tools/sqlite3` (v3.50.6) does not have the `vec0` virtual-table module compiled in. `SELECT ... FROM vec_vectors` fails with `no such module: vec0`. The script works around this by reading shadow tables directly, but any future code path that queries `vec_vectors` itself would fail.
+The `sqlite3` binary at `<home>/Android/Sdk/platform-tools/sqlite3` (v3.50.6) does not have the `vec0` virtual-table module compiled in. `SELECT ... FROM vec_vectors` fails with `no such module: vec0`. The script works around this by reading shadow tables directly, but any future code path that queries `vec_vectors` itself would fail.
 
 ---
 
@@ -377,7 +377,7 @@ The `sqlite3` binary at `/home/milosvasic/Android/Sdk/platform-tools/sqlite3` (v
 | 2. Doctor --prove-failure | Exit 0 — all 33 mutation-proof checks passed |
 | 3. Doctor --help | Exit 0 — full help printed |
 | 4. sqlite3 available | Yes, v3.50.6 (no vec0 module) |
-| 5. vasic index.db found | `/home/milosvasic/.local/share/lumen/b75ce15456b7b206/index.db`, int8[768], 3 projects |
+| 5. vasic index.db found | `<home>/.local/share/lumen/b75ce15456b7b206/index.db`, int8[768], 3 projects |
 | 6. `SELECT COUNT(*) FROM chunks;` | ERROR — no `chunks` table; ~3.24M vectors via `vector_keys` / `chunk_defs` |
 | 7. Script bugs | 7 bugs identified, all schema-mismatch related |
 

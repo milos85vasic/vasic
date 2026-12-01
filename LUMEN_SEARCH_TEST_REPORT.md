@@ -1,9 +1,9 @@
 # Lumen Incremental Index + Search Test Report
 
-**Project:** `/home/milosvasic/Projects/vasic`
+**Project:** `<repo>`
 **Branch:** `pr/root-fixes-2026-11-27`
-**Lumen binary:** `/home/milosvasic/go/bin/lumen`
-**Doctor script:** `/home/milosvasic/Projects/vasic/scripts/lumen-index-doctor.sh`
+**Lumen binary:** `<home>/go/bin/lumen`
+**Doctor script:** `<repo>/scripts/lumen-index-doctor.sh`
 
 ---
 
@@ -21,11 +21,11 @@ Exit code: `1` (pgrep found no matches)
 
 ## 2. Incremental index (NO --force)
 
-Command: `timeout 120 /home/milosvasic/go/bin/lumen index /home/milosvasic/Projects/vasic`
+Command: `timeout 120 <home>/go/bin/lumen index <repo>`
 
 Full output:
 ```
-INFO: Indexing /home/milosvasic/Projects/vasic (model: ordis/jina-embeddings-v2-base-code, dims: 768)
+INFO: Indexing <repo> (model: ordis/jina-embeddings-v2-base-code, dims: 768)
 Indexing: 0/35 (0%)
 Indexing: 3/35 (8%)
 Indexing: 3/35 (8%)
@@ -55,7 +55,7 @@ Note: the index work itself appears to have essentially completed right at the b
 
 ## 3. Search test 1 — "git submodule"
 
-Command: `timeout 30 /home/milosvasic/go/bin/lumen search "git submodule" --cwd /home/milosvasic/Projects/vasic -p /home/milosvasic/Projects/vasic -n 5 --summary`
+Command: `timeout 30 <home>/go/bin/lumen search "git submodule" --cwd <repo> -p <repo> -n 5 --summary`
 
 Output: *(empty)*
 
@@ -67,7 +67,7 @@ Exit code: `124` (timeout)
 
 ## 4. Search test 2 — "lumen index"
 
-Command: `timeout 30 /home/milosvasic/go/bin/lumen search "lumen index" --cwd /home/milosvasic/Projects/vasic -p /home/milosvasic/Projects/vasic -n 5 --summary`
+Command: `timeout 30 <home>/go/bin/lumen search "lumen index" --cwd <repo> -p <repo> -n 5 --summary`
 
 First run (cold model): empty output, exit code `124` (timeout).
 
@@ -103,21 +103,21 @@ Exit code: `0`
 
 ## 5. Reindex log (tail -20)
 
-Command: `cat /home/milosvasic/Projects/vasic/.lumen-reindex.log 2>&1 | tail -20`
+Command: `cat <repo>/.lumen-reindex.log 2>&1 | tail -20`
 
 Output:
 ```
-[23:39:56] === lumen-reindex: /home/milosvasic/Projects/vasic (force=0) ===
+[23:39:56] === lumen-reindex: <repo> (force=0) ===
 [23:39:56] backend=ollama host=http://localhost:11434 model=ordis/jina-embeddings-v2-base-code (model from: documented fallback)
 [23:40:02] backend library=CUDA
 [23:40:05] batch probe OK: 32 distinct texts -> distinct vectors (OK 32/32 distinct)
-[23:52:36] === lumen-reindex: /home/milosvasic/Projects/vasic (force=1) ===
+[23:52:36] === lumen-reindex: <repo> (force=1) ===
 [23:52:36] backend=ollama host=http://localhost:11434 model=ordis/jina-embeddings-v2-base-code (model from: documented fallback)
 [23:52:42] backend library=CUDA
 [23:52:44] batch probe OK: 32 distinct texts -> distinct vectors (OK 32/32 distinct)
 [23:54:21] round 1 (forced): rc=0 Done. Indexed 0 files, 0 chunks in 1m36.038s.
 [23:54:21] === INDEX COMPLETE after 1 round(s) ===
-[00:04:19] === lumen-reindex: /home/milosvasic/Projects/vasic (force=0) ===
+[00:04:19] === lumen-reindex: <repo> (force=0) ===
 [00:04:19] backend=ollama host=http://localhost:11434 model=ordis/jina-embeddings-v2-base-code (model from: existing index)
 [00:04:26] REFUSING TO START: ollama reports library=CUDA.
 [00:04:26] GPU-backed embedding paths silently write stale duplicate vectors. Fix it first:
@@ -133,11 +133,11 @@ Exit code: `0`
 
 ## 6. Lumen index doctor (one more run)
 
-Command: `bash /home/milosvasic/Projects/vasic/scripts/lumen-index-doctor.sh /home/milosvasic/Projects/vasic`
+Command: `bash <repo>/scripts/lumen-index-doctor.sh <repo>`
 
 Full output:
 ```
-index: /home/milosvasic/.local/share/lumen/b75ce15456b7b206/index.db
+index: <home>/.local/share/lumen/b75ce15456b7b206/index.db
 model: ordis/jina-embeddings-v2-base-code
 backend: ollama at http://localhost:11434 (reachable: yes)
 integrity_check: SKIPPED (7 GB exceeds LUMEN_DOCTOR_MAX_INTEGRITY_GB=2.0 GB)

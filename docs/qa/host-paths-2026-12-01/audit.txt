@@ -1,0 +1,19 @@
+## RED: main 93d1e15, full fleet checkout: audit-hardcoded-paths.sh rc 1
+umbrella-owned tracked files with findings: 32 files, 186 occurrences
+other repositories: constitution 731 files / 8293, workshop 141 / 2775, job_seeker 6 / 8, containers 2 / 4, llms_verifier 1 / 2
+
+## this branch: umbrella-owned files still reported (fresh worktree, so the fleet part of the run is rc 2: submodules not initialised)
+❌ docs/qa/evidence/runner-macos-2026-11-25/README.md  (2 occurrence(s))
+❌ docs/qa/evidence/runner-macos-2026-11-25/green-final-364850d3-runner-prepare.test.sh.txt  (3 occurrence(s))
+❌ ev/CON-002.green.json  (1 occurrence(s))
+❌ ev/CON-002.red.json  (1 occurrence(s))
+❌ ev/CON-002.verifier.json  (1 occurrence(s))
+❌ ev/HLP-001.green.json  (1 occurrence(s))
+❌ ev/HLP-001.red.json  (1 occurrence(s))
+❌ ev/HLP-001.verifier.json  (1 occurrence(s))
+❌ ev/LLP-001.green.json  (1 occurrence(s))
+❌ ev/LLP-001.red.json  (1 occurrence(s))
+❌ ev/LLP-001.verifier.json  (1 occurrence(s))
+❌ ev/LMV-001.green.json  (1 occurrence(s))
+❌ ev/LMV-001.red.json  (1 occurrence(s))
+❌ ev/LMV-001.verifier.json  (1 occurrence(s))

@@ -1,0 +1,11 @@
+## RED (main 93d1e15)
+   verdict: 9 VERIFIED · 2 FALSE · 0 ORPHAN · 0 MALFORMED/UNTYPED · 0 UNDETERMINED
+FALSE   [minor/doc-vs-code-drift] carriers-gitlink-count — occurrence 1 of the claim in CLAUDE.md says '23'; a fresh measurement says '25'.
+                  probe: git config -f .gitmodules --get-regexp 'submodule\..*\.path' | wc -l
+FALSE   [minor/doc-vs-code-drift] carriers-constitution-pin — occurrence 1 of the claim in CLAUDE.md says '0d9e638f69d9'; a fresh measurement says '2c0b3ad16a12'.
+                  probe: git ls-files -s submodules/constitution | awk '{print substr($2,1,12)}'
+
+## GREEN (this branch)
+   verdict: 11 VERIFIED · 0 FALSE · 0 ORPHAN · 0 MALFORMED/UNTYPED · 0 UNDETERMINED
+
+## Constitution.md at the index pin 2c0b3ad16a12: 13174 lines, 281 '### §' anchors, 2284976 bytes, blob bfb1759f2ac2, sha256 fbcc519647e7...; highest anchor 11.4.300; 11 commits after 0d9e638f69d9 (an ancestor)
