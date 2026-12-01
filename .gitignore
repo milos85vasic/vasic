@@ -235,3 +235,8 @@ _secure/
 
 # Local git worktrees (task-branch checkouts); never tracked
 *-wt-*/
+
+# Agent session scratch (2026-12-01): the root work log and new Pi todo files stay
+# local. Todo files already tracked remain tracked; ignore rules do not untrack.
+/WORK_LOG.md
+/.pi/todos/
