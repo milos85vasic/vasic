@@ -8,8 +8,13 @@ const { MV_BASE } = require('../env.js');
 const UNPUBLISHED = ['CLAUDE.md', 'AGENTS.md', 'QWEN.md', 'GEMINI.md', 'CONTINUATION.md', 'VERSION'];
 
 test.describe('milosvasic.ru does not publish repository-only files', () => {
-  test('home page is served (positive control)', async ({ request }) => {
+  // Positive control: the server really serves a milosvasic.ru build, so the 404s
+  // below are not caused by an empty or foreign web root.
+  test('the milosvasic.ru build is served (positive control)', async ({ request }) => {
     expect((await request.get(`${MV_BASE}/`)).status()).toBe(200);
+    const cname = await request.get(`${MV_BASE}/CNAME`);
+    expect(cname.status()).toBe(200);
+    expect((await cname.text()).trim()).toBe('milosvasic.ru');
   });
 
   for (const name of UNPUBLISHED) {
