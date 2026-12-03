@@ -3611,6 +3611,8 @@ Counts whose subject no rule of the class noun-to-measure table resolves ("recor
 
 **Status:** Operator-blocked
 **Type:** Task
+**Operator-Block-Details:** WHAT: Decide whether to fast-forward submodules/LLMProvider now or hold WHY: A gitlink bump outside the constitution submodule is a per-bump operator decision (CLAUDE.md); it is not covered by the standing fast-forward authorization UNBLOCK: - bump now (cost: consumers of the module rebuilt/re-tested)
+- hold (cost: finding recurs in every sweep) WHO: operator 
 **Severity:** medium
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3621,6 +3623,8 @@ Owned gitlink not bumped after upstream commits; 4 remotes (github, gitlab, orig
 
 **Status:** Operator-blocked
 **Type:** Task
+**Operator-Block-Details:** WHAT: Decide whether to fast-forward submodules/llm_provider now or hold, and whether the LLP/HLP duplicate-module question needs resolving WHY: A gitlink bump is a per-bump operator decision; the duplicate-module question also needs an explicit operator ruling before any removal (§11.4.122) UNBLOCK: - bump now (cost: consumers of the module rebuilt/re-tested)
+- hold (cost: finding recurs in every sweep, duplicate-module question stays open) WHO: operator 
 **Severity:** medium
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3875,6 +3879,9 @@ ai_interviewing/platform/scripts/build.sh:5 is a plain go build with no identity
 
 **Status:** Operator-blocked
 **Type:** Bug
+**Operator-Block-Details:** WHAT: Decide whether to rotate the exposed credentials or accept the current exposure WHY: A live credential decision requires operator authority; both options change production access UNBLOCK: - rotate both passwords everywhere they are accepted (cost: re-seed accounts, update private test fixtures)
+- keep them (cost: a published credential stays valid if live)
+Either way, redact the working tree and record an incident note. WHO: operator 
 **Severity:** critical
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3885,6 +3892,9 @@ a requirement line (FR-009) and its quickstart/plan/tasks/data-model copies stat
 
 **Status:** Operator-blocked
 **Type:** Bug
+**Operator-Block-Details:** WHAT: Choose a remediation option from the CLAUDE.md content-boundary re-baseline decision packet WHY: Judging a row requires reading private material, which is operator work; no option is cost-free UNBLOCK: - do nothing (cost: signal keeps degrading)
+- allow-list classes B and C (cost: hides rows from the next reader, pardons name rows with them)
+- judge the surviving rows (cost: largest reading effort, over private material, but the only option that can find a new disclosure) WHO: operator 
 **Severity:** high
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3895,6 +3905,9 @@ the gate detects co-occurrence (direction only for prose/short); judging a row r
 
 **Status:** Operator-blocked
 **Type:** Bug
+**Operator-Block-Details:** WHAT: Apply the G-content-boundary-rows-01 operator decision to this group's rows once made WHY: This group's remediation is governed by the single G-content-boundary-rows-01 decision; judging a row is operator work over private material UNBLOCK: - do nothing (cost: signal keeps degrading)
+- allow-list this group (cost: hides its rows from the next reader, pardons any name rows with them)
+- judge this group's surviving rows (cost: reading effort over private material, the only option that can find a new disclosure) WHO: operator 
 **Severity:** high
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3905,6 +3918,9 @@ the gate detects co-occurrence (direction only for prose/short); judging a row r
 
 **Status:** Operator-blocked
 **Type:** Bug
+**Operator-Block-Details:** WHAT: Apply the G-content-boundary-rows-01 operator decision to this group's rows once made WHY: This group's remediation is governed by the single G-content-boundary-rows-01 decision; judging a row is operator work over private material UNBLOCK: - do nothing (cost: signal keeps degrading)
+- allow-list this group (cost: hides its rows from the next reader, pardons any name rows with them)
+- judge this group's surviving rows (cost: reading effort over private material, the only option that can find a new disclosure) WHO: operator 
 **Severity:** high
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3915,6 +3931,9 @@ the gate detects co-occurrence (direction only for prose/short); judging a row r
 
 **Status:** Operator-blocked
 **Type:** Bug
+**Operator-Block-Details:** WHAT: Apply the G-content-boundary-rows-01 operator decision to this group's rows once made WHY: This group's remediation is governed by the single G-content-boundary-rows-01 decision; judging a row is operator work over private material UNBLOCK: - do nothing (cost: signal keeps degrading)
+- allow-list this group (cost: hides its rows from the next reader, pardons any name rows with them)
+- judge this group's surviving rows (cost: reading effort over private material, the only option that can find a new disclosure) WHO: operator 
 **Severity:** high
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3935,6 +3954,9 @@ the gate detects co-occurrence (direction only for prose/short); judging a row r
 
 **Status:** Operator-blocked
 **Type:** Bug
+**Operator-Block-Details:** WHAT: Apply the G-content-boundary-rows-01 operator decision to this group's rows once made WHY: This group's remediation is governed by the single G-content-boundary-rows-01 decision; judging a row is operator work over private material UNBLOCK: - do nothing (cost: signal keeps degrading)
+- allow-list this group (cost: hides its rows from the next reader, pardons any name rows with them)
+- judge this group's surviving rows (cost: reading effort over private material, the only option that can find a new disclosure) WHO: operator 
 **Severity:** high
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3945,6 +3967,9 @@ the gate detects co-occurrence (direction only for prose/short); judging a row r
 
 **Status:** Operator-blocked
 **Type:** Bug
+**Operator-Block-Details:** WHAT: Apply the G-content-boundary-rows-01 operator decision to this group's rows once made WHY: This group's remediation is governed by the single G-content-boundary-rows-01 decision; judging a row is operator work over private material UNBLOCK: - do nothing (cost: signal keeps degrading)
+- allow-list this group (cost: hides its rows from the next reader, pardons any name rows with them)
+- judge this group's surviving rows (cost: reading effort over private material, the only option that can find a new disclosure) WHO: operator 
 **Severity:** high
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3955,6 +3980,9 @@ the gate detects co-occurrence (direction only for prose/short); judging a row r
 
 **Status:** Operator-blocked
 **Type:** Bug
+**Operator-Block-Details:** WHAT: Apply the G-content-boundary-rows-01 operator decision to this group's rows once made WHY: This group's remediation is governed by the single G-content-boundary-rows-01 decision; judging a row is operator work over private material UNBLOCK: - do nothing (cost: signal keeps degrading)
+- allow-list this group (cost: hides its rows from the next reader, pardons any name rows with them)
+- judge this group's surviving rows (cost: reading effort over private material, the only option that can find a new disclosure) WHO: operator 
 **Severity:** high
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
@@ -3975,6 +4003,9 @@ the gate skips files over its size cap or machine-generated (counts.not_indexed=
 
 **Status:** Operator-blocked
 **Type:** Task
+**Operator-Block-Details:** WHAT: Run the rotation for the milosvasic and <participant-handle> accounts in workshop and ai_interviewing and confirm the old values are rejected WHY: Passwords must be chosen and typed by the operator; an agent must not set or see credentials, and rotation changes live access (section 11.4.10) UNBLOCK: - Rotate now, both modules, per the procedure in docs/zero-gap/operator-queue-T086.md (cost: about 20 minutes of operator time, one prompt-entered password per account per module, all open sessions of those accounts end, and private QA fixtures and test seed variables that hold the old values must be updated)
+- Rotate only before the first production boot, relying on the production boot guards (cost: the exposed values stay valid on any live instance until then; dev and test boots stay unguarded)
+- Keep the values (cost: a published credential stays valid wherever it is accepted; rejected by VSC-387 reasoning, section 11.4.10) WHO: operator 
 **Severity:** high
 **Created-By:** AI
 **Assigned-To:** operator

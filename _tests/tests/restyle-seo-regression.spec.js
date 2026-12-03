@@ -291,11 +291,16 @@ test.describe('7. Interactive behavior', () => {
       const btn = page.locator('.od-to-top, [data-back-to-top], #back-to-top, .back-to-top').first();
       await expect(btn, 'a back-to-top control must exist').toHaveCount(1);
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-      await page.waitForTimeout(600);
-      const state = await btn.evaluate((el) => {
+      const read = () => btn.evaluate((el) => {
         const s = getComputedStyle(el);
         return { disp: s.display, vis: s.visibility, opacity: parseFloat(s.opacity), pos: s.position };
       });
+      // The reveal follows a smooth scroll and a CSS transition, whose duration
+      // differs per browser, so poll for it instead of sampling once after a
+      // fixed delay. A control that is never revealed still fails here.
+      await expect.poll(async () => (await read()).opacity,
+        { message: 'must be revealed (opaque) after scroll', timeout: 10000 }).toBeGreaterThan(0.5);
+      const state = await read();
       expect(state.disp, 'must not be display:none after scroll').not.toBe('none');
       expect(state.vis, 'must not be visibility:hidden after scroll').not.toBe('hidden');
       expect(state.opacity, 'must be revealed (opaque) after scroll').toBeGreaterThan(0.5);

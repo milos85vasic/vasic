@@ -6,8 +6,12 @@
 # hardcoded-content regression, BEFORE deploy. Complements the live Playwright
 # v171-hardcoding suite (which guards production). Checks:
 #   1. Footer © year is GENERATED, not hardcoded — build with buildYear=2099 and
-#      assert every footer reads "© 2099"; a stray "© <other year>" in a footer
-#      means the year was hardcoded somewhere (regression of the v1.7.1 fix).
+#      assert every page has a footer and every copyright notice in it reads
+#      "© 2099"; a stray "© <other year>" in a footer means the year was
+#      hardcoded somewhere (regression of the v1.7.1 fix). Four-digit numbers
+#      outside a copyright notice are not judged, so a bare year after a notice has
+#      ended (no ©, "Copyright" or "(c)" before it) passes; a page without a footer, or a
+#      footer or notice without a readable year, is UNDETERMINED (rc 2).
 #   2. No English product summary/tagline phrases leak onto non-EN product pages.
 #   3. No English creative section headings on non-EN product pages.
 #   4. "Linux" stays Latin in localized content (no transliteration).
@@ -98,13 +102,18 @@ EN_PHRASES=('self-hostable media collection' 'for the free world')
 EN_HEADS=('Why we built it' 'Short description' 'Long description' 'The problem we set out to solve')
 declare -A TRANSLIT=([hi]='लिनक्स' [ko]='리눅스' [ar]='لينكس')
 
-# Read EVERY <footer> of every HTML file under a directory. Tags (and so URLs),
-# comments, scripts and numeric entities are removed first; every standalone
-# 4-digit number left in a footer counts as a year, so the form of the © sign
-# (entity, no space, ranges, brand name in between) does not matter. Output, one
-# record per line:
-#   Y <year> <file>   a year found in a footer
-#   N - <file>        a footer with no year at all
+# Read EVERY <footer> of every HTML file under a directory; every page must have
+# one. A COPYRIGHT NOTICE starts at a © sign (literal or entity), the word
+# "Copyright" or "(c)" (adjacent marks are one) and ends at the first of: another mark, <br>, the end of a span/p/div/small/li/section element,
+# "|", a middle dot or bullet, or a full stop followed by space. Only a 19xx-21xx
+# number inside a notice is a copyright year; other numbers in a footer (a
+# version, "since 2015", ISO 9001) are not judged. A footer with no notice, and a
+# notice with no year, are reported as unreadable, so a year written in a shape
+# this cannot read ends UNDETERMINED and never as a pass. Tags (and so URLs),
+# comments and scripts are removed first. Output, one record per line:
+#   Y <year> <file>   a copyright year found in a footer
+#   N - <file>        a footer or a notice with no readable year
+#   A - <file>        a page with no <footer> at all
 #   U - <file>        a <footer> that is never closed
 #   E - <file>        a file that could not be opened or read
 # -C0 keeps the input as bytes whatever PERL_UNICODE says.
@@ -118,13 +127,21 @@ footer_scan() {
       $s =~ s/<!--.*?-->//sg;
       $s =~ s/<(script|style)\b[^>]*>.*?<\/\1\s*>//sgi;
       my $open = () = $s =~ /<footer\b/gi;
+      print "A - $file\n" unless $open;
       my $closed = 0;
       while ($s =~ /<footer\b[^>]*>(.*?)<\/footer\s*>/sgi) {
         my $f = $1; $closed++;
+        $f =~ s/&(?:copy|#0*169|#[xX]0*[aA]9);/\xC2\xA9/g;
+        $f =~ s/<(?:br\b[^>]*|\/(?:span|p|div|small|li|section)\s*)>/\x01/gi;
         $f =~ s/<[^>]*>/ /g;
         $f =~ s/&#(?:[0-9]+|[xX][0-9a-fA-F]+);/ /g;
-        my @years = $f =~ /(?<![0-9])([0-9]{4})(?![0-9])/g;
-        if (@years) { print "Y $_ $file\n" for @years } else { print "N - $file\n" }
+        my (undef, @notices) = split /(?:(?:\xC2\xA9|\bcopyright\b|\(c\))\s*)+/i, $f, -1;
+        print "N - $file\n" unless @notices;
+        for my $n (@notices) {
+          $n =~ s/(?:\x01|\||\xC2\xB7|\xE2\x80\xA2|\.(?=\s|\z)).*//s;
+          my @years = $n =~ /(?<![0-9])((?:19|20|21)[0-9]{2})(?![0-9])/g;
+          if (@years) { print "Y $_ $file\n" for @years } else { print "N - $file\n" }
+        }
       }
       print "U - $file\n" if $open != $closed;
     }' {} +
@@ -172,7 +189,7 @@ run_checks() {
     printf '%s\n' "$SCAN" | awk -v p="$OUT/$l/" '$1=="Y" && index($0,p) {f=1} END {exit !f}' \
       || undet "check 1 found no year inside any <footer> in the '$l' build — the assertion has no subject"
   done
-  for kind in "N:footer(s) with no readable year" "U:file(s) with an unclosed <footer>" "E:HTML file(s) that could not be read"; do
+  for kind in "A:page(s) with no <footer>" "N:footer(s) or notice(s) with no readable copyright year" "U:file(s) with an unclosed <footer>" "E:HTML file(s) that could not be read"; do
     n=$(printf '%s\n' "$SCAN" | grep -c "^${kind%%:*} ")
     [ "$n" -eq 0 ] || undet "check 1: $n ${kind#*:}, e.g. $(printf '%s\n' "$SCAN" | grep -m1 "^${kind%%:*} " | cut -d' ' -f3- | sed "s|^$OUT/||")"
   done
@@ -379,6 +396,50 @@ if [ "$PROVE" -eq 1 ]; then
 
   mk_fixture "$F" "$REAL"
   expect "CONTROL trailing slash" 0 "$F/"
+
+  # --- every PAGE is judged: one page without a footer must not slip past -----
+  mk_fixture "$F" "$REAL"
+  printf '<html><body>Linux, © 2024 X</body></html>\n' >"$F/de/page9.html"
+  expect "M26 one page without a footer" 2 "$F"
+
+  # --- only a copyright notice carries a copyright year ----------------------
+  n=0
+  for good in '<footer><span>© 2099 X — suffix.</span><span class="site-version">Version: <a href="#">v2024.1</a></span></footer>' \
+              '<footer>© 2099 X — suffix. In business since 2015.</footer>' \
+              '<footer><p>© 2099 X</p><p>ISO 9001, port 8080, since 2001</p></footer>' \
+              '<footer>© 2099 X | 2048-bit keys<br>1984</footer>'; do
+    mk_fixture "$F" "$REAL"
+    for f in "$F/de/products/de/"*.html; do printf '<html><body>%s</body></html>\n' "$good" >"$f"; done
+    n=$((n+1)); expect "CONTROL other number $n" 0 "$F"
+  done
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<footer>2024 Brand, all rights reserved</footer>' >>"$F/de/page10.html"
+  expect "M27 year without a notice" 2 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<footer><span>©</span> 2024 X</footer>' >>"$F/de/page11.html"
+  expect "M28 notice without a year" 2 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<footer><p>© 2099 X</p><p>© Y Inc. 2024</p></footer>' >>"$F/de/page12.html"
+  expect "M29 second notice unreadable" 2 "$F"
+
+  mk_fixture "$F" "$REAL"
+  printf '%s\n' '<footer>&#xA9; <a href="#">Brand</a> 2024 X</footer>' >>"$F/de/page13.html"
+  expect "M30 linked brand stray year" 1 "$F"
+
+  # --- "Copyright" and "(c)" open a notice too, alone or next to the © sign ----
+  n=31
+  for bad in '<span>© 2099 X.</span><span>Copyright 2024 Y</span>' \
+             '<span>© 2099 X.</span> (c) 2024 Y' \
+             '© 2099 X. COPYRIGHT © 2024 Y'; do
+    mk_fixture "$F" "$REAL"
+    printf '<footer>%s</footer>\n' "$bad" >>"$F/de/page14.html"
+    expect "M$n stray worded notice" 1 "$F"; n=$((n+1))
+  done
+  mk_fixture "$F" '<footer><span>Copyright © 2099 X (c) 2099 Y</span></footer>'
+  expect "CONTROL adjacent marks" 0 "$F"
 
   rm -rf "$F"; mkdir -p "$F"
   expect "M6 empty output tree" 2 "$F"

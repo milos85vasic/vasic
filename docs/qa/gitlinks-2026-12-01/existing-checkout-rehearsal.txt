@@ -1,0 +1,20 @@
+# rehearsal in a throwaway clone: checkout at the OLD commit with populated clones (copies of the backups), then fast-forward to the fix
+160000 dc25b8abaa3856cede6d066b7d7ceb8c13d4d310 0	HelixQA
+160000 04d5c31b97f901f0592ed856c48585f40121022f 0	challenges
+$ git merge --ff-only <fix>
+warning: unable to rmdir 'HelixQA': Directory not empty
+warning: unable to rmdir 'challenges': Directory not empty
+merge rc=0
+HelixQA: all 1568 files byte-identical after the merge
+HelixQA HEAD dc25b8abaa3856cede6d066b7d7ceb8c13d4d310
+challenges: all 606 files byte-identical after the merge
+challenges HEAD 04d5c31b97f901f0592ed856c48585f40121022f
+$ git submodule status
+rc=0 rows=25
+$ git status --porcelain -- HelixQA challenges (lines)
+0
+$ git clean -ndx: lines naming either path
+0
+$ git check-ignore -v HelixQA challenges
+.gitignore:248:/HelixQA/	HelixQA
+.gitignore:249:/challenges/	challenges

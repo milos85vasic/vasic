@@ -5,4 +5,5 @@
 # here is a gate FINDING (stale data) and defaults to refuse.
 path	classification	gitlink_bump	evidence
 submodules/constitution	governance-source	allow	governance source (carries scripts/gates/lib/pointer_carrier.sh); pointer moves follow the standing fast-forward-only authorization recorded in CLAUDE.md; the "allow" is the operator STANDING AUTHORIZATION of 2026-09-09 for fast-forward-only constitution pin bumps (CLAUDE.md), and applies to this path only
+submodules/spec-kit-epic	third-party	refuse	declared in .gitmodules; URL namespace hosts one declared submodule and is not a helix-deps.yaml ssh_url namespace
 submodules/superspec	third-party	refuse	declared in .gitmodules; URL namespace hosts one declared submodule and is not a helix-deps.yaml ssh_url namespace

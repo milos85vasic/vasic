@@ -1,0 +1,17 @@
+Live read-only runs of restyle-seo-regression.spec.js -g 'back-to-top appears' on chromium, firefox and webkit (temporary three-browser copy of the live config, retries 0, workers 3). Host load was high (load average above 50).
+
+## RED: fixed 600 ms wait, --repeat-each=10 (60 runs)
+  20 failed
+  40 passed (3.1m)
+failures per browser:
+      1 [chromium]
+      9 [firefox]
+     10 [webkit]
+first error: must be revealed (opaque) after scroll
+
+## GREEN: polling, --repeat-each=20 (120 runs)
+  120 passed (5.4m)
+
+## MUTATION: the page is given a style that keeps the control at opacity 0; one run per case (6 runs)
+  6 failed
+lines naming the assertion: 18

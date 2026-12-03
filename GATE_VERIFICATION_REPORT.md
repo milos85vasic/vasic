@@ -1,6 +1,6 @@
 # Gate Verification Report — `vasic` umbrella repository
 
-**Repository:** /home/milosvasic/Projects/vasic
+**Repository:** <repo>
 **Branch:** `pr/root-fixes-2026-11-27`, HEAD `a9f71a5` (pushed to origin)
 **Provider:** `PI_PROVIDER=fcm-nvidia`
 **Constraint:** read-only — no edits, commits, pushes, and `workshop` / `ai_interviewing` submodules were NOT touched.
@@ -115,4 +115,4 @@ Carried-forward green (already passed, not re-run): `continuation-check`, `verif
 2. **11 submodules out of sync with remote** (19 CURRENT / 11 DRIFT) — 10 BEHIND (fast-forwardable) plus `submodules/doc_processor` AHEAD with an unpushed commit, meaning the tree does not clone for anyone else until that submodule is pushed and the pin re-recorded.
 3. **`audit-hardcoded-paths.sh` cannot run** (awk "Argument list too long", rc=126) — the hardcoded-paths gate crashes before auditing, so that compliance area is undetermined; coupled with the **LEDGER DROP** of `cm_killpg_pgid_guard.sh` (recorded but deleted — §11.4.32 anti-bluff concern).
 
-Report written to `/home/milosvasic/Projects/vasic/GATE_VERIFICATION_REPORT.md`. No files were edited, committed, or pushed.
+Report written to `<repo>/GATE_VERIFICATION_REPORT.md`. No files were edited, committed, or pushed.

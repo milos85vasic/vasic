@@ -1420,7 +1420,8 @@ fi
 # Pages has had time to rebuild, run the WHOLE live suite against the LIVE sites:
 # the exhaustive all-language link/sitemap crawl PLUS the three permanent
 # shipped-state regression suites (restyle-seo-regression, v170-fixes,
-# v171-hardcoding — 86 assertions). A verified defect exits 1; a suite that reached
+# v171-hardcoding — 86 assertions) and the unpublished-files guard for
+# milosvasic.ru (milosvasic-ru-unpublished-files). A verified defect exits 1; a suite that reached
 # no verdict at all exits 2 and says so in those words — it never claims the sites
 # are broken. Skip with SKIP_LIVE_VALIDATE=1; naturally N/A in dry-run (the DRY_RUN
 # branch already exited).
@@ -1460,7 +1461,7 @@ fi
 # Playwright happily exits 0 having executed fewer assertions, and this script
 # would then print PASS for coverage that never happened (§11.4.6). Presence is
 # therefore a hard precondition, checked before anything runs.
-LIVE_SPECS="all-languages-link-integrity restyle-seo-regression v170-fixes v171-hardcoding"
+LIVE_SPECS="all-languages-link-integrity restyle-seo-regression v170-fixes v171-hardcoding milosvasic-ru-unpublished-files"
 
 # live_missing_deps — echo each validator dependency that is absent. Checked
 # BEFORE running anything, so these can never masquerade as a broken-link result.

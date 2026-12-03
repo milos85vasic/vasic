@@ -264,13 +264,17 @@ LAST_UPDATED="$(hdr Last-Updated)"
 SYNCED="$(hdr Synced-Commit)"
 AUTH_ROOT="$(hdr Authority-Root)"
 
+# BSD/macOS date parses a given time with `-j -f` (its -d means something else); GNU date rejects -j and
+# takes -d. The BSD form is tried first.
+epoch_of() { date -u -j -f '%Y-%m-%dT%H:%M:%SZ' "$1" +%s 2>/dev/null || date -u -d "$1" +%s 2>/dev/null; }
+
 c1_ok=1
 if [[ -z "$LAST_UPDATED" ]]; then
     drift C1 "no 'Last-Updated:' field — §12.10 protection 3 requires a top-of-file timestamp."; c1_ok=0
-elif ! date -u -d "$LAST_UPDATED" +%s >/dev/null 2>&1; then
+elif ! lu="$(epoch_of "$LAST_UPDATED")"; then
     drift C1 "Last-Updated is not a parseable timestamp: '$LAST_UPDATED' (§12.10 protection 3)."; c1_ok=0
 else
-    lu="$(date -u -d "$LAST_UPDATED" +%s)"; now="$(date -u +%s)"
+    now="$(date -u +%s)"
     if (( lu > now + 86400 )); then
         drift C1 "Last-Updated '$LAST_UPDATED' is in the future — the timestamp is fabricated, not observed."; c1_ok=0
     fi

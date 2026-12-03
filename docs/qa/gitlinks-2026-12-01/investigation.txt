@@ -1,0 +1,40 @@
+Investigation of the undeclared root gitlinks HelixQA and challenges (measured 2026-12-01).
+
+Origin
+  2026-11-24 19:31  both directories cloned over https and checked out detached (their own reflogs) at
+                    dc25b8abaa38 and 04d5c31b97f9, the qa and challenges pins in job_seeker/helix-deps.yaml.
+                    The https URL, the sibling location and the detached pin are what
+                    job_seeker/scripts/resolve_deps.sh bootstrap does (INFERRED from these three facts; no
+                    log of the command itself was found).
+  2026-11-29        commit 2cf23df, "commit remaining pre-existing working-tree changes", added them as
+                    mode 160000 with no .gitmodules entry. Its message lists them among leftover files.
+                    It is the only commit reachable from any ref that touches either path.
+
+Relation to the canonical submodules
+  Both pins are ancestors of the submodules/qa and submodules/challenges checkouts.
+  challenges: no commit that is absent from submodules/challenges.
+  HelixQA: exactly one commit absent from submodules/qa: 1695f2a (branch integ-tmp, a local merge of two
+  PR branches). git merge-tree of its parents reproduces its tree, and that tree equals the published
+  commit 6ccd1a0 (PR #15). Both parents were already published; repository visibility read as public.
+  Preserved there as branch preserve/integ-tmp-2026-11-25 (read back with git ls-remote).
+  Every other local branch and tag equals a remote ref or is contained in one. No stash, no unreachable
+  object, no dirty, untracked or ignored file in either main working tree.
+
+Consumers of the DIRECTORIES (they must stay on disk)
+  25 job_seeker worktrees under the umbrella root hold .deps/qa and .deps/challenges symlinks that point
+  at them. HelixQA is the main repository of two linked worktrees outside the umbrella (each with one ignored
+  build output, bin/helixqa). HelixQA/go.mod replaces digital.vasic.challenges with ../challenges.
+
+Consumers of the INDEX ENTRIES
+  None found that needs them. They broke git submodule status/foreach/update (rc 128), and a fresh
+  worktree received two empty directories. job_seeker resolves a dependency from <repo>/../submodules/<name>
+  before the sibling directory.
+
+Choice
+  Untrack the two entries and ignore the two root paths. Declaring them was rejected: it would add a
+  second gitlink for two repositories that are already submodules (submodules/qa, submodules/challenges)
+  at older pins, and each would need manifest rows and governance-cascade carriers.
+
+Residual risk
+  The paths are now ignored. git clean -ffdx at the root would delete them (a single -f skips nested
+  repositories). Verified backups exist outside the repository.

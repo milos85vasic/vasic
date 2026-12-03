@@ -1,0 +1,14 @@
+# RED, unfixed tree at 93d1e1557cc14857a94b1ef52d7c8da6afda0900
+$ git submodule status
+fatal: no submodule mapping found in .gitmodules for path 'HelixQA'
+rc=128
+$ git submodule foreach true
+fatal: No url found for submodule path 'HelixQA' in .gitmodules
+rc=128
+$ bash scripts/verify-gitlink-declarations.sh
+UNDECLARED gitlink 'HelixQA' has no .gitmodules entry (git submodule status aborts)
+UNDECLARED gitlink 'challenges' has no .gitmodules entry (git submodule status aborts)
+FAIL: index gitlinks and the staged .gitmodules disagree.
+      A nested clone added by mistake: git rm --cached <path>, then ignore the path.
+      A real submodule: add it with 'git submodule add', plus its helix-deps.yaml entry.
+rc=1

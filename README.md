@@ -287,7 +287,9 @@ The reason for the split is measured, not stylistic: gating a push of
 undeployed source on public DNS makes the gate fail for reasons that have
 nothing to do with the change being pushed. The question those specs answer is
 whether what shipped is correct, so they run after a deploy, against what
-shipped. `_tools/deploy-langs.sh` names all four and runs them there.
+shipped. `_tools/deploy-langs.sh` names all four and runs them there, together
+with `milosvasic-ru-unpublished-files`, which is not excluded locally: it runs
+against the local build in the push gate and again against production.
 
 Run them by hand before a release:
 

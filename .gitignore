@@ -240,3 +240,10 @@ _secure/
 # local. Todo files already tracked remain tracked; ignore rules do not untrack.
 /WORK_LOG.md
 /.pi/todos/
+
+# Dependency clones that job_seeker's resolver (scripts/resolve_deps.sh bootstrap) puts
+# beside job_seeker, i.e. at this root. Local checkouts only: commit 2cf23df recorded
+# them as gitlinks with no .gitmodules entry, which broke `git submodule status` (VSC-436).
+# The umbrella's own copies are submodules/qa and submodules/challenges. Anchored to the root.
+/HelixQA/
+/challenges/

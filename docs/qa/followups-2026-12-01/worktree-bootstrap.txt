@@ -1,0 +1,48 @@
+# fixture: clone of the umbrella at 93d1e15 (real index, with HelixQA and challenges); .gitmodules narrowed to the one public submodule submodules/superspec
+## RED: previous script
+ok      submodules/superspec
+post-condition: 1 declared, 0 uninitialised, 0 step(s) failed
+rc=0
+git submodule status:
+fatal: no submodule mapping found in .gitmodules for path 'HelixQA'
+git rc=128
+## GREEN: fixed script, same fixture
+ok      submodules/superspec
+worktree-bootstrap: COULD NOT DETERMINE — 'git submodule status' aborted: fatal: no submodule mapping found in .gitmodules for path 'HelixQA'
+gitlinks in the index with NO .gitmodules entry (NOT initialised by this script):
+  HelixQA
+  ai_interviewing
+  challenges
+  design-toolkit
+  job_seeker
+  milosvasic.ru
+  monetization
+  submodules/LLMProvider
+  submodules/RAG
+  submodules/_private
+  submodules/challenges
+  submodules/constitution
+  submodules/containers
+  submodules/curriculum-kit
+  submodules/doc_processor
+  submodules/llm_orchestrator
+  submodules/llm_provider
+  submodules/llms_verifier
+  submodules/passage
+  submodules/qa
+  submodules/security
+  submodules/spec-kit-epic
+  submodules/verdict
+  submodules/vision_engine
+  vasic.digital
+  workshop
+post-condition: 1 declared, 0 uninitialised, 0 step(s) failed
+rc=2
+## control: fixture index with no undeclared gitlink
+ok      submodules/superspec
+post-condition: 1 declared, 0 uninitialised, 0 step(s) failed
+rc=0
+## control: update step forced to fail (git shim), uninitialised must be counted
+FAILED  submodules/superspec (not initialised; a private repository needs credentials, or the pinned commit is unreachable)
+post-condition: 1 declared, 1 uninitialised, 1 step(s) failed
+rc=2
