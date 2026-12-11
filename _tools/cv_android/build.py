@@ -38,7 +38,6 @@ SITE1 = "https://www.milosvasic.net"
 SITE2 = "https://digital.vasic.dev"
 NAME = "Miloš Vasić"
 TITLE = "Senior Android & Mobile Full-Stack Engineer"
-ACCENT = "3DDC84"  # Android green is too light for text; the class uses it for rules only
 OUT_NAME = "Milos_Vasic_CV_Android_Mobile_FullStack_EN.pdf"
 
 _ESC = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
@@ -112,7 +111,7 @@ EXPERIENCE = [
      "Android, Java, Kotlin, C++, Qt"),
     ("Software Engineer", "Leica Geosystems", "Heerbrugg, Switzerland", "02/2016 - 02/2020",
      "",
-     ["Android and iOS apps for Leica 3D laser scanners: real-time hardware communication over Bluetooth and "
+     ["Android and iOS apps for Leica 3D laser scanners (employed by Leica Geosystems AG 05/2019-01/2020 per the employer's job reference): real-time hardware communication over Bluetooth and "
       "Wi-Fi, on-device data processing and synchronisation of large point-cloud payloads; partner: Autodesk.",
       "Added smartphone support to the existing tablet application; fixed defects and optimised the codebase."],
      "Android, iOS, Java, Kotlin, Swift, C++"),
@@ -120,12 +119,12 @@ EXPERIENCE = [
      "",
      ["Led the Connected Vehicles SDK: real-time Bluetooth communication with the OBD2 bus and "
       "high-performance data processing and persistence."],
-     "Android, Java, Kotlin"),
-    ("Senior Software Engineer, mobile team", "youngculture AG", "Zurich, Switzerland", "03/2013 - 07/2014",
+     "Android, Java"),
+    ("Senior Software Engineer, mobile team", "youngculture AG", "Belgrade, Serbia (for youngculture AG, Zurich)", "03/2013 - 07/2014",
      "",
      ["Swisscom TV Android client (03-11/2013), described by the project lead as an irreplaceable team member.",
       "Feller KNX and zeptrion (12/2013-06/2014, with Sophisticode AG): ported both iOS apps to Android, on time."],
-     "Android, Java, REST networking, MVC"),
+     "Android, Java, MVC"),
     ("Senior Developer, Android and Web", "Tehnicom Solutions", "Belgrade, Serbia", "11/2010 - 03/2013",
      "",
      ["Lead developer on key client projects in Serbia and the United Kingdom: Android apps for Serbian media "
@@ -134,24 +133,24 @@ EXPERIENCE = [
     ("Android Developer (engagement)", "mBrainTrain", "Belgrade, Serbia", "2013",
      "",
      ["Contributed to the first mobile Android application for mobile EEG systems in the world (Smarting app)."],
-     "Android, Bluetooth"),
+     "Android"),
 ]
 
 # (name, employer/period note, description, tech note, play link or None, screens, caption)
 PORTFOLIO = [
     ("Swisscom blue TV", "youngculture, 2013", "Swiss IPTV client: live TV, series, sport.",
-     "Role: senior Android engineer on the project (Java, REST/streaming client).", "https://play.google.com/store/apps/details?id=com.swisscom.tv2", []),
+     "Role: senior Android engineer on the project.", "https://play.google.com/store/apps/details?id=com.swisscom.tv2", []),
     ("Feller KNX", "youngculture for Feller AG, 2013-14", "KNX building-automation remote: lights, blinds, heating, "
      "scenes.", "Role: ported the iOS app to Android: UI, networking, MVC; delivered on time.", "https://play.google.com/store/apps/details?id=ch.feller.knx", []),
     ("Feller zeptrion", "youngculture for Feller AG, 2013-14", "Controls zeptrion WLAN lights and blinds, RGB dimming, "
      "scenes.", "Role: ported the iOS app to Android together with KNX.", "https://play.google.com/store/apps/details?id=ch.feller.zeptrion", []),
-    ("Globus", "Swiss retail", "Shopping assistant: vouchers, wish lists, receipt archive.", "Role: Android developer, native Android app.",
+    ("Globus", "Swiss retail", "Shopping assistant: vouchers, wish lists, receipt archive.", "Role: Android developer.",
      "https://play.google.com/store/apps/details?id=ch.globus", []),
-    ("Ex Libris", "Swiss retail", "Shop app for books, music, film, games; also the Ex Libris VOD Player.", "Role: Android developer, native Android app.",
+    ("Ex Libris", "Swiss retail", "Shop app for books, music, film, games; also the Ex Libris VOD Player.", "Role: Android developer.",
      "https://play.google.com/store/apps/details?id=ch.exlibris", []),
-    ("Weather Alarm", "Swiss client", "Forecasts, webcams, rain/wind/snow radar and alarms.", "Role: Android developer, native Android app.",
+    ("Weather Alarm", "Swiss client", "Forecasts, webcams, rain/wind/snow radar and alarms.", "Role: Android developer.",
      "https://play.google.com/store/apps/details?id=com.yc.weatheralarm", []),
-    ("Vecernje Novosti", "Serbian media", "News app of the Serbian daily.", "Role: Android developer, native Android app.",
+    ("Novosti (Vecernje Novosti)", "Serbian media", "News app of the Serbian daily.", "Role: Android developer.",
      "https://play.google.com/store/apps/details?id=rs.novosti", []),
 ]
 
@@ -197,10 +196,14 @@ def render() -> str:
     o.append(r"\begin{document}")
     o.append(r"{\Huge\bfseries " + t(NAME) + r"}\par\vspace{1.4pt}")
     o.append(r"{\large\bfseries\color{milosaccent} " + t(TITLE) + r"}\par\vspace{2pt}")
-    o.append(r"{\small\color{milosmuted}\milosnohyphens Belgrade, Serbia \textperiodcentered\ Open to remote (EU) "
-             r"and relocation \textperiodcentered\ Email: " + link(EMAIL, "mailto:" + EMAIL) + r"\par}")
+    o.append(r"{\small\color{milosmuted}\milosnohyphens Belgrade, Serbia \textperiodcentered\ Remote (EU) "
+             r"\textperiodcentered\ Email: " + link(EMAIL, "mailto:" + EMAIL) + r"\par}")
     o.append(r"{\small\color{milosmuted}\milosnohyphens Web: " + link("www.milosvasic.net", SITE1) + r" \textperiodcentered\ "
              + link("digital.vasic.dev", SITE2) + r"\par}")
+    gh = ["milos85vasic", "HelixDevelopment", "Helix-Track", "vasic-digital", "Server-Factory", "Helix-Flow"]
+    for i, grp in enumerate((gh[:3], gh[3:])):
+        o.append(r"{\small\color{milosmuted}\milosnohyphens " + ("GitHub: " if i == 0 else "\\hspace{11.2mm}") + r" \textperiodcentered\ ".join(
+            link("github.com/" + g, "https://github.com/" + g) for g in grp) + r"\par}")
 
     o.append(section("Summary"))
     for p in SUMMARY:
@@ -236,7 +239,7 @@ def render() -> str:
     for name, note, desc, role, play, shots in PORTFOLIO:
         pid = play.split("id=")[1]
         o.append(r"\textbf{" + t(name) + r"} " + r"{\color{milosmuted}(" + t(note) + r")} " + t(desc) + " " + t(role) + " "
-                 + link("Google Play", play) + " " + t(pid) + r"\par")
+                 + link("Google Play", play) + r"\par")
     for name, desc, url in OTHER_ANDROID:
         tail = (" " + link("www.mbraintrain.com", url)) if url else ""
         o.append(r"\textbf{" + t(name) + r".} " + t(desc) + tail + r"\par")
@@ -281,7 +284,7 @@ def compile_pdf(tex: str, out_pdf: Path, epoch: int) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(REPO / "assets" / "milosvasic.ru" / "static" / "cv"))
-    ap.add_argument("--epoch", type=int, default=int(os.environ.get("SOURCE_DATE_EPOCH", "1765411200")))
+    ap.add_argument("--epoch", type=int, default=int(os.environ.get("SOURCE_DATE_EPOCH", __import__("time").time())))
     ap.add_argument("--no-gate", action="store_true")
     a = ap.parse_args()
     out = Path(a.out) / OUT_NAME
