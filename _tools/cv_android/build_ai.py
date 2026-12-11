@@ -101,7 +101,7 @@ PROJECTS = [
     ("LLMProvider, LLMOrchestrator, LLMsVerifier", "https://github.com/vasic-digital/LLMProvider",
      "The LLM spine: one interface over 43 providers with circuit breakers and honest model discovery; a control "
      "plane driving headless CLI agents (OpenCode, Claude Code, Gemini, Qwen Code); and a verifier whose "
-     "\"Do you see my code?\" gate marks only proven models usable."),
+     "``Do you see my code?'' gate marks only proven models usable."),
     ("HelixMemory and HelixSpecifier", "https://github.com/HelixDevelopment/HelixMemory",
      "Cognitive memory fusing Mem0, Cognee, Letta and Graphiti behind one interface with cross-source re-ranking; "
      "spec-driven development scaled to the size of the work and backed by multi-agent debate."),
