@@ -79,7 +79,7 @@ SKILLS = [
     ("Android", "Android SDK, Kotlin, Java, Jetpack Compose, Kotlin Coroutines and Flow, LiveData, MVVM/MVC, "
                 "Dagger/Hilt, Retrofit, OkHttp, Room, Firebase, Material Design, Gradle, Android TV, ADB, "
                 "Google Play publishing"),
-    ("Android platform (AOSP)", "AOSP 15 builds and system-image customisation, system apps and services, SELinux, "
+    ("Android platform (AOSP)", "AOSP 15 builds and system-image customisation, system apps and services, "
                                 "VPN integration, A/B OTA updates (update_engine, AVB, dm-verity), fastboot, provisioning"),
     ("Cross-platform mobile", "Kotlin Multiplatform, Flutter (Dart), React Native, Expo, iOS (Swift, SwiftUI), "
                               "native C++ cores (Qt)"),
@@ -103,7 +103,7 @@ EXPERIENCE = [
       "configuration to privileged system apps and services.",
       "VPN and security integration, device provisioning and over-the-air system updates delivered with "
       "HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)."],
-     "AOSP 15, Android platform, Kotlin, Java, Go, SELinux, VPN, OTA, ADB"),
+     "AOSP 15, Android platform, Kotlin, Java, Go, VPN, OTA, ADB"),
     ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 12/2024",
      "",
      ["Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond; customers and "
