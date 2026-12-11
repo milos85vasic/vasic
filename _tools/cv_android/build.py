@@ -66,74 +66,89 @@ def section(title: str) -> str:
 
 SUMMARY = [
     "Senior Android engineer with 16+ years of professional software engineering (since 2009): native Android in "
-    "Kotlin and Java, mobile SDKs, real-time hardware integration over Bluetooth and Wi-Fi, and consumer apps "
+    "Kotlin and Java, Android 15 AOSP custom operating systems, mobile SDKs, real-time hardware integration over Bluetooth and Wi-Fi, and consumer apps "
     "published on Google Play for Swiss and Serbian clients. Extends from mobile into full-stack delivery: Go, "
     "Spring Boot, Python and Ruby on Rails backends, React/Angular/TypeScript web clients, PostgreSQL and Docker.",
-    "Led the Feature Flag SDK family at Harness across Android, iOS, Flutter, React Native and server runtimes "
-    "(customers and partners included AWS, Google and banks). Built real-time Android and iOS software for Leica "
-    "Geosystems 3D scanners (partner: Autodesk) and led the Bosch Connected Vehicles SDK (Bluetooth OBD2). "
-    "Author of the book Fundamental Kotlin.",
+    "Currently contracting on a full Android 15 AOSP operating-system project (Svord Industries). Led the Feature "
+    "Flag SDK family at Harness (customers and partners included AWS, Google and banks), led Android at Enreach, "
+    "built real-time Android and iOS software for Leica Geosystems 3D scanners (partner: Autodesk) and worked on "
+    "the Bosch Connected Vehicles SDK. Author of the book Fundamental Kotlin.",
 ]
 
 SKILLS = [
     ("Android", "Android SDK, Kotlin, Java, Jetpack Compose, Kotlin Coroutines and Flow, LiveData, MVVM/MVC, "
                 "Dagger/Hilt, Retrofit, OkHttp, Room, Firebase, Material Design, Gradle, Android TV, ADB, "
                 "Google Play publishing"),
+    ("Android platform (AOSP)", "AOSP 15 builds and system-image customisation, system apps and services, "
+                                "VPN integration, A/B OTA updates (update_engine, AVB, dm-verity), fastboot, provisioning"),
     ("Cross-platform mobile", "Kotlin Multiplatform, Flutter (Dart), React Native, Expo, iOS (Swift, SwiftUI), "
                               "native C++ cores (Qt)"),
     ("Mobile SDK engineering", "public API design, Bluetooth and OBD2 communication, real-time data processing "
                                "and persistence, feature-flag SDKs, release engineering across package ecosystems"),
     ("Backend", "Go (Gin), Java and Kotlin (Spring Boot, Maven, Gradle), Python (Flask, Pyramid), Ruby on Rails, "
                 "C++ (Drogon), REST, WebSockets, gRPC, HTTP/3 (QUIC), SIP, Matrix"),
-    ("Web", "TypeScript, JavaScript, React, Angular, HTML, CSS"),
-    ("Data", "PostgreSQL, MySQL, SQLite, SQLCipher, MongoDB, Redis, Apache Kafka, RabbitMQ, Firebase"),
+    ("Web and data", "TypeScript, JavaScript, React, Angular; PostgreSQL, MySQL, SQLite, SQLCipher, MongoDB, Redis, "
+                     "Apache Kafka, RabbitMQ, Firebase"),
     ("Quality and delivery", "test automation (JUnit, Espresso), ADB device testing, CI/CD, SonarQube, Git, GitHub Actions, Jenkins, "
                              "CircleCI, Harness CI, Docker and Compose"),
-    ("AI-assisted development", "Claude, GitHub Copilot, Tabnine, DeepSeek, Qwen, ChatGPT"),
-    ("Languages", "Serbian (native), English (fluent), Russian (basic)"),
+    ("AI tools and languages", "Claude, GitHub Copilot, Tabnine, DeepSeek, Qwen, ChatGPT. Serbian (native), English "
+                               "(fluent), Russian (basic)"),
 ]
 
 # (role, employer, location, period, summary, bullets, tech)
 EXPERIENCE = [
-    ("Software Engineer (contract)", "Increment Loop", "Belgrade, Serbia", "09/2023 - Present",
-     "", ["Engineering the Yuno Android application in Kotlin."], "Android, Kotlin"),
-    ("SDK Developer", "Harness", "Belgrade, Serbia", "03/2020 - 12/2024",
+    ("Android AOSP Engineer (contract)", "Svord Industries", "Kazakhstan, remote", "2025 - Present",
+     "",
+     ["Android 15 (AOSP) base operating-system project: full OS customisation, from the system image and build "
+      "configuration to privileged system apps and services.",
+      "VPN and security integration, device provisioning and over-the-air system updates delivered with "
+      "HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)."],
+     "AOSP 15, Android platform, Kotlin, Java, Go, VPN, OTA, ADB"),
+    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 12/2024",
      "",
      ["Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond; customers and "
       "partners included AWS, Google and banks.",
       "Shipped SDKs with a shared evaluation engine and idiomatic per-platform APIs; owned release engineering "
       "across seven languages and four package ecosystems."],
      "Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby"),
-    ("Software Engineer (contract)", "TN-TECH", "Novi Sad, Serbia", "03/2017 - Present",
+    ("Mobile Developer (React Native)", "Gelato", "Oslo, Norway (remote)", "07/2022 - 07/2023",
+     "", ["Mobile development in React Native."], "React Native, TypeScript"),
+    ("Lead Android Developer", "Enreach (formerly Summa)", "Belgrade, Serbia", "02/2020 - 05/2021",
+     "", ["Led Android development at Enreach, the European cloud-telephony and unified-communications "
+          "software group."],
+     "Android, Kotlin, Java"),
+    ("Head of Mobile Development (contract, part-time)", "TN-TECH", "Novi Sad, Serbia", "03/2017 - Present",
      "",
      ["Secure messaging, mail and suite clients (Sekur: SekurMessenger, SekurMail, SekurSuite) for Globex Data "
       "(Canada, Switzerland) and the mobile client of the BusRide platform."],
      "Android, Java, Kotlin, C++, Qt"),
-    ("Software Engineer", "Leica Geosystems", "Heerbrugg, Switzerland", "02/2016 - 02/2020",
+    ("Software Engineer", "Leica Geosystems", "Heerbrugg, Switzerland", "05/2019 - 01/2020",
      "",
-     ["Android and iOS apps for Leica 3D laser scanners (employed by Leica Geosystems AG 05/2019-01/2020 per the employer's job reference): real-time hardware communication over Bluetooth and "
-      "Wi-Fi, on-device data processing and synchronisation of large point-cloud payloads; partner: Autodesk.",
+     ["Android and iOS apps for Leica 3D laser scanners: real-time hardware communication over Bluetooth and "
+      "Wi-Fi, data processing and synchronisation; partner: Autodesk.",
       "Added smartphone support to the existing tablet application; fixed defects and optimised the codebase."],
      "Android, iOS, Java, Kotlin, Swift, C++"),
-    ("Lead SDK Developer", "Bosch", "Belgrade, Serbia", "01/2010 - 01/2016",
+    ("Android SDK Developer", "Bosch", "Belgrade, Serbia", "04/2016 - 01/2018",
      "",
-     ["Led the Connected Vehicles SDK: real-time Bluetooth communication with the OBD2 bus and "
-      "high-performance data processing and persistence."],
+     ["Connected Vehicles SDK: real-time Bluetooth communication with the OBD2 bus and high-performance data "
+      "processing and persistence."],
      "Android, Java"),
-    ("Senior Software Engineer, mobile team", "youngculture AG", "Belgrade, Serbia (for youngculture AG, Zurich)", "03/2013 - 07/2014",
+    ("Android Team Lead", "Deploy Inc.", "Belgrade, Serbia", "09/2014 - 04/2016",
+     "", ["Led the Android team."], "Android, Java"),
+    ("Senior Software Engineer, mobile team", "youngculture AG", "Belgrade, Serbia (for youngculture AG, Zurich)",
+     "03/2013 - 07/2014",
      "",
      ["Swisscom TV Android client (03-11/2013), described by the project lead as an irreplaceable team member.",
-      "Feller KNX and zeptrion (12/2013-06/2014, with Sophisticode AG): ported both iOS apps to Android, on time."],
+      "Feller KNX and zeptrion (12/2013-06/2014, with Sophisticode AG): ported both iOS apps to Android, on time.",
+      "Also contributed to the first mobile Android app for mobile EEG systems (mBrainTrain Smarting, 2013)."],
      "Android, Java, MVC"),
     ("Senior Developer, Android and Web", "Tehnicom Solutions", "Belgrade, Serbia", "11/2010 - 03/2013",
      "",
      ["Lead developer on key client projects in Serbia and the United Kingdom: Android apps for Serbian media "
       "and web projects (see portfolio)."],
      "Android, Java, Web"),
-    ("Android Developer (engagement)", "mBrainTrain", "Belgrade, Serbia", "2013",
-     "",
-     ["Contributed to the first mobile Android application for mobile EEG systems in the world (Smarting app)."],
-     "Android"),
+    ("Founder, self-employed", "Red Elf", "Belgrade, Serbia", "04/2020 - Present",
+     "", ["Open-source Android and mobile tooling (Android-Toolkit and others)."], "Kotlin, Android"),
 ]
 
 # (name, employer/period note, description, tech note, play link or None, screens, caption)
@@ -167,7 +182,8 @@ OPEN_SOURCE = [
     ("GrabTube", "Flutter (Dart) downloader.", "https://github.com/vasic-digital/GrabTube"),
     ("HelixTrack", "Open-source JIRA alternative: Go, Gin, HTTP/3, PostgreSQL, SQLCipher; Angular, Kotlin, Swift "
      "clients.", "https://github.com/Helix-Track/Core"),
-    ("Catalogizer", "Go (Gin) and React media management.", "https://github.com/vasic-digital/Catalogizer"),
+    ("HelixOTA", "Go control plane, Kotlin/KMP device agent: zero-brick A/B OTA for Android 15 (update_engine, AVB), "
+     "staged rollouts.", "https://github.com/HelixDevelopment/ota"),
 ]
 
 REFERENCES = ["Leica Geosystems AG (job reference, 01/2020)", "Tehnicom Solutions (11/2010 - 03/2013)",
@@ -216,24 +232,23 @@ def render() -> str:
     o.append(section("Experience"))
     for role, emp, loc, period, summ, buls, tech in EXPERIENCE:
         o.append(rf"\milosentry{{{t(role)}}}{{{t(emp)}}}{{{t(loc)}}}{{{t(period)}}}")
-        if buls:
-            o.append(bullets(buls))
-        o.append(rf"\milostags{{Tech: {t(tech)}}}")
+        items = [t(b) for b in buls]
+        items[-1] += r" {\small\color{milosmuted}Tech: " + t(tech) + "}"
+        o.append("\\begin{milosbullets}\n" + "\n".join("\\item " + i for i in items) + "\n\\end{milosbullets}")
 
     o.append(section("Open source and full-stack projects"))
     for name, desc, url in OPEN_SOURCE:
         o.append(r"\textbf{" + t(name) + r"} " + t(desc) + " " + link(url.replace("https://", ""), url) + r"\par")
 
     o.append(section("Publications"))
-    o.append(r"\miloskv{Fundamental Kotlin}{" + t("self-published author, 3rd revised edition, September 2022; "
-             "also authored for Packt Publishing (UK)") + "}")
+    o.append(r"\miloskv{Fundamental Kotlin}{" + t("self-published, 3rd edition 2022; author for Packt Publishing (UK)") + "}")
 
     o.append(section("Education"))
     o.append(r"\miloskv{M.Sc., Contemporary Information Technologies}{University Singidunum, Belgrade, Serbia, 2014}")
     o.append(r"\miloskv{B.Sc., Informatics and Computing}{University Singidunum, Belgrade, Serbia, 2008}")
 
-    o.append(section("References"))
-    o.append(t("Written references available on request from: " + "; ".join(REFERENCES) + ".") + r"\par")
+    o.append(t("Written references on request: Leica Geosystems, Tehnicom Solutions, youngculture AG, Sophisticode AG, "
+      "mBrainTrain.") + r"\par")
     o.append(r"\clearpage")
     o.append(section("Android portfolio: apps published on Google Play"))
     for name, note, desc, role, play, shots in PORTFOLIO:
