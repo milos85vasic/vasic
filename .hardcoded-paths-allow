@@ -892,3 +892,35 @@ workshop/evidence/s16/round2/delta/3-wirehooks.txt
 # and cannot be rewritten from this tree; the pattern is a false positive of the
 # "/home/" literal match.
 submodules/constitution/scripts/gates/cm_jev_wiring_mutation_test.sh
+
+# ==============================================================================
+# ZERO-GAP SEALED EVIDENCE, CON-002 / HLP-001 / LLP-001 / LMV-001 (2026-11-25 closures) -- added 2026-12-15.
+# One exact path per row, never a glob. An allow row is NOT a fix; it records that the path is the record.
+#
+# REASON: these are SEALED per-item evidence sidecars (chain_seq / state_fingerprint bound, section
+# 11.4.262/268). Their `cwd` field is the bounded-run scratch directory the command ACTUALLY ran in
+# (/home/<user>/.cache/bounded-run/tmp/admit-wi-*), supplied by the zg-chain adapter, which by design
+# takes cwd from the process rather than from the recorder row (_tools/zero-gap-chain/rawrow.go).
+# Rewriting it would falsify the record and break its hash chain. The producing tool is NOT baking in a
+# portable-fixable literal: it records where it ran, which is the evidence. Live check definitions that
+# RE-RUN these checks derive paths via git (docs/zero-gap/checks/*.probe.sh).
+ev/CON-002.green.json
+ev/CON-002.red.json
+ev/CON-002.verifier.json
+ev/HLP-001.green.json
+ev/HLP-001.red.json
+ev/HLP-001.verifier.json
+ev/LLP-001.green.json
+ev/LLP-001.red.json
+ev/LLP-001.verifier.json
+ev/LMV-001.green.json
+ev/LMV-001.red.json
+ev/LMV-001.verifier.json
+
+# REASON: docs/qa/evidence/runner-macos-2026-11-25/ is a recorded macOS run on mistborn.local (hash-listed in its
+# SHA256SUMS). The README states the host checkout path and the exact refusal text the tool printed
+# ("--root '/Users/...' cannot be normalised"); the runner-prepare log records the /Volumes and /Users
+# mounts the test exercised. Those paths ARE the evidence (the test is about volume/home mount handling);
+# redacting them would falsify the capture and invalidate SHA256SUMS. Not a fix.
+docs/qa/evidence/runner-macos-2026-11-25/README.md
+docs/qa/evidence/runner-macos-2026-11-25/green-final-364850d3-runner-prepare.test.sh.txt
