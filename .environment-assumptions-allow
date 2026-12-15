@@ -2580,3 +2580,12 @@ scripts/zero-gap-qa-readiness.sh ENDPOINT printf '{"http": "http://127.0.0.1:%s"
 
 # REASON: planted-violation FIXTURE or fixture text: the file exists to contain the violation so the gate that scans it can be proved to catch it (or the literal is an input line of a self-test or a mutation that deliberately re-freezes a value). See docs/operator/env-assumption-exemption-proposals-2026-11-24.md section 6.
 scripts/zero-gap-qa-readiness.sh ENDPOINT mutant m2 's/port=
+
+# REASON: SEALED zero-gap evidence sidecars (hash-chained, section 11.4.262/268): `argv` records VERBATIM the command that ran, and that command names the branch `refs/heads/main` it probed on the HelixConstitution remotes. The record must describe what ran; editing it would break the chain. Allow row, not a fix.
+ev/CON-002.green.json GITREF refs/heads/main
+
+# REASON: SEALED zero-gap evidence sidecars (hash-chained, section 11.4.262/268): `argv` records VERBATIM the command that ran, and that command names the branch `refs/heads/main` it probed on the HelixConstitution remotes. The record must describe what ran; editing it would break the chain. Allow row, not a fix.
+ev/CON-002.red.json GITREF refs/heads/main
+
+# REASON: SEALED zero-gap evidence sidecars (hash-chained, section 11.4.262/268): `argv` records VERBATIM the command that ran, and that command names the branch `refs/heads/main` it probed on the HelixConstitution remotes. The record must describe what ran; editing it would break the chain. Allow row, not a fix.
+ev/CON-002.verifier.json GITREF refs/heads/main
