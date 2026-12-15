@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-01T18:57:45Z
-    Synced-Commit: d279fe51cad5
+    Last-Updated: 2026-12-15T00:00:00Z
+    Synced-Commit: 01fac94923d0
     Authority-Root: submodules/constitution
 
 
@@ -511,6 +511,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-15 (stale submodule pointer + manifest ref bump; branch `task/pin-bump-2026-12-15`)
+
+One change moved the stale pointers and the `helix-deps.yaml` refs together (cascade C9). Gitlinks bumped, each ff-only with 0 divergent: `submodules/constitution` `7ed4d708559e` -> `a420d8c748a8` (886 commits; `Constitution.md` blob `bfb1759f2ac2` -> `0e64476ca14c`, 13,174 -> 13,585 lines, 281 -> 287 anchors, 2,284,976 -> 2,440,750 bytes; carriers, `CLAUDE_ANCHORS_FULL.md` and the constitution's own `helix-deps.yaml` changed; nothing pushed to the constitution repository), `milosvasic.ru` `9b2e7287ad4e` -> `59ce7709b9d7` (site PRs 13 and 14), `vasic.digital` `3d7ccb3d2bb4` -> `8d06d21bfcce`, `job_seeker` `fe990666c588` -> `412770573c8e` (moves; take the tip at PR time). Manifest refs only, gitlink unchanged: `containers` (`68e6ca86d8f4` -> `8d701549b2aa`) and `workshop` (`bde788e0bad8` -> `fdd84aa85f63`). The `workshop` and `ai_interviewing` gitlinks were NOT bumped (operator order). The four carriers' shared tail was re-measured and edited as one artifact (claim ledger rows `carriers-constitution-anchors|lines|pin`). Open and unrelated: `verify-check-registry.sh` reports 12 FAIL, all `CADENCE ELAPSED` for declared conditions whose `next_review` was 2026-12-14 (date-driven, not caused by this change).
 
 ## UPDATE 2026-12-01 (macOS baseline red checks; branch `task/macos-baseline-2026-12-01`; VSC-436)
 
