@@ -727,6 +727,13 @@ body {
   text-transform:uppercase; letter-spacing:.14em; font-weight:600; }
 .od-section__eyebrow::before{ content:""; width:14px; height:14px; background:var(--od-accent); flex:none; }
 
+/* Section eyebrow sits on its OWN line above the title. The eyebrow is inline-flex
+   and the title (below) inline-block, so on wide viewports they flowed onto one row,
+   which ignored the eyebrow's margin-bottom and left the label touching the heading.
+   Scoped to direct children of .od-section so the figcaption eyebrow on product
+   pages is unaffected. Upstreamed from milosvasic.ru PR #15. */
+.od-section > p.od-section__eyebrow{ display:flex; }
+
 /* Section titles → Anton uppercase with crimson underline slab. */
 .od-section__title,.od-product-detail h1,.od-product-detail h2,.od-product-detail h3{
   font-family:var(--od-font-display); text-transform:uppercase; letter-spacing:.01em; line-height:.96; }
