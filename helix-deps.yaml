@@ -473,7 +473,7 @@ deps:
 
   - name: job_seeker
     ssh_url: git@github.com:vasic-digital/job_seeker.git
-    ref: "412770573c8e5c2ba0073f4a60d5e943ae89bd3a"   # bumped 2026-12-15 ff-only, 0 divergent / 137 ahead (fe990666c588 -> 412770573c8e); prior note: bumped 2026-11-28 merge remote main into evidence branch (JSK-T032 evidence + hook-ssh-keepalive); ff-only, 0 divergent; prior pin 0f2c1b16a52ac95265c800137cadd88bd85b8475
+    ref: "592418ea55a6a3896540e28a39d66394c57e58a5"   # bumped 2026-12-16 ff-only, 0 divergent / 62 ahead (412770573c8e -> 592418ea55a6; remote main on all three upstreams); prior note: bumped 2026-12-15 ff-only, 0 divergent / 137 ahead (fe990666c588 -> 412770573c8e); prior note: bumped 2026-11-28 merge remote main into evidence branch (JSK-T032 evidence + hook-ssh-keepalive); ff-only, 0 divergent; prior pin 0f2c1b16a52ac95265c800137cadd88bd85b8475
     why: "Private single-operator job-search tool: job-source adapters, per-position ATS CVs, human-in-the-loop applying (dry-run default). Personal data only in the git-ignored career_private overlay."
     layout: flat
 
