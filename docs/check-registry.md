@@ -1666,3 +1666,11 @@ badge was computed once and frozen, the sweep kept moving, and the README went
 on showing a friendlier picture than the tree. It also moved **between two runs
 of this gate in the same session**, which is why the gate fingerprints its read
 set and reports a moving corpus by path.
+
+## `hardcoded-paths` (gate 0): evidence/QA run-log exemption, 2026-12-16
+
+`scripts/audit-hardcoded-paths.sh` exempts committed run logs under `<repo>/docs/qa/` and `<repo>/evidence/` (non-code
+extensions only) by operator decision 2026-12-16. It is applied at report time, counted per repository and printed on
+every run; it is not in `SKIP` and not in `.hardcoded-paths-allow`. Record, exact scope and proof:
+[`governance/OPERATOR-DECISION-HARDCODED-PATHS-EVIDENCE-2026-12-16.md`](governance/OPERATOR-DECISION-HARDCODED-PATHS-EVIDENCE-2026-12-16.md).
+Proof cases E0-E9 in `--prove-failure`.
