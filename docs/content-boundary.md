@@ -38,6 +38,7 @@ bash scripts/verify-content-boundary.sh --list-fleet
 | `workshop` | **private** | `private=true` |
 | `design-toolkit` | **public** | `private=false, push=true` — **was `private=true` this morning** |
 | `ai_interviewing` | **private** | `private=true` |
+| `jobseeker_android_keys` | **private** | `visibility=private` (`gh api`, added 2026-12-16; key custody, nothing from inside it is quoted here) |
 | `monetization` | **private** | `private=true` |
 | `milosvasic.ru` | public | `private=false, push=true` |
 | `vasic.digital` | public | `private=false, push=true` |

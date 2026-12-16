@@ -74,3 +74,6 @@
 [submodule "submodules/spec-kit-epic"]
 	path = submodules/spec-kit-epic
 	url = git@github.com:pmckeown/spec-kit-epic.git
+[submodule "jobseeker_android_keys"]
+	path = jobseeker_android_keys
+	url = git@github.com:vasic-digital/jobseeker_android_keys.git
