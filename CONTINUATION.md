@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-15T00:00:00Z
+    Last-Updated: 2026-12-16T00:00:00Z
     Synced-Commit: 01fac94923d0
     Authority-Root: submodules/constitution
 
@@ -511,6 +511,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-16 (job_seeker pointer bump; branch `task/pin-bump-job-seeker-2026-12-16`)
+
+`job_seeker` gitlink and its `helix-deps.yaml` ref moved together (cascade C9): `412770573c8e` -> `592418ea55a6`, ff-only, 0 divergent / 62 ahead, equal to `refs/heads/main` of `vasic-digital/job_seeker`. `milosvasic.ru` (`59ce7709b9d7`) and `vasic.digital` (`8d06d21bfcce`) were already at their verified main on `origin/main` (PR #149), so no change was needed for them. `workshop`, `ai_interviewing` and `submodules/constitution` were not touched.
 
 ## UPDATE 2026-12-15 (stale submodule pointer + manifest ref bump; branch `task/pin-bump-2026-12-15`)
 
