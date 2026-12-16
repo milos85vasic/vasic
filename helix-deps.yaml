@@ -416,7 +416,7 @@ deps:
 
   - name: milosvasic.ru
     ssh_url: git@github.com:milos85vasic/milosvasic.ru.git
-    ref: "59ce7709b9d7bfffbf40a2544dabab2c5ce615dc"   # 2026-12-15 ff-only, 0 divergent / 8 ahead (9b2e7287ad4e -> 59ce7709b9d7; site PRs #13, #14 merged); prior note: 2026-12-01 ff-only, 0 divergent: unpublish repo-only files (#8), pin Pages actions (#9), dead link (#10), CONTINUATION rewrite (#11); prior pin 1063e1942fb2
+    ref: "6730acd058037f66b00ad0a03483e9a7ad82feed"   # 2026-12-16 ff-only, 0 divergent / 4 ahead (59ce7709b9d7 -> 6730acd05803; site PRs #15, #16 merged); prior note: 2026-12-15 ff-only, 0 divergent / 8 ahead (9b2e7287ad4e -> 59ce7709b9d7; site PRs #13, #14 merged); prior note: 2026-12-01 ff-only, 0 divergent: unpublish repo-only files (#8), pin Pages actions (#9), dead link (#10), CONTINUATION rewrite (#11); prior pin 1063e1942fb2
     # Moved 2026-09-08 from f5f13a25eaebb4d8023717040425992a43c53de1 by operator
     # decision #13: `_site/` was UNTRACKED there (8 files, one rendered page).
     # The `why:` below has said "its rendered _site/ is git-ignored" all along;

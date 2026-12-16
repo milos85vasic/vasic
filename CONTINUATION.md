@@ -27,6 +27,8 @@ quoted from `submodules/constitution/Constitution.md`:
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
 
+> **2026-12-16 milosvasic.ru language-aware nav (PR #153).** `milosvasic.ru` 59ce7709b9d7 -> 6730acd05803, ff-only, 0 divergent: site PR #15 (section eyebrow, CV label) and PR #16 (brand and section links follow the page language; localized portfolio cards link localized products). Site is deployed; GitHub and GitFlic read back at 6730acd05803. Generator fix: `_tools/gen/portfolio.go`; spec `_tests/tests/milosvasic-ru-lang-nav.spec.js`. Open, unchanged by this: nav labels follow the stored language choice while the links follow the page language.
+
 > **2026-12-01 containers pin, emulator ownership fix (branch `task/containers-pin-68e6ca8`; Roadmap-Item VSC-436).** `submodules/containers` 37f9d2faf3e9 -> 68e6ca86d8f4, ff-only, 0 divergent: containers PR 12 (the host-direct emulator code now signals only processes its own run launched), PR 10 (neutral test paths) and PR 11 (imagebuild). Read back on GitHub and GitLab. Host-direct emulator runs with an older pin must not run Teardown where another emulator exists.
 
 > **2026-12-01 containers pin (branch `task/containers-pin-37f9d2f-b`; Roadmap-Item VSC-436).** `submodules/containers` ec32935dbed6 -> 37f9d2faf3e9, ff-only, 7 commits, 0 divergent: containers PR 9 (host-direct Android emulator teardown and macOS cleanup) and PR 8 (pkg/imagebuild). Read back on GitHub and GitLab. `verify-manifest-pins.sh` 23 MATCH; `_tools/containers` build, vet and test passed on Linux. The cascade check was rc 2 (undetermined) in the sparse clone used.

@@ -55,7 +55,9 @@ test.describe('milosvasic.ru — AI engineer site (OpenDesign + Jekyll)', () => 
 
   test('primary nav present; language switch (RU) still updates it + persists', async ({ page }) => {
     await page.goto(BASE);
-    const navWork = page.locator('.nav-links a[href="/#work"]');
+    // The href follows the page language (/#work, then /ru/#work), so select by key.
+    const navWork = page.locator('.nav-links a[data-i18n="nav.work"]');
+    await expect(navWork).toHaveAttribute('href', '/#work');
     await expect(page.locator('.nav-links a[href="/expertise/"]')).toHaveText('Expertise');
     await expect(navWork).toHaveText('Work');
     await expect(page.locator('.nav-links a')).toHaveCount(5); // Expertise, Work, Experience, Skills, Contact
@@ -64,6 +66,7 @@ test.describe('milosvasic.ru — AI engineer site (OpenDesign + Jekyll)', () => 
     await page.waitForSelector('.lang-menu.open');
     await page.locator('#lang-menu button[data-code="ru"]').click();
     await expect(navWork).toHaveText('Проекты');
+    await expect(navWork).toHaveAttribute('href', '/ru/#work');
     const stored = await page.evaluate(() => localStorage.getItem('mv-lang'));
     expect(stored).toBe('ru');
     expect(await page.locator('html').getAttribute('lang')).toBe('ru');

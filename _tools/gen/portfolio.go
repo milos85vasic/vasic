@@ -23,7 +23,8 @@ var tierI18nKey = map[string]string{
 // to /portfolio/.
 func portfolioProductHref(jekyll bool, slug, lang string) string {
 	if jekyll {
-		return "{{ '/products/" + slug + ".html' | relative_url }}"
+		// The card must stay in the page's language: /products/<lang>/<slug>.html.
+		return "{{ '/" + langPath(lang, "products/"+slug+".html") + "' | relative_url }}"
 	}
 	// EN portfolio (/portfolio/) → depth 1 → ../products/<slug>.html.
 	// Localized portfolio (/portfolio/<lang>/) → depth 2 → the localized

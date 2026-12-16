@@ -76,3 +76,37 @@ func TestMVLayoutExpertiseHrefLanguageAware(t *testing.T) {
 		t.Error("layout has no page.lang-based expertise href")
 	}
 }
+
+// The brand and section links must follow page.lang too: a hardcoded /#work
+// sends a visitor of /ja/ to the English root.
+func TestMVLayoutSectionHrefsLanguageAware(t *testing.T) {
+	b, err := os.ReadFile(filepath.Join(repoRoot(), "milosvasic.ru", "_layouts", "default.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(b)
+	for _, id := range []string{"top", "work", "experience", "skills", "contact"} {
+		if strings.Contains(s, `href="/#`+id+`"`) {
+			t.Errorf("layout hardcodes href=\"/#%s\" (English root for every language)", id)
+		}
+		if !strings.Contains(s, `href="{{ home_href }}#`+id+`"`) {
+			t.Errorf("layout has no language-aware #%s link", id)
+		}
+	}
+	if !strings.Contains(s, "capture home_href -%}/{{ page.lang }}/{%- endcapture") {
+		t.Error("layout does not derive home_href from page.lang")
+	}
+}
+
+// A localized portfolio card must open the localized product page.
+func TestPortfolioProductHrefJekyllFollowsLanguage(t *testing.T) {
+	for lang, want := range map[string]string{
+		"":   "{{ '/products/x.html' | relative_url }}",
+		"en": "{{ '/products/x.html' | relative_url }}",
+		"ja": "{{ '/products/ja/x.html' | relative_url }}",
+	} {
+		if got := portfolioProductHref(true, "x", lang); got != want {
+			t.Errorf("lang %q: got %s, want %s", lang, got, want)
+		}
+	}
+}
