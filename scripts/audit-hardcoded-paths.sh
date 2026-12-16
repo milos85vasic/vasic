@@ -316,7 +316,7 @@ if [[ "$MODE" == "prove" ]]; then
         return 0
     }
 
-    # E1-E8: the evidence exemption (operator decision 2026-12-16). It must be
+    # E0-E22: the evidence exemption (operator decision 2026-12-16). It must be
     # NARROW (only <repo-root>/docs/qa/ and <repo-root>/evidence/, only non-code
     # files), COUNTED (never silent) and must not become a hiding place.
     put() { mkdir -p "$(dirname "$1/$2")" && printf '%s\n' "$3" > "$1/$2" && sgit -C "$1" add -A >/dev/null 2>&1; }
@@ -342,6 +342,11 @@ if [[ "$MODE" == "prove" ]]; then
     ev_sub_qa()      { mk_sub "$1" docs/qa/run.log "ran in $SYN_PLANT/work"; }
     ev_sub_issues()  { mk_sub "$1" docs/Issues.md "see $SYN_PLANT"; }
     ev_sub_src()     { mk_sub "$1" pkg/main.go "var d = \"$SYN_PLANT\""; }
+    # ev_code <relpath> <sandbox>: a one-line code file under an evidence prefix.
+    ev_code()        { put "$2" "$1" "x = \"$SYN_PLANT\""; }
+    ev_shebang()     { put "$1" docs/qa/tools/probe "#!/bin/sh
+D=\"$SYN_PLANT\""; }
+    ev_plain_noext() { put "$1" evidence/s1/transcript "cwd=$SYN_PLANT"; }
 
     p_assert "H1 violation-caught"   "a machine-specific literal planted in a tracked script         " 1 "scripts/tool.sh"          plant
     p_assert "H2 REASON-suppresses"  "the SAME violation, allow-listed with '# REASON:'              " 0 "explicitly allowed"       allow_reason
@@ -371,6 +376,14 @@ if [[ "$MODE" == "prove" ]]; then
     p_assert "E8 submodule-docs-caught" "swept submodule: <sub>/docs/Issues.md still caught                       " 1 "vendor/thing/docs/Issues.md" ev_sub_issues
     p_assert "E9 submodule-src-caught" "swept submodule: <sub>/pkg/main.go still caught                          " 1 "vendor/thing/pkg/main.go"  ev_sub_src
 
+    for _c in E10:docs/qa/t/a.ps1 E11:evidence/t/a.bat E12:docs/qa/t/a.cmd E13:evidence/t/a.sql \
+              E14:docs/qa/t/a.cs E15:evidence/t/a.swift E16:docs/qa/t/a.scala E17:evidence/t/a.groovy \
+              E18:docs/qa/t/A.PS1 E19:evidence/t/Makefile E20:docs/qa/t/Dockerfile; do
+        p_assert "${_c%%:*} code-scanned" "code under an evidence prefix is still caught: ${_c#*:}" 1 "${_c#*:}" ev_code "${_c#*:}"
+    done
+    p_assert "E21 shebang-scanned"    "an extension-less script (shebang) under docs/qa/ is still caught        " 1 "docs/qa/tools/probe"     ev_shebang
+    p_assert "E22 noext-log-exempt"   "an extension-less log with NO shebang stays exempt AND counted           " 0 "$EVN: 1 occurrence(s) in 1 file(s)" ev_plain_noext
+
     # ---- restored control ----------------------------------------------------
     bash "$SELF_ABS" "$PRISTINE" >/dev/null 2>&1; rc=$?
     if [[ $rc -eq 0 ]]; then
@@ -384,11 +397,11 @@ if [[ "$MODE" == "prove" ]]; then
     if [[ $p_fails -eq 0 ]]; then
         echo "✅ CM-HARDCODED-PATHS §1.1 MUTATION PROOF: PASS — the REAL entry point ran against"
         echo "   the REAL tree (reported, never gating), a SYNTHETIC control green by construction"
-        echo "   passed, and 23 mutations each produced the required THREE-VALUED verdict while"
+        echo "   passed, and 36 mutations each produced the required THREE-VALUED verdict while"
         echo "   NAMING the offending thing: a planted violation as rc=1; three suppression"
         echo "   mechanisms as rc=0 that still name what they suppressed; a comment-only mention"
         echo "   correctly ignored; a multi-batch scan (three or more xargs batches) still naming a violation in its first and last batch; and four could-not-determine states as rc=2 — never as a pass"
-        echo "   and the 2026-12-16 evidence exemption: exempt ONLY <repo-root>/docs/qa/ and evidence/ non-code files, COUNTED on every run (E0-E2, E7), while code under those prefixes, a nested evidence dir, docs/Issues.*, and a real violation beside an exempt log are still caught (E3-E6, E8-E9)"
+        echo "   and the 2026-12-16 evidence exemption: exempt ONLY <repo-root>/docs/qa/ and evidence/ non-code files, COUNTED on every run (E0-E2, E7), while code under those prefixes, a nested evidence dir, docs/Issues.*, and a real violation beside an exempt log are still caught (E3-E6, E8-E21), and an extension-less log without a shebang stays exempt (E22)"
         echo "   and never as an accusation. The control is still green."
         exit 0
     fi
@@ -445,8 +458,10 @@ SKIP='^(_content|_analysis|_tests/evidence/|\.test-evidence/|\.superpowers/|\.as
 # next reader, and a new log file would fail until someone listed it.
 #
 # WHAT IS EXEMPT: a file whose path RELATIVE TO ITS OWN REPOSITORY ROOT starts
-# `docs/qa/` or `evidence/` AND whose extension is not executable source
-# (EVIDENCE_CODE_EXT). Anchored at the repository root, like SKIP: a nested
+# `docs/qa/` or `evidence/` AND which is not executable source. Code is: an
+# extension in EVIDENCE_CODE_EXT (case-insensitive); a Makefile, Dockerfile or
+# Containerfile by name (EVIDENCE_CODE_NAME, unless it ends .log/.txt/.out);
+# or an extension-less file whose first line is a shebang. Anchored at the repository root, like SKIP: a nested
 # `src/evidence/` is NOT exempt. A QA tool script (`docs/qa/.../tools/x.sh`)
 # is code, not a log, and stays fully scanned.
 # WHAT IS NOT: docs/Issues.*, docs/Fixed.*, docs/mission, every other docs/
@@ -456,7 +471,8 @@ SKIP='^(_content|_analysis|_tests/evidence/|\.test-evidence/|\.superpowers/|\.as
 # To withdraw the exemption, set EVIDENCE_EXEMPT_RE to a regex that never
 # matches; the §1.1 proof (E1/E2/E6) then FAILS.
 EVIDENCE_EXEMPT_RE='^(docs/qa|evidence)/'
-EVIDENCE_CODE_EXT='\.(sh|bash|zsh|py|rb|pl|go|js|mjs|cjs|ts|tsx|jsx|java|kts?|c|h|cc|cpp|hpp|rs|php|lua)$'
+EVIDENCE_CODE_EXT='\.(sh|bash|zsh|py|rb|pl|go|js|mjs|cjs|ts|tsx|jsx|java|kts?|c|h|cc|cpp|hpp|rs|php|lua|ps1|psm1|psd1|bat|cmd|sql|cs|swift|scala|groovy|mk|dockerfile)$'
+EVIDENCE_CODE_NAME='^((gnu)?makefile|dockerfile|containerfile)([._-].*)?$'
 
 # Known-binary: never read. Known-text: always read, whatever the size.
 # Anything else is read only below MAXBYTES, and is otherwise reported as
@@ -773,10 +789,17 @@ repo_rel() {
     printf '(umbrella root)\t%s' "$f"
 }
 is_evidence_exempt() {   # $1 = scan path; echoes the owning repository when exempt
-    local f="$1" owner rel
+    local f="$1" owner rel lc base first=""
     IFS=$'\t' read -r owner rel <<< "$(repo_rel "$f")"
     [[ "$rel" =~ $EVIDENCE_EXEMPT_RE ]] || return 1
-    [[ "$rel" =~ $EVIDENCE_CODE_EXT ]] && return 1
+    lc="${rel,,}"
+    base="${lc##*/}"
+    [[ "$lc" =~ $EVIDENCE_CODE_EXT ]] && return 1
+    [[ "$base" =~ $EVIDENCE_CODE_NAME && ! "$base" =~ \.(log|txt|out)$ ]] && return 1
+    if [[ "$base" != *.* ]]; then
+        IFS= read -r first < "$ROOT/$f" || true
+        [[ "$first" == '#!'* ]] && return 1
+    fi
     printf '%s' "$owner"
 }
 
@@ -859,7 +882,7 @@ if [[ "$ev_files" -gt 0 ]]; then
     awk -F'\t' '{ f[$1]++; o[$1]+=$2 } END { for (k in f) printf "     %-30s %6d occurrence(s) in %d file(s)\n", k, o[k], f[k] }' \
         "$WORK/evidence.txt" | sort
 fi
-printf '%s   Exempt = committed run logs under <repo>/docs/qa/ or <repo>/evidence/, non-code extensions only.%s\n' "$YELLOW" "$NC"
+printf '%s   Exempt = committed run logs under <repo>/docs/qa/ or <repo>/evidence/, non-code files only (no code extension, Makefile, Dockerfile or shebang script).%s\n' "$YELLOW" "$NC"
 printf '%s   docs/Issues.*, docs/Fixed.*, docs/mission, scripts, source and configs are NOT exempt.%s\n' "$YELLOW" "$NC"
 
 # A baseline that no longer fires is rot: it hides the next real finding.
