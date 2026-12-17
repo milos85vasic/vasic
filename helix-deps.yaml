@@ -483,6 +483,12 @@ deps:
     why: "Private repository hoisted from milosvasic.ru/_private per C7 fix. Contains private career/vault data overlay (career_private/), vault passphrases, and operator-sensitive configs. No personal data in git (§11.4.10). Declared as owned submodule at umbrella root, not nested in milosvasic.ru."
     layout: grouped
 
+  - name: jobseeker_android_keys
+    ssh_url: git@github.com:vasic-digital/jobseeker_android_keys.git
+    ref: "8235a74efd863a1084e1efed6003aafddaec21f1"   # added 2026-12-16 at the remote main read with git ls-remote
+    why: "Private key-custody repository for the job_seeker Android app (operator decision 2026-12-16: keys are git-versioned in private submodule repos). Carried at the umbrella because job_seeker declares no nested gitlinks (ADR 0008)."
+    layout: flat
+
   - name: monetization
     ssh_url: git@github.com:vasic-digital/monetization.git
     ref: "35efbe8329b1276b36e82444c5d4ea7cf8271305"   # bumped 2026-11-24 (ff-only, 0 divergent, target on the repo's main; PR pr/gitlink-bumps-2026-11-24; prior pin 05227b03f49a) -- prior: NO tag exists anywhere in this repository; gitlink tracks heads/main

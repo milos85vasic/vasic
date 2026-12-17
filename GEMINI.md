@@ -414,6 +414,14 @@ This is a **PUBLIC** repository (`private=false`, verified against the provider
 gitlink exposes only a commit SHA, so their content stays private — until
 somebody copies it out.
 
+**Added 2026-12-16 (operator decision: keys are git-versioned in private submodule
+repos).** `jobseeker_android_keys` (`vasic-digital/jobseeker_android_keys`) is a further
+**PRIVATE** submodule, carried at this root because `job_seeker` declares no
+nested gitlinks (ADR 0008); visibility read with `gh api` on 2026-12-16. The
+rule below applies to it: name its paths, copy nothing from inside it. The count
+and roster above are the 2026-09-01 reading, not the current private total;
+re-derive it with `bash scripts/verify-content-boundary.sh --list-fleet`.
+
 **`design-toolkit` is no longer one of them.** It was flipped **public** on
 2026-09-01 after a clean full-history privacy audit, so the four-private roster
 this paragraph used to carry is WITHDRAWN, not restated. Re-derive the whole
@@ -798,7 +806,7 @@ agent does not have to guess. The authoritative source for each is `README.md`.
 
 ### Owned submodules
 
-`.gitmodules` declares **25** gitlinks (re-measured 2026-12-01; the two undeclared index gitlinks `HelixQA` and `challenges` were removed on 2026-12-01 (PR #135, VSC-436); pre-push gate G watches for recurrence; 23 on 2026-11-24 SUPERSEDED; 22 on 2026-09-22 SUPERSEDED; the 14 measured 2026-09-01 is SUPERSEDED, and the roster sentence that follows is the 2026-09-01 roster — re-derive the current one with the commands below rather than reading it). **11** are owned
+`.gitmodules` declares **26** gitlinks (re-measured 2026-12-16; 25 on 2026-12-01 SUPERSEDED, re-measured then: the two undeclared index gitlinks `HelixQA` and `challenges` were removed on 2026-12-01 (PR #135, VSC-436); pre-push gate G watches for recurrence; 23 on 2026-11-24 SUPERSEDED; 22 on 2026-09-22 SUPERSEDED; the 14 measured 2026-09-01 is SUPERSEDED, and the roster sentence that follows is the 2026-09-01 roster — re-derive the current one with the commands below rather than reading it). **11** are owned
 consumers of the governance cascade: `milosvasic.ru`, `vasic.digital`,
 `design-toolkit`, `ai_interviewing`, `monetization`, `workshop`,
 `submodules/containers`, `submodules/LLMProvider`, `submodules/RAG`,
@@ -807,6 +815,10 @@ consumers of the governance cascade: `milosvasic.ru`, `vasic.digital`,
 cascade, not a consumer. `submodules/superspec` is third-party (upstream
 `WangX0111/superspec`) and is outside the owned-submodule set for tagging and
 propagation purposes.
+
+**Added 2026-12-16.** `jobseeker_android_keys` (private, key custody for
+`job_seeker`, flat layout at the root) is an owned submodule; the roster below is
+the older reading and is not rewritten.
 
 **Four of those 11 joined on 2026-09-01**, and the earlier "nine gitlinks,
 seven owned" figure is WITHDRAWN, not restated:
