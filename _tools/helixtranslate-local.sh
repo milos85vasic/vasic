@@ -130,10 +130,15 @@ INNER=""
 for a in "${FWD[@]}"; do INNER="$INNER $(printf '%q' "$a")"; done
 
 TMP_OUT="$(mktemp)"; trap 'rm -f "$TMP_OUT"' EXIT
+# Engine stderr is KEPT (it used to go to /dev/null, which hid the real failure
+# cause behind a generic "translation failed"). Never contains the key: the key
+# is only passed as an argument inside the container and engines do not echo it.
+ERR_LOG="${OUT}.engine.err"; mkdir -p "$(dirname "$OUT")"
 if "$RUNTIME" run --rm -i --env-file "$ENVF" -v helixtranslate-data:/data --entrypoint sh "$IMAGE" -c \
      "cat > /tmp/in.md; /usr/local/bin/unified-translator -i /tmp/in.md -o /tmp/out.md$INNER 1>&2; \
-      cat /tmp/out.md" < "$IN" > "$TMP_OUT" 2>/dev/null && [ -s "$TMP_OUT" ]; then
-  mkdir -p "$(dirname "$OUT")"; mv "$TMP_OUT" "$OUT"; exit 0
+      cat /tmp/out.md" < "$IN" > "$TMP_OUT" 2>"$ERR_LOG" && [ -s "$TMP_OUT" ]; then
+  mkdir -p "$(dirname "$OUT")"; mv "$TMP_OUT" "$OUT"; rm -f "$ERR_LOG"; exit 0
 fi
-echo "helixtranslate-local: translation failed (runtime=$RUNTIME image=$IMAGE)" >&2
+echo "helixtranslate-local: translation failed (runtime=$RUNTIME image=$IMAGE); engine stderr (last 15 lines, key redacted) in $ERR_LOG:" >&2
+tail -n 15 "$ERR_LOG" 2>/dev/null | sed -E 's/(api[-_]?key[=: ]+)[^ ]+/\1***/Ig' >&2
 exit 1

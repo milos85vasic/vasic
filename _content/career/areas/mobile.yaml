@@ -39,11 +39,17 @@ projects:
   - proj.coursescreator
   - proj.visionengine
 experience:
+  - exp.svord
   - exp.harness
+  - exp.gelato
+  - exp.enreach
+  - exp.tntech
   - exp.leica
   - exp.bosch
-  - exp.tntech
-  - exp.increment
+  - exp.deploy
+  - exp.youngculture
+  - exp.tehnicom
+  - exp.redelf
 cover_letter:
   angle: "one engineer owning the whole mobile surface"
   opening_i18n: cl.open.mobile

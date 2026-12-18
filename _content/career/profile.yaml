@@ -193,17 +193,37 @@ competencies:
         text: Documentation and coverage discipline across a 140+ repository fleet
 
 # ---------------------------------------------------------------------------
-# Experience — verbatim from the verified record. No dates were altered.
+# Experience — the 2026-12-11 chronology (operator decision), aligned with the CV variants.
 # ---------------------------------------------------------------------------
 experience:
+  - id: exp.svord
+    company: Svord Industries
+    role_i18n: exp.svord.role
+    role: Android AOSP Engineer (contract)
+    location_i18n: exp.svord.location
+    location: Kazakhstan, remote
+    start: "2025"
+    end: ""
+    current: true
+    kind: contract
+    areas: [android, mobile, android-aosp, go]
+    tech: [AOSP 15, Android platform, Kotlin, Java, Go, SELinux, VPN, OTA, ADB]
+    summary_i18n: exp.svord.summary
+    summary: >-
+      Android 15 (AOSP) base operating-system project - full OS customisation, from the system image and build configuration to privileged system apps and services.
+    bullets:
+      - i18n: exp.svord.b1
+        text: Customised the Android 15 (AOSP) operating system, from the system image and build configuration to privileged system apps and services
+      - i18n: exp.svord.b2
+        text: Integrated VPN and security features, device provisioning and over-the-air system updates delivered with HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)
   - id: exp.harness
     company: Harness
     url: https://harness.io
     role_i18n: exp.harness.role
-    role: SDK Developer
+    role: SDK Developer, Staff Software Engineer
     location_i18n: exp.harness.location
     location: Belgrade, Serbia
-    start: "2020-03"
+    start: "2021-05"
     end: "2024-12"
     current: false
     kind: full-time
@@ -211,9 +231,7 @@ experience:
     tech: [Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby]
     summary_i18n: exp.harness.summary
     summary: >-
-      Lead developer on the family of SDKs for the company's Feature Flag division, focused on
-      all major mobile platforms and beyond. Customers and partners included AWS, Google and
-      various banks.
+      Lead developer on the family of SDKs for the company's Feature Flag division, focused on all major mobile platforms and beyond. Customers and partners included AWS, Google and various banks.
     bullets:
       - i18n: exp.harness.b1
         text: Led the multi-platform SDK family for the Feature Flag division — Android, iOS, Flutter, React Native and server-side runtimes
@@ -221,6 +239,63 @@ experience:
         text: Shipped SDKs consumed by AWS, Google and banking partners, with a shared evaluation engine and per-platform idiomatic APIs
       - i18n: exp.harness.b3
         text: Owned release engineering across seven languages and four package ecosystems
+  - id: exp.gelato
+    company: Gelato
+    role_i18n: exp.gelato.role
+    role: Mobile Developer (React Native)
+    location_i18n: exp.gelato.location
+    location: Oslo, Norway (remote)
+    start: "2022-07"
+    end: "2023-07"
+    current: false
+    kind: full-time
+    areas: [mobile, react-native]
+    tech: [React Native, TypeScript]
+    summary_i18n: exp.gelato.summary
+    summary: >-
+      Mobile development in React Native.
+    bullets:
+      - i18n: exp.gelato.b1
+        text: Developed mobile applications in React Native
+  - id: exp.enreach
+    company: Enreach (formerly Summa)
+    role_i18n: exp.enreach.role
+    role: Lead Android Developer
+    location_i18n: exp.enreach.location
+    location: Belgrade, Serbia
+    start: "2020-02"
+    end: "2021-05"
+    current: false
+    kind: full-time
+    areas: [android, mobile]
+    tech: [Android, Kotlin, Java]
+    summary_i18n: exp.enreach.summary
+    summary: >-
+      Led Android development at Enreach, the European cloud-telephony and unified-communications software group.
+    bullets:
+      - i18n: exp.enreach.b1
+        text: Led Android development at Enreach, the European cloud-telephony and unified-communications software group
+  - id: exp.tntech
+    company: TN-TECH
+    url: https://tn-tech.co.rs
+    role_i18n: exp.tntech.role
+    role: Head of Mobile Development (contract, part-time)
+    location_i18n: exp.tntech.location
+    location: Novi Sad, Serbia
+    start: "2017-03"
+    end: ""
+    current: true
+    kind: part-time
+    areas: [android, mobile, desktop]
+    tech: [Android, Java, Kotlin, C++, Qt]
+    summary_i18n: exp.tntech.summary
+    summary: >-
+      Work for Globex Data (Canada and Switzerland) on Sekur — SekurMessenger, SekurMail, SekurSuite — and the BusRide platform.
+    bullets:
+      - i18n: exp.tntech.b1
+        text: Delivered secure messaging, mail and suite clients for Globex Data across Android and desktop
+      - i18n: exp.tntech.b2
+        text: Built the BusRide platform's mobile client
   - id: exp.leica
     company: Leica Geosystems
     url: https://leica-geosystems.com
@@ -228,16 +303,15 @@ experience:
     role: Software Engineer
     location_i18n: exp.leica.location
     location: Heerbrugg, Switzerland
-    start: "2016-02"
-    end: "2020-02"
+    start: "2019-05"
+    end: "2020-01"
     current: false
     kind: full-time
     areas: [android, mobile, android-aosp, go]
     tech: [Android, iOS, Java, Kotlin, Swift, C++]
     summary_i18n: exp.leica.summary
     summary: >-
-      iOS and Android engineering for Leica Geosystems' 3D scanners — real-time communication
-      with the hardware, data processing and synchronisation. Partner: Autodesk.
+      iOS and Android engineering for Leica Geosystems' 3D scanners — real-time communication with the hardware, data processing and synchronisation. Partner: Autodesk.
     bullets:
       - i18n: exp.leica.b1
         text: Built real-time device communication with 3D scanning hardware over Bluetooth and Wi-Fi
@@ -249,66 +323,101 @@ experience:
     company: Bosch
     url: https://bosch.rs
     role_i18n: exp.bosch.role
-    role: SDK Developer
+    role: Android SDK Developer
     location_i18n: exp.bosch.location
     location: Belgrade, Serbia
-    start: "2010-01"
-    end: "2016-01"
+    start: "2016-04"
+    end: "2018-01"
     current: false
     kind: full-time
     areas: [android, mobile, android-aosp]
-    tech: [Android, Java, Kotlin]
+    tech: [Android, Java]
     summary_i18n: exp.bosch.summary
     summary: >-
-      Lead SDK developer for the Connected Vehicles SDK — real-time Bluetooth communication with
-      the OBD2 bus, high-performance data processing and persistence.
+      Connected Vehicles SDK — real-time Bluetooth communication with the OBD2 bus, high-performance data processing and persistence.
     bullets:
       - i18n: exp.bosch.b1
-        text: Led the Connected Vehicles SDK, speaking to the OBD2 bus over Bluetooth in real time
+        text: Worked on the Connected Vehicles SDK, speaking to the OBD2 bus over Bluetooth in real time
       - i18n: exp.bosch.b2
         text: Engineered high-performance parsing, buffering and persistence for continuous vehicle telemetry
       - i18n: exp.bosch.b3
         text: Shipped an SDK adopted across automotive partner integrations
-  - id: exp.tntech
-    company: TN-TECH
-    url: https://tn-tech.co.rs
-    role_i18n: exp.tntech.role
-    role: Software Engineer (contract)
-    location_i18n: exp.tntech.location
-    location: Novi Sad, Serbia
-    start: "2017-03"
-    end: ""
-    current: true
-    kind: part-time
-    areas: [android, mobile, desktop]
-    tech: [Android, Java, Kotlin, C++, Qt]
-    summary_i18n: exp.tntech.summary
-    summary: >-
-      Work for Globex Data (Canada and Switzerland) on Sekur — SekurMessenger, SekurMail,
-      SekurSuite — and the BusRide platform.
-    bullets:
-      - i18n: exp.tntech.b1
-        text: Delivered secure messaging, mail and suite clients for Globex Data across Android and desktop
-      - i18n: exp.tntech.b2
-        text: Built the BusRide platform's mobile client
-  - id: exp.increment
-    company: Increment Loop
-    url: https://incrementloop.com
-    role_i18n: exp.increment.role
-    role: Software Engineer (contract)
-    location_i18n: exp.increment.location
+  - id: exp.deploy
+    company: Deploy Inc.
+    role_i18n: exp.deploy.role
+    role: Android Team Lead
+    location_i18n: exp.deploy.location
     location: Belgrade, Serbia
-    start: "2023-09"
+    start: "2014-09"
+    end: "2016-04"
+    current: false
+    kind: full-time
+    areas: [android, mobile]
+    tech: [Android, Java]
+    summary_i18n: exp.deploy.summary
+    summary: >-
+      Led the Android team.
+    bullets:
+      - i18n: exp.deploy.b1
+        text: Led the Android team
+  - id: exp.youngculture
+    company: youngculture AG
+    role_i18n: exp.youngculture.role
+    role: Senior Software Engineer, mobile team
+    location_i18n: exp.youngculture.location
+    location: Belgrade, Serbia (for youngculture AG, Zurich)
+    start: "2013-03"
+    end: "2014-07"
+    current: false
+    kind: full-time
+    areas: [android, mobile]
+    tech: [Android, Java, MVC]
+    summary_i18n: exp.youngculture.summary
+    summary: >-
+      Mobile team work for youngculture AG, Zurich: the Swisscom TV Android client and Android ports of the Feller KNX and zeptrion iOS apps.
+    bullets:
+      - i18n: exp.youngculture.b1
+        text: Built the Swisscom TV Android client (03-11/2013), described by the project lead as an irreplaceable team member
+      - i18n: exp.youngculture.b2
+        text: "Feller KNX and zeptrion (12/2013-06/2014, with Sophisticode AG): ported both iOS apps to Android, on time"
+      - i18n: exp.youngculture.b3
+        text: Also contributed to the first mobile Android app for mobile EEG systems (mBrainTrain Smarting, 2013)
+  - id: exp.tehnicom
+    company: Tehnicom Solutions
+    role_i18n: exp.tehnicom.role
+    role: Senior Developer, Android and Web
+    location_i18n: exp.tehnicom.location
+    location: Belgrade, Serbia
+    start: "2010-11"
+    end: "2013-03"
+    current: false
+    kind: full-time
+    areas: [android, mobile]
+    tech: [Android, Java, Web]
+    summary_i18n: exp.tehnicom.summary
+    summary: >-
+      Lead developer on key client projects in Serbia and the United Kingdom: Android apps for Serbian media and web projects.
+    bullets:
+      - i18n: exp.tehnicom.b1
+        text: Led development of Android apps for Serbian media and of web projects for clients in Serbia and the United Kingdom
+  - id: exp.redelf
+    company: Red Elf
+    role_i18n: exp.redelf.role
+    role: Founder, self-employed
+    location_i18n: exp.redelf.location
+    location: Belgrade, Serbia
+    start: "2020-04"
     end: ""
     current: true
-    kind: part-time
+    kind: self-employed
     areas: [android, mobile]
-    tech: [Android, Kotlin]
-    summary_i18n: exp.increment.summary
-    summary: The Yuno application — Android, Kotlin.
+    tech: [Kotlin, Android]
+    summary_i18n: exp.redelf.summary
+    summary: >-
+      Open-source Android and mobile tooling (Android-Toolkit and others).
     bullets:
-      - i18n: exp.increment.b1
-        text: Engineered the Yuno Android application in Kotlin
+      - i18n: exp.redelf.b1
+        text: Maintains open-source Android and mobile tooling (Android-Toolkit and others)
 
 # ---------------------------------------------------------------------------
 # Projects. Facts come from _content/products/*.md frontmatter; the prose here
@@ -657,7 +766,7 @@ metrics:
     value: "16+"
     i18n: metric.years.label
     label: years shipping software
-    evidence: Experience section, earliest start Bosch 2010-01 = 16.9 years as of 2026-11-23; engineering since 2009
+    evidence: Experience section, earliest start Tehnicom 2010-11 = 16.0 years as of 2026-12-18; engineering since 2009
   - id: metric.providers
     value: "43"
     i18n: metric.providers.label
