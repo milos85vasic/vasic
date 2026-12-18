@@ -1,0 +1,60 @@
+AssertionError: 2 != 0 : usage: career [-h]
+              {catalog,locales,screen,build,verify,model,private-check} ...
+career: error: argument cmd: invalid choice: 'cover' (choose from catalog, locales, screen, build, verify, model, private-check)
+
+
+======================================================================
+FAIL: test_company_once_role_and_manifest (test_posting_cover.PostingCover.test_company_once_role_and_manifest) (lang='ar')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/DATA7TB/claude-tmp/t160/um-red/_tools/career/test_posting_cover.py", line 99, in test_company_once_role_and_manifest
+    self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: career [-h]
+              {catalog,locales,screen,build,verify,model,private-check} ...
+career: error: argument cmd: invalid choice: 'cover' (choose from catalog, locales, screen, build, verify, model, private-check)
+
+
+======================================================================
+FAIL: test_markup_characters_are_text (test_posting_cover.PostingCover.test_markup_characters_are_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/DATA7TB/claude-tmp/t160/um-red/_tools/career/test_posting_cover.py", line 132, in test_markup_characters_are_text
+    self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: career [-h]
+              {catalog,locales,screen,build,verify,model,private-check} ...
+career: error: argument cmd: invalid choice: 'cover' (choose from catalog, locales, screen, build, verify, model, private-check)
+
+
+======================================================================
+FAIL: test_printed_date_is_the_send_date (test_posting_cover.PostingCover.test_printed_date_is_the_send_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/DATA7TB/claude-tmp/t160/um-red/_tools/career/test_posting_cover.py", line 116, in test_printed_date_is_the_send_date
+    self.assertEqual(self.run_cover().returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_real_validator_accepts_this_posting_only (test_posting_cover.PostingCover.test_real_validator_accepts_this_posting_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/DATA7TB/claude-tmp/t160/um-red/_tools/career/test_posting_cover.py", line 172, in test_real_validator_accepts_this_posting_only
+    self.assertEqual(self.run_cover(lang).returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_swap_company_replaces_and_changes_hash (test_posting_cover.PostingCover.test_swap_company_replaces_and_changes_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/DATA7TB/claude-tmp/t160/um-red/_tools/career/test_posting_cover.py", line 121, in test_swap_company_replaces_and_changes_hash
+    self.assertEqual(self.run_cover().returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 11 tests in 88.729s
+
+FAILED (failures=10, errors=2)

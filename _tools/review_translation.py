@@ -213,12 +213,35 @@ _SCRIPT_RE = {
 }
 
 
+def _kv_values_text(text):
+    """If TEXT is a flat JSON object of string->string (a key/value catalogue slice),
+    return its VALUES joined by newlines; else None. Key names (e.g. `code.apply_kind.x`)
+    are Latin identifiers, never translated, and must not count against the script ratio."""
+    try:
+        d = json.loads(text)
+    except (ValueError, TypeError):
+        return None
+    if isinstance(d, dict) and d and all(isinstance(k, str) and isinstance(v, str) for k, v in d.items()):
+        return list(d.values())
+    return None
+
+
 def target_script_ok(lang, text):
     """Returns (ok, ratio_or_None). ok=True (ratio None) when the language is not
-    script-distinguishable from Latin (no objective gate applied)."""
+    script-distinguishable from Latin (no objective gate applied). For a flat JSON
+    string->string slice only the VALUES are counted; any other text (whole documents,
+    articles) is counted verbatim as before."""
     fam = _LANG_SCRIPT.get(lang)
     if not fam:
         return True, None
+    vals = _kv_values_text(text)
+    if vals is not None:
+        # A value that is a whole English sentence (>=3 Latin words, no target-script
+        # char at all) is an untranslated leftover even when the aggregate ratio is high.
+        for v in vals:
+            if (not _SCRIPT_RE[fam].search(v)) and len(re.findall(r"[A-Za-z]{2,}", v)) >= 3:
+                return False, 0.0
+        text = "\n".join(vals)
     tgt = len(_SCRIPT_RE[fam].findall(text))
     lat = len(re.findall(r"[A-Za-z]", text))
     ratio = tgt / (tgt + lat) if (tgt + lat) else 0.0
