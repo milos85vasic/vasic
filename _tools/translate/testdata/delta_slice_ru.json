@@ -1,0 +1,11 @@
+{
+ "code.apply_kind.ats_native": "Система отбора кандидатов (ATS)",
+ "code.apply_kind.direct_form": "Прямая форма отклика",
+ "code.apply_kind.email": "По электронной почте",
+ "code.apply_kind.none": "Откликнуться нельзя",
+ "code.apply_kind.redirect": "Переход на другой сайт",
+ "code.apply_kind.unknown": "Неизвестно",
+ "code.circuit.closed": "Замкнут (запросы разрешены)",
+ "code.circuit.half_open": "Полуоткрыт (пробные запросы)",
+ "code.circuit.open": "Разомкнут (запросы приостановлены)"
+}
