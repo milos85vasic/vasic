@@ -473,7 +473,7 @@ deps:
 
   - name: job_seeker
     ssh_url: git@github.com:vasic-digital/job_seeker.git
-    ref: "592418ea55a6a3896540e28a39d66394c57e58a5"   # bumped 2026-12-16 ff-only, 0 divergent / 62 ahead (412770573c8e -> 592418ea55a6; remote main on all three upstreams); prior note: bumped 2026-12-15 ff-only, 0 divergent / 137 ahead (fe990666c588 -> 412770573c8e); prior note: bumped 2026-11-28 merge remote main into evidence branch (JSK-T032 evidence + hook-ssh-keepalive); ff-only, 0 divergent; prior pin 0f2c1b16a52ac95265c800137cadd88bd85b8475
+    ref: "e2e4bea5316cdcd2a9be0b21f3818f658e3ce216"   # bumped 2026-12-18 ff-only (592418ea55a6 -> e2e4bea5316c; remote main equal on all three upstreams); prior note: bumped 2026-12-16 ff-only, 0 divergent / 62 ahead (412770573c8e -> 592418ea55a6; remote main on all three upstreams); prior note: bumped 2026-12-15 ff-only, 0 divergent / 137 ahead (fe990666c588 -> 412770573c8e); prior note: bumped 2026-11-28 merge remote main into evidence branch (JSK-T032 evidence + hook-ssh-keepalive); ff-only, 0 divergent; prior pin 0f2c1b16a52ac95265c800137cadd88bd85b8475
     why: "Private single-operator job-search tool: job-source adapters, per-position ATS CVs, human-in-the-loop applying (dry-run default). Personal data only in the git-ignored career_private overlay."
     layout: flat
 
@@ -632,6 +632,11 @@ language_specific_subtree: false
 #     outside every operator-listed org (milos85vasic, vasic-digital,
 #     HelixDevelopment). Receives: no §4 tag, no §11.4.157 carrier, no
 #     §11.4.156 CI action (out of scope per §11.4.156(C)).
+#
+#   job_seeker/submodules/job-ops -> git@github.com:DaKheera47/job-ops.git
+#     Pinned 7fac74fc709aa64ba7b590042757101e39c5ec60. A gitlink OF the job_seeker
+#     submodule (second-level), third-party (DaKheera47 is outside every
+#     operator-listed org); receives no §4 tag, no §11.4.157 carrier, no CI action.
 #
 #   milosvasic.ru/Upstreamable -> git@github.com:red-elf/Upstreamable.git
 #     A gitlink OF the milosvasic.ru submodule (a fourth-level repository), not
