@@ -76,20 +76,20 @@ Go · Kotlin · Kotlin Multiplatform · TypeScript · JavaScript · Python · Sw
 
 ## Experiencia
 
-*Ingeniero de software desde 2009, con experiencia en todo el ciclo de desarrollo: planificación, desarrollo, liderazgo de equipos e implementación. El historial completo a continuación proviene del registro verificado del candidato (milosvasic.ru).*
+*Ingeniero de software desde 2009, en todo el ciclo de vida del desarrollo — planificación, desarrollo, liderazgo de equipos y despliegue. Cronología según el historial verificado del candidato, en orden inverso.*
 
-### Puestos a tiempo completo
-
-- **Desarrollador SDK — Harness** (harness.io), Belgrado, Serbia · 03/2020 – 12/2024. Desarrollador principal en la familia de SDKs para la división de Feature Flag de la empresa, enfocado en todas las principales plataformas móviles y más allá. Clientes y socios incluyeron AWS, Google y varios bancos. *Tecnologías: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
-- **Ingeniero de Software — Leica Geosystems** (leica-geosystems.com), Heerbrugg, Suiza · 02/2016 – 02/2020. Ingeniería principalmente en iOS y Android para los escáneres 3D de vanguardia de Leica Geosystems: comunicación en tiempo real con el hardware, procesamiento de datos y sincronización. Socio: Autodesk. *Tecnologías: Android, iOS, Java, Kotlin, Swift, C++.*
-- **Desarrollador SDK — Bosch** (bosch.rs), Belgrado, Serbia · 01/2010 – 01/2016. Desarrollador principal de SDK para el proyecto Vehículos Conectados: comunicación Bluetooth en tiempo real con el bus OBD2, procesamiento de datos de alto rendimiento y persistencia. *Tecnologías: Android, Java, Kotlin.*
-
-
-### Otros compromisos
-
-- **TN-TECH** (tn-tech.co.rs), Novi Sad, Serbia · media jornada, desde 03/2017. Trabajo para Globex Data (Canadá y Suiza) — Sekur (SekurMessenger), SekurMail, SekurSuite — y la plataforma BusRide. *Tecnologías: Android, Java, Kotlin, C++, Qt.*
-- **Increment Loop** (incrementloop.com), Belgrado, Serbia · media jornada, desde 09/2023. La aplicación Yuno. *Tecnologías: Android, Kotlin.*
-- **Organizaciones propias / de código abierto** — HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils) y Vasic Digital (Android-Toolkit, Network-Binder), detalladas en Proyectos seleccionados más arriba.
+- **Ingeniero Android AOSP (contrato) — Svord Industries**, Kazajistán, remoto · 2025 - Presente. Proyecto de sistema operativo base Android 15 (AOSP): personalización completa del SO, desde la imagen del sistema y la configuración de compilación hasta aplicaciones y servicios de sistema privilegiados. Integración de VPN y seguridad, aprovisionamiento de dispositivos y actualizaciones del sistema over-the-air entregadas con HelixOTA (imágenes update_engine A/B, AVB / dm-verity, despliegues escalonados). *Tecnologías: AOSP 15, plataforma Android, Kotlin, Java, Go, SELinux, VPN, OTA, ADB.*
+- **SDK Desarrollador, Ingeniero de Software Staff — Harness** (harness.io), Belgrado, Serbia · 05/2021 – 12/2024. Desarrollador principal de la familia Feature Flag SDK para todas las principales plataformas móviles y más allá; clientes y socios incluyeron AWS, Google y bancos. Entregó SDKs con un motor de evaluación compartido e APIs idiomáticas por plataforma; dirigió la ingeniería de lanzamientos en siete lenguajes y cuatro ecosistemas de paquetes. *Tecnologías: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
+- **Desarrollador móvil (React Native) — Gelato**, Oslo, Noruega (remoto) · 07/2022 – 07/2023. Desarrollo móvil en React Native. *Tecnologías: React Native, TypeScript.*
+- **Desarrollador Android Principal — Enreach (formerly Summa)**, Belgrado, Serbia · 02/2020 – 05/2021. Lideré el desarrollo de Android en Enreach, el grupo europeo de software de telefonía en la nube y comunicaciones unificadas. *Tecnologías: Android, Kotlin, Java.*
+- **Jefe de Desarrollo Móvil (contrato, tiempo parcial) — TN-TECH** (tn-tech.co.rs), Novi Sad, Serbia · 03/2017 – Presente. Clientes seguros de mensajería, correo y suite (Sekur: SekurMessenger, SekurMail, SekurSuite) para Globex Data (Canadá, Suiza) y el cliente móvil de la plataforma BusRide. *Tecnologías: Android, Java, Kotlin, C++, Qt.*
+- **Ingeniero de software — Leica Geosystems** (leica-geosystems.com), Heerbrugg, Suiza · 05/2019 – 01/2020. Aplicaciones para Android e iOS para escáneres láser 3D Leica: comunicación de hardware en tiempo real mediante Bluetooth y Wi-Fi, procesamiento y sincronización de datos; socio: Autodesk. Se añadió soporte para smartphones a la aplicación de tablet existente; se corrigieron defectos y se optimizó la base de código. *Tecnologías: Android, iOS, Java, Kotlin, Swift, C++.*
+- **Android SDK Desarrollador — Bosch** (bosch.rs), Belgrado, Serbia · 04/2016 – 01/2018. Vehículos Conectados SDK: comunicación Bluetooth en tiempo real con el bus OBD2 y procesamiento y persistencia de datos de alto rendimiento. *Tecnologías: Android, Java.*
+- **Líder de equipo Android — Deploy Inc.**, Belgrado, Serbia · 09/2014 – 04/2016. Lideré el equipo de Android. *Tecnologías: Android, Java.*
+- **Ingeniero de Software Senior, equipo móvil — youngculture AG**Belgrado, Serbia (para youngculture AG, Zúrich) · 03/2013 – 07/2014. Cliente Android Swisscom TV (03-11/2013), descrito por el responsable del proyecto como un miembro insustituible del equipo. Feller KNX y zeptrion (12/2013-06/2014, con Sophisticode AG): porté ambas aplicaciones de iOS a Android, cumpliendo los plazos. También contribuí a la primera aplicación móvil Android para sistemas EEG móviles (mBrainTrain Smarting, 2013). *Tecnologías: Android, Java, MVC.*
+- **Desarrollador Senior, Android y Web — Tehnicom Solutions**, Belgrado, Serbia · 11/2010 – 03/2013. Desarrollador principal en proyectos clave para clientes en Serbia y el Reino Unido: aplicaciones Android para medios de comunicación serbios y proyectos web. *Tecnologías: Android, Java, Web.*
+- **Fundador, autónomo — Red Elf**, Belgrado, Serbia · 04/2020 – Presente. Herramientas de código abierto para Android y móvil (Android-Toolkit y otras). *Tecnologías: Kotlin, Android.*
+- **Código abierto / organizaciones propias**— HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils) y Vasic Digital (Android-Toolkit, Network-Binder), detallados en Proyectos seleccionados arriba.
 
 ## Publicaciones
 

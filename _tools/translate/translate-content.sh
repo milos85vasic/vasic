@@ -181,7 +181,8 @@ for SRC in "${FILES[@]}"; do
       if "$HELIX_BIN" -i "$cf" -o "$cout" \
             -provider "$TRANSLATOR_PROVIDER" -model "$TRANSLATOR_MODEL" -api-key "$MISTRAL_API_KEY" \
             -source-lang en -target-lang "$LANG_CODE" -script "$SCRIPT" -verify=false -timeout 120s \
-            >> "$WORK/engine.log" 2>&1 && [ -s "$cout" ]; then
+            >> "$WORK/engine.log" 2>&1 && [ -s "$cout" ] \
+         && [ "$(wc -c < "$cout")" -ge $(( inb / 2 )) ]; then   # a too-short output (engine dropped a line after a 429) is retried, not accepted
         ok=1; break
       fi
       # Backoff before retrying (5s, 12s, 24s, 40s, 60s, 60s ...); jittered.
