@@ -422,6 +422,11 @@ rule below applies to it: name its paths, copy nothing from inside it. The count
 and roster above are the 2026-09-01 reading, not the current private total;
 re-derive it with `bash scripts/verify-content-boundary.sh --list-fleet`.
 
+**Added 2026-12-18 (operator directive: Firebase configs are git-versioned in private
+submodule repos).** `jobseeker_firebase_config` (`vasic-digital/jobseeker_firebase_config`)
+is a further **PRIVATE** submodule at this root (ADR 0008 again); visibility read with
+`gh api` on 2026-12-18. Name its paths, copy nothing from inside it.
+
 **`design-toolkit` is no longer one of them.** It was flipped **public** on
 2026-09-01 after a clean full-history privacy audit, so the four-private roster
 this paragraph used to carry is WITHDRAWN, not restated. Re-derive the whole
@@ -819,6 +824,9 @@ propagation purposes.
 **Added 2026-12-16.** `jobseeker_android_keys` (private, key custody for
 `job_seeker`, flat layout at the root) is an owned submodule; the roster below is
 the older reading and is not rewritten.
+
+**Added 2026-12-18.** `jobseeker_firebase_config` (private, Firebase client configs for
+`job_seeker`, flat layout at the root) is an owned submodule, like `jobseeker_android_keys`.
 
 **Four of those 11 joined on 2026-09-01**, and the earlier "nine gitlinks,
 seven owned" figure is WITHDRAWN, not restated:

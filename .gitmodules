@@ -77,3 +77,6 @@
 [submodule "jobseeker_android_keys"]
 	path = jobseeker_android_keys
 	url = git@github.com:vasic-digital/jobseeker_android_keys.git
+[submodule "jobseeker_firebase_config"]
+	path = jobseeker_firebase_config
+	url = git@github.com:vasic-digital/jobseeker_firebase_config.git

@@ -517,6 +517,10 @@ deviation is not an override** and must never be written up as one.
 
 ## §3 Active work
 
+## UPDATE 2026-12-18 (private Firebase config submodule; branch `task/add-jobseeker-firebase-config`; VSC-436)
+
+`jobseeker_firebase_config` added as a private submodule at the root, pinned at `dc8ea0fe3641` (gitlink and helix-deps ref together, cascade C9). State: PR open, not merged. Companion: job_seeker PR #350 (guarded Firebase distribution wrapper; nothing distributed). To verify: `bash scripts/verify-manifest-pins.sh`. A fresh clone needs access to the private repository.
+
 ## UPDATE 2026-12-16 (private key submodule; branch `task/add-jobseeker-android-keys`; VSC-436)
 
 `jobseeker_android_keys` added as a private submodule at the root, pinned at `8235a74efd86`. State: PR open, not merged; merge is a later decision. To verify: `bash scripts/verify-manifest-pins.sh`, `bash scripts/verify-governance-cascade.sh`, `bash scripts/verify-submodule-remote-sync.sh`. A fresh clone needs access to the private repository to initialise it.

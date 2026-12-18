@@ -489,6 +489,12 @@ deps:
     why: "Private key-custody repository for the job_seeker Android app (operator decision 2026-12-16: keys are git-versioned in private submodule repos). Carried at the umbrella because job_seeker declares no nested gitlinks (ADR 0008)."
     layout: flat
 
+  - name: jobseeker_firebase_config
+    ssh_url: git@github.com:vasic-digital/jobseeker_firebase_config.git
+    ref: "dc8ea0fe3641d2280abb39400183e3f60605b37d"   # added 2026-12-18 at the remote main read with git ls-remote
+    why: "Private Firebase client-config repository for job_seeker (operator directive 2026-12-18: configs versioned in private submodule repos). Carried at the umbrella because job_seeker declares no nested gitlinks (ADR 0008)."
+    layout: flat
+
   - name: monetization
     ssh_url: git@github.com:vasic-digital/monetization.git
     ref: "35efbe8329b1276b36e82444c5d4ea7cf8271305"   # bumped 2026-11-24 (ff-only, 0 divergent, target on the repo's main; PR pr/gitlink-bumps-2026-11-24; prior pin 05227b03f49a) -- prior: NO tag exists anywhere in this repository; gitlink tracks heads/main
