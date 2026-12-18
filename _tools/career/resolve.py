@@ -350,6 +350,7 @@ def resolve(
     root=None,
     epoch: int | None = None,
     overlay: dict[str, Any] | None = None,
+    posting: tuple[str, str] | None = None,
 ) -> dict[str, Any]:
     """Build the DocumentModel for one (area, language, kind) triple.
 
@@ -445,7 +446,10 @@ def resolve(
         doc["ats"]["title"] = templates.get(
             "tmpl.cl.title", "{name} — {area} — Cover letter"
         ).format(name=name, area=area_title)
-        doc["cover"] = _cover(profile, area, bundle, templates, area_title)
+        # JSK-T160: with a posting, the locale's own subject template is filled with "<role> — <company>" instead of the area
+        # title.  No sentence is generated: the slot values are operator-confirmed data placed in a fixed template.
+        subject_slot = f"{posting[1]} — {posting[0]}" if posting else area_title
+        doc["cover"] = _cover(profile, area, bundle, templates, subject_slot)
 
     payload = {k: v for k, v in doc.items() if k != "meta"}
     doc["meta"] = {

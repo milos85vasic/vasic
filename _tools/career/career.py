@@ -309,6 +309,24 @@ def cmd_verify(args) -> int:
     return 2 if any(r["rc"] == 2 for r in results) else 0
 
 
+def cmd_cover(args) -> int:
+    """Render the cover for one posting into a template set (JSK-T160): rc 0 installed, 1 gate refused, 2 cannot proceed."""
+    from career import posting_cover
+    try:
+        res = posting_cover.render_for_posting(Path(args.set), args.area, args.lang, args.company, args.role, args.date)
+    except posting_cover.CoverError as exc:
+        print(f"CANNOT COVER: {exc}", file=sys.stderr)
+        return 2
+    except posting_cover.GateRefusal as exc:
+        print(f"COVER REFUSED by a gate (the set is unchanged): {exc}", file=sys.stderr)
+        return 1
+    except buildlib.BuildLocked as exc:
+        print(f"CANNOT COVER: {exc}", file=sys.stderr)
+        return 2
+    print(f"installed {res['pdf']} sha256={res['sha256']}")
+    return 0
+
+
 def cmd_model(args) -> int:
     model = load_model()
     errors = model.errors
@@ -349,6 +367,15 @@ def cmd_private_check(args) -> int:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="career")
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    cv = sub.add_parser("cover", help="render the cover for one posting into a template set (company, role, send date)")
+    cv.add_argument("--set", required=True, help="a copy of a full build with its manifest.json, outside the checkout")
+    cv.add_argument("--area", required=True)
+    cv.add_argument("--lang", required=True)
+    cv.add_argument("--company", required=True)
+    cv.add_argument("--role", required=True)
+    cv.add_argument("--date", required=True, help="send date YYYY-MM-DD (UTC)")
+    cv.set_defaults(fn=cmd_cover)
 
     c = sub.add_parser("catalog", help="dump translatable strings")
     c.add_argument("--lang", default="en")
