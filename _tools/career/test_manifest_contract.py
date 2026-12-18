@@ -37,7 +37,7 @@ def _find_job_seeker() -> Path | None:
     for base in (REPO, *REPO.parents):
         for cand in (base / "job_seeker", base / "vasic" / "job_seeker"):
             if (cand / "internal" / "templates" / "templates.go").is_file():
-                return cand
+                return cand.resolve()  # go -overlay keys are matched against real paths, not a symlink spelling
     return None
 
 
@@ -134,9 +134,18 @@ def go_probe(manifest_dir: Path, overlay_sha: str, now: datetime, company="", ro
         ov = {"Replace": {str(JS / "cmd" / "zz_contract_probe" / "main.go"): str(td / "main.go"),
                           str(JS / "internal" / "draft" / "zz_contract_probe.go"): str(td / "probe.go")}}
         (td / "overlay.json").write_text(json.dumps(ov), encoding="utf-8")
-        r = subprocess.run(["go", "run", "-overlay", str(td / "overlay.json"), "./cmd/zz_contract_probe",
-                            str(manifest_dir), overlay_sha, now.strftime("%Y-%m-%dT%H:%M:%SZ"), company, role],
-                           cwd=JS, capture_output=True, text=True, timeout=600)
+        # go needs the package directory to exist even though its only file comes from the overlay: create it empty for the
+        # run and remove it again (nothing else is ever written into the job_seeker checkout).
+        probe_dir = JS / "cmd" / "zz_contract_probe"
+        made = not probe_dir.exists()
+        probe_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            r = subprocess.run(["go", "run", "-overlay", str(td / "overlay.json"), "./cmd/zz_contract_probe",
+                                str(manifest_dir), overlay_sha, now.strftime("%Y-%m-%dT%H:%M:%SZ"), company, role],
+                               cwd=JS, capture_output=True, text=True, timeout=600)
+        finally:
+            if made:
+                shutil.rmtree(probe_dir, ignore_errors=True)
     if r.returncode != 0:
         raise RuntimeError(f"go probe failed rc={r.returncode}: {r.stderr[-800:]}")
     return json.loads(r.stdout)

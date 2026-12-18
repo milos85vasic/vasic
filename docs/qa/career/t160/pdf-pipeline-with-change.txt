@@ -1,0 +1,144 @@
+test_html_failed_rebuild_leaves_no_stale_artifacts (test_pdf_pipeline.BuildFreshness.test_html_failed_rebuild_leaves_no_stale_artifacts) ... ok
+test_html_source_carries_model_hash (test_pdf_pipeline.BuildFreshness.test_html_source_carries_model_hash) ... ok
+test_latex_failed_rebuild_leaves_no_stale_artifacts (test_pdf_pipeline.BuildFreshness.test_latex_failed_rebuild_leaves_no_stale_artifacts) ... ok
+test_lock_fd_cloexec_and_closed_in_forked_child (test_pdf_pipeline.BuildFreshness.test_lock_fd_cloexec_and_closed_in_forked_child) ... ok
+test_lock_state_probe (test_pdf_pipeline.BuildFreshness.test_lock_state_probe) ... ok
+test_source_model_hash_parsed_from_tex_and_html (test_pdf_pipeline.BuildFreshness.test_source_model_hash_parsed_from_tex_and_html) ... ok
+test_atomic_manifest_write_leaves_no_temp (test_pdf_pipeline.BuildLib.test_atomic_manifest_write_leaves_no_temp) ... ok
+test_jobs_capped_by_memory_and_bounds (test_pdf_pipeline.BuildLib.test_jobs_capped_by_memory_and_bounds) ... ok
+test_key_phrases_use_headline_pure_run (test_pdf_pipeline.BuildLib.test_key_phrases_use_headline_pure_run) ... ok
+test_lock_released_when_holder_dies (test_pdf_pipeline.BuildLib.test_lock_released_when_holder_dies) ... ok
+test_manifest_is_deterministic_and_sorted (test_pdf_pipeline.BuildLib.test_manifest_is_deterministic_and_sorted) ... ok
+test_matrix_and_expected_files (test_pdf_pipeline.BuildLib.test_matrix_and_expected_files) ... ok
+test_second_lock_fails_fast (test_pdf_pipeline.BuildLib.test_second_lock_fails_fast) ... ok
+test_unexpected_files_detected (test_pdf_pipeline.BuildLib.test_unexpected_files_detected) ... ok
+test_epoch_never_wall_clock (test_pdf_pipeline.CareerCli.test_epoch_never_wall_clock) ... CANNOT DETERMINE build epoch: pass --epoch, set SOURCE_DATE_EPOCH, or run inside the git checkout
+ok
+test_epoch_pinned_wins_then_env_then_git (test_pdf_pipeline.CareerCli.test_epoch_pinned_wins_then_env_then_git) ... ok
+test_failed_cell_means_no_success_manifest (test_pdf_pipeline.CareerCli.test_failed_cell_means_no_success_manifest) ...   FAIL: boom
+manifest NOT written: 1 failed/undetermined cell(s): cv-a-en
+ok
+test_filtered_build_never_rewrites_manifest (test_pdf_pipeline.CareerCli.test_filtered_build_never_rewrites_manifest) ... ok
+test_verify_one_flags_stale_source (test_pdf_pipeline.CareerCli.test_verify_one_flags_stale_source) ... ok
+test_verify_refuses_while_build_running (test_pdf_pipeline.CareerCli.test_verify_refuses_while_build_running) ... CANNOT VERIFY: a build holds the lock on this directory; the files are mid-rewrite
+ok
+test_absent_family_is_rc2_not_silent_tofu (test_pdf_pipeline.FontPreflight.test_absent_family_is_rc2_not_silent_tofu) ... ok
+test_every_non_latin_locale_declares_its_family (test_pdf_pipeline.FontPreflight.test_every_non_latin_locale_declares_its_family) ... ok
+test_cyrillic_locales_need_cyrillic (test_pdf_pipeline.GateHardening.test_cyrillic_locales_need_cyrillic) ... ok
+test_each_poison_class_detected (test_pdf_pipeline.GateHardening.test_each_poison_class_detected) ... ok
+test_email_and_url_breakers_rejected_in_every_cjk_locale (test_pdf_pipeline.GateHardening.test_email_and_url_breakers_rejected_in_every_cjk_locale) ... ok
+test_empty_contact_list_fails (test_pdf_pipeline.GateHardening.test_empty_contact_list_fails) ... ok
+test_expected_contacts_from_doc_override_source (test_pdf_pipeline.GateHardening.test_expected_contacts_from_doc_override_source) ... ok
+test_fullwidth_url_scheme_rejected (test_pdf_pipeline.GateHardening.test_fullwidth_url_scheme_rejected) ... ok
+test_korean_ascii_punct_passes_fullwidth_at_rejected (test_pdf_pipeline.GateHardening.test_korean_ascii_punct_passes_fullwidth_at_rejected) ... ok
+test_legitimate_controls_still_allowed (test_pdf_pipeline.GateHardening.test_legitimate_controls_still_allowed) ... ok
+test_real_cjk_punctuation_passes_zh_ja (test_pdf_pipeline.GateHardening.test_real_cjk_punctuation_passes_zh_ja) ... ok
+test_arabic_presentation_forms_flagged (test_pdf_pipeline.GateUnits.test_arabic_presentation_forms_flagged) ... ok
+test_cjk_fullwidth_punctuation_is_content_not_poison (test_pdf_pipeline.GateUnits.test_cjk_fullwidth_punctuation_is_content_not_poison) ... ok
+test_cjk_wrap_inside_word_still_matches_but_reorder_does_not (test_pdf_pipeline.GateUnits.test_cjk_wrap_inside_word_still_matches_but_reorder_does_not) ... ok
+test_fullwidth_digits_flagged_even_in_cjk (test_pdf_pipeline.GateUnits.test_fullwidth_digits_flagged_even_in_cjk) ... ok
+test_fullwidth_punctuation_still_flagged_outside_cjk (test_pdf_pipeline.GateUnits.test_fullwidth_punctuation_still_flagged_outside_cjk) ... ok
+test_html_sibling_urls_read (test_pdf_pipeline.GateUnits.test_html_sibling_urls_read) ... ok
+test_infer_lang_from_sibling_source (test_pdf_pipeline.GateUnits.test_infer_lang_from_sibling_source) ... ok
+test_mixed_font_line_is_not_a_gutter (test_pdf_pipeline.GateUnits.test_mixed_font_line_is_not_a_gutter) ... ok
+test_phrase_must_be_contiguous_logical (test_pdf_pipeline.GateUnits.test_phrase_must_be_contiguous_logical) ... ok
+test_phrase_survives_line_wrap_whitespace (test_pdf_pipeline.GateUnits.test_phrase_survives_line_wrap_whitespace) ... ok
+test_real_two_column_still_detected (test_pdf_pipeline.GateUnits.test_real_two_column_still_detected) ... ok
+test_script_coverage_catches_latin_fallback (test_pdf_pipeline.GateUnits.test_script_coverage_catches_latin_fallback) ... ok
+test_strip_bidi_controls (test_pdf_pipeline.GateUnits.test_strip_bidi_controls) ... ok
+test_atomic_no_temp_left (test_pdf_pipeline.RealLatexScripts.test_atomic_no_temp_left) ... ok
+test_chinese (test_pdf_pipeline.RealLatexScripts.test_chinese) ... FAIL
+test_cjk_font_actually_embedded (test_pdf_pipeline.RealLatexScripts.test_cjk_font_actually_embedded) ... ok
+test_hindi (test_pdf_pipeline.RealLatexScripts.test_hindi) ... FAIL
+test_japanese (test_pdf_pipeline.RealLatexScripts.test_japanese) ... FAIL
+test_korean (test_pdf_pipeline.RealLatexScripts.test_korean) ... FAIL
+test_latex_rebuild_is_byte_identical (test_pdf_pipeline.RealLatexScripts.test_latex_rebuild_is_byte_identical) ... ok
+test_arabic_logical_order_no_controls_no_presentation_forms (test_pdf_pipeline.RealRtl.test_arabic_logical_order_no_controls_no_presentation_forms) ... FAIL
+test_persian_passes (test_pdf_pipeline.RealRtl.test_persian_passes) ... FAIL
+test_reversed_text_would_fail_phrase_gate (test_pdf_pipeline.RealRtl.test_reversed_text_would_fail_phrase_gate) ... ok
+test_rtl_rebuild_byte_identical_and_url_intact (test_pdf_pipeline.RealRtl.test_rtl_rebuild_byte_identical_and_url_intact) ... ok
+test_build_dispatches_by_engine (test_pdf_pipeline.RenderRegistry.test_build_dispatches_by_engine) ... ok
+test_engine_for_is_live_and_honest (test_pdf_pipeline.RenderRegistry.test_engine_for_is_live_and_honest) ... ok
+test_formats_only_claim_what_is_produced (test_pdf_pipeline.RenderRegistry.test_formats_only_claim_what_is_produced) ... ok
+test_missing_character_log_parsed (test_pdf_pipeline.RenderRegistry.test_missing_character_log_parsed) ... ok
+
+======================================================================
+FAIL: test_chinese (test_pdf_pipeline.RealLatexScripts.test_chinese)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 279, in test_chinese
+    self._check("zh", "AI工程师")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 273, in _check
+    self.assertEqual(rc, 0, msg)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : section heading(s) not recognisable as a standalone line in 'zh': experience, education, skills
+
+======================================================================
+FAIL: test_hindi (test_pdf_pipeline.RealLatexScripts.test_hindi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 285, in test_hindi
+    self._check("hi", "इंजीनियर")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 273, in _check
+    self.assertEqual(rc, 0, msg)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : section heading(s) not recognisable as a standalone line in 'hi': experience, education, skills
+
+======================================================================
+FAIL: test_japanese (test_pdf_pipeline.RealLatexScripts.test_japanese)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 276, in test_japanese
+    self._check("ja", "AIエンジニア")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 273, in _check
+    self.assertEqual(rc, 0, msg)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : section heading(s) not recognisable as a standalone line in 'ja': experience, education, skills
+
+======================================================================
+FAIL: test_korean (test_pdf_pipeline.RealLatexScripts.test_korean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 282, in test_korean
+    self._check("ko", "엔지니어")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 273, in _check
+    self.assertEqual(rc, 0, msg)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : section heading(s) not recognisable as a standalone line in 'ko': experience, education, skills
+
+======================================================================
+FAIL: test_arabic_logical_order_no_controls_no_presentation_forms (test_pdf_pipeline.RealRtl.test_arabic_logical_order_no_controls_no_presentation_forms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 320, in test_arabic_logical_order_no_controls_no_presentation_forms
+    self.assertEqual(rc, 0, msg)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : section heading(s) not recognisable as a standalone line in 'ar': experience, education, skills
+
+======================================================================
+FAIL: test_persian_passes (test_pdf_pipeline.RealRtl.test_persian_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/milosvasic/.cache/claude-tmp/work-t160/um/_tools/career/test_pdf_pipeline.py", line 325, in test_persian_passes
+    self.assertEqual(rc, 0, msg)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 : section heading(s) not recognisable as a standalone line in 'fa': experience, education, skills
+
+----------------------------------------------------------------------
+Ran 59 tests in 194.298s
+
+FAILED (failures=6)
+build cv-a-en: gates 1
+locale  pass  fail  undetermined
+en         0     1      0
+built 1 artifact(s), 1 gate failure(s), 0 undetermined
+build cv-a-en: gates 0
+filtered build: manifest.json left untouched (only a full build may rewrite it)
+locale  pass  fail  undetermined
+en         1     0      0
+built 1 artifact(s), 0 gate failure(s), 0 undetermined
+rc=1
