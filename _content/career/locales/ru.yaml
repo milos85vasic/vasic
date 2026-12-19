@@ -79,72 +79,99 @@ strings:
   cl.open.mobile: Мой профиль — нативная и кросс-платформенная разработка для Android, iOS, Flutter и React Native.
   cl.open.reactnative: 'Мой профиль — TypeScript через мост: нативные модули, SDK-пакеты и автоматизация релизов.'
   cl.open.web: 'Мой профиль — TypeScript, React и Angular: дизайн-системы, доступность и бюджеты производительности.'
-  comp.ai.label: Системы ИИ и LLM
   comp.ai.item1: 'Абстракция над несколькими провайдерами LLM (более 40 провайдеров), интеграция инструментов MCP, RAG, векторные базы данных и эмбеддинги'
   comp.ai.item2: 'Оркестрация агентов — CLI-агенты без графического интерфейса (headless), графовые рабочие процессы, многораундовые дебаты и консенсус'
   comp.ai.item3: 'Планирование (HiPlan / MCTS / Tree-of-Thoughts), LLMOps, бенчмарки (SWE-bench, HumanEval, MMLU)'
   comp.ai.item4: 'Верификация LLM, ограничители (guardrails) для LLM, компьютерное зрение и LLM-зрение'
-  comp.android.label: Android и Android TV
+  comp.ai.label: Системы ИИ и LLM
   comp.android.item1: 'Kotlin и Java на Android, Android TV и AOSP; Jetpack Compose, Leanback, ExoPlayer'
   comp.android.item2: 'Интеграция с оборудованием в реальном времени — Bluetooth, OBD2, 3D-сканеры, конвейеры данных датчиков'
   comp.android.item3: 'Проектирование SDK, инженерия сборки на Gradle, тестирование устройств через ADB, автоматизация релизов'
-  comp.backend.label: Бэкенд-разработка
+  comp.android.label: Android и Android TV
   comp.backend.item1: 'Go (Gin), gRPC + Protobuf, HTTP/3 (QUIC), WebSockets'
   comp.backend.item2: 'Распределённые системы, включая формальные спецификации на TLA+'
   comp.backend.item3: 'Высокопроизводительные REST-сервисы и параллельные воркеры'
-  comp.cross.label: Кросс-платформенные и мобильные SDK
+  comp.backend.label: Бэкенд-разработка
   comp.cross.item1: 'Flutter/Dart и React Native на уровне SDK — опубликованные пакеты, которые используют AWS, Google и банки'
   comp.cross.item2: 'Kotlin Multiplatform и общая бизнес-логика для Android и iOS'
   comp.cross.item3: 'iOS на Swift; нативные мосты и платформенные каналы'
-  comp.data.label: Данные
+  comp.cross.label: Кросс-платформенные и мобильные SDK
   comp.data.item1: 'PostgreSQL, SQLite, SQLCipher (шифрование на диске), Redis, Neo4j, ClickHouse'
   comp.data.item2: 'Объектные хранилища — MinIO, S3, GCS, Azure Blob'
-  comp.frontend.label: Фронтенд и десктоп
+  comp.data.label: Данные
   comp.frontend.item1: 'TypeScript/React (Tailwind, Redux Toolkit, i18next), Angular'
   comp.frontend.item2: 'Десктопные приложения на Electron и Tauri/Rust'
   comp.frontend.item3: 'Доступность (WCAG 2.2 AA), бюджеты производительности, дизайн-системы'
-  comp.gov.label: Управление инженерными практиками (governance)
+  comp.frontend.label: Фронтенд и десктоп
   comp.gov.item1: 'Конституция как подмодуль с наследованием и проверками распространения'
   comp.gov.item2: 'Дисциплина документации и покрытия во всём парке из более чем 140 репозиториев'
-  comp.infra.label: Инфраструктура и DevOps
+  comp.gov.label: Управление инженерными практиками (governance)
   comp.infra.item1: 'Docker и Compose, Kubernetes + Helm, Prometheus + Grafana, OpenTelemetry'
   comp.infra.item2: 'QEMU, Libvirt, Parallels; инструментарий для образов виртуальных машин и их развёртывание'
   comp.infra.item3: 'CI/CD на GitHub Actions, Gradle и Make'
-  comp.qa.label: QA и инженерия качества
+  comp.infra.label: Инфраструктура и DevOps
   comp.qa.item1: 'QA в духе «anti-bluff» с проверкой по доказательствам (HelixQA); испытательные стенды с мутационными проверками'
   comp.qa.item2: 'go test -race, визуальное регрессионное тестирование, тестирование устройств через ADB'
   comp.qa.item3: 'SonarQube и сканирование безопасности — Semgrep, gosec, Trivy, Snyk, Gitleaks, Nancy'
+  comp.qa.label: QA и инженерия качества
   edu.bsc.degree: Бакалавр, информатика и вычислительная техника
   edu.bsc.location: Белград, Сербия
   edu.msc.degree: Магистр, современные информационные технологии
   edu.msc.location: Белград, Сербия
-  exp.bosch.b1: Возглавил разработку SDK для Connected Vehicles, обеспечив обмен данными с шиной OBD2 по Bluetooth в реальном времени
+  exp.bosch.b1: Работал над Connected Vehicles SDK, взаимодействуя с шиной OBD2 через Bluetooth в реальном времени
   exp.bosch.b2: Разработал высокопроизводительный разбор, буферизацию и сохранение непрерывной телеметрии автомобилей
   exp.bosch.b3: Выпустил SDK, внедрённый в интеграциях с партнёрами из автомобильной отрасли
   exp.bosch.location: Белград, Сербия
-  exp.bosch.role: Разработчик SDK
-  exp.bosch.summary: 'Ведущий разработчик SDK для Connected Vehicles: обмен данными с шиной OBD2 по Bluetooth в реальном времени, высокопроизводительная обработка и сохранение данных.'
+  exp.bosch.role: Android-разработчик SDK
+  exp.bosch.summary: Connected Vehicles SDK — взаимодействие в реальном времени с шиной OBD2 через Bluetooth, высокопроизводительная обработка и сохранение данных
+  exp.deploy.b1: Руководил командой Android-разработчиков
+  exp.deploy.location: Белград, Сербия
+  exp.deploy.role: Руководитель Android-команды
+  exp.deploy.summary: Руководил Android-командой
+  exp.enreach.b1: Руководил Android-разработкой в Enreach — европейской группе компаний, специализирующейся на облачной телефонии и унифицированных коммуникациях
+  exp.enreach.location: Белград, Сербия
+  exp.enreach.role: Ведущий Android-разработчик
+  exp.enreach.summary: Руководил Android-разработкой в Enreach, европейской группе компаний по облачной телефонии и унифицированным коммуникациям.
+  exp.gelato.b1: Разрабатывал мобильные приложения на React Native
+  exp.gelato.location: Осло, Норвегия (удаленно)
+  exp.gelato.role: Мобильный разработчик (React Native)
+  exp.gelato.summary: Мобильная разработка на React Native.
   exp.harness.b1: 'Возглавлял семейство мультиплатформенных SDK для подразделения Feature Flag: Android, iOS, Flutter, React Native и серверные среды выполнения'
   exp.harness.b2: Выпускал SDK, которыми пользуются AWS, Google и банки-партнёры, с общим движком вычисления флагов и идиоматичным API для каждой платформы
   exp.harness.b3: Отвечал за релизную инженерию для семи языков программирования и четырёх экосистем пакетов
   exp.harness.location: Белград, Сербия
-  exp.harness.role: Разработчик SDK
+  exp.harness.role: SDK-разработчик, старший инженер по программному обеспечению
   exp.harness.summary: Ведущий разработчик семейства SDK для подразделения Feature Flag компании, охватывающего все основные мобильные платформы и не только. Среди клиентов и партнёров были AWS, Google и ряд банков.
-  exp.increment.b1: Разработал Android-приложение Yuno на Kotlin
-  exp.increment.location: Белград, Сербия
-  exp.increment.role: Инженер-программист (контракт)
-  exp.increment.summary: Приложение Yuno для Android на Kotlin.
   exp.leica.b1: Реализовал обмен данными в реальном времени с 3D-сканерами по Bluetooth и Wi-Fi
   exp.leica.b2: Спроектировал конвейеры обработки и синхронизации данных на устройстве для больших пакетов облаков точек
   exp.leica.b3: Реализовал интеграцию с партнёром Autodesk в клиентах для Android и iOS
   exp.leica.location: Хербрюгг, Швейцария
   exp.leica.role: Инженер-программист
   exp.leica.summary: 'Разработка для iOS и Android под 3D-сканеры Leica Geosystems: обмен данными с оборудованием в реальном времени, обработка и синхронизация данных. Партнёр: Autodesk.'
+  exp.redelf.b1: Поддерживает открытые инструменты для Android и мобильной разработки (Android-Toolkit и др.)
+  exp.redelf.location: Белград, Сербия
+  exp.redelf.role: Основатель, самозанятый
+  exp.redelf.summary: Open-source инструменты для Android и мобильной разработки (Android-Toolkit и др.).
+  exp.svord.b1: Кастомизировал операционную систему Android 15 (AOSP) — от системного образа и конфигурации сборки до привилегированных системных приложений и сервисов.
+  exp.svord.b2: Интегрировал VPN и функции безопасности, провижининг устройств и OTA-обновления системы, доставляемые через HelixOTA (A/B-образы update_engine, AVB / dm-verity, поэтапные развёртывания).
+  exp.svord.location: Казахстан, удалённо
+  exp.svord.role: Инженер Android AOSP (контракт)
+  exp.svord.summary: Базовый проект ОС на базе Android 15 (AOSP) — полная кастомизация ОС, от системного образа и конфигурации сборки до привилегированных системных приложений и сервисов.
+  exp.tehnicom.b1: Руководил разработкой Android-приложений для сербских медиа и веб-проектов для клиентов в Сербии и Великобритании.
+  exp.tehnicom.location: Белград, Сербия
+  exp.tehnicom.role: Старший разработчик, Android и Web
+  exp.tehnicom.summary: 'Ведущий разработчик ключевых клиентских проектов в Сербии и Великобритании: Android-приложения для сербских медиа и веб-проекты.'
   exp.tntech.b1: Разработал для Globex Data клиенты защищённого обмена сообщениями, почты и пакета приложений для Android и десктопа
   exp.tntech.b2: Разработал мобильный клиент платформы BusRide
   exp.tntech.location: Нови-Сад, Сербия
-  exp.tntech.role: Инженер-программист (контракт)
+  exp.tntech.role: Руководитель мобильной разработки (контракт, неполный рабочий день)
   exp.tntech.summary: Работа для Globex Data (Канада и Швейцария) над продуктами Sekur — SekurMessenger, SekurMail, SekurSuite — и платформой BusRide.
+  exp.youngculture.b1: Разработал Android-клиент Swisscom TV (03–11/2013), о котором руководитель проекта отзывался как об незаменимом члене команды
+  exp.youngculture.b2: 'Feller KNX и zeptrion (12/2013–06/2014, совместно с Sophisticode AG): перенёс оба iOS-приложения на Android, в срок'
+  exp.youngculture.b3: Также участвовал в разработке первого мобильного Android-приложения для мобильных систем ЭЭГ (mBrainTrain Smarting, 2013)
+  exp.youngculture.location: Белград, Сербия (для youngculture AG, Цюрих)
+  exp.youngculture.role: Старший инженер-программист, мобильная команда
+  exp.youngculture.summary: 'Работа в мобильной команде для youngculture AG, Цюрих: Android-клиент Swisscom TV и Android-порты iOS-приложений Feller KNX и zeptrion.'
   identity.headline: 'Инженер ИИ: инфраструктура для LLM, автономные агенты и управление, благодаря которому им можно доверять'
   identity.location: Белград, Сербия · удалённо (ЕС)
   identity.role: Инженер ИИ / инженер-программист

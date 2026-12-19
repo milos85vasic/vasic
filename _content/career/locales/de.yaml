@@ -88,72 +88,99 @@ strings:
   cl.open.mobile: Native und plattformübergreifende Auslieferung für Android, iOS, Flutter und React Native.
   cl.open.reactnative: TypeScript über die Bridge hinweg — native Module, SDK-Pakete und Release-Automatisierung.
   cl.open.web: TypeScript, React und Angular — Designsysteme, Barrierefreiheit und Performance-Budgets.
-  comp.ai.label: KI- und LLM-Systeme
   comp.ai.item1: Abstraktion über mehrere LLM-Anbieter (40+ Anbieter), MCP-Tool-Integration, RAG, Vektordatenbanken und Embeddings
   comp.ai.item2: Agenten-Orchestrierung — Headless-CLI-Agenten, Graph-Workflows, mehrstufige Debatte und Konsensbildung
   comp.ai.item3: Planung (HiPlan / MCTS / Tree-of-Thoughts), LLMOps, Benchmarking (SWE-bench, HumanEval, MMLU)
   comp.ai.item4: LLM-Verifikation, defensive LLM-Guardrails, Computer Vision und LLM-Vision
-  comp.android.label: Android und Android TV
+  comp.ai.label: KI- und LLM-Systeme
   comp.android.item1: Kotlin und Java auf Android, Android TV und AOSP; Jetpack Compose, Leanback, ExoPlayer
   comp.android.item2: Echtzeit-Hardware-Integration — Bluetooth, OBD2, 3D-Scanner, Sensor-Pipelines
   comp.android.item3: SDK-Design, Gradle-Build-Engineering, ADB-Gerätetests, Release-Automatisierung
-  comp.backend.label: Backend-Engineering
+  comp.android.label: Android und Android TV
   comp.backend.item1: Go (Gin), gRPC + Protobuf, HTTP/3 (QUIC), WebSockets
   comp.backend.item2: Verteilte Systeme, einschließlich formaler TLA+-Spezifikationen
   comp.backend.item3: Hochdurchsatz-REST-Services und nebenläufige Worker
-  comp.cross.label: Plattformübergreifende und mobile SDKs
+  comp.backend.label: Backend-Engineering
   comp.cross.item1: Flutter/Dart und React Native auf SDK-Ebene — veröffentlichte Pakete, die von AWS, Google und Banken genutzt werden
   comp.cross.item2: Kotlin Multiplatform und gemeinsame Geschäftslogik für Android und iOS
   comp.cross.item3: iOS mit Swift; native Bridges und Platform Channels
-  comp.data.label: Daten
+  comp.cross.label: Plattformübergreifende und mobile SDKs
   comp.data.item1: PostgreSQL, SQLite, SQLCipher (Verschlüsselung ruhender Daten), Redis, Neo4j, ClickHouse
   comp.data.item2: Objektspeicher — MinIO, S3, GCS, Azure Blob
-  comp.frontend.label: Frontend und Desktop
+  comp.data.label: Daten
   comp.frontend.item1: TypeScript/React (Tailwind, Redux Toolkit, i18next), Angular
   comp.frontend.item2: Desktop-Anwendungen mit Electron und Tauri/Rust
   comp.frontend.item3: Barrierefreiheit (WCAG 2.2 AA), Performance-Budgets, Designsysteme
-  comp.gov.label: Engineering-Governance
+  comp.frontend.label: Frontend und Desktop
   comp.gov.item1: Verfassung (Constitution) als Git-Submodul mit Vererbung und Propagations-Gates
   comp.gov.item2: Dokumentations- und Abdeckungsdisziplin über eine Flotte von mehr als 140 Repositories
-  comp.infra.label: Infrastruktur und DevOps
+  comp.gov.label: Engineering-Governance
   comp.infra.item1: Docker und Compose, Kubernetes + Helm, Prometheus + Grafana, OpenTelemetry
   comp.infra.item2: QEMU, Libvirt, Parallels; Tooling und Provisionierung für VM-Images
   comp.infra.item3: CI/CD mit GitHub Actions, Gradle und Make
-  comp.qa.label: QA und Qualitätssicherung
+  comp.infra.label: Infrastruktur und DevOps
   comp.qa.item1: Anti-Bluff-QA mit Evidenz-Gates (HelixQA); Challenge-Harnesses mit Mutation-Gates
   comp.qa.item2: go test -race, Visual-Regression-Tests, ADB-Gerätetests
   comp.qa.item3: SonarQube und Security-Scans — Semgrep, gosec, Trivy, Snyk, Gitleaks, Nancy
+  comp.qa.label: QA und Qualitätssicherung
   edu.bsc.degree: B.Sc., Informatik und Computerwissenschaften
   edu.bsc.location: Belgrad, Serbien
   edu.msc.degree: M.Sc., Moderne Informationstechnologien
   edu.msc.location: Belgrad, Serbien
-  exp.bosch.b1: Leitete die Entwicklung des Connected Vehicles SDK mit Echtzeit-Bluetooth-Kommunikation mit dem OBD2-Bus
+  exp.bosch.b1: Arbeite an Connected Vehicles SDK, Kommunikation mit dem OBD2-Bus über Bluetooth in Echtzeit
   exp.bosch.b2: Entwickelte performantes Parsing, Buffering und Persistieren für kontinuierliche Fahrzeugtelemetrie
   exp.bosch.b3: Lieferte ein SDK aus, das in Integrationen mit Automobilpartnern eingesetzt wurde
   exp.bosch.location: Belgrad, Serbien
-  exp.bosch.role: SDK-Entwickler
-  exp.bosch.summary: Lead-SDK-Entwickler des Connected Vehicles SDK — Echtzeit-Bluetooth-Kommunikation mit dem OBD2-Bus, performante Datenverarbeitung und Persistenz.
+  exp.bosch.role: Android SDK Entwickler
+  exp.bosch.summary: Connected Vehicles SDK — Echtzeit-Bluetooth-Kommunikation mit dem OBD2-Bus, leistungsstarke Datenverarbeitung und -persistenz.
+  exp.deploy.b1: Leitete das Android-Team
+  exp.deploy.location: Belgrad, Serbien
+  exp.deploy.role: Android-Teamleiter
+  exp.deploy.summary: Leitete das Android-Team.
+  exp.enreach.b1: Leitete die Android-Entwicklung bei Enreach, der europäischen Software-Gruppe für Cloud-Telefonie und Unified Communications
+  exp.enreach.location: Belgrad, Serbien
+  exp.enreach.role: Lead Android Developer
+  exp.enreach.summary: Leitete die Android-Entwicklung bei Enreach, der europäischen Software-Gruppe für Cloud-Telefonie und Unified Communications.
+  exp.gelato.b1: Entwickelte mobile Anwendungen in React Native
+  exp.gelato.location: Oslo, Norwegen (remote)
+  exp.gelato.role: Mobile Developer (React Native)
+  exp.gelato.summary: Mobile Entwicklung in React Native.
   exp.harness.b1: Leitete die plattformübergreifende SDK-Familie der Feature-Flag-Sparte — Android, iOS, Flutter, React Native und serverseitige Runtimes
   exp.harness.b2: Lieferte SDKs aus, die von AWS, Google und Bankpartnern eingesetzt werden — mit gemeinsamer Evaluierungs-Engine und je Plattform idiomatischen APIs
   exp.harness.b3: Verantwortete das Release-Engineering über sieben Sprachen und vier Paket-Ökosysteme hinweg
   exp.harness.location: Belgrad, Serbien
-  exp.harness.role: SDK-Entwickler
+  exp.harness.role: SDK Developer, Staff Software Engineer
   exp.harness.summary: Lead-Entwickler der SDK-Familie für die Feature-Flag-Sparte des Unternehmens — mit Fokus auf alle großen mobilen Plattformen und darüber hinaus. Zu den Kunden und Partnern zählten AWS, Google und verschiedene Banken.
-  exp.increment.b1: Entwickelte die Yuno-Android-App in Kotlin
-  exp.increment.location: Belgrad, Serbien
-  exp.increment.role: Software Engineer (freiberuflich)
-  exp.increment.summary: Die Yuno-App — Android, Kotlin.
   exp.leica.b1: Entwickelte die Echtzeit-Gerätekommunikation mit 3D-Scan-Hardware über Bluetooth und WLAN
   exp.leica.b2: Entwarf Pipelines zur Datenverarbeitung und Synchronisation auf dem Gerät für große Punktwolken-Datenmengen
   exp.leica.b3: Lieferte die Autodesk-Partnerintegration für Android- und iOS-Clients
   exp.leica.location: Heerbrugg, Schweiz
   exp.leica.role: Software Engineer
   exp.leica.summary: 'iOS- und Android-Entwicklung für die 3D-Scanner von Leica Geosystems — Echtzeitkommunikation mit der Hardware, Datenverarbeitung und Synchronisation. Partner: Autodesk.'
+  exp.redelf.b1: Pflegt Open-Source-Android- und Mobile-Tooling (Android-Toolkit und andere)
+  exp.redelf.location: Belgrad, Serbien
+  exp.redelf.role: Gründer, selbstständig
+  exp.redelf.summary: Open-Source-Android- und Mobile-Tooling (Android-Toolkit und weitere).
+  exp.svord.b1: Das Android-15-(AOSP-)Betriebssystem angepasst – vom System-Image und der Build-Konfiguration bis hin zu privilegierten System-Apps und -Diensten.
+  exp.svord.b2: VPN- und Sicherheitsfunktionen, Gerätebereitstellung (Device Provisioning) und Over-the-Air-Systemupdates integriert, bereitgestellt mit HelixOTA (A/B-update_engine-Images, AVB/dm-verity, gestaffelte Rollouts).
+  exp.svord.location: Kasachstan, remote
+  exp.svord.role: Android-AOSP-Engineer (Vertrag)
+  exp.svord.summary: Android-15-(AOSP-)Basis-Betriebssystemprojekt – vollständige OS-Anpassung, vom System-Image und der Build-Konfiguration bis hin zu privilegierten System-Apps und -Diensten.
+  exp.tehnicom.b1: Entwicklung von Android-Apps für serbische Medien und von Webprojekten für Kunden in Serbien und dem Vereinigten Königreich geleitet.
+  exp.tehnicom.location: Belgrad, Serbien
+  exp.tehnicom.role: Senior Developer, Android und Web
+  exp.tehnicom.summary: 'Lead Developer bei Schlüsselkundenprojekten in Serbien und dem Vereinigten Königreich: Android-Apps für serbische Medien und Webprojekte.'
   exp.tntech.b1: Lieferte sichere Messaging-, Mail- und Suite-Clients für Globex Data auf Android und Desktop
   exp.tntech.b2: Entwickelte den mobilen Client der BusRide-Plattform
   exp.tntech.location: Novi Sad, Serbien
-  exp.tntech.role: Software Engineer (freiberuflich)
+  exp.tntech.role: Head of Mobile Development (Vertrag, Teilzeit)
   exp.tntech.summary: Arbeit für Globex Data (Kanada und Schweiz) an Sekur — SekurMessenger, SekurMail, SekurSuite — sowie für die BusRide-Plattform.
+  exp.youngculture.b1: Entwicklung des Swisscom TV Android Clients (03–11/2013), vom Projektleiter als unersetzliches Teammitglied beschrieben
+  exp.youngculture.b2: 'Feller KNX und zeptrion (12/2013–06/2014, mit Sophisticode AG): Portierung beider iOS-Apps auf Android, termingerecht'
+  exp.youngculture.b3: Mitarbeit an der ersten mobilen Android-App für mobile EEG-Systeme (mBrainTrain Smarting, 2013)
+  exp.youngculture.location: Belgrad, Serbien (für youngculture AG, Zürich)
+  exp.youngculture.role: Senior Software Engineer, Mobile Team
+  exp.youngculture.summary: 'Mobile-Team-Arbeit für youngculture AG, Zürich: Swisscom TV Android Client und Android-Ports der Feller KNX und zeptrion iOS-Apps.'
   identity.headline: KI-Engineer — LLM-Infrastruktur, autonome Agenten und Governance, die sie vertrauenswürdig macht
   identity.location: Belgrad, Serbien · Remote (EU)
   identity.role: KI-Engineer / Software Engineer

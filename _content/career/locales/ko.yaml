@@ -64,72 +64,99 @@ strings:
   cl.open.mobile: "Android, iOS, Flutter, React Native 전반의 네이티브 및 크로스플랫폼 개발"
   cl.open.reactnative: "브리지를 넘나드는 TypeScript — 네이티브 모듈, SDK 패키지, 릴리스 자동화"
   cl.open.web: "TypeScript, React, Angular — 디자인 시스템, 접근성, 성능 예산"
-  comp.ai.label: "AI / LLM 시스템"
   comp.ai.item1: "40개 이상의 제공자를 아우르는 다중 제공자 LLM 추상화, MCP 도구 통합, RAG, 벡터 데이터베이스와 임베딩"
   comp.ai.item2: "에이전트 오케스트레이션 — 헤드리스 CLI 에이전트, 그래프 워크플로, 다중 라운드 토론과 합의"
   comp.ai.item3: "계획 수립(HiPlan / MCTS / Tree-of-Thoughts), LLMOps, 벤치마킹(SWE-bench, HumanEval, MMLU)"
   comp.ai.item4: "LLM 검증, 방어형 LLM 가드레일, 컴퓨터 비전과 LLM 비전"
-  comp.android.label: "Android & Android TV"
+  comp.ai.label: "AI / LLM 시스템"
   comp.android.item1: "Android, Android TV, AOSP에서의 Kotlin과 Java; Jetpack Compose, Leanback, ExoPlayer"
   comp.android.item2: "실시간 하드웨어 통합 — Bluetooth, OBD2, 3D 스캐너, 센서 파이프라인"
   comp.android.item3: "SDK 설계, Gradle 빌드 엔지니어링, ADB 디바이스 테스트, 릴리스 자동화"
-  comp.backend.label: "백엔드 엔지니어링"
+  comp.android.label: "Android & Android TV"
   comp.backend.item1: "Go(Gin), gRPC + Protobuf, HTTP/3(QUIC), WebSocket"
   comp.backend.item2: "TLA+ 형식 명세를 포함한 분산 시스템"
   comp.backend.item3: "고처리량 REST 서비스와 동시성 워커"
-  comp.cross.label: "크로스플랫폼 및 모바일 SDK"
+  comp.backend.label: "백엔드 엔지니어링"
   comp.cross.item1: "SDK 수준의 Flutter/Dart와 React Native — AWS, Google, 은행이 사용하는 배포된 패키지"
   comp.cross.item2: "Kotlin Multiplatform과 Android·iOS 간 공유 비즈니스 로직"
   comp.cross.item3: "Swift 기반 iOS; 네이티브 브리지와 플랫폼 채널"
-  comp.data.label: "데이터"
+  comp.cross.label: "크로스플랫폼 및 모바일 SDK"
   comp.data.item1: "PostgreSQL, SQLite, SQLCipher(저장 데이터 암호화), Redis, Neo4j, ClickHouse"
   comp.data.item2: "오브젝트 스토리지 — MinIO, S3, GCS, Azure Blob"
-  comp.frontend.label: "프런트엔드 및 데스크톱"
+  comp.data.label: "데이터"
   comp.frontend.item1: "TypeScript/React(Tailwind, Redux Toolkit, i18next), Angular"
   comp.frontend.item2: "Electron 및 Tauri/Rust 데스크톱 애플리케이션"
   comp.frontend.item3: "접근성(WCAG 2.2 AA), 성능 예산, 디자인 시스템"
-  comp.gov.label: "엔지니어링 거버넌스"
+  comp.frontend.label: "프런트엔드 및 데스크톱"
   comp.gov.item1: "상속과 전파 게이트를 갖춘, 서브모듈 형태의 엔지니어링 헌법(Constitution)"
   comp.gov.item2: "140개 이상의 저장소 전반에 걸친 문서화 및 테스트 커버리지 관리 원칙"
-  comp.infra.label: "인프라 및 DevOps"
+  comp.gov.label: "엔지니어링 거버넌스"
   comp.infra.item1: "Docker와 Compose, Kubernetes + Helm, Prometheus + Grafana, OpenTelemetry"
   comp.infra.item2: "QEMU, Libvirt, Parallels; VM 이미지 도구와 프로비저닝"
   comp.infra.item3: "GitHub Actions, Gradle, Make를 통한 CI/CD"
-  comp.qa.label: "QA 및 품질 엔지니어링"
+  comp.infra.label: "인프라 및 DevOps"
   comp.qa.item1: "블러프 방지(anti-bluff) 증거 기반 QA(HelixQA); 뮤테이션 게이트를 갖춘 챌린지 하니스"
   comp.qa.item2: "go test -race, 시각적 회귀 테스트, ADB 디바이스 테스트"
   comp.qa.item3: "SonarQube 및 보안 스캔 — Semgrep, gosec, Trivy, Snyk, Gitleaks, Nancy"
+  comp.qa.label: "QA 및 품질 엔지니어링"
   edu.bsc.degree: "학사, 정보학 및 컴퓨팅"
   edu.bsc.location: "세르비아 베오그라드"
   edu.msc.degree: "석사, 현대 정보 기술"
   edu.msc.location: "세르비아 베오그라드"
-  exp.bosch.b1: "Connected Vehicles SDK를 총괄하며 Bluetooth로 OBD2 버스와 실시간으로 통신하도록 구현했습니다"
+  exp.bosch.b1: 커넥티드 비클 SDK 작업을 수행했으며, Bluetooth를 통해 OBD2 버스와 실시간으로 통신함
   exp.bosch.b2: "지속적으로 발생하는 차량 텔레메트리를 위해 고성능 파싱, 버퍼링, 영속화를 설계했습니다"
   exp.bosch.b3: "자동차 파트너 통합 전반에서 채택된 SDK를 출시했습니다"
   exp.bosch.location: "세르비아 베오그라드"
-  exp.bosch.role: "SDK 개발자"
-  exp.bosch.summary: "Connected Vehicles SDK의 리드 SDK 개발자 — Bluetooth를 통한 OBD2 버스와의 실시간 통신, 고성능 데이터 처리 및 영속화"
+  exp.bosch.role: 안드로이드 SDK 개발자
+  exp.bosch.summary: 커넥티드 비클 SDK — Bluetooth를 통한 OBD2 버스와의 실시간 통신, 고성능 데이터 처리 및 지속성 구현
+  exp.deploy.b1: 안드로이드 팀 리드
+  exp.deploy.location: 베오그라드, 세르비아
+  exp.deploy.role: 안드로이드 팀 리드
+  exp.deploy.summary: 안드로이드 팀을 이끌었음.
+  exp.enreach.b1: 유럽의 클라우드 텔레포니 및 통합 커뮤니케이션 소프트웨어 그룹인 Enreach에서 안드로이드 개발을 주도함
+  exp.enreach.location: 베오그라드, 세르비아
+  exp.enreach.role: 리드 안드로이드 개발자
+  exp.enreach.summary: 유럽의 클라우드 텔레포니 및 통합 커뮤니케이션 소프트웨어 그룹인 Enreach에서 안드로이드 개발을 주도했습니다.
+  exp.gelato.b1: React Native에서 모바일 애플리케이션을 개발했습니다.
+  exp.gelato.location: 오슬로, 노르웨이 (원격)
+  exp.gelato.role: 모바일 개발자 (React Native)
+  exp.gelato.summary: React Native에서 모바일 개발을 수행했습니다.
   exp.harness.b1: "Feature Flag 사업부의 멀티플랫폼 SDK 제품군을 총괄했습니다 — Android, iOS, Flutter, React Native 및 서버 측 런타임"
   exp.harness.b2: "AWS, Google, 은행 파트너가 사용하는 SDK를 출시했으며, 공통 평가 엔진과 플랫폼별 관용적인 API를 제공했습니다"
   exp.harness.b3: "7개 언어와 4개 패키지 생태계에 걸친 릴리스 엔지니어링을 책임졌습니다"
   exp.harness.location: "세르비아 베오그라드"
-  exp.harness.role: "SDK 개발자"
+  exp.harness.role: SDK 개발자, 스태프 소프트웨어 엔지니어
   exp.harness.summary: "Feature Flag 사업부 SDK 제품군의 리드 개발자로, 모든 주요 모바일 플랫폼과 그 외 환경을 대상으로 개발했습니다. 고객 및 파트너로는 AWS, Google, 여러 은행이 있습니다."
-  exp.increment.b1: "Kotlin으로 Yuno Android 애플리케이션을 개발했습니다"
-  exp.increment.location: "세르비아 베오그라드"
-  exp.increment.role: "소프트웨어 엔지니어(계약직)"
-  exp.increment.summary: "Yuno 애플리케이션 — Android, Kotlin"
   exp.leica.b1: "Bluetooth와 Wi-Fi를 통해 3D 스캐닝 하드웨어와의 실시간 기기 통신을 구현했습니다"
   exp.leica.b2: "대용량 포인트 클라우드 페이로드를 위한 온디바이스 데이터 처리 및 동기화 파이프라인을 설계했습니다"
   exp.leica.b3: "Android 및 iOS 클라이언트 전반에서 Autodesk 파트너 연동을 완료했습니다"
   exp.leica.location: "스위스 헤르브루크"
   exp.leica.role: "소프트웨어 엔지니어"
   exp.leica.summary: "Leica Geosystems 3D 스캐너를 위한 iOS 및 Android 엔지니어링 — 하드웨어와의 실시간 통신, 데이터 처리 및 동기화. 파트너: Autodesk"
+  exp.redelf.b1: 오픈소스 안드로이드 및 모바일 툴링 유지관리 (Android-Toolkit 등)
+  exp.redelf.location: 베오그라드, 세르비아
+  exp.redelf.role: 창업자, 자영업
+  exp.redelf.summary: 오픈소스 Android 및 모바일 툴링 개발 (Android-Toolkit 외 다수).
+  exp.svord.b1: Android 15 (AOSP) 운영체제 커스터마이징, 시스템 이미지 및 빌드 구성부터 권한이 있는 시스템 앱과 서비스까지 전 과정 수행
+  exp.svord.b2: VPN 및 보안 기능 통합, 기기 프로비저닝 및 무선(OTA) 시스템 업데이트 구현 — HelixOTA 활용 (A/B update_engine 이미지, AVB / dm-verity, 단계적 배포)
+  exp.svord.location: 카자흐스탄, 원격 근무
+  exp.svord.role: Android AOSP 엔지니어 (계약직)
+  exp.svord.summary: Android 15 (AOSP) 기반 운영체제 프로젝트 — 시스템 이미지 및 빌드 구성부터 권한이 있는 시스템 앱과 서비스까지 전체 OS 커스터마이징 수행.
+  exp.tehnicom.b1: 세르비아 언론사 대상 Android 앱 개발 및 세르비아·영국 고객 대상 웹 프로젝트 개발 주도
+  exp.tehnicom.location: 세르비아, 베오그라드
+  exp.tehnicom.role: 시니어 개발자, 안드로이드 및 웹
+  exp.tehnicom.summary: '세르비아 및 영국 주요 클라이언트 프로젝트 리드 개발자: 세르비아 미디어용 안드로이드 앱 및 웹 프로젝트 수행'
   exp.tntech.b1: "Globex Data를 위해 Android와 데스크톱 전반에서 보안 메시징, 메일, 스위트 클라이언트를 제공했습니다"
   exp.tntech.b2: "BusRide 플랫폼의 모바일 클라이언트를 개발했습니다"
   exp.tntech.location: "세르비아 노비사드"
-  exp.tntech.role: "소프트웨어 엔지니어(계약직)"
+  exp.tntech.role: 모바일 개발 총괄 (계약직, 파트타임)
   exp.tntech.summary: "Globex Data(캐나다 및 스위스)를 위해 Sekur(SekurMessenger, SekurMail, SekurSuite)와 BusRide 플랫폼 업무를 수행했습니다"
+  exp.youngculture.b1: Swisscom TV 안드로이드 클라이언트 구축 (2013.03–11), 프로젝트 리드로부터 '대체 불가능한 팀원'으로 평가받음
+  exp.youngculture.b2: 'Feller KNX 및 zeptrion (2013.12–2014.06, Sophisticode AG 협업): 양 iOS 앱을 안드로이드로 포팅, 기한 내 완료'
+  exp.youngculture.b3: 또한 모바일 EEG 시스템 최초의 안드로이드 앱 개발에 기여 (mBrainTrain Smarting, 2013)
+  exp.youngculture.location: 세르비아 베오그라드 (youngculture AG, 취리히 소속)
+  exp.youngculture.role: 시니어 소프트웨어 엔지니어, 모바일 팀
+  exp.youngculture.summary: 'youngculture AG, 취리히 대상 모바일 팀 업무: Swisscom TV 안드로이드 클라이언트 및 Feller KNX, zeptrion iOS 앱의 안드로이드 포팅'
   identity.headline: "AI 엔지니어 — LLM 인프라, 자율 에이전트, 그리고 이를 신뢰할 수 있게 만드는 거버넌스"
   identity.location: "세르비아 베오그라드 · 원격 근무(EU)"
   identity.role: "AI 엔지니어 / 소프트웨어 엔지니어"

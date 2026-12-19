@@ -43,11 +43,15 @@ projects:
   - proj.visionengine
   - proj.helixconstitution
 experience:
+  - exp.svord
   - exp.harness
+  - exp.enreach
+  - exp.tntech
   - exp.leica
   - exp.bosch
-  - exp.tntech
-  - exp.increment
+  - exp.deploy
+  - exp.youngculture
+  - exp.tehnicom
 cover_letter:
   angle: "Android engineering from the SDK boundary to the shipping app"
   opening_i18n: cl.open.android

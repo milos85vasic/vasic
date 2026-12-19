@@ -76,21 +76,20 @@ Go · Kotlin · Kotlin Multiplatform · TypeScript · JavaScript · Python · Sw
 
 ## 경력
 
-*2009년부터 소프트웨어 엔지니어로 전 개발 라이프사이클(기획, 개발, 팀 리딩, 배포)에 걸쳐 활동. 아래 전체 경력은 후보자의 검증된 기록(milosvasic.ru)에서 발췌.*
+*2009년부터 소프트웨어 엔지니어로서 기획, 개발, 팀 리딩, 배포에 이르는 전체 개발 생명주기를 수행해 왔습니다. 연대기는 지원자의 검증된 기록에 따라 역순으로 기술되었습니다.*
 
-### 정규직 경력
-
-- **SDK 개발자 — Harness** (harness.io), 베오그라드, 세르비아 · 2020년 3월 – 2024년 12월. 회사의 Feature Flag 부문 SDK 제품군 리드 개발자로, 주요 모바일 플랫폼 및 그 외 플랫폼을 담당. 고객 및 파트너로는 AWS, Google 및 다양한 은행 포함. *기술: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
-- **소프트웨어 엔지니어 — Leica Geosystems** (leica-geosystems.com), 헤어브루크, 스위스 · 2016년 2월 – 2020년 2월. Leica Geosystems의 최첨단 3D 스캐너용 iOS 및 Android 엔지니어링을 주로 담당. 하드웨어와의 실시간 통신, 데이터 처리 및 동기화. 파트너: Autodesk. *기술: Android, iOS, Java, Kotlin, Swift, C++.*
-- **SDK 개발자 — Bosch** (bosch.rs), 베오그라드, 세르비아 · 2010년 1월 – 2016년 1월. 커넥티드 비히클 SDK 프로젝트의 리드 SDK 개발자로, OBD2 버스와의 실시간 Bluetooth 통신, 고성능 데이터 처리 및 영속성 담당. *기술: Android, Java, Kotlin.*
-
-내용
-
-### 기타 활동
-
-- **TN-TECH** (tn-tech.co.rs), 세르비아 노비사드 · 파트타임, 2017년 3월부터. 글로벡스 데이터(캐나다 및 스위스) — 세쿠르(SekurMessenger), 세쿠르메일(SekurMail), 세쿠르스위트(SekurSuite) — 및 BusRide 플랫폼 개발 참여. *기술: 안드로이드, 자바, Kotlin, C++, Qt.*
-- **Increment Loop** (incrementloop.com), 세르비아 베오그라드 · 파트타임, 2023년 9월부터. 유노(Yuno) 애플리케이션 개발. *기술: 안드로이드, Kotlin.*
-- **오픈소스 / 개인 프로젝트** — HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils) 및 Vasic Digital(Android-Toolkit, Network-Binder). 자세한 내용은 위의 '선정 프로젝트' 항목 참조.
+- **안드로이드 AOSP 엔지니어 (계약직) — 스보드 인더스트리**카자흐스탄, 원격 근무 · 2025년 - 현재. Android 15(AOSP) 기반 운영체제 프로젝트: 시스템 이미지 및 빌드 구성부터 권한 있는 시스템 앱과 서비스에 이르기까지 OS 전체 커스터마이징. VPN 및 보안 통합, 디바이스 프로비저닝, HelixOTA를 통한 무선(OTA) 시스템 업데이트 제공(A/B update_engine 이미지, AVB/dm-verity, 단계적 롤아웃). *기술: AOSP 15, Android platform, Kotlin, Java, Go, SELinux, VPN, OTA, ADB.*
+- **SDK 개발자, 스태프 소프트웨어 엔지니어 — Harness** (harness.io), 세르비아 베오그라드 · 2021.05 – 2024.12. 주요 모바일 플랫폼 전반과 그 외 환경에서 기능 플래그 SDK 제품군의 리드 개발자; 고객 및 파트너사로 AWS, Google 및 은행권 포함. 공통 평가 엔진과 플랫폼별 관용적 API를 갖춘 SDK들을 출시; 7개 언어와 4개 패키지 생태계에 걸친 릴리스 엔지니어링 총괄. *기술: 안드로이드, iOS, Flutter, React Native, TypeScript, JavaScript, 자바, Kotlin, Swift, Go, Ruby.*
+- **모바일 개발자 (React Native) — 젤라또**, 오슬로, 노르웨이 (원격) · 2022.07 – 2023.07. React Native 모바일 개발. *기술: React Native, TypeScript.*
+- **리드 안드로이드 개발자 — 엔리치(구 서마)**베오그라드, 세르비아 · 2020.02 – 2021.05. 유럽의 클라우드 텔레포니 및 통합 커뮤니케이션 소프트웨어 그룹인 엔리치(Enreach)에서 안드로이드 개발을 주도함. *기술: Android, Kotlin, Java.*
+- **모바일 개발 총괄 (계약직, 파트타임) — TN-TECH** (tn-tech.co.rs), 노비사드, 세르비아 · 2017년 3월 – 현재. 글로벡스 데이터(캐나다, 스위스)를 위한 보안 메시징, 메일 및 스위트 클라이언트(세큐어: 세큐어메신저, 세큐어메일, 세큐어스위트) 및 버스라이드 플랫폼의 모바일 클라이언트 개발. *기술: Android, Java, Kotlin, C++, Qt.*
+- **소프트웨어 엔지니어 — Leica Geosystems** (leica-geosystems.com), 헤어브루크, 스위스 · 2019.05 – 2020.01. Leica 3D 레이저 스캐너용 Android 및 iOS 앱: Bluetooth 및 Wi-Fi를 통한 실시간 하드웨어 통신, 데이터 처리 및 동기화; 파트너: Autodesk. 기존 태블릿 애플리케이션에 스마트폰 지원 추가; 결함 수정 및 코드베이스 최적화. *기술: Android, iOS, Java, Kotlin, Swift, C++.*
+- **안드로이드 SDK 개발자 — Bosch** (bosch.rs), 베오그라드, 세르비아 · 2016.04 – 2018.01. 커넥티드 비히클 SDK: OBD2 버스와의 실시간 Bluetooth 통신 및 고성능 데이터 처리·영속성 구현. *기술: 안드로이드, 자바.*
+- **안드로이드 팀 리드 — Deploy Inc.**, 베오그라드, 세르비아 · 2014년 9월 – 2016년 4월. 안드로이드 팀을 이끌었습니다. *기술: 안드로이드, 자바.*
+- **시니어 소프트웨어 엔지니어, 모바일 팀 — youngculture AG**베오그라드, 세르비아 (youngculture AG, 취리히 소속) · 2013.03 – 2014.07. Swisscom TV 안드로이드 클라이언트 (2013.03–11), 프로젝트 리더로부터 '대체 불가능한 팀원'이라는 평가를 받음. Feller KNX 및 zeptrion (2013.12–2014.06, Sophisticode AG와 협업): 두 iOS 앱을 안드로이드로 포팅, 기한 내 완료. 또한 모바일 EEG 시스템을 위한 최초의 모바일 안드로이드 앱 개발에 기여 (mBrainTrain Smarting, 2013). *기술: Android, Java, MVC.*
+- **시니어 개발자, 안드로이드 및 웹 — 테크니콤 솔루션즈**베오그라드, 세르비아 · 2010년 11월 – 2013년 3월. 세르비아 및 영국 주요 클라이언트 프로젝트의 리드 개발자: 세르비아 미디어용 안드로이드 앱 및 웹 프로젝트 개발. *기술: Android, Java, Web.*
+- **창업자, 자영업자 — 레드 엘프**, 베오그라드, 세르비아 · 2020년 4월 ~ 현재. 오픈소스 안드로이드 및 모바일 툴링 (Android-Toolkit 등). *기술: Kotlin, 안드로이드.*
+- **오픈소스 / 자체 조직**— HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils), 그리고 Vasic Digital (Android-Toolkit, Network-Binder)는 위 'Selected projects' 섹션에 자세히 설명되어 있습니다.
 
 ## 출판물
 
