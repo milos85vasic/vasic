@@ -4369,3 +4369,105 @@ WHAT: one-way fresh-history snapshot of vasic-digital/job_seeker (publish_snapsh
 
 WHAT: operator order of 2026-12-01 to run an exhaustive check first, then continue where the Pi agent stopped, to full completion of all work for milosvasic.ru and job_seeker (recorded answer: MVP plus product). Constraint: ai_interviewing and workshop stay untouched; milosvasic.ru is live production. Record: docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md. Acceptance: the work for both is complete with captured evidence and independent review, with neither excluded submodule changed.
 
+## VSC-437 — bump constitution pin 289c137b9a89 to 654a0f8d79ff (ff-only, review protocol v2), PR #170
+
+**Status:** In progress
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: fast-forward-only move of submodules/constitution with the helix-deps.yaml ref staged in the same change. Status: PR #170 open on milos85vasic/vasic. ACCEPTANCE: merged, pushed to every upstream and read back per upstream (§11.4.299), Constitution.md re-measured on both sides.
+
+## VSC-439 — pre-review-checklist: empty or reversed range returns rc 0 instead of rc 2 (F1)
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** high
+**Created-By:** Claude
+**Reproduction:** reproduced-live — UNREPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `H=$(git rev-parse HEAD); bash scripts/pre-review-checklist.sh $H..$H; echo rc=$?` — signature `rc=0 on an empty range` — updated 2026-12-19T14:57:52Z — by `Claude`
+
+WHAT: scripts/pre-review-checklist.sh BASE..BASE reports clean with 0 commits and exits 0. HOW IT MANIFESTS: a review is cleared on a range that contains nothing. HOW TO REPRODUCE: see docs/qa/review-v2-followups-2026-12-19.md. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure. Required rc is 2.
+
+## VSC-440 — pre-review-checklist: only the first Co-Authored-By trailer is validated (F2)
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: the trailers rule checks one Co-Authored-By line, so a second malformed one passes. HOW IT MANIFESTS: a commit with two such trailers is accepted when only the first is well formed. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
+
+## VSC-441 — pre-review-checklist: revision rule satisfied by any prose mention in the first 40 lines (F3)
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: the revision rule matches the word anywhere in the first 40 lines, not a Revision header row. HOW IT MANIFESTS: a doc that mentions revision in prose passes without a header. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
+
+## VSC-442 — pre-review-checklist: username rule gaps for non-ASCII names, binary files and quoted filenames (F4)
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: the home-directory path detector misses non-ASCII user names, binary files and quoted file names in diff headers. HOW IT MANIFESTS: a leaking path in those forms passes. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
+
+## VSC-443 — pre-review-checklist: binary files count 0 toward the slice limit (F5)
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: git numstat reports binary files as dash, which counts as zero changed lines. HOW IT MANIFESTS: a slice of large binary changes passes the 400-line limit. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
+
+## VSC-444 — pre-review-checklist: counts rule noisy on large ranges and uppercase .MD skipped by the revision rule (F6)
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: the counts rule reports false positives on large ranges, and files ending in uppercase .MD are skipped by the revision rule. HOW IT MANIFESTS: noisy findings on big ranges and a missed header check. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
+
+## VSC-445 — pre-review-checklist: usage text must state that --root defaults to the script's own repository (F7)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: the usage block does not say which repository --root defaults to, so a run from another checkout reads the wrong tree silently. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
+
+## VSC-446 — wire scripts/pre-review-checklist.sh into every review dispatch (F-wire)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+
+WHAT: the checklist exists but nothing runs it before a review is dispatched, so the H.10 A1 rule is not enforced. Owner: conductor. Deadline: with the next checklist-wiring change. ACCEPTANCE: every review dispatch runs it and a failing checklist blocks the dispatch, shown by a recorded negative run.
+
+## VSC-447 — declare review-budget data (3/15/400 and the H.4 flag) in job_seeker and milosvasic.ru (F-data)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: the operator adopted the PILOT values for the umbrella, job_seeker and milosvasic.ru; only the umbrella declares them (docs/governance/review-budget.yaml). Owner: conductor. Deadline: with the next checklist-wiring change. ACCEPTANCE: each of the two repositories carries the same keys as data, merged on its main.
+
+## VSC-448 — five lagging nested constitution pins are upstream-owned (F-pins): MVT, claude_toolkit, containers, open_design, verify
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: Upstream-owned pins: the owning repositories must move them; nothing in this repository can. Alternatives exhausted: a local bump would commit into repositories this project does not own. UNBLOCK: - [1] upstream owners bump the five pins (cost: waits on upstream)
+- [2] operator authorizes a per-bump ff-only move here (cost: operator decision per pin) WHO: Claude
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: five nested constitution pins lag their upstreams. This repository does not own those repositories. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
+

@@ -6076,3 +6076,13 @@ container 42c12e533a91 started 2026-09-25T09:06:32Z serving source_commit 185fb1
 
 Owned gitlink not bumped. Operator decides per bump (ff-only; gitlink + helix-deps.yaml ref staged together).
 
+## VSC-438 — record review protocol v2 decisions, PILOT review-budget data and scripts/pre-review-checklist.sh (PR #171)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: operator decisions of 2026-12-19 (H.4 follow-up allowed; PILOT 3/15/400), docs/governance/review-budget.yaml and the read-only pre-review checklist with a paired proof. Landed in PR #171 as merge 9f76511b4f91. ACCEPTANCE: decision record present and the checklist registered in scripts/check-registry.tsv.
+
