@@ -1697,3 +1697,13 @@ case-insensitive (F3, F6); `username` also catches non-ASCII names, scans binari
 keeps quoted file labels (F4); each changed binary weighs `max(1, ceil(KiB))` lines toward the slice limit (F5);
 `counts` is scoped to one paragraph (a blank line, heading or new hunk resets) (F6); `-h` states `--root` defaults to
 the script's own repository (F7). Registered as `check` with `--root /nonexistent` as the rc-2 probe.
+
+VSC-446 and neighbours (2026-12-19, proof now 52 cases): tracked SQLite databases named in `delta_scanned_binaries`
+(`docs/governance/review-budget.yaml`, default `docs/workable_items.db`) are weighed and home-path-scanned by DELTA only,
+the changed/added lines of a base-vs-head `sqlite3 .dump`, so a tiny row change is not ~1 line per KiB and pre-existing
+placeholder literals are not re-flagged; a real `/home/<name>` added in a row is still caught. `sqlite3` missing or an
+unreadable DB is rc 2, never an exemption (`PRC_SQLITE3` overrides the binary for the proof). Other binaries are weighed
+and byte-scanned as before. Also: VSC-449 Revision value must be a positive integer; VSC-450 a home-prefix name without a
+trailing slash is a finding; VSC-452 placeholders are only exactly `$NAME`, `${NAME}`, `%s`, `%d`, `$(`-style bare `$`;
+VSC-453 the `Co-Authored-By` key is case-sensitive (a lowercase `co-authored-by:` is a finding); VSC-451 `-h` prints only
+the header comment. `PRC_PROVE_TARGET=<old script>` runs the same battery against another copy (RED evidence).
