@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | `docs/qa/review-v2-followups-2026-12-19.md` |
-| **Revision** | 2 |
+| **Revision** | 3 |
 | **Created** | 2026-12-19 |
 | **Anchors** | §11.4.276 (H.4), §11.4.15, §11.4.16, §11.4.148, §11.4.292, §11.4.300 |
 | **Status of this document** | Evidence for items VSC-437 to VSC-448 in `docs/workable_items.db`. Items are registered by the canonical binary; this note is the evidence path they cite. |
@@ -80,3 +80,7 @@ defect class is; no fix is made here.
 
 VSC-437 to VSC-448 carried no `item_provenance` row. Rows were added with the umbrella tool (`_tools/workable-items` `provenance`, `INSERT OR REPLACE` on `item_provenance`),
 one per item, source `docs/qa/review-v2-followups-2026-12-19.md`, evidence class `document-assertion` for closed items and `undetermined` for open ones.
+
+## Update 2026-12-19: VSC-439..445 fixed in PR
+
+The gaps recorded above for `scripts/pre-review-checklist.sh` (F1-F7, VSC-439..445) are fixed in the PR titled "fix(review): pre-review-checklist F1-F7"; the signatures above describe the script before that change and are kept as history. Each fix has a bad case and a control in `--prove-failure` (36 cases). Tracker closure is a later change.

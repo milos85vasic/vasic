@@ -1688,6 +1688,12 @@ quoted with two numbers in a file's added lines), `username` (no `/home/<name>/`
 a bare username without a path is not detected), `slice` (changed lines over the limit: split advice).
 Exit `0` clean, `1` finding, `2` cannot determine (bad root or range, no limit); `2` is never a pass.
 
-Paired proof (`--prove-failure`): a control commit must be clean, each of the five rules is shown caught by its own
-bad commit, shown rule-specific (the same commit passes with only that rule disabled via `PRC_DISABLE`), and four
-rc-2 states are shown. Registered as `check` with `--root /nonexistent` as the rc-2 probe.
+Paired proof (`--prove-failure`, 36 cases): a control commit must be clean, each of the five rules is shown caught by
+its own bad commit, shown rule-specific (the same commit passes with only that rule disabled via `PRC_DISABLE`), and
+four rc-2 states are shown. VSC-439..445 (2026-12-19) add one bad case plus a control per fix: an empty or reversed
+range is rc 2 (F1); every `Co-Authored-By` line needs an email (F2); `revision` needs a real header line, accepted forms
+`| **Revision** | N |`, `| Revision | N |`, `**Revision:** N`, `Revision: N` (prose mention does not count), extension
+case-insensitive (F3, F6); `username` also catches non-ASCII names, scans binaries as bytes (noted, never skipped) and
+keeps quoted file labels (F4); each changed binary weighs `max(1, ceil(KiB))` lines toward the slice limit (F5);
+`counts` is scoped to one paragraph (a blank line, heading or new hunk resets) (F6); `-h` states `--root` defaults to
+the script's own repository (F7). Registered as `check` with `--root /nonexistent` as the rc-2 probe.
