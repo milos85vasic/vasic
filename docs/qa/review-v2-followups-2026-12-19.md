@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Document** | `docs/qa/review-v2-followups-2026-12-19.md` |
-| **Revision** | 3 |
+| **Revision** | 4 |
 | **Created** | 2026-12-19 |
 | **Anchors** | §11.4.276 (H.4), §11.4.15, §11.4.16, §11.4.148, §11.4.292, §11.4.300 |
-| **Status of this document** | Evidence for items VSC-437 to VSC-448 in `docs/workable_items.db`. Items are registered by the canonical binary; this note is the evidence path they cite. |
+| **Status of this document** | Evidence for items VSC-437 to VSC-456 in `docs/workable_items.db`. Items are registered by the canonical binary; this note is the evidence path they cite. |
 
 ## Item map
 
@@ -84,3 +84,32 @@ one per item, source `docs/qa/review-v2-followups-2026-12-19.md`, evidence class
 ## Update 2026-12-19: VSC-439..445 fixed in PR
 
 The gaps recorded above for `scripts/pre-review-checklist.sh` (F1-F7, VSC-439..445) are fixed in the PR titled "fix(review): pre-review-checklist F1-F7"; the signatures above describe the script before that change and are kept as history. Each fix has a bad case and a control in `--prove-failure` (36 cases). Tracker closure is a later change.
+
+## Closure of VSC-439 to VSC-445 (2026-12-19)
+
+PR #175 (`task/vsc439-445-pre-review-checklist`) is merged as `027adade0c8f5e3f068ff0f62f6e70cd42217ec0`. Read from a fresh clone at that commit:
+
+```
+$ bash scripts/pre-review-checklist.sh --prove-failure | tail -1; echo rc=$?
+MUTATION PROOF: 36 cases, 36 passed, 0 failed (M-* are the 5 rule mutations, each shown caught and shown rule-specific; F1-F7 add a bad case and a control per fix)
+rc=0
+```
+
+| Item | Fix in the diff of PR #175 | Bad case and control in `--prove-failure` |
+|---|---|---|
+| VSC-439 F1 | `rev-list --count BASE..HEAD` must be above 0, else rc 2 | "F1: empty range H..H is rc 2", "F1: reversed range is rc 2" |
+| VSC-440 F2 | every `Co-Authored-By:` line is checked for a non-empty email | "F2: second Co-Authored-By without email is a finding", "F2 control" |
+| VSC-441 F3 | the revision rule needs a Revision header line, not a prose mention | "F3: prose mention of revision is a finding", "F3 control" |
+| VSC-442 F4 | non-ASCII names, quoted file names and binary files are scanned | "F4" cases, four |
+| VSC-443 F5 | a binary file weighs max(1, ceil(KiB)) lines | "F5: a 60 KiB binary counts toward the slice limit" |
+| VSC-444 F6 | counts rule per paragraph; extension compared case-insensitively | "F6" and "F3/F6" cases |
+| VSC-445 F7 | usage header states `--root` defaults to the script's own repository | "F7: -h says --root defaults to the script's own repository" |
+
+The reproduction records of the earlier sections are kept (reproduction state stays `reproduced-live`). The independent review of PR #175 raised five minor findings, registered as VSC-449 to VSC-453 (owner `conductor`, deadline "with the next checklist change"):
+VSC-449 non-integer Revision value accepted, VSC-450 bare `/home/alice` without trailing slash, VSC-451 `-h` prints 3 extra code lines (`sed -n 2,29p` should be `2,26p`), VSC-452 the placeholder exemption `[%$][^/]*` also passes `/home/$alice/`, VSC-453 lowercase `co-authored-by` is a finding.
+
+## Further items registered 2026-12-19
+
+- VSC-454: per-gate timing log and T0 to T3 tiering in `scripts/pre-push-gates.sh` (§11.4.276(I); constitution placeholders CON-PENDING-GATE-TIMING-STORE, CON-PENDING-GATE-RATCHETS).
+- VSC-455: `job_seeker` release-candidate run `job_seeker-0.1.0-dev-0.0.2`, verdict FAIL (Operator-blocked). Evidence: PR #417 merged as `8f695ae0` in `vasic-digital/job_seeker`; hardening coverage floors 5 BELOW and 11 NO FLOOR; fix PRs #418 to #422 under review. Owed by the operator: ADR 0021 Operator-Accepted line, credentials `JSK_FULL_TERMS_ACCEPTED` and `JSK_ANDROID_SIGN_HOOK_DEBUG`, Windows, macOS and iOS hardware.
+- VSC-456: umbrella `job_seeker` pointer bump after the coverage PRs merge, then a new RC run under a new dev version.
