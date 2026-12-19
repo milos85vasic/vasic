@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-16T00:00:00Z
+    Last-Updated: 2026-12-19T00:00:00Z
     Synced-Commit: 01fac94923d0
     Authority-Root: submodules/constitution
 
@@ -26,6 +26,8 @@ quoted from `submodules/constitution/Constitution.md`:
 >    any CLI agent.
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
+
+> **2026-12-19 end-of-run pointer bump (branch `task/bump-pointers-2026-12-19`; Roadmap-Item VSC-436).** `job_seeker` e2e4bea5316c -> 236892b74af8 (ff-only, 0 divergent / 321 ahead; remote main), `submodules/containers` 7e63eab97341 -> 39b4865ae717 (ff-only, 0 / 8), `submodules/constitution` a420d8c748a8 -> 289c137b9a89 (standing ff-only authorization, 0 divergent / 19 ahead; Constitution.md blob 0e64476ca14c, 13,585 lines, 287 anchors, 2,440,750 bytes identical on both sides). helix-deps.yaml refs moved in the same change. workshop and ai_interviewing untouched. PR opened, not merged.
 
 > **2026-12-16 milosvasic.ru language-aware nav (PR #153).** `milosvasic.ru` 59ce7709b9d7 -> 6730acd05803, ff-only, 0 divergent: site PR #15 (section eyebrow, CV label) and PR #16 (brand and section links follow the page language; localized portfolio cards link localized products). Site is deployed; GitHub and GitFlic read back at 6730acd05803. Generator fix: `_tools/gen/portfolio.go`; spec `_tests/tests/milosvasic-ru-lang-nav.spec.js`. Open, unchanged by this: nav labels follow the stored language choice while the links follow the page language.
 
