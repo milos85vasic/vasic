@@ -15,14 +15,27 @@
 #                  starts a new paragraph) the same counted noun ("N findings") is not quoted with two different numbers
 #        username  no home-directory path (/home/<name>/, /Users/<name>/, any non-ASCII <name> included) in any added
 #                  line; binary files are scanned as bytes (a hit is a finding) and counted in the summary, never skipped
-#                  silently (a bare username without a path is NOT detected: honest limit)
+#                  silently (a bare username without a path is NOT detected: honest limit). A name directly after
+#                  /home/ or /Users/ is a finding even without a trailing slash (VSC-450). Placeholders allowed: user,
+#                  runner, you, me, name, username, example, and exactly $NAME, ${NAME}, %s, %d, a bare `$` (as in
+#                  $(whoami)); a name like `$alice-x` or `%alice` after the home prefix are findings (VSC-452).
+#                  DELTA-SCANNED DBs (data: `delta_scanned_binaries: [paths]` in docs/governance/review-budget.yaml,
+#                  default docs/workable_items.db): the home-path scan reads only the ADDED lines of `sqlite3 .dump`
+#                  base-vs-head, never the whole binary (VSC-457). sqlite3 missing / unreadable DB => rc 2, never exempt.
 #        slice     changed lines (added + deleted) <= slice_line_limit (--limit, else docs/governance/review-budget.yaml);
 #                  each changed BINARY file weighs max(1, ceil(bytes/1024)) lines (its larger side, KiB); over the limit
-#                  is a finding carrying split advice (H.1)
+#                  is a finding carrying split advice (H.1). A delta-scanned DB weighs only the changed lines of its
+#                  `sqlite3 .dump` diff (base vs head), not its size.
+#        trailers key is case-sensitive: a lowercase `co-authored-by:` is NOT a trailer here and is a finding (VSC-453).
+#        revision  value must be a positive integer (VSC-449).
+# LIMITS delta-scanned DBs: a username stored in a BLOB column appears as X'hex' in the dump, so the delta scan cannot see it
+#        (honest limit). The list is read from BASE, not from the PR's own HEAD.
 # ROOT   --root defaults to THIS script's own repository (the one containing it); to check another repository pass --root DIR
 #        (its toplevel) with a range valid in that repository.
 # EXIT   0 clean | 1 finding | 2 cannot determine (bad root/range, EMPTY or reversed range with no commits, no limit,
 #        git failure) -- 2 is never a pass
+# PRC_SQLITE3=cmd overrides the sqlite3 binary; PRC_PROVE_TARGET=script makes --prove-failure exercise another copy
+#   of the script (used to show the battery RED against the old script).
 # PRC_DISABLE=rule[,rule]  switches rules off; exists only so --prove-failure can show each rule is what catches its case.
 set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); ROOT=$(cd "$HERE/.." && pwd); LIMIT=""; RANGE=""; PROVE=0
@@ -31,12 +44,17 @@ while [ $# -gt 0 ]; do
     --root) ROOT="${2:-}"; shift 2 ;;
     --limit) LIMIT="${2:-}"; shift 2 ;;
     --prove-failure) PROVE=1; shift ;;
-    -h|--help) sed -n '2,29p' "$0"; exit 0 ;;
+    -h|--help) awk 'NR>1 && /^#/ {print; next} NR>1 {exit}' "$0"; exit 0 ;;
     -*) echo "pre-review-checklist: unknown argument: $1" >&2; exit 2 ;;
     *) RANGE="$1"; shift ;;
   esac
 done
-SELF="$HERE/pre-review-checklist.sh"
+SELF="${PRC_PROVE_TARGET:-$HERE/pre-review-checklist.sh}"
+SQL3="${PRC_SQLITE3:-sqlite3}"
+# a home-path NAME is a placeholder only in these exact forms (VSC-452)
+HOMEFN='function bad(n){ if (n ~ /^(user|runner|you|me|name|username|example|\$)$/) return 0; if (n ~ /^\$[A-Za-z_][A-Za-z0-9_]*$/) return 0; if (n ~ /^\$\{[A-Za-z_][A-Za-z0-9_]*\}$/) return 0; if (n ~ /^%[0-9]*[sd]$/) return 0; return 1 }'
+HOMETOK='/(home|Users)/[^/[:space:]"\047`<>)(]+'
+badtok() { LC_ALL=C awk "$HOMEFN"' { n=$0; sub(/^\/(home|Users)\//,"",n); if (bad(n)) print }'; }
 on() { case ",${PRC_DISABLE:-}," in *",$1,"*) return 1 ;; *) return 0 ;; esac; }
 
 if [ "$PROVE" = 1 ]; then
@@ -70,6 +88,30 @@ if [ "$PROVE" = 1 ]; then
   mk f5bin '{ printf "\000"; head -c 61440 /dev/zero | tr "\0" "\1"; } > "$R/docs/big.bin"' "$MSG"
   mk f6diffpara 'printf "%s\n3 findings in alpha\n\n5 findings in beta\n" "$GOODDOC" > "$R/docs/c.md"' "$MSG"
   mk f6upper 'printf "%s\n3 findings\n5 findings\n" "$GOODDOC" > "$R/docs/C.MD"' "$MSG"
+  # --- VSC-457 delta-scanned DB fixtures (need sqlite3) + VSC-449/450/452/453 ---
+  HM=/home
+  command -v "$SQL3" >/dev/null 2>&1 || { echo "UNDET --prove-failure needs sqlite3 for the DB cases" >&2; exit 2; }
+  G switch -q -c dbbase main; DB="$R/docs/workable_items.db"
+  "$SQL3" "$DB" "create table t(id integer primary key, v text); with recursive c(x) as (select 1 union all select x+1 from c where x<3000) insert into t select x, printf('row %d padding padding padding padding',x) from c; insert into t(v) values ('see $(printf $HM/%s/pre alice)');"
+  G add -A; G commit -q -m dbbase "-m" ""; DBB=$(G rev-parse HEAD)
+  mkd() { G switch -q -c "$1" dbbase; "$SQL3" "$DB" "$2"; G add -A; G commit -q -m "$3"; }
+  mkd dbsmall "update t set v='changed' where id=5" "$MSG"
+  mkd dbpre "insert into t(v) values ('unrelated delta')" "$MSG"
+  mkd dbhome "insert into t(v) values ('$(printf $HM/%s/y bob)')" "$MSG"
+  mkd dbplace "insert into t(v) values ('$HM/\$USER/ok')" "$MSG"
+  G switch -q -c dbother dbbase; cp "$DB" "$R/docs/other.db"; "$SQL3" "$R/docs/other.db" "update t set v='c' where id=5"; G add -A; G commit -q -m "$MSG"
+  G switch -q -c dbgarb dbbase; printf '\000\001%s/bob/secret' "$HM" > "$DB"; G add -A; G commit -q -m "$MSG"
+  G switch -q -c dbcbase main; mkdir -p "$R/docs"; printf '\000\001%s/bob/secret' "$HM" > "$DB"; G add -A; G commit -q -m "$MSG"; CB=$(G rev-parse HEAD)
+  G switch -q -c dbcvalid dbcbase; cp "$R/../valid.db" "$DB" 2>/dev/null || "$SQL3" "$DB.n" "create table t(a); insert into t values(1);"; [ -f "$DB.n" ] && mv -f "$DB.n" "$DB"; G add -A; G commit -q -m "$MSG"
+  G switch -q -c dbcboth dbcbase; printf '\000\001%s/carol/x' "$HM" > "$DB"; G add -A; G commit -q -m "$MSG"
+  G switch -q -c dbevil dbbase; mkdir -p "$R/docs/governance"; head -c 512000 /dev/urandom > "$R/docs/evil.db"; printf 'delta_scanned_binaries: [docs/evil.db]\n' > "$R/docs/governance/review-budget.yaml"; G add -A; G commit -q -m "$MSG"
+  G switch -q main
+  mk v449 'printf "# t\n\nRevision: abc\n" > "$R/docs/v.md"' "$MSG"
+  mk v449zero 'printf "# t\n\n| Revision | 0 |\n" > "$R/docs/v.md"' "$MSG"
+  mk v450 'printf "%s\nsee $HM/%s here\n" "$GOODDOC" carol > "$R/docs/v.md"' "$MSG"
+  mk v452 'printf "%s\n$HM/\$%s-x/ $HM/%%%s/y\n" "$GOODDOC" alice alice > "$R/docs/v.md"' "$MSG"
+  mk v452ok 'printf "%s\n$HM/\$USER/x $HM/\${USER}/y $HM/%%s/z $HM/\$(whoami)/w\n" "$GOODDOC" > "$R/docs/v.md"' "$MSG"
+  mk v453 'printf "%s" "$GOODDOC" > "$R/docs/v.md"' $'subj\n\nRoadmap-Item: VSC-1\nco-authored-by: A <a@example.invalid>'
   P=0; F=0; N=0
   chk() { # name want-rc cmd...
     local n="$1" want="$2"; shift 2; local o rc; o=$("$@" 2>&1); rc=$?; N=$((N+1))
@@ -97,11 +139,34 @@ if [ "$PROVE" = 1 ]; then
   chk "F6: same noun, two numbers, same paragraph in an uppercase .MD is a finding" 0 has counts f6upper
   chk "F6 control: different numbers in different paragraphs are clean" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..f6diffpara"
   chk "F7: -h says --root defaults to the script's own repository" 0 bash -c 'bash "$1" -h | grep -q "defaults to THIS"' _ "$SELF"
+  hasd() { local rule="$1" b="$2" o; o=$(bash "$SELF" --root "$R" --limit 50 "$DBB..$b" 2>&1); case "$o" in *"FINDING $rule "*) return 0 ;; *) return 1 ;; esac; }
+  chk "VSC-457: tiny row change in a 100+ KiB DB stays clean (slice by delta)" 0 bash "$SELF" --root "$R" --limit 50 "$DBB..dbsmall"
+  chk "VSC-457: DB with pre-existing placeholder-ish home literal and unrelated delta is clean" 0 bash "$SELF" --root "$R" --limit 50 "$DBB..dbpre"
+  chk "VSC-457: a real username added in a DB row is caught" 0 hasd username dbhome
+  chk "VSC-457: ...and is rc 1" 1 bash "$SELF" --root "$R" --limit 50 "$DBB..dbhome"
+  chk "VSC-457: placeholder added in a DB row is clean" 0 bash "$SELF" --root "$R" --limit 50 "$DBB..dbplace"
+  chk "VSC-457: with username disabled the DB home case passes (rule-specific)" 0 env PRC_DISABLE=username bash "$SELF" --root "$R" --limit 50 "$DBB..dbhome"
+  chk "VSC-457: sqlite3 missing is rc 2, never exempt" 2 env PRC_SQLITE3=/nonexistent/sqlite3 bash "$SELF" --root "$R" --limit 50 "$DBB..dbsmall"
+  chk "VSC-457: an UNLISTED binary DB still weighs by size" 0 hasd slice dbother
+  chk "VSC-457: an UNLISTED binary DB is still byte-scanned" 0 hasd username dbother
+  chk "VSC-457: listed DB overwritten by a non-database file holding a home path is rc 2" 2 bash "$SELF" --root "$R" --limit 50 "$DBB..dbgarb"
+  chk "VSC-457: ...and never clean (old script found it)" 0 bash -c '! bash "$1" --root "$2" --limit 50 "$3..dbgarb" >/dev/null 2>&1' _ "$SELF" "$R" "$DBB"
+  chk "VSC-457: corrupt base, valid head is rc 2" 2 bash "$SELF" --root "$R" --limit 50 "$CB..dbcvalid"
+  chk "VSC-457: corrupt base and corrupt head is rc 2" 2 bash "$SELF" --root "$R" --limit 50 "$CB..dbcboth"
+  chk "VSC-457: a PR listing its own blob in the YAML does not dodge size weighing" 0 hasd slice dbevil
+  chk "VSC-457: ...and the changed list is NOTEd" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..dbevil" | grep -q "^NOTE delta_scanned_binaries changed"' _ "$SELF" "$R" "$DBB"
+  chk "VSC-449: non-numeric Revision value is a finding" 0 has revision v449
+  chk "VSC-449: Revision 0 is a finding" 0 has revision v449zero
+  chk "VSC-450: bare home-prefix name without trailing slash is a finding" 0 has username v450
+  chk "VSC-452: \$alice-x and %alice names are findings (only exact \$NAME, \${NAME}, %s, %d pass)" 0 has username v452
+  chk "VSC-452 control: \$NAME, \${NAME}, %s, \$(cmd) forms are clean" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..v452ok"
+  chk "VSC-453: lowercase co-authored-by is not a trailer (finding)" 0 has trailers v453
+  chk "VSC-451: -h prints no code lines" 1 bash -c 'bash "$1" -h | grep -qE "^(set -u|HERE=)"' _ "$SELF"
   chk "rc2: unresolvable range" 2 bash "$SELF" --root "$R" --limit 50 "nonexistent1..nonexistent2"
   chk "rc2: root is not a repository" 2 bash "$SELF" --root "$W" --limit 50 "$BASE..good"
   chk "rc2: no slice limit declared anywhere" 2 bash "$SELF" --root "$R" "$BASE..good"
   chk "rc2: no range given" 2 bash "$SELF" --root "$R" --limit 50
-  echo "MUTATION PROOF: $N cases, $P passed, $F failed (M-* are the 5 rule mutations, each shown caught and shown rule-specific; F1-F7 add a bad case and a control per fix)"
+  echo "MUTATION PROOF: $N cases, $P passed, $F failed (M-* are the 5 rule mutations, each shown caught and shown rule-specific; F1-F7 and VSC-457/449/450/452/453/451 add a bad case and a control per fix)"
   [ "$F" = 0 ] && exit 0 || exit 1
 fi
 
@@ -124,6 +189,31 @@ if [ -z "$LIMIT" ]; then
   fi
 fi
 case "$LIMIT" in ''|*[!0-9]*) echo "UNDET no numeric slice_line_limit (--limit or docs/governance/review-budget.yaml)" >&2; exit 2 ;; esac
+# delta-scanned binaries: DATA in review-budget.yaml read from $BASE (never from the PR's own HEAD, so a PR cannot list
+# its own blob to dodge weighing); safe default when absent. A changed list is NOTEd; new entries are ordinary binaries.
+dlist() { local k; k=$(g show "$1:docs/governance/review-budget.yaml" 2>/dev/null | sed -n 's/^delta_scanned_binaries:[[:space:]]*\[\(.*\)\].*/\1/p' | head -1)
+  if [ -n "$k" ]; then printf '%s' "$k" | tr ',"\047' '   '; else printf 'docs/workable_items.db'; fi; }
+DELTAS=$(dlist "$BASE"); DH=$(dlist "$HEAD")
+[ "$(printf '%s\n' $DELTAS | sort)" = "$(printf '%s\n' $DH | sort)" ] \
+  || echo "NOTE delta_scanned_binaries changed in $RANGE (base: $DELTAS; head: $DH): the BASE list is used, new entries are weighed as ordinary binaries"
+isdelta() { local d; for d in $DELTAS; do [ "$d" = "$1" ] && return 0; done; return 1; }
+declare -A DCNT DADD; TD=""
+dbdump() { # ref path out: sqlite3 .dump of the blob, empty when absent at that ref
+  : >"$3"; g cat-file -e "$1:$2" 2>/dev/null || return 0
+  g show "$1:$2" >"$3.db" 2>/dev/null || return 1
+  # `sqlite3 <garbage> .dump` exits 0 with an ERROR stub: validate first, a non-database is cannot-determine (rc 2)
+  [ "$("$SQL3" "$3.db" 'PRAGMA integrity_check;' 2>/dev/null)" = ok ] || return 1
+  "$SQL3" "$3.db" .dump >"$3" 2>/dev/null && ! grep -aq '^/\*\*\*\* ERROR' "$3"; }
+dbdelta() { local p="$1" k; [ -z "${DCNT[$p]:-}" ] || return 0
+  command -v "$SQL3" >/dev/null 2>&1 || { echo "UNDET $p is a delta-scanned DB but sqlite3 is not available: cannot determine, never exempt" >&2; exit 2; }
+  [ -n "$TD" ] || { TD=$(mktemp -d "${TMPDIR:-/tmp}/prc-db.XXXXXX") || exit 2; trap 'rm -rf "${TD:?}"' EXIT; }
+  k=$(printf '%s' "$p" | cksum | tr -d ' ')
+  dbdump "$BASE" "$p" "$TD/$k.b" && dbdump "$HEAD" "$p" "$TD/$k.h" || { echo "UNDET cannot dump $p at $BASE or $HEAD: not a valid SQLite database, so the delta cannot be determined (rc 2, never clean)" >&2; exit 2; }
+  { [ -s "$TD/$k.b" ] || ! g cat-file -e "$BASE:$p" 2>/dev/null; } && { [ -s "$TD/$k.h" ] || ! g cat-file -e "$HEAD:$p" 2>/dev/null; } \
+    || { echo "UNDET sqlite3 could not read $p (not a database?)" >&2; exit 2; }
+  diff "$TD/$k.b" "$TD/$k.h" >"$TD/$k.d"; [ $? -le 1 ] || { echo "UNDET diff of $p dumps failed" >&2; exit 2; }
+  DADD[$p]="$TD/$k.d"; DCNT[$p]=$(grep -aEc '^[<>]' "$TD/$k.d")
+}
 FIND=0; find_() { FIND=$((FIND+1)); echo "FINDING $*"; }
 
 if on trailers; then
@@ -139,7 +229,7 @@ if on trailers; then
   done
 fi
 
-REVRE='^[[:space:]>|*_-]*revision[[:space:]*_]*(:|\|)[[:space:]*_|]*[A-Za-z0-9]'
+REVRE='^[[:space:]>|*_-]*revision[[:space:]*_]*(:|\|)[[:space:]*_|]*[1-9][0-9]*([^0-9A-Za-z._-]|$)'
 revline() { head -40 | grep -iE -m1 "$REVRE"; }
 if on revision; then
   while IFS=$'\t' read -r st path; do
@@ -170,16 +260,20 @@ if on counts; then
 fi
 
 if on username; then
-  s=$(printf '%s\n' "$DIFF" | LC_ALL=C awk '
+  s=$(printf '%s\n' "$DIFF" | LC_ALL=C awk "$HOMEFN"'
     /^\+\+\+ / { f=substr($0,5); sub(/[ \t]+$/,"",f); gsub(/^"|"$/,"",f); gsub(/\\"/,"\"",f); sub(/^b\//,"",f); next }
-    /^\+/ && match($0, /\/(home|Users)\/[^\/[:space:]"\047`<>)(]+\//) { p=substr($0,RSTART,RLENGTH)
-      if (p !~ /\/(home|Users)\/(user|runner|you|me|name|username|example|[%$][^/]*)\//) print f ": home path " p }')
+    /^\+/ { rest=$0; while (match(rest, /\/(home|Users)\/[^\/[:space:]"\047`<>)(]+/)) { p=substr(rest,RSTART,RLENGTH); rest=substr(rest,RSTART+RLENGTH)
+      n=p; sub(/^\/(home|Users)\//,"",n); if (bad(n)) print f ": home path " p } }')
   [ -n "$s" ] && while IFS= read -r l; do find_ username "$l"; done <<<"$s"
   NBIN=0
   while IFS=$'\t' read -r -d '' a d path; do
     [ "$a" = "-" ] || continue; NBIN=$((NBIN+1))
+    if isdelta "$path"; then
+      dbdelta "$path"; hit=$(grep -a '^>' "${DADD[$path]}" | LC_ALL=C grep -aoE "$HOMETOK" | badtok | head -1)
+      [ -z "$hit" ] || find_ username "$path: DB delta adds home path $hit"; continue
+    fi
     ref="$HEAD"; g cat-file -e "$HEAD:$path" 2>/dev/null || ref="$BASE"
-    hit=$(g show "$ref:$path" 2>/dev/null | LC_ALL=C grep -aoE -m1 '/(home|Users)/[^/[:space:]"`<>)(]+/' | LC_ALL=C grep -avE '/(home|Users)/(user|runner|you|me|name|username|example)/' | head -1)
+    hit=$(g show "$ref:$path" 2>/dev/null | LC_ALL=C grep -aoE "$HOMETOK" | badtok | head -1)
     [ -z "$hit" ] || find_ username "$path: binary file contains home path $hit"
   done < <(g diff -z --numstat --no-renames "$BASE" "$HEAD")
   [ "$NBIN" = 0 ] || echo "NOTE username: $NBIN binary file(s) scanned as bytes"
@@ -188,7 +282,8 @@ fi
 if on slice; then
   n=0
   while IFS=$'\t' read -r -d '' a d path; do
-    if [ "$a" = "-" ]; then # binary: weight = max(1, ceil(KiB)) of the larger side
+    if [ "$a" = "-" ] && isdelta "$path"; then dbdelta "$path"; n=$((n+${DCNT[$path]}))
+    elif [ "$a" = "-" ]; then # binary: weight = max(1, ceil(KiB)) of the larger side
       sz=0; for r in "$BASE" "$HEAD"; do x=$(g cat-file -s "$r:$path" 2>/dev/null || echo 0); [ "$x" -gt "$sz" ] && sz=$x; done
       w=$(( (sz+1023)/1024 )); [ "$w" -ge 1 ] || w=1; n=$((n+w))
     else n=$((n+a+d)); fi
