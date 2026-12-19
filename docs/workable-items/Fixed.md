@@ -6086,3 +6086,13 @@ Owned gitlink not bumped. Operator decides per bump (ff-only; gitlink + helix-de
 
 WHAT: operator decisions of 2026-12-19 (H.4 follow-up allowed; PILOT 3/15/400), docs/governance/review-budget.yaml and the read-only pre-review checklist with a paired proof. Landed in PR #171 as merge 9f76511b4f91. ACCEPTANCE: decision record present and the checklist registered in scripts/check-registry.tsv.
 
+## VSC-437 — bump constitution pin 289c137b9a89 to 654a0f8d79ff (ff-only, review protocol v2), PR #170
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: fast-forward-only move of submodules/constitution with the helix-deps.yaml ref staged in the same change. Status: PR #170 open on milos85vasic/vasic. ACCEPTANCE: merged, pushed to every upstream and read back per upstream (§11.4.299), Constitution.md re-measured on both sides.
+

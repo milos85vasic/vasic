@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | `docs/qa/review-v2-followups-2026-12-19.md` |
-| **Revision** | 1 |
+| **Revision** | 2 |
 | **Created** | 2026-12-19 |
 | **Anchors** | §11.4.276 (H.4), §11.4.15, §11.4.16, §11.4.148, §11.4.292, §11.4.300 |
 | **Status of this document** | Evidence for items VSC-437 to VSC-448 in `docs/workable_items.db`. Items are registered by the canonical binary; this note is the evidence path they cite. |
@@ -12,15 +12,15 @@
 
 | Item | What | State |
 |---|---|---|
-| VSC-437 | Constitution pin bump `289c137b9a89` -> `654a0f8d79ff`, PR #170 | In progress (PR open, not merged at the time of writing) |
+| VSC-437 | Constitution pin bump `289c137b9a89` -> `654a0f8d79ff`, PR #170 | Completed (PR #170 merged as `15c23f6368c5e043fa015ba34df248ff76cab133`; see "Closure of VSC-437") |
 | VSC-438 | Review protocol v2 decision record and `scripts/pre-review-checklist.sh`, PR #171 merged as `9f76511b4f91` | Completed |
 | VSC-439 | F1 (important) empty range returns rc 0 | Queued, reproduced |
-| VSC-440 | F2 only the first `Co-Authored-By` is validated | Queued |
-| VSC-441 | F3 `revision` rule satisfied by any prose mention in the first 40 lines | Queued |
-| VSC-442 | F4 `username` rule gaps (non-ASCII, binary, quoted filenames) | Queued |
-| VSC-443 | F5 binary files count 0 toward the slice limit | Queued |
-| VSC-444 | F6 `counts` rule noisy on large ranges; uppercase `.MD` skipped by `revision` | Queued |
-| VSC-445 | F7 usage text must state `--root` defaults to the script's own repository | Queued |
+| VSC-440 | F2 only the first `Co-Authored-By` is validated | Queued, reproduced-live |
+| VSC-441 | F3 `revision` rule satisfied by any prose mention in the first 40 lines | Queued, reproduced-live |
+| VSC-442 | F4 `username` rule gaps (non-ASCII, binary, quoted filenames) | Queued, reproduced-live |
+| VSC-443 | F5 binary files count 0 toward the slice limit | Queued, reproduced-live |
+| VSC-444 | F6 `counts` rule noisy on large ranges; uppercase `.MD` skipped by `revision` | Queued, reproduced-live |
+| VSC-445 | F7 usage text must state `--root` defaults to the script's own repository | Queued, reproduced-live |
 | VSC-446 | F-wire: run `scripts/pre-review-checklist.sh` in every review dispatch | Queued |
 | VSC-447 | F-data: declare review-budget data (3/15/400, H.4 flag) in `job_seeker` and `milosvasic.ru` | Queued |
 | VSC-448 | F-pins: five lagging nested constitution pins are upstream-owned | Operator-blocked (upstream-owned) |
@@ -37,10 +37,46 @@ rc=0
 ```
 
 An empty range reviews nothing and reports clean. Required behaviour: rc 2 (cannot determine). F2 to F7 were reported by
-the reviewer and were NOT re-reproduced here: their reproduction state stays `UNSET`.
+the reviewer; they are reproduced below (section "Reproduction of F2 to F7").
 
 ## F-pins (VSC-448)
 
 The nested pins of MVT, claude_toolkit, containers, open_design and verify lag their upstreams. They are owned upstream, so
 nothing in this repository can close them; the item is recorded Operator-blocked with the unblock signal "upstream bumps
 land and a fast-forward-only pin move is authorized".
+
+## Closure of VSC-437 (review finding F-A)
+
+PR #170 (constitution pin `289c137b9a89` -> `654a0f8d79ff`) is merged. Read-back from the clone:
+
+```
+$ git log --oneline -1 15c23f6368c5e043fa015ba34df248ff76cab133
+15c23f63 Merge pull request #170 from milos85vasic/task/constitution-pin-654a0f8d
+$ git ls-tree 15c23f6368c5e043fa015ba34df248ff76cab133 submodules/constitution
+160000 commit 654a0f8d79ff5f14c7f1a16b084e6ebf7e9c7c0c	submodules/constitution
+```
+
+Landed on `main` by merge commit; this note does not claim the push to every other upstream (§11.4.299 read-back is a separate duty).
+
+## Reproduction of F2 to F7 (live, 2026-12-19, `scripts/pre-review-checklist.sh` at `96f07a64`, throwaway scratch repo)
+
+Each case is one commit on a scratch repo outside this tree, run as `bash scripts/pre-review-checklist.sh --root <scratch> --limit 400 main..HEAD`
+(F5 uses `--limit 5`). A correct checker would return rc 1 for each; observed:
+
+| Item | Adversarial input | Observed | Verdict |
+|---|---|---|---|
+| VSC-440 F2 | valid `Co-Authored-By: A <a@example.invalid>` followed by a second `Co-Authored-By: Bad Person` (no email) | rc=0 clean | reproduced-live |
+| VSC-441 F3 | new `docs/f3.md` with no Revision header, prose line "we discussed the revision of this plan" | rc=0 clean | reproduced-live |
+| VSC-442 F4 | added line `/home/<non-ASCII name>/x` | rc=0 clean | reproduced-live |
+| VSC-443 F5 | 200000-byte random binary file added, `--limit 5` | rc=0 clean, binary counted 0 | reproduced-live |
+| VSC-444 F6 | (a) two unrelated sections "3 findings in module one" / "5 findings in module two": rc=1 `"finding" quoted as 3 and 5` (false positive); (b) new `docs/F6.MD` with no Revision header: rc=0 clean | both halves observed | reproduced-live |
+| VSC-445 F7 | `bash scripts/pre-review-checklist.sh -h \| grep -ci default` prints 0; run from `/` (not a git repo) with no `--root`, `HEAD~1..HEAD` resolves against the script's own repository, rc=0 | usage is silent on the default | reproduced-live |
+
+Control: `bash scripts/pre-review-checklist.sh --prove-failure` rc 0, `20 cases, 20 passed, 0 failed`, so the checker does catch its documented plain cases; the
+rc=0 results above are gaps, not a dead checker. Honest boundary: these are host-fixture reproductions of a read-only script (surface host-only), which is what the
+defect class is; no fix is made here.
+
+## Provenance (review finding F-B)
+
+VSC-437 to VSC-448 carried no `item_provenance` row. Rows were added with the umbrella tool (`_tools/workable-items` `provenance`, `INSERT OR REPLACE` on `item_provenance`),
+one per item, source `docs/qa/review-v2-followups-2026-12-19.md`, evidence class `document-assertion` for closed items and `undetermined` for open ones.

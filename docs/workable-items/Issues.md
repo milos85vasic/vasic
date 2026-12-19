@@ -4369,15 +4369,6 @@ WHAT: one-way fresh-history snapshot of vasic-digital/job_seeker (publish_snapsh
 
 WHAT: operator order of 2026-12-01 to run an exhaustive check first, then continue where the Pi agent stopped, to full completion of all work for milosvasic.ru and job_seeker (recorded answer: MVP plus product). Constraint: ai_interviewing and workshop stay untouched; milosvasic.ru is live production. Record: docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md. Acceptance: the work for both is complete with captured evidence and independent review, with neither excluded submodule changed.
 
-## VSC-437 — bump constitution pin 289c137b9a89 to 654a0f8d79ff (ff-only, review protocol v2), PR #170
-
-**Status:** In progress
-**Type:** Task
-**Severity:** medium
-**Created-By:** Claude
-
-WHAT: fast-forward-only move of submodules/constitution with the helix-deps.yaml ref staged in the same change. Status: PR #170 open on milos85vasic/vasic. ACCEPTANCE: merged, pushed to every upstream and read back per upstream (§11.4.299), Constitution.md re-measured on both sides.
-
 ## VSC-439 — pre-review-checklist: empty or reversed range returns rc 0 instead of rc 2 (F1)
 
 **Status:** Queued
@@ -4394,6 +4385,7 @@ WHAT: scripts/pre-review-checklist.sh BASE..BASE reports clean with 0 commits an
 **Type:** Bug
 **Severity:** medium
 **Created-By:** Claude
+**Reproduction:** reproduced-live — UNREPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash scripts/pre-review-checklist.sh --root <scratch-repo> --limit 400 main..HEAD; echo rc=$? (commit with a 2nd Co-Authored-By lacking an email)` — signature `rc=0 clean despite a second email-less Co-Authored-By` — updated 2026-12-19T15:07:35Z — by `Claude`
 
 WHAT: the trailers rule checks one Co-Authored-By line, so a second malformed one passes. HOW IT MANIFESTS: a commit with two such trailers is accepted when only the first is well formed. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
 
@@ -4403,6 +4395,7 @@ WHAT: the trailers rule checks one Co-Authored-By line, so a second malformed on
 **Type:** Bug
 **Severity:** medium
 **Created-By:** Claude
+**Reproduction:** reproduced-live — UNREPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash scripts/pre-review-checklist.sh --root <scratch-repo> --limit 400 main..HEAD; echo rc=$? (new docs md, no Revision header, prose mentions revision)` — signature `rc=0 clean; revision rule satisfied by prose` — updated 2026-12-19T15:07:35Z — by `Claude`
 
 WHAT: the revision rule matches the word anywhere in the first 40 lines, not a Revision header row. HOW IT MANIFESTS: a doc that mentions revision in prose passes without a header. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
 
@@ -4412,6 +4405,7 @@ WHAT: the revision rule matches the word anywhere in the first 40 lines, not a R
 **Type:** Bug
 **Severity:** medium
 **Created-By:** Claude
+**Reproduction:** reproduced-live — UNREPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash scripts/pre-review-checklist.sh --root <scratch-repo> --limit 400 main..HEAD; echo rc=$? (added line with a non-ASCII /home/<name>/ path)` — signature `rc=0 clean on a non-ASCII home path` — updated 2026-12-19T15:07:35Z — by `Claude`
 
 WHAT: the home-directory path detector misses non-ASCII user names, binary files and quoted file names in diff headers. HOW IT MANIFESTS: a leaking path in those forms passes. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
 
@@ -4421,6 +4415,7 @@ WHAT: the home-directory path detector misses non-ASCII user names, binary files
 **Type:** Bug
 **Severity:** medium
 **Created-By:** Claude
+**Reproduction:** reproduced-live — UNREPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash scripts/pre-review-checklist.sh --root <scratch-repo> --limit 5 main..HEAD (200000-byte binary added)` — signature `rc=0 clean; binary file counts 0 toward slice limit` — updated 2026-12-19T15:07:35Z — by `Claude`
 
 WHAT: git numstat reports binary files as dash, which counts as zero changed lines. HOW IT MANIFESTS: a slice of large binary changes passes the 400-line limit. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
 
@@ -4430,6 +4425,7 @@ WHAT: git numstat reports binary files as dash, which counts as zero changed lin
 **Type:** Bug
 **Severity:** low
 **Created-By:** Claude
+**Reproduction:** reproduced-live — UNREPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash scripts/pre-review-checklist.sh --root <scratch-repo> --limit 400 main..HEAD; echo rc=$? (two sections quoting 3 and 5 findings; and an uppercase .MD without Revision)` — signature `rc=1 false positive on unrelated counts; rc=0 on uppercase .MD` — updated 2026-12-19T15:07:35Z — by `Claude`
 
 WHAT: the counts rule reports false positives on large ranges, and files ending in uppercase .MD are skipped by the revision rule. HOW IT MANIFESTS: noisy findings on big ranges and a missed header check. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
 
@@ -4439,6 +4435,7 @@ WHAT: the counts rule reports false positives on large ranges, and files ending 
 **Type:** Task
 **Severity:** low
 **Created-By:** Claude
+**Reproduction:** reproduced-live — UNREPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash scripts/pre-review-checklist.sh -h | grep -ci default; cd / && bash scripts/pre-review-checklist.sh --limit 400 HEAD~1..HEAD` — signature `usage has 0 mentions of a default; no --root resolves against the script's own repo` — updated 2026-12-19T15:07:35Z — by `Claude`
 
 WHAT: the usage block does not say which repository --root defaults to, so a run from another checkout reads the wrong tree silently. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
 
