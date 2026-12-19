@@ -4476,3 +4476,39 @@ WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md quotes the opera
 
 WHAT: PR bodies from the umbrella conductor tree do not say that a locally modified submodules/containers gitlink (stale override in the primary working tree) is not part of the PR. HOW IT MANIFESTS: a reviewer cannot tell whether a dirty containers gitlink is intended. Raised in the PR #177 review. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next pointer change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: PR bodies authored from a tree with a dirty submodule gitlink state it and say it is not in the PR, or the pre-review checklist reports it.
 
+## VSC-463 — closure_date is empty on every item in the workable-items DB, including the 392 Fixed ones (PR #178 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+Measured 2026-12-19 on the umbrella DB: 0 of 691 items carry a closure_date, and all 392 Fixed items have it empty, so the items closed in PR #178 are not an exception. The close and move subcommands show no flag that sets it. Decide whether to populate it at closure (and backfill) or to document that closure time is read from the Fixed.md body and the item history; tracker-only, no tool change in this item.
+
+## VSC-464 — Reproduction closure gate (section 11.4.292) is unarmed: workable-items states freeze has not been run on the umbrella DB
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+
+The states freeze subcommand arms the closure gate once and exempts items already closed. The umbrella DB has 13 items with a non-UNSET reproduction_state and no recorded freeze, so closure is not yet gated on a reproduction record. Needs an operator decision on when to arm it and on whether open items must first be classified; run the freeze only after that decision, with a dry-run first.
+
+## VSC-465 — verify-upstream-sync.sh labels a submodule checkout that is BEHIND its gitlink as AHEAD or DIFFERS
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+
+Measured 2026-12-19: the local checkouts of milosvasic.ru, vasic.digital and submodules/containers are plain ancestors of their gitlinks with 0 local-only commits, yet the check reports them as AHEAD or DIFFERS. The classification should use git rev-list --left-right --count between the gitlink and the checkout so BEHIND, AHEAD, DIVERGED and EQUAL are told apart. Fix belongs in the wrapper or the constitution instrument; this item is tracker-only.
+
+## VSC-466 — verify-upstream-sync.sh reports undetermined for the uninitialised private submodules jobseeker_android_keys and jobseeker_firebase_config: document the expected state
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+Both are private submodules that a plain clone leaves uninitialised, so the check exits 2 (could not determine) for them, which is never a pass. Document in the check usage header and the release process which fleet rows are expected to be undetermined without access, how an operator with access initialises them, and that the exit code must not be silenced. Tracker-only; no script change in this item.
+
