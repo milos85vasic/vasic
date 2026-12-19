@@ -69,7 +69,7 @@ Each case is one commit on a scratch repo outside this tree, run as `bash script
 | VSC-441 F3 | new `docs/f3.md` with no Revision header, prose line "we discussed the revision of this plan" | rc=0 clean | reproduced-live |
 | VSC-442 F4 | added line `/home/<non-ASCII name>/x` | rc=0 clean | reproduced-live |
 | VSC-443 F5 | 200000-byte random binary file added, `--limit 5` | rc=0 clean, binary counted 0 | reproduced-live |
-| VSC-444 F6 | (a) two unrelated sections "3 findings in module one" / "5 findings in module two": rc=1 `"finding" quoted as 3 and 5` (false positive); (b) new `docs/F6.MD` with no Revision header: rc=0 clean | both halves observed | reproduced-live |
+| VSC-444 F6 | (a) two unrelated sections three-count and five-count lines for the same noun: rc=1 the counts rule names the noun with both numbers (false positive); (b) new `docs/F6.MD` with no Revision header: rc=0 clean | both halves observed | reproduced-live |
 | VSC-445 F7 | `bash scripts/pre-review-checklist.sh -h \| grep -ci default` prints 0; run from `/` (not a git repo) with no `--root`, `HEAD~1..HEAD` resolves against the script's own repository, rc=0 | usage is silent on the default | reproduced-live |
 
 Control: `bash scripts/pre-review-checklist.sh --prove-failure` rc 0, `20 cases, 20 passed, 0 failed`, so the checker does catch its documented plain cases; the
