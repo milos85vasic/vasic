@@ -54,7 +54,7 @@ class SlotRules(unittest.TestCase):
         self.assertEqual(pc.check_letter(f"Re: {ROLE} - {A}", A, ROLE), [])
         self.assertTrue(pc.check_letter(f"{A} {A} {ROLE}", A, ROLE))     # twice
         self.assertTrue(pc.check_letter(f"{ROLE}", A, ROLE))             # absent
-        self.assertTrue(pc.check_letter(f"{A} {ROLE} [Company]", A, ROLE))  # placeholder left
+        self.assertTrue(pc.check_letter(f"{A} {ROLE} [Company]", A, ROLE))  # unfilled bracket token
         self.assertEqual(pc.check_letter("Re: Cloud Engineer - Go", "Go", "Cloud Engineer"), [])
         self.assertTrue(pc.check_letter("Google, Cloud Engineer", "Go", "Cloud Engineer"))  # "Go" is not "Google"
 
