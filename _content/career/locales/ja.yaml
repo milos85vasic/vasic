@@ -73,72 +73,99 @@ strings:
   cl.open.mobile: Android、iOS、Flutter、React Nativeにまたがるネイティブ／クロスプラットフォーム開発。
   cl.open.reactnative: ブリッジをまたぐTypeScript — ネイティブモジュール、SDKパッケージ、リリース自動化。
   cl.open.web: TypeScript、React、Angular — デザインシステム、アクセシビリティ、パフォーマンスバジェット。
-  comp.ai.label: AI／LLMシステム
   comp.ai.item1: 複数プロバイダー対応のLLM抽象化（40以上のプロバイダー）、MCPツール連携、RAG、ベクトルデータベースと埋め込み
   comp.ai.item2: エージェントオーケストレーション — ヘッドレスCLIエージェント、グラフワークフロー、複数ラウンドの議論とコンセンサス形成
   comp.ai.item3: プランニング（HiPlan／MCTS／Tree-of-Thoughts）、LLMOps、ベンチマーク（SWE-bench、HumanEval、MMLU）
   comp.ai.item4: LLM検証、防御的LLMガードレール、コンピュータビジョンとLLMビジョン
-  comp.android.label: Android・Android TV
+  comp.ai.label: AI／LLMシステム
   comp.android.item1: Android、Android TV、AOSPにおけるKotlinとJava、Jetpack Compose、Leanback、ExoPlayer
   comp.android.item2: リアルタイムなハードウェア統合 — Bluetooth、OBD2、3Dスキャナー、センサーパイプライン
   comp.android.item3: SDK設計、Gradleビルドエンジニアリング、ADBによる実機テスト、リリース自動化
-  comp.backend.label: バックエンドエンジニアリング
+  comp.android.label: Android・Android TV
   comp.backend.item1: Go（Gin）、gRPC＋Protobuf、HTTP/3（QUIC）、WebSocket
   comp.backend.item2: TLA+形式仕様を含む分散システム
   comp.backend.item3: 高スループットなRESTサービスと並行ワーカー
-  comp.cross.label: クロスプラットフォーム・モバイルSDK
+  comp.backend.label: バックエンドエンジニアリング
   comp.cross.item1: SDKレベルのFlutter/DartとReact Native — AWS、Google、各種銀行に採用された公開パッケージ
   comp.cross.item2: Kotlin Multiplatform、およびAndroidとiOSにまたがる共有ビジネスロジック
   comp.cross.item3: SwiftによるiOS開発、ネイティブブリッジとプラットフォームチャネル
-  comp.data.label: データ
+  comp.cross.label: クロスプラットフォーム・モバイルSDK
   comp.data.item1: PostgreSQL、SQLite、SQLCipher（保存時暗号化）、Redis、Neo4j、ClickHouse
   comp.data.item2: オブジェクトストレージ — MinIO、S3、GCS、Azure Blob
-  comp.frontend.label: フロントエンド・デスクトップ
+  comp.data.label: データ
   comp.frontend.item1: TypeScript/React（Tailwind、Redux Toolkit、i18next）、Angular
   comp.frontend.item2: ElectronおよびTauri/Rustによるデスクトップアプリケーション
   comp.frontend.item3: アクセシビリティ（WCAG 2.2 AA）、パフォーマンスバジェット、デザインシステム
-  comp.gov.label: エンジニアリングガバナンス
+  comp.frontend.label: フロントエンド・デスクトップ
   comp.gov.item1: 継承と伝播ゲートを備えた、サブモジュールとしての憲章
   comp.gov.item2: 140以上のリポジトリ群にわたるドキュメントとカバレッジの規律
-  comp.infra.label: インフラ・DevOps
+  comp.gov.label: エンジニアリングガバナンス
   comp.infra.item1: DockerとCompose、Kubernetes＋Helm、Prometheus＋Grafana、OpenTelemetry
   comp.infra.item2: QEMU、Libvirt、Parallels、VMイメージのツール群とプロビジョニング
   comp.infra.item3: GitHub Actions、Gradle、MakeによるCI/CD
-  comp.qa.label: QA・品質エンジニアリング
+  comp.infra.label: インフラ・DevOps
   comp.qa.item1: アンチブラフ（虚偽の合格判定を排除する）、エビデンスゲート型のQA（HelixQA）。ミューテーションゲート付きのチャレンジハーネス
   comp.qa.item2: go test -race、ビジュアルリグレッションテスト、ADBによる実機テスト
   comp.qa.item3: SonarQubeとセキュリティスキャン — Semgrep、gosec、Trivy、Snyk、Gitleaks、Nancy
+  comp.qa.label: QA・品質エンジニアリング
   edu.bsc.degree: 理学士（情報学・コンピューティング）
   edu.bsc.location: セルビア・ベオグラード
   edu.msc.degree: 理学修士（現代情報技術）
   edu.msc.location: セルビア・ベオグラード
-  exp.bosch.b1: Connected Vehicles SDKを主導し、BluetoothでOBD2バスとリアルタイムに通信
+  exp.bosch.b1: Connected Vehicles SDKに取り組み、Bluetoothを介してOBD2バスとリアルタイムで通信
   exp.bosch.b2: 継続的に発生する車両テレメトリーに対し、高性能なパース、バッファリング、永続化を実装
   exp.bosch.b3: 自動車関連のパートナー各社との統合で採用されたSDKをリリース
   exp.bosch.location: セルビア・ベオグラード
-  exp.bosch.role: SDKデベロッパー
-  exp.bosch.summary: Connected Vehicles SDKのリードSDKデベロッパー — BluetoothによるOBD2バスとのリアルタイム通信、高性能なデータ処理と永続化を担当。
+  exp.bosch.role: Android SDK開発者
+  exp.bosch.summary: Connected Vehicles SDK — BluetoothによるOBD2バスとのリアルタイム通信、高性能データ処理と永続化。
+  exp.deploy.b1: Androidチームを統括
+  exp.deploy.location: ベオグラード、セルビア
+  exp.deploy.role: Androidチームリーダー
+  exp.deploy.summary: Androidチームを統括。
+  exp.enreach.b1: 欧州のクラウドテレフォニーおよびユニファイドコミュニケーションソフトウェアグループであるEnreachにてAndroid開発を統括
+  exp.enreach.location: ベオグラード、セルビア
+  exp.enreach.role: リード Android デベロッパー
+  exp.enreach.summary: 欧州のクラウドテレフォニーおよびユニファイドコミュニケーション ソフトウェア グループである Enreach において、Android 開発を主導。
+  exp.gelato.b1: React Native においてモバイル アプリケーションを開発。
+  exp.gelato.location: オスロ、ノルウェー（リモート）
+  exp.gelato.role: モバイル デベロッパー（React Native）
+  exp.gelato.summary: React Native におけるモバイル開発。
   exp.harness.b1: Feature Flag部門のマルチプラットフォームSDKファミリーを主導 — Android、iOS、Flutter、React Native、サーバーサイドランタイム
   exp.harness.b2: 共通の評価エンジンと各プラットフォームの作法に沿ったAPIを備え、AWS、Google、各種銀行のパートナーが利用するSDKをリリース
   exp.harness.b3: 7つの言語、4つのパッケージエコシステムにわたるリリースエンジニアリングを担当
   exp.harness.location: セルビア・ベオグラード
-  exp.harness.role: SDKデベロッパー
+  exp.harness.role: SDK デベロッパー、スタッフ ソフトウェア エンジニア
   exp.harness.summary: 同社Feature Flag部門のSDKファミリーのリードデベロッパー — 主要なモバイルプラットフォームおよびそれ以外の環境も担当。顧客・パートナーにはAWS、Google、各種銀行が含まれる。
-  exp.increment.b1: KotlinでYunoのAndroidアプリケーションを開発
-  exp.increment.location: セルビア・ベオグラード
-  exp.increment.role: ソフトウェアエンジニア（契約）
-  exp.increment.summary: Yunoアプリケーション — Android、Kotlin。
   exp.leica.b1: BluetoothおよびWi-Fi経由で、3Dスキャナーハードウェアとのリアルタイムなデバイス通信を実装
   exp.leica.b2: 大容量の点群ペイロードに対応する、オンデバイスのデータ処理および同期パイプラインを設計
   exp.leica.b3: AndroidおよびiOSクライアントでAutodeskとのパートナー連携を実現
   exp.leica.location: スイス・ヘーアブルク
   exp.leica.role: ソフトウェアエンジニア
   exp.leica.summary: Leica Geosystemsの3Dスキャナー向けiOS／Androidエンジニアリング — ハードウェアとのリアルタイム通信、データ処理、同期を担当。パートナー：Autodesk。
+  exp.redelf.b1: オープンソースの Android およびモバイル ツール（Android-Toolkit など）をメンテナンス。
+  exp.redelf.location: ベオグラード、セルビア
+  exp.redelf.role: 創業者、フリーランス
+  exp.redelf.summary: オープンソースのAndroidおよびモバイル向けツール群（Android-Toolkitなど）を開発。
+  exp.svord.b1: Android 15（AOSP）オペレーティングシステムをカスタマイズ。システムイメージとビルド設定から、特権システムアプリおよびサービスに至るまで対応。
+  exp.svord.b2: VPNおよびセキュリティ機能、デバイスプロビジョニング、OTAシステムアップデートをHelixOTAで提供（A/B update_engineイメージ、AVB／dm-verity、段階的ロールアウト）。
+  exp.svord.location: カザフスタン、リモート勤務
+  exp.svord.role: Android AOSPエンジニア（契約）
+  exp.svord.summary: Android 15（AOSP）ベースのOSプロジェクト——システムイメージとビルド設定から、特権システムアプリおよびサービスに至るまで、OS全体をカスタマイズ。
+  exp.tehnicom.b1: セルビアのメディア向けAndroidアプリ開発、およびセルビアとイギリスのクライアント向けWebプロジェクト開発を主導。
+  exp.tehnicom.location: セルビア、ベオグラード
+  exp.tehnicom.role: シニアデベロッパー、AndroidおよびWeb
+  exp.tehnicom.summary: セルビアおよびイギリスにおける主要クライアントプロジェクトのリードデベロッパー：セルビアのメディア向けAndroidアプリおよびWebプロジェクト
   exp.tntech.b1: Globex Data向けに、AndroidおよびデスクトップのセキュアなメッセージングクライアントとメールクライアントおよびSuiteクライアントをリリース
   exp.tntech.b2: BusRideプラットフォームのモバイルクライアントを開発
   exp.tntech.location: セルビア・ノヴィ・サド
-  exp.tntech.role: ソフトウェアエンジニア（契約）
+  exp.tntech.role: モバイル開発責任者（契約、パートタイム）
   exp.tntech.summary: Globex Data（カナダ・スイス）のSekurプロジェクト（SekurMessenger、SekurMail、SekurSuite）およびBusRideプラットフォームに従事。
+  exp.youngculture.b1: Swisscom TV Androidクライアントを構築（2013年3月〜11月）、プロジェクトリーダーから「代替不可能なチームメンバー」と評価される
+  exp.youngculture.b2: Feller KNXおよびzeptrion（2013年12月〜2014年6月、Sophisticode AGと共同）：両iOSアプリをAndroidへ移植、期限通りに完了
+  exp.youngculture.b3: モバイルEEGシステム初のモバイルAndroidアプリ（mBrainTrain Smarting、2013年）にも貢献
+  exp.youngculture.location: ベオグラード、セルビア（youngculture AG、チューリッヒ向け）
+  exp.youngculture.role: シニアソフトウェアエンジニア、モバイルチーム
+  exp.youngculture.summary: youngculture AG、チューリッヒ向けモバイルチーム業務：Swisscom TV Androidクライアント、Feller KNXおよびzeptrion iOSアプリのAndroid移植
   identity.headline: AIエンジニア — LLMインフラ、自律エージェント、そしてそれらを信頼に足るものにするガバナンス
   identity.location: セルビア・ベオグラード／リモート（EU）
   identity.role: AIエンジニア／ソフトウェアエンジニア

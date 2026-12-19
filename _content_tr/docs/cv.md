@@ -78,21 +78,20 @@ Go · Kotlin · Kotlin Multiplatform · TypeScript · JavaScript · Python · Sw
 
 ## Deneyim
 
-*2009 yılından bu yana yazılım mühendisi olarak, yazılım geliştirme yaşam döngüsünün tamamında — planlama, geliştirme, ekip liderliği ve dağıtım — çalıştım. Aşağıdaki tam geçmiş, adayın doğrulanmış kaydından (milosvasic.ru) alınmıştır.*
+*2009'dan beri yazılım mühendisi, tam geliştirme yaşam döngüsü boyunca — planlama, geliştirme, takım liderliği ve dağıtım. Kronoloji, adayın doğrulanmış kaydına göre, ters sıralamada.*
 
-### Tam zamanlı pozisyonlar
-
-- **SDK Geliştiricisi — Harness** (harness.io), Belgrad, Sırbistan · 03/2020 – 12/2024. Şirketin Özellik Bayrağı bölümüne yönelik SDK ailesinde baş geliştirici olarak görev yaptım; tüm büyük mobil platformlar ve ötesine odaklandım. Müşteriler ve ortaklar arasında AWS, Google ve çeşitli bankalar yer aldı. *Teknolojiler: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
-- **Yazılım Mühendisi — Leica Geosystems** (leica-geosystems.com), Heerbrugg, İsviçre · 02/2016 – 02/2020. Öncelikli olarak Leica Geosystems’un çığır açan 3D tarayıcıları için iOS ve Android mühendisliği — donanımla gerçek zamanlı iletişim, veri işleme ve senkronizasyon. Ortak: Autodesk. *Teknolojiler: Android, iOS, Java, Kotlin, Swift, C++.*
-- **SDK Geliştiricisi — Bosch** (bosch.rs), Belgrad, Sırbistan · 01/2010 – 01/2016. Bağlantılı Araçlar SDK projesi için baş SDK geliştiricisi — OBD2 veri yoluyla gerçek zamanlı Bluetooth iletişimi, yüksek performanslı veri işleme ve kalıcılık. *Teknolojiler: Android, Java, Kotlin.*
-
-İçerik
-
-### Diğer Çalışmalar
-
-- **TN-TECH** (tn-tech.co.rs), Novi Sad, Sırbistan · yarı zamanlı, 03/2017’den itibaren. Globex Data (Kanada ve İsviçre) için çalışmalar — Sekur (SekurMessenger), SekurMail, SekurSuite — ve BusRide platformu. *Teknolojiler: Android, Java, Kotlin, C++, Qt.*
-- **Increment Loop** (incrementloop.com), Belgrad, Sırbistan · yarı zamanlı, 09/2023’ten itibaren. Yuno uygulaması. *Teknolojiler: Android, Kotlin.*
-- **Açık kaynak / kendi kuruluşları** — HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils) ve Vasic Digital (Android-Toolkit, Network-Binder), yukarıda Seçilmiş Projeler başlığı altında detaylandırılmıştır.
+- **Android AOSP Mühendisi (sözleşmeli) — Svord Industries**, Kazakistan, uzaktan · 2025 - Günümüz. Android 15 (AOSP) tabanlı işletim sistemi projesi: sistem imajından ve derleme yapılandırmasından ayrıcalıklı sistem uygulamalarına ve servislerine kadar tam OS özelleştirmesi. VPN ve güvenlik entegrasyonu, cihaz sağlama ve HelixOTA ile sunulan OTA sistem güncellemeleri (A/B update_engine imajları, AVB / dm-verity, kademeli yayınımlar). *Teknolojiler: AOSP 15, Android platformu, Kotlin, Java, Go, SELinux, VPN, OTA, ADB.*
+- **SDK Geliştirici, Kıdemli Yazılım Mühendisi — Harness** (harness.io), Belgrad, Sırbistan · 05/2021 – 12/2024. Tüm ana mobil platformlar ve ötesi için Feature Flag SDK ürün ailesinin lider geliştiricisi; müşteriler ve ortaklar arasında AWS, Google ve bankalar yer alıyordu. Paylaşılan değerlendirme motoruna ve platforma özgü idiyomatik API'lere sahip SDK'lar piyasaya sürüldü; yedi dil ve dört paket ekosistemi genelinde yayın mühendisliği yönetildi. *Teknolojiler: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
+- **Mobil Geliştirici (React Native) — Gelato**, Oslo, Norveç (uzaktan) · 07/2022 – 07/2023. React Native'da mobil geliştirme. *Teknolojiler: React Native, TypeScript.*
+- **Kıdemli Android Geliştirici — Enreach (eski adıyla Summa)**Belgrad, Sırbistan · 02/2020 – 05/2021. Enreach'te Android geliştirmeyi yönettim; Avrupa kökenli bulut telefon ve birleşik iletişim yazılım grubu. *Teknolojiler: Android, Kotlin, Java.*
+- **Mobil Geliştirme Müdürü (sözleşmeli, yarı zamanlı) — TN-TECH** (tn-tech.co.rs), Novi Sad, Sırbistan · 03/2017 – Günümüz. Globex Data (Kanada, İsviçre) için güvenli mesajlaşma, e-posta ve paket istemcileri (Sekur: SekurMessenger, SekurMail, SekurSuite) ve BusRide platformunun mobil istemcisi. *Teknolojiler: Android, Java, Kotlin, C++, Qt.*
+- **Yazılım Mühendisi — Leica Geosystems** (leica-geosystems.com), Heerbrugg, İsviçre · 05/2019 – 01/2020. Leica 3D lazer tarayıcılar için Android ve iOS uygulamaları: Bluetooth ve Wi-Fi üzerinden gerçek zamanlı donanım iletişimi, veri işleme ve senkronizasyon; ortak: Autodesk. Mevcut tablet uygulamasına akıllı telefon desteği eklendi; hatalar giderildi ve kod tabanı optimize edildi. *Teknolojiler: Android, iOS, Java, Kotlin, Swift, C++.*
+- **Android SDK Geliştirici — Bosch** (bosch.rs), Belgrad, Sırbistan · 04/2016 – 01/2018. Bağlı Araçlar SDK: OBD2 veri yolu ile gerçek zamanlı Bluetooth iletişimi ve yüksek performanslı veri işleme ve kalıcılığı. *Teknolojiler: Android, Java.*
+- **Android Takım Lideri — Deploy Inc.**, Belgrad, Sırbistan · 09/2014 – 04/2016. Android ekibini yönettim. *Teknolojiler: Android, Java.*
+- **Kıdemli Yazılım Mühendisi, mobil ekibi — youngculture AG**, Belgrad, Sırbistan (youngculture AG, Zürich için) · 03/2013 – 07/2014. Swisscom TV Android istemcisi (03-11/2013), proje lideri tarafından "yeri doldurulamaz bir takım üyesi" olarak tanımlanmıştır. Feller KNX ve zeptrion (12/2013-06/2014, Sophisticode AG ile): her iki iOS uygulamasını Android'e, zamanında taşıdı. Ayrıca mobil EEG sistemleri için ilk mobil Android uygulamasına (mBrainTrain Smarting, 2013) katkıda bulundu. *Teknolojiler: Android, Java, MVC.*
+- **Senior Android ve Web Geliştiricisi — Tehnicom Solutions**Belgrad, Sırbistan · 11/2010 – 03/2013. Sırbistan ve Birleşik Krallık'taki önemli müşteri projelerinde kıdemli geliştirici: Sırp medyası için Android uygulamaları ve web projeleri. *Teknolojiler: Android, Java, Web.*
+- **Kurucu, kendi işinin sahibi — Red Elf**, Belgrad, Sırbistan · 04/2020 – Günümüz. Açık kaynak Android ve mobil araçlar (Android-Toolkit ve diğerleri). *Teknolojiler: Kotlin, Android.*
+- **Açık kaynak / Kendi organizasyonları**— HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils), ve Vasic Digital (Android-Toolkit, Network-Binder), yukarıdaki Seçili projeler bölümünde ayrıntılı olarak belirtilmiştir.
 
 ## Yayınlar
 

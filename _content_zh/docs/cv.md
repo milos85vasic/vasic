@@ -76,29 +76,20 @@ Go · Kotlin · Kotlin Multiplatform · TypeScript · JavaScript · Python · Sw
 
 ## 工作经历
 
-*自2009年起从事软件工程师工作，涵盖完整开发生命周期——规划、开发、团队领导及部署。以下完整履历均源自候选人经验证的记录（milosvasic.ru）。*
+*自2009年起从事软件工程工作，涵盖完整开发生命周期——规划、开发、团队带领与部署。时间线依据候选人核实记录，按逆序排列。*
 
-### 全职岗位
-
-- **SDK 开发工程师 —— Harness**（harness.io），塞尔维亚贝尔格莱德 · 2020年3月 – 2024年12月
-  担任公司功能标记（Feature Flag）部门 SDK 系列的首席开发工程师，专注于主流移动平台及其他领域。客户与合作伙伴包括 AWS、Google 及多家银行。
-  *技术栈：Android、iOS、Flutter、React Native、TypeScript、JavaScript、Java、Kotlin、Swift、Go、Ruby。*
-
-- **软件工程师 —— Leica Geosystems**（leica-geosystems.com），瑞士海尔布鲁格 · 2016年2月 – 2020年2月
-  主要负责 Leica Geosystems 尖端3D扫描仪的 iOS 与 Android 开发，实现与硬件的实时通信、数据处理及同步。合作伙伴：Autodesk。
-  *技术栈：Android、iOS、Java、Kotlin、Swift、C++。*
-
-- **SDK 开发工程师 —— Bosch**（bosch.rs），塞尔维亚贝尔格莱德 · 2010年1月 – 2016年1月
-  担任「联网车辆 SDK」项目的首席 SDK 开发工程师，实现与 OBD2 总线的实时 Bluetooth 通信，以及高性能数据处理与持久化。
-  *技术栈：Android、Java、Kotlin。*
-
-内容
-
-### 其他工作经历
-
-- **TN-TECH**（tn-tech.co.rs），塞尔维亚诺维萨德 · 兼职，自2017年3月起。任职于Globex Data（加拿大及瑞士）——Sekur（SekurMessenger）、SekurMail、SekurSuite——及BusRide平台。*技术：Android、Java、Kotlin、C++、Qt。*
-- **Increment Loop**（incrementloop.com），塞尔维亚贝尔格莱德 · 兼职，自2023年9月起。Yuno应用程序开发。*技术：Android、Kotlin。*
-- **开源项目 / 自主组织**——HelixTrack、Server Factory（Mail Server Factory、Parallels-Utils、Qemu-Utils）及Vasic Digital（Android-Toolkit、Network-Binder），详情见上文「精选项目」部分。
+- **Android AOSP 工程师（合同制）— Svord Industries**哈萨克斯坦，远程 · 2025 年至今。基于 Android 15 (AOSP) 的操作系统基础项目：全栈操作系统定制，涵盖系统镜像、构建配置至特权系统应用与服务。VPN 与安全集成、设备配置及空中下载 (OTA) 系统更新，基于 HelixOTA 交付（A/B update_engine 镜像、AVB / dm-verity、分阶段推送）。 *技术：AOSP 15、Android 平台、Kotlin、Java、Go、SELinux、VPN、OTA、ADB。*
+- **SDK 开发工程师，资深软件工程师 — Harness** (harness.io)，塞尔维亚贝尔格莱德 · 2021年5月 – 2024年12月。担任 SDK 功能标志系列的首席开发工程师，覆盖所有主流移动平台及更多场景；客户与合作伙伴包括 AWS、Google 及多家银行。交付了具备共享评估引擎与符合各平台惯用范式 API 的 SDK；全权负责跨七种语言与四大包管理生态系统的发布工程。 *技术：Android、iOS、Flutter、React Native、TypeScript、JavaScript、Java、Kotlin、Swift、Go、Ruby。*
+- **移动开发工程师 (React Native) — Gelato**，奥斯陆, 挪威 (远程) · 2022年7月 – 2023年7月. 负责 React Native 移动端开发。 *技术：React Native，TypeScript。*
+- **Android 开发负责人 — Enreach（原 Summa）**贝尔格莱德，塞尔维亚 · 2020年2月 – 2021年5月。在Enreach领导Android开发，该公司为欧洲云电话与统一通信软件集团。 *技术：安卓，Kotlin，Java。*
+- **移动开发负责人（合同制，兼职）— TN-TECH** (tn-tech.co.rs)，诺维萨德，塞尔维亚 · 2017年3月 – 至今。为Globex Data（加拿大、瑞士）开发安全通讯、邮件和套件客户端（Sekur：SekurMessenger、SekurMail、SekurSuite）以及BusRide平台的移动客户端。 *技术：Android、Java、Kotlin、C++、Qt。*
+- **软件工程师 — Leica Geosystems** (leica-geosystems.com)，瑞士海尔布鲁格 · 2019 年 5 月 – 2020 年 1 月。面向徕卡 3D 激光扫描仪的 Android 与 iOS 应用：基于 Bluetooth 与 Wi-Fi 的实时硬件通信、数据处理与同步；合作伙伴：Autodesk。为现有平板应用新增智能手机支持；修复缺陷并优化代码库。 *技术：Android、iOS、Java、Kotlin、Swift、C++。*
+- **安卓 SDK 开发者 —— Bosch** (bosch.rs)，贝尔格莱德，塞尔维亚 · 2016年04月 – 2018年01月。Connected Vehicles SDK：与 OBD2 总线进行实时 Bluetooth 通信，以及高性能数据处理与持久化。 *技术：Android、Java。*
+- **Android 团队负责人 —— Deploy Inc.**贝尔格莱德，塞尔维亚 · 2014年9月 – 2016年4月。领导安卓团队。 *技术：Android, Java.*
+- **高级软件工程师，移动端团队 — youngculture AG**贝尔格莱德，塞尔维亚（为 youngculture AG，苏黎世工作） · 2013年3月 – 2014年7月。Swisscom TV Android 客户端（2013年3-11月），被项目负责人评价为不可或缺的团队成员。Feller KNX 和 zeptrion（2013年12月-2014年6月，与 Sophisticode AG 合作）：将两个 iOS 应用移植至 Android，按时交付。还参与了移动 EEG 系统的首个移动 Android 应用开发（mBrainTrain Smarting，2013年）。 *技术：Android、Java、MVC。*
+- **高级 Android 与 Web 开发工程师 — Tehnicom Solutions**, 贝尔格莱德，塞尔维亚 · 2010年11月 — 2013年3月。主导塞尔维亚与英国核心客户项目：开发塞尔维亚媒体安卓应用及网页项目。 *技术栈：Android、Java、Web。*
+- **创始人，自由职业者 —— 红精灵**，贝尔格莱德，塞尔维亚 · 2020年4月 – 至今。开源 Android 及移动工具（Android-Toolkit 等）。 *技术：Kotlin，Android。*
+- **开源/自有组织**— HelixTrack、Server Factory（Mail Server Factory、Parallels-Utils、Qemu-Utils），以及 Vasic Digital（Android-Toolkit、Network-Binder），详见上文"精选项目"部分。
 
 ## 著作出版
 

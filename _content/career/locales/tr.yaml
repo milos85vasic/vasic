@@ -76,73 +76,100 @@ strings:
   cl.open.mobile: Android, iOS, Flutter ve React Native genelinde yerel ve çapraz platform teslimat.
   cl.open.reactnative: Köprünün iki yanında TypeScript — yerel modüller, SDK paketleri ve sürüm otomasyonu.
   cl.open.web: TypeScript, React ve Angular — tasarım sistemleri, erişilebilirlik ve performans bütçeleri.
-  comp.ai.label: Yapay zekâ ve LLM sistemleri
   comp.ai.item1: 'Çoklu sağlayıcılı LLM soyutlaması (40+ sağlayıcı), MCP araç entegrasyonu, RAG, vektör veritabanları ve embedding''ler'
   comp.ai.item2: 'Ajan orkestrasyonu — headless CLI ajanları, graf iş akışları, çok turlu tartışma ve uzlaşı'
   comp.ai.item3: 'Planlama (HiPlan / MCTS / Tree-of-Thoughts), LLMOps, kıyaslama (SWE-bench, HumanEval, MMLU)'
   comp.ai.item4: 'LLM doğrulaması, savunmacı LLM korumaları (guardrails), bilgisayarlı görü ve LLM görüsü (LLM-vision)'
-  comp.android.label: Android ve Android TV
+  comp.ai.label: Yapay zekâ ve LLM sistemleri
   comp.android.item1: 'Android''de Kotlin ve Java, Android TV ve AOSP; Jetpack Compose, Leanback, ExoPlayer'
   comp.android.item2: 'Gerçek zamanlı donanım entegrasyonu — Bluetooth, OBD2, 3D tarayıcılar, sensör pipeline''ları'
   comp.android.item3: 'SDK tasarımı, Gradle build mühendisliği, ADB ile cihaz testi, sürüm otomasyonu'
-  comp.backend.label: Backend mühendisliği
+  comp.android.label: Android ve Android TV
   comp.backend.item1: 'Go (Gin), gRPC + Protobuf, HTTP/3 (QUIC), WebSocket''ler'
   comp.backend.item2: 'TLA+ biçimsel spesifikasyonları dahil dağıtık sistemler'
   comp.backend.item3: 'Yüksek verimli REST servisleri ve eşzamanlı worker''lar'
-  comp.cross.label: Çapraz platform ve mobil SDK'lar
+  comp.backend.label: Backend mühendisliği
   comp.cross.item1: 'SDK seviyesinde Flutter/Dart ve React Native — AWS, Google ve bankalar tarafından kullanılan yayımlanmış paketler'
   comp.cross.item2: 'Kotlin Multiplatform ve Android ile iOS arasında paylaşılan iş mantığı'
   comp.cross.item3: 'Swift ile iOS; yerel köprüler ve platform kanalları'
-  comp.data.label: Veri
+  comp.cross.label: Çapraz platform ve mobil SDK'lar
   comp.data.item1: 'PostgreSQL, SQLite, SQLCipher (bekleyen veri şifrelemesi), Redis, Neo4j, ClickHouse'
   comp.data.item2: 'Nesne depolama — MinIO, S3, GCS, Azure Blob'
-  comp.frontend.label: Frontend ve masaüstü
+  comp.data.label: Veri
   comp.frontend.item1: 'TypeScript/React (Tailwind, Redux Toolkit, i18next), Angular'
   comp.frontend.item2: 'Electron ve Tauri/Rust masaüstü uygulamaları'
   comp.frontend.item3: 'Erişilebilirlik (WCAG 2.2 AA), performans bütçeleri, tasarım sistemleri'
-  comp.gov.label: Mühendislik yönetişimi
+  comp.frontend.label: Frontend ve masaüstü
   comp.gov.item1: 'Git alt modülü olarak anayasa; kalıtım ve yayılım kapılarıyla (gates)'
   comp.gov.item2: '140+ depodan oluşan bir filo genelinde dokümantasyon ve kapsam disiplini'
-  comp.infra.label: Altyapı ve DevOps
+  comp.gov.label: Mühendislik yönetişimi
   comp.infra.item1: 'Docker ve Compose, Kubernetes + Helm, Prometheus + Grafana, OpenTelemetry'
   comp.infra.item2: 'QEMU, Libvirt, Parallels; VM imajı araçları ve provisioning'
   comp.infra.item3: 'GitHub Actions, Gradle ve Make ile CI/CD'
-  comp.qa.label: QA ve kalite mühendisliği
+  comp.infra.label: Altyapı ve DevOps
   comp.qa.item1: 'Anti-bluff, kanıta dayalı kapılı QA (HelixQA); mutasyon kapılı challenge harness''ları'
   comp.qa.item2: 'go test -race, görsel regresyon testi, ADB ile cihaz testi'
   comp.qa.item3: 'SonarQube ve güvenlik taraması — Semgrep, gosec, Trivy, Snyk, Gitleaks, Nancy'
+  comp.qa.label: QA ve kalite mühendisliği
   edu.bsc.degree: Lisans, Bilişim ve Hesaplama (Informatics and Computing)
   edu.bsc.location: Belgrad, Sırbistan
   edu.msc.degree: Yüksek Lisans, Çağdaş Bilgi Teknolojileri
   edu.msc.location: Belgrad, Sırbistan
-  exp.bosch.b1: Connected Vehicles SDK'sına liderlik ettim — OBD2 veri yolu ile Bluetooth üzerinden gerçek zamanlı iletişim
+  exp.bosch.b1: Connected Vehicles SDK projesi üzerinde çalışıldı, Bluetooth üzerinden OBD2 veri yoluyla gerçek zamanlı iletişim sağlandı
   exp.bosch.b2: Sürekli araç telemetrisi için yüksek performanslı ayrıştırma, tamponlama ve kalıcı depolama geliştirdim
   exp.bosch.b3: Otomotiv iş ortaklarının entegrasyonlarında benimsenen bir SDK'yı yayına aldım
   exp.bosch.location: Belgrad, Sırbistan
-  exp.bosch.role: SDK Geliştiricisi
-  exp.bosch.summary: Connected Vehicles SDK'sının baş SDK geliştiricisi — OBD2 veri yolu ile Bluetooth üzerinden gerçek zamanlı iletişim, yüksek performanslı veri işleme ve kalıcı depolama.
+  exp.bosch.role: Android SDK Geliştirici
+  exp.bosch.summary: Connected Vehicles SDK — Bluetooth ile OBD2 veri yolu arasında gerçek zamanlı iletişim, yüksek performanslı veri işleme ve kalıcılığı.
+  exp.deploy.b1: Android ekibini yönetti
+  exp.deploy.location: Belgrad, Sırbistan
+  exp.deploy.role: Android Takım Lideri
+  exp.deploy.summary: Android ekibini yönetti.
+  exp.enreach.b1: Avrupa bulut-telefon ve birleşik iletişim yazılım grubu Enreach'te Android geliştirme süreçlerini yönetti
+  exp.enreach.location: Belgrad, Sırbistan
+  exp.enreach.role: Lead Android Geliştirici
+  exp.enreach.summary: Enreach'te Android geliştirmeyi yönettim; Avrupa bulut telefon ve birleşik iletişim yazılım grubu.
+  exp.gelato.b1: React Native'da mobil uygulamalar geliştirdim
+  exp.gelato.location: Oslo, Norveç (uzaktan)
+  exp.gelato.role: Mobil Geliştirici (React Native)
+  exp.gelato.summary: React Native'da mobil geliştirme.
   exp.harness.b1: Feature Flag birimi için çok platformlu SDK ailesine liderlik ettim — Android, iOS, Flutter, React Native ve sunucu tarafı runtime'lar
   exp.harness.b2: AWS, Google ve bankacılık iş ortaklarının kullandığı SDK'ları paylaşılan bir değerlendirme motoru ve platforma özgü, idiomatik API'larla yayına aldım
   exp.harness.b3: Yedi dil ve dört paket ekosistemi genelinde sürüm mühendisliğinin sorumluluğunu üstlendim
   exp.harness.location: Belgrad, Sırbistan
-  exp.harness.role: SDK Geliştiricisi
+  exp.harness.role: SDK Geliştirici, Staff Yazılım Mühendisi
   exp.harness.summary: Şirketin Feature Flag birimine ait SDK ailesinin baş geliştiricisiydim; tüm büyük mobil platformlara ve diğer ortamlara odaklanarak çalıştım. Müşteri ve iş ortakları arasında AWS, Google ve çeşitli bankalar
     yer aldı.
-  exp.increment.b1: Yuno Android uygulamasını Kotlin ile geliştirdim
-  exp.increment.location: Belgrad, Sırbistan
-  exp.increment.role: Yazılım Mühendisi (sözleşmeli)
-  exp.increment.summary: Yuno uygulaması — Android, Kotlin.
   exp.leica.b1: 3D tarama donanımıyla Bluetooth ve Wi-Fi üzerinden gerçek zamanlı cihaz iletişimi geliştirdim
   exp.leica.b2: Büyük nokta bulutu verileri için cihaz üzerinde veri işleme ve eşitleme pipeline'ları tasarladım
   exp.leica.b3: Autodesk iş ortaklığı entegrasyonunu Android ve iOS istemcilerinde hayata geçirdim
   exp.leica.location: Heerbrugg, İsviçre
   exp.leica.role: Yazılım Mühendisi
   exp.leica.summary: 'Leica Geosystems 3D tarayıcıları için iOS ve Android mühendisliği — donanımla gerçek zamanlı iletişim, veri işleme ve eşitleme. İş ortağı: Autodesk.'
+  exp.redelf.b1: Açık kaynak Android ve mobil araçlarını sürdürüyor (Android-Toolkit ve diğerleri)
+  exp.redelf.location: Belgrad, Sırbistan
+  exp.redelf.role: Kurucu, serbest çalışan
+  exp.redelf.summary: Açık kaynak Android ve mobil araçları (Android-Toolkit ve diğerleri).
+  exp.svord.b1: Android 15 (AOSP) işletim sistemini, sistem imajından ve derleme yapılandırmasından ayrıcalıklı sistem uygulamalarına ve servislerine kadar özelleştirdi
+  exp.svord.b2: VPN ve güvenlik özelliklerini, cihaz sağlama ve hava yolu üzerinden (OTA) sistem güncellemelerini HelixOTA ile entegre etti (A/B update_engine imajları, AVB / dm-verity, aşamalı dağıtımlar)
+  exp.svord.location: Kazakistan, uzaktan
+  exp.svord.role: Android AOSP Mühendisi (sözleşmeli)
+  exp.svord.summary: Android 15 (AOSP) temel işletim sistemi projesi - sistem imajından ve derleme yapılandırmasından ayrıcalıklı sistem uygulamalarına ve servislerine kadar tam işletim sistemi özelleştirmesi.
+  exp.tehnicom.b1: Sırp medyası için Android uygulamalarının ve Sırbistan ile Birleşik Krallık'taki müşteriler için web projelerinin geliştirilmesini yönetti
+  exp.tehnicom.location: Belgrad, Sırbistan
+  exp.tehnicom.role: Kıdemli Geliştirici, Android ve Web
+  exp.tehnicom.summary: 'Sırbistan ve Birleşik Krallık''taki ana müşteri projelerinde lider geliştirici: Sırp medyası için Android uygulamaları ve web projeleri.'
   exp.tntech.b1: Globex Data için Android ve masaüstünde güvenli mesajlaşma, e-posta ve ofis paketi istemcileri geliştirdim
   exp.tntech.b2: BusRide platformunun mobil istemcisini geliştirdim
   exp.tntech.location: Novi Sad, Sırbistan
-  exp.tntech.role: Yazılım Mühendisi (sözleşmeli)
+  exp.tntech.role: Mobil Geliştirme Müdürü (sözleşmeli, yarı zamanlı)
   exp.tntech.summary: Globex Data (Kanada ve İsviçre) için Sekur üzerinde — SekurMessenger, SekurMail, SekurSuite — ve BusRide platformunda çalıştım.
+  exp.youngculture.b1: Swisscom TV Android istemcisini geliştirdi (03-11/2013), proje lideri tarafından "yeri doldurulamaz bir takım üyesi" olarak tanımlandı
+  exp.youngculture.b2: 'Feller KNX ve zeptrion (12/2013-06/2014, Sophisticode AG ile): her iki iOS uygulamasını Android''e taşıdı, zamanında'
+  exp.youngculture.b3: Ayrıca mobil EEG sistemleri için ilk mobil Android uygulamasına katkıda bulundu (mBrainTrain Smarting, 2013)
+  exp.youngculture.location: Belgrad, Sırbistan (youngculture AG, Zürich için)
+  exp.youngculture.role: Kıdemli Yazılım Mühendisi, mobil takım
+  exp.youngculture.summary: 'youngculture AG, Zürich için mobil takım çalışması: Swisscom TV Android istemcisi ve Feller KNX ile zeptrion iOS uygulamalarının Android portları.'
   identity.headline: Yapay Zekâ Mühendisi — LLM altyapısı, otonom ajanlar ve bunları güvenilir kılan yönetişim
   identity.location: Belgrad, Sırbistan · Uzaktan (AB)
   identity.role: Yapay Zekâ Mühendisi / Yazılım Mühendisi

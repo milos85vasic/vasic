@@ -73,72 +73,99 @@ strings:
   cl.open.mobile: "تطوير أصلي ومتعدد المنصات عبر Android وiOS وFlutter وReact Native."
   cl.open.reactnative: "TypeScript عبر الجسر — الوحدات الأصلية، وحزم SDK، وأتمتة الإصدارات."
   cl.open.web: "TypeScript وReact وAngular — أنظمة التصميم، وإمكانية الوصول، وميزانيات الأداء."
-  comp.ai.label: "أنظمة الذكاء الاصطناعي وLLM"
   comp.ai.item1: "تجريد LLM متعدد المزوّدين (أكثر من 40 مزوّداً)، وتكامل أدوات MCP، وRAG، وقواعد البيانات المتجهية والتضمينات (embeddings)"
   comp.ai.item2: "تنسيق الوكلاء — وكلاء CLI عديمو الواجهة، وسير عمل قائم على المخططات البيانية (graph workflows)، ونقاش متعدد الجولات وتوافق في الآراء"
   comp.ai.item3: "التخطيط (HiPlan / MCTS / Tree-of-Thoughts)، وLLMOps، والاختبارات المعيارية (SWE-bench وHumanEval وMMLU)"
   comp.ai.item4: "التحقق من LLM، وضوابط حماية دفاعية لنماذج LLM، والرؤية الحاسوبية ورؤية LLM"
-  comp.android.label: "Android وAndroid TV"
+  comp.ai.label: "أنظمة الذكاء الاصطناعي وLLM"
   comp.android.item1: "Kotlin وJava على Android وAndroid TV وAOSP؛ وJetpack Compose وLeanback وExoPlayer"
   comp.android.item2: "التكامل مع العتاد في الوقت الفعلي — Bluetooth وOBD2 والماسحات ثلاثية الأبعاد وخطوط معالجة المستشعرات"
   comp.android.item3: "تصميم حزم SDK، وهندسة بناء Gradle، واختبار الأجهزة عبر ADB، وأتمتة الإصدارات"
-  comp.backend.label: "هندسة الأنظمة الخلفية"
+  comp.android.label: "Android وAndroid TV"
   comp.backend.item1: "Go (Gin)، وgRPC مع Protobuf، وHTTP/3 (QUIC)، وWebSockets"
   comp.backend.item2: "الأنظمة الموزعة، بما في ذلك مواصفات TLA+ الصورية"
   comp.backend.item3: "خدمات REST عالية الإنتاجية وعمليات معالجة متزامنة"
-  comp.cross.label: "حزم SDK متعددة المنصات وتطوير الجوال"
+  comp.backend.label: "هندسة الأنظمة الخلفية"
   comp.cross.item1: "Flutter/Dart وReact Native على مستوى SDK — حزم منشورة تستخدمها AWS وGoogle ومصارف"
   comp.cross.item2: "Kotlin Multiplatform ومنطق الأعمال المشترك بين Android وiOS"
   comp.cross.item3: "iOS بلغة Swift؛ والجسور الأصلية (native bridges) وقنوات المنصة (platform channels)"
-  comp.data.label: "البيانات"
+  comp.cross.label: "حزم SDK متعددة المنصات وتطوير الجوال"
   comp.data.item1: "PostgreSQL وSQLite وSQLCipher (التشفير أثناء التخزين) وRedis وNeo4j وClickHouse"
   comp.data.item2: "التخزين الكائني — MinIO وS3 وGCS وAzure Blob"
-  comp.frontend.label: "الواجهات الأمامية وسطح المكتب"
+  comp.data.label: "البيانات"
   comp.frontend.item1: "TypeScript/React (مع Tailwind وRedux Toolkit وi18next) وAngular"
   comp.frontend.item2: "تطبيقات سطح المكتب بتقنيتي Electron وTauri/Rust"
   comp.frontend.item3: "إمكانية الوصول (WCAG 2.2 AA)، وميزانيات الأداء، وأنظمة التصميم"
-  comp.gov.label: "حوكمة الهندسة"
+  comp.frontend.label: "الواجهات الأمامية وسطح المكتب"
   comp.gov.item1: "الدستور الهندسي كوحدة فرعية (submodule) مع الوراثة وبوابات الانتشار"
   comp.gov.item2: "الانضباط في التوثيق والتغطية عبر أسطول يضم أكثر من 140 مستودعاً"
-  comp.infra.label: "البنية التحتية وDevOps"
+  comp.gov.label: "حوكمة الهندسة"
   comp.infra.item1: "Docker وCompose وKubernetes مع Helm وPrometheus مع Grafana وOpenTelemetry"
   comp.infra.item2: "QEMU وLibvirt وParallels؛ وأدوات صور الأجهزة الافتراضية والتهيئة"
   comp.infra.item3: "التكامل والتسليم المستمر (CI/CD) عبر GitHub Actions وGradle وMake"
-  comp.qa.label: "ضمان الجودة وهندسة الجودة"
+  comp.infra.label: "البنية التحتية وDevOps"
   comp.qa.item1: "ضمان جودة قائم على الأدلة ومكافح للتضليل (HelixQA)؛ وأطر اختبار تحدّيات (challenge harnesses) مع بوابات اختبار الطفرات"
   comp.qa.item2: "go test -race، واختبار الانحدار البصري، واختبار الأجهزة عبر ADB"
   comp.qa.item3: "SonarQube وفحوص الأمان — Semgrep وgosec وTrivy وSnyk وGitleaks وNancy"
+  comp.qa.label: "ضمان الجودة وهندسة الجودة"
   edu.bsc.degree: "بكالوريوس العلوم، المعلوماتية والحوسبة"
   edu.bsc.location: "بلغراد، صربيا"
   edu.msc.degree: "ماجستير العلوم، تقنيات المعلومات الحديثة"
   edu.msc.location: "بلغراد، صربيا"
-  exp.bosch.b1: "قاد تطوير SDK المركبات المتصلة (Connected Vehicles) الذي يتواصل مع ناقل OBD2 عبر Bluetooth في الوقت الفعلي."
+  exp.bosch.b1: عملت على مشروع المركبات المتصلة SDK، بالتواصل مع ناقل البيانات OBD2 عبر Bluetooth في الوقت الفعلي
   exp.bosch.b2: "صمّم آليات عالية الأداء لتحليل بيانات القياس عن بُعد المتواصلة للمركبات وتخزينها مؤقتاً وحفظها."
   exp.bosch.b3: "أصدر SDK اعتمدته تكاملات شركاء قطاع السيارات."
   exp.bosch.location: "بلغراد، صربيا"
-  exp.bosch.role: "مطوّر SDK"
-  exp.bosch.summary: "مطوّر SDK رئيسي لـ SDK المركبات المتصلة (Connected Vehicles) — تواصل Bluetooth في الوقت الفعلي مع ناقل OBD2، ومعالجة البيانات وحفظها بأداء عالٍ."
+  exp.bosch.role: مطور أندرويد SDK
+  exp.bosch.summary: المركبات المتصلة SDK — اتصال فوري عبر Bluetooth مع ناقل البيانات OBD2، ومعالجة بيانات عالية الأداء وتخزين مستدام.
+  exp.deploy.b1: قادت فريق أندرويد
+  exp.deploy.location: بلغراد، صربيا
+  exp.deploy.role: قائد فريق أندرويد
+  exp.deploy.summary: قادت فريق أندرويد.
+  exp.enreach.b1: قادت تطوير أندرويد في شركة Enreach، المجموعة الأوروبية لبرامج الاتصالات السحابية والاتصالات الموحدة
+  exp.enreach.location: بلغراد، صربيا
+  exp.enreach.role: مطور أندرويد رئيسي
+  exp.enreach.summary: قاد تطوير أندرويد في شركة Enreach، المجموعة الأوروبية لبرمجيات الاتصالات السحابية والاتصالات الموحدة.
+  exp.gelato.b1: طور تطبيقات الجوال في React Native
+  exp.gelato.location: أوسلو، النرويج (عن بعد)
+  exp.gelato.role: مطور جوال (React Native)
+  exp.gelato.summary: تطوير الجوال في React Native.
   exp.harness.b1: "قاد عائلة حزم SDK متعددة المنصات لقسم Feature Flag — Android وiOS وFlutter وReact Native وبيئات التشغيل على جانب الخادم."
   exp.harness.b2: "أصدر حزم SDK استخدمتها AWS وGoogle وشركاء من القطاع المصرفي، بمحرك تقييم مشترك وواجهات برمجية مصممة وفق أعراف كل منصة."
   exp.harness.b3: "تولى هندسة الإصدارات عبر سبع لغات وأربعة أنظمة لإدارة الحزم."
   exp.harness.location: "بلغراد، صربيا"
-  exp.harness.role: "مطوّر SDK"
+  exp.harness.role: مطور SDK، مهندس برمجيات رئيسي
   exp.harness.summary: "مطوّر رئيسي لعائلة حزم SDK الخاصة بقسم Feature Flag في الشركة، مع التركيز على جميع منصات الجوال الرئيسية وما وراءها. ضمّ عملاء الشركة وشركاؤها AWS وGoogle وعدداً من البنوك."
-  exp.increment.b1: "طوّر تطبيق Yuno لنظام Android بلغة Kotlin."
-  exp.increment.location: "بلغراد، صربيا"
-  exp.increment.role: "مهندس برمجيات (متعاقد)"
-  exp.increment.summary: "تطبيق Yuno — Android وKotlin."
   exp.leica.b1: "بنى آلية تواصل في الوقت الفعلي مع عتاد المسح ثلاثي الأبعاد عبر Bluetooth وWi-Fi."
   exp.leica.b2: "صمّم خطوط معالجة البيانات على الجهاز ومزامنتها للحمولات الكبيرة من سحب النقاط (point clouds)."
   exp.leica.b3: "أنجز التكامل مع الشريك Autodesk في تطبيقات Android وiOS."
   exp.leica.location: "هيربروغ، سويسرا"
   exp.leica.role: "مهندس برمجيات"
   exp.leica.summary: "هندسة تطبيقات iOS وAndroid لماسحات Leica Geosystems ثلاثية الأبعاد — تواصل في الوقت الفعلي مع العتاد، ومعالجة البيانات ومزامنتها. الشريك: Autodesk."
+  exp.redelf.b1: يحافظ على أدوات أندرويد والجوال مفتوحة المصدر (Android-Toolkit وغيرها)
+  exp.redelf.location: بلغراد، صربيا
+  exp.redelf.role: مؤسس، يعمل لحسابه الخاص
+  exp.redelf.summary: أدوات أندرويد والجوال مفتوحة المصدر (Android-Toolkit وغيرها).
+  exp.svord.b1: تخصيص نظام تشغيل أندرويد 15 (AOSP)، بدءاً من صورة النظام وتكوين البناء وصولاً إلى تطبيقات وخدمات النظام المميزة
+  exp.svord.b2: دمج ميزات VPN والأمان، وتوفير الأجهزة، وتحديثات النظام عبر الهواء المقدمة مع HelixOTA (صور update_engine من نوع A/B، AVB / dm-verity، إصدارات مرحلية)
+  exp.svord.location: كازاخستان، عن بُعد
+  exp.svord.role: مهندس أندرويد AOSP (عقد)
+  exp.svord.summary: مشروع نظام تشغيل أساسي أندرويد 15 (AOSP) - تخصيص كامل لنظام التشغيل، بدءاً من صورة النظام وتكوين البناء وصولاً إلى تطبيقات وخدمات النظام المميزة.
+  exp.tehnicom.b1: قاد تطوير تطبيقات أندرويد للإعلام الصربي ومشاريع ويب لعملاء في صربيا والمملكة المتحدة
+  exp.tehnicom.location: بلغراد، صربيا
+  exp.tehnicom.role: مطور أول، أندرويد والويب
+  exp.tehnicom.summary: 'مطور رئيسي في مشاريع عملاء رئيسية في صربيا والمملكة المتحدة: تطبيقات أندرويد للإعلام الصربي ومشاريع الويب.'
   exp.tntech.b1: "سلّم تطبيقات المراسلة الآمنة والبريد وحزمة التطبيقات لشركة Globex Data على Android وسطح المكتب."
   exp.tntech.b2: "بنى تطبيق الجوال لمنصة BusRide."
   exp.tntech.location: "نوفي ساد، صربيا"
-  exp.tntech.role: "مهندس برمجيات (متعاقد)"
+  exp.tntech.role: رئيس تطوير المحمول (عقد، دوام جزئي)
   exp.tntech.summary: "عمل لصالح Globex Data (كندا وسويسرا) على Sekur — SekurMessenger وSekurMail وSekurSuite — ومنصة BusRide."
+  exp.youngculture.b1: بنى عميل Swisscom TV لنظام أندرويد (03-11/2013)، ووصفه قائد المشروع بأنه عضو لا غنى عنه في الفريق
+  exp.youngculture.b2: 'Feller KNX و zeptrion (12/2013-06/2014، مع Sophisticode AG): نُقل تطبيقَا iOS إلى أندرويد، في الموعد المحدد'
+  exp.youngculture.b3: ساهم أيضاً في أول تطبيق أندرويد محمول لأنظمة EEG المحمولة (mBrainTrain Smarting، 2013)
+  exp.youngculture.location: بلغراد، صربيا (لصالح youngculture AG، زيورخ)
+  exp.youngculture.role: مهندس برمجيات أول، فريق المحمول
+  exp.youngculture.summary: 'عمل فريق المحمول لصالح youngculture AG، زيورخ: عميل Swisscom TV لأندرويد، ونقل تطبيقي Feller KNX و zeptrion من iOS إلى أندرويد.'
   identity.headline: "مهندس ذكاء اصطناعي — البنية التحتية لنماذج LLM، والوكلاء المستقلون، والحوكمة التي تجعلهم جديرين بالثقة"
   identity.location: "بلغراد، صربيا · عن بُعد (الاتحاد الأوروبي)"
   identity.role: "مهندس ذكاء اصطناعي / مهندس برمجيات"

@@ -79,72 +79,99 @@ strings:
   cl.open.mobile: Android, iOS, Flutter और React Native पर नेटिव व क्रॉस-प्लेटफ़ॉर्म डिलीवरी।
   cl.open.reactnative: ब्रिज के आर-पार TypeScript — नेटिव मॉड्यूल, SDK पैकेज और रिलीज़ ऑटोमेशन।
   cl.open.web: TypeScript, React और Angular — डिज़ाइन सिस्टम, एक्सेसिबिलिटी और परफ़ॉर्मेंस बजट।
-  comp.ai.label: AI / LLM सिस्टम
   comp.ai.item1: 'मल्टी-प्रोवाइडर LLM एब्स्ट्रैक्शन (40+ प्रोवाइडर), MCP टूल इंटीग्रेशन, RAG, वेक्टर डेटाबेस और एम्बेडिंग'
   comp.ai.item2: 'एजेंट ऑर्केस्ट्रेशन — headless CLI एजेंट, ग्राफ़ वर्कफ़्लो, बहु-राउंड डिबेट और सहमति'
   comp.ai.item3: 'प्लानिंग (HiPlan / MCTS / Tree-of-Thoughts), LLMOps, बेंचमार्किंग (SWE-bench, HumanEval, MMLU)'
   comp.ai.item4: 'LLM वेरिफ़िकेशन, डिफ़ेंसिव-LLM गार्डरेल, कंप्यूटर विज़न और LLM-विज़न'
-  comp.android.label: Android और Android TV
+  comp.ai.label: AI / LLM सिस्टम
   comp.android.item1: 'Android, Android TV और AOSP पर Kotlin व Java; Jetpack Compose, Leanback, ExoPlayer'
   comp.android.item2: 'रियल-टाइम हार्डवेयर इंटीग्रेशन — Bluetooth, OBD2, 3D स्कैनर, सेंसर पाइपलाइन'
   comp.android.item3: 'SDK डिज़ाइन, Gradle बिल्ड इंजीनियरिंग, ADB डिवाइस टेस्टिंग, रिलीज़ ऑटोमेशन'
-  comp.backend.label: बैकएंड इंजीनियरिंग
+  comp.android.label: Android और Android TV
   comp.backend.item1: 'Go (Gin), gRPC + Protobuf, HTTP/3 (QUIC), WebSockets'
   comp.backend.item2: 'डिस्ट्रिब्यूटेड सिस्टम, जिनमें TLA+ औपचारिक स्पेसिफ़िकेशन शामिल हैं'
   comp.backend.item3: 'हाई-थ्रूपुट REST सर्विसेज़ और समवर्ती वर्कर'
-  comp.cross.label: क्रॉस-प्लेटफ़ॉर्म और मोबाइल SDK
+  comp.backend.label: बैकएंड इंजीनियरिंग
   comp.cross.item1: 'SDK स्तर पर Flutter/Dart और React Native — प्रकाशित पैकेज, जिनका उपयोग AWS, Google और बैंक करते हैं'
   comp.cross.item2: 'Kotlin Multiplatform और Android व iOS में साझा बिज़नेस लॉजिक'
   comp.cross.item3: 'Swift के साथ iOS; नेटिव ब्रिज और प्लेटफ़ॉर्म चैनल'
-  comp.data.label: डेटा
+  comp.cross.label: क्रॉस-प्लेटफ़ॉर्म और मोबाइल SDK
   comp.data.item1: 'PostgreSQL, SQLite, SQLCipher (डेटा-एट-रेस्ट एन्क्रिप्शन), Redis, Neo4j, ClickHouse'
   comp.data.item2: 'ऑब्जेक्ट स्टोरेज — MinIO, S3, GCS, Azure Blob'
-  comp.frontend.label: फ़्रंटएंड और डेस्कटॉप
+  comp.data.label: डेटा
   comp.frontend.item1: 'TypeScript/React (Tailwind, Redux Toolkit, i18next), Angular'
   comp.frontend.item2: 'Electron और Tauri/Rust डेस्कटॉप एप्लिकेशन'
   comp.frontend.item3: 'एक्सेसिबिलिटी (WCAG 2.2 AA), परफ़ॉर्मेंस बजट, डिज़ाइन सिस्टम'
-  comp.gov.label: इंजीनियरिंग गवर्नेंस
+  comp.frontend.label: फ़्रंटएंड और डेस्कटॉप
   comp.gov.item1: 'इनहेरिटेंस और प्रोपेगेशन गेट के साथ सबमॉड्यूल के रूप में संविधान (Constitution)'
   comp.gov.item2: '140+ रिपॉज़िटरी के फ़्लीट में दस्तावेज़ीकरण और कवरेज अनुशासन'
-  comp.infra.label: इन्फ्रास्ट्रक्चर और DevOps
+  comp.gov.label: इंजीनियरिंग गवर्नेंस
   comp.infra.item1: 'Docker और Compose, Kubernetes + Helm, Prometheus + Grafana, OpenTelemetry'
   comp.infra.item2: 'QEMU, Libvirt, Parallels; VM इमेज टूलिंग और प्रोविज़निंग'
   comp.infra.item3: 'GitHub Actions, Gradle और Make के ज़रिए CI/CD'
-  comp.qa.label: QA और क्वालिटी इंजीनियरिंग
+  comp.infra.label: इन्फ्रास्ट्रक्चर और DevOps
   comp.qa.item1: 'Anti-bluff, प्रमाण-आधारित QA (HelixQA); म्यूटेशन गेट वाले चैलेंज हार्नेस'
   comp.qa.item2: 'go test -race, विज़ुअल-रिग्रेशन टेस्टिंग, ADB डिवाइस टेस्टिंग'
   comp.qa.item3: 'SonarQube और सुरक्षा स्कैनिंग — Semgrep, gosec, Trivy, Snyk, Gitleaks, Nancy'
+  comp.qa.label: QA और क्वालिटी इंजीनियरिंग
   edu.bsc.degree: B.Sc, इन्फ़ॉर्मेटिक्स और कंप्यूटिंग
   edu.bsc.location: बेलग्रेड, सर्बिया
   edu.msc.degree: M.Sc, समकालीन सूचना प्रौद्योगिकी
   edu.msc.location: बेलग्रेड, सर्बिया
-  exp.bosch.b1: Connected Vehicles SDK का नेतृत्व किया — Bluetooth के ज़रिए OBD2 बस से रियल-टाइम संचार
+  exp.bosch.b1: कनेक्टेड व्हीकल्स SDK पर काम किया, Bluetooth के ज़रिए रियल टाइम में OBD2 बस से संवाद स्थापित किया
   exp.bosch.b2: लगातार आने वाली वाहन टेलीमेट्री के लिए हाई-परफ़ॉर्मेंस पार्सिंग, बफ़रिंग और परसिस्टेंस इंजीनियर किए
   exp.bosch.b3: ऐसा SDK शिप किया जिसे ऑटोमोटिव पार्टनर इंटीग्रेशन में व्यापक रूप से अपनाया गया
   exp.bosch.location: बेलग्रेड, सर्बिया
-  exp.bosch.role: SDK डेवलपर
-  exp.bosch.summary: Connected Vehicles SDK के लीड डेवलपर — Bluetooth के ज़रिए OBD2 बस से रियल-टाइम संचार, हाई-परफ़ॉर्मेंस डेटा प्रोसेसिंग और परसिस्टेंस।
+  exp.bosch.role: एंड्रॉयड SDK डेवलपर
+  exp.bosch.summary: कनेक्टेड व्हीकल्स SDK — OBD2 बस के साथ रियल-टाइम Bluetooth संचार, हाई-परफॉरमेंस डेटा प्रोसेसिंग और पर्सिस्टेंस।
+  exp.deploy.b1: एंड्रॉयड टीम का नेतृत्व किया
+  exp.deploy.location: बेलग्रेड, सर्बिया
+  exp.deploy.role: एंड्रॉयड टीम लीड
+  exp.deploy.summary: एंड्रॉयड टीम का नेतृत्व किया।
+  exp.enreach.b1: एनरीच में एंड्रॉयड डेवलपमेंट का नेतृत्व किया, जो यूरोपीय क्लाउड-टेलीफोनी और यूनिफाइड-कम्युनिकेशन्स सॉफ्टवेयर ग्रुप है
+  exp.enreach.location: बेलग्रेड, सर्बिया
+  exp.enreach.role: लीड एंड्रॉइड डेवलपर
+  exp.enreach.summary: एनरीच (Enreach) में एंड्रॉइड डेवलपमेंट का नेतृत्व किया, जो यूरोपीय क्लाउड-टेलीफोनी और यूनिफाइड-कम्युनिकेशन्स सॉफ्टवेयर समूह है।
+  exp.gelato.b1: React Native में मोबाइल एप्लिकेशन विकसित किए
+  exp.gelato.location: ओस्लो, नॉर्वे (रिमोट)
+  exp.gelato.role: मोबाइल डेवलपर (React Native)
+  exp.gelato.summary: React Native में मोबाइल डेवलपमेंट।
   exp.harness.b1: Feature Flag डिवीज़न के लिए मल्टी-प्लेटफ़ॉर्म SDK परिवार का नेतृत्व किया — Android, iOS, Flutter, React Native और सर्वर-साइड रनटाइम
   exp.harness.b2: ऐसे SDK शिप किए जिन्हें AWS, Google और बैंकिंग पार्टनर उपयोग करते हैं — साझा इवैल्यूएशन इंजन और हर प्लेटफ़ॉर्म की अपनी शैली के अनुरूप API के साथ
   exp.harness.b3: सात भाषाओं और चार पैकेज इकोसिस्टम में रिलीज़ इंजीनियरिंग की ज़िम्मेदारी संभाली
   exp.harness.location: बेलग्रेड, सर्बिया
-  exp.harness.role: SDK डेवलपर
+  exp.harness.role: SDK डेवलपर, स्टाफ सॉफ्टवेयर इंजीनियर
   exp.harness.summary: कंपनी के Feature Flag डिवीज़न के SDK परिवार के लीड डेवलपर — सभी प्रमुख मोबाइल प्लेटफ़ॉर्म और उनसे आगे। ग्राहकों और पार्टनरों में AWS, Google और कई बैंक शामिल थे।
-  exp.increment.b1: Kotlin में Yuno Android एप्लिकेशन तैयार किया
-  exp.increment.location: बेलग्रेड, सर्बिया
-  exp.increment.role: सॉफ़्टवेयर इंजीनियर (कॉन्ट्रैक्ट)
-  exp.increment.summary: Yuno एप्लिकेशन — Android, Kotlin।
   exp.leica.b1: Bluetooth और Wi-Fi के ज़रिए 3D स्कैनिंग हार्डवेयर के साथ रियल-टाइम डिवाइस संचार बनाया
   exp.leica.b2: बड़े पॉइंट-क्लाउड पेलोड के लिए ऑन-डिवाइस डेटा प्रोसेसिंग और सिंक्रोनाइज़ेशन पाइपलाइन डिज़ाइन कीं
   exp.leica.b3: Android और iOS क्लाइंट में Autodesk पार्टनर इंटीग्रेशन डिलीवर किया
   exp.leica.location: हीरब्रुग, स्विट्ज़रलैंड
   exp.leica.role: सॉफ़्टवेयर इंजीनियर
   exp.leica.summary: 'Leica Geosystems के 3D स्कैनर के लिए iOS और Android इंजीनियरिंग — हार्डवेयर के साथ रियल-टाइम संचार, डेटा प्रोसेसिंग और सिंक्रोनाइज़ेशन। पार्टनर: Autodesk।'
+  exp.redelf.b1: ओपन-सोर्स एंड्रॉइड और मोबाइल टूलिंग (एंड्रॉइड-टूलकिट और अन्य) का रखरखाव करता है
+  exp.redelf.location: बेलग्रेड, सर्बिया
+  exp.redelf.role: संस्थापक, स्वरोजगार
+  exp.redelf.summary: ओपन-सोर्स Android और मोबाइल टूलिंग (Android-Toolkit और अन्य)।
+  exp.svord.b1: Android 15 (AOSP) ऑपरेटिंग सिस्टम को अनुकूलित किया, सिस्टम इमेज और बिल्ड कॉन्फ़िगरेशन से लेकर विशेषाधिकार प्राप्त सिस्टम ऐप्स और सेवाओं तक।
+  exp.svord.b2: VPN और सुरक्षा सुविधाएँ, डिवाइस प्रोविजनिंग और ओवर-द-एयर सिस्टम अपडेट HelixOTA के साथ एकीकृत किए (A/B update_engine इमेज, AVB / dm-verity, चरणबद्ध रोलआउट)।
+  exp.svord.location: कज़ाखस्तान, रिमोट
+  exp.svord.role: Android AOSP इंजीनियर (अनुबंध)
+  exp.svord.summary: Android 15 (AOSP) बेस ऑपरेटिंग-सिस्टम प्रोजेक्ट - पूर्ण OS अनुकूलन, सिस्टम इमेज और बिल्ड कॉन्फ़िगरेशन से लेकर विशेषाधिकार प्राप्त सिस्टम ऐप्स और सेवाओं तक।
+  exp.tehnicom.b1: सर्बियाई मीडिया के लिए Android ऐप्स और सर्बिया व यूनाइटेड किंगडम के ग्राहकों के लिए वेब प्रोजेक्ट्स के विकास का नेतृत्व किया।
+  exp.tehnicom.location: बेलग्रेड, सर्बिया
+  exp.tehnicom.role: सीनियर डेवलपर, एंड्रॉइड और वेब
+  exp.tehnicom.summary: 'सर्बिया और यूनाइटेड किंगडम में प्रमुख क्लाइंट प्रोजेक्ट्स पर लीड डेवलपर: सर्बियाई मीडिया के लिए एंड्रॉइड ऐप्स और वेब प्रोजेक्ट्स।'
   exp.tntech.b1: Globex Data के लिए Android और डेस्कटॉप पर सुरक्षित मैसेजिंग, मेल और सुइट क्लाइंट डिलीवर किए
   exp.tntech.b2: BusRide प्लेटफ़ॉर्म का मोबाइल क्लाइंट बनाया
   exp.tntech.location: नोवी साद, सर्बिया
-  exp.tntech.role: सॉफ़्टवेयर इंजीनियर (कॉन्ट्रैक्ट)
+  exp.tntech.role: हेड ऑफ मोबाइल डेवलपमेंट (कॉन्ट्रैक्ट, पार्ट-टाइम)
   exp.tntech.summary: Globex Data (कनाडा और स्विट्ज़रलैंड) के लिए Sekur पर काम — SekurMessenger, SekurMail, SekurSuite — और BusRide प्लेटफ़ॉर्म।
+  exp.youngculture.b1: स्विसकॉम टीवी एंड्रॉइड क्लाइंट बनाया (03-11/2013), जिसे प्रोजेक्ट लीड ने एक अपूरणीय टीम सदस्य बताया
+  exp.youngculture.b2: 'फेलर केएनएक्स और जेप्ट्रियन (12/2013-06/2014, सोफिस्टिकोड एजी के साथ): दोनों iOS ऐप्स को समय पर एंड्रॉइड पर पोर्ट किया'
+  exp.youngculture.b3: मोबाइल EEG सिस्टम (mBrainTrain Smarting, 2013) के लिए पहले मोबाइल एंड्रॉइड ऐप में भी योगदान दिया
+  exp.youngculture.location: बेलग्रेड, सर्बिया (यंगकल्चर एजी, ज्यूरिख के लिए)
+  exp.youngculture.role: सीनियर सॉफ्टवेयर इंजीनियर, मोबाइल टीम
+  exp.youngculture.summary: 'यंगकल्चर एजी, ज्यूरिख के लिए मोबाइल टीम का कार्य: स्विसकॉम टीवी एंड्रॉइड क्लाइंट और फेलर केएनएक्स व जेप्ट्रियन iOS ऐप्स के एंड्रॉइड पोर्ट।'
   identity.headline: AI इंजीनियर — LLM इन्फ्रास्ट्रक्चर, स्वायत्त एजेंट और वह गवर्नेंस जो उन्हें भरोसेमंद बनाती है
   identity.location: बेलग्रेड, सर्बिया · रिमोट (EU)
   identity.role: AI इंजीनियर / सॉफ़्टवेयर इंजीनियर
