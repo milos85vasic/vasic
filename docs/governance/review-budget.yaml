@@ -1,0 +1,17 @@
+# review-budget.yaml — consumer DATA for §11.4.276(H) (review protocol v2), declared as DATA (§11.4.35).
+# The constitution names the keys and defaults but prescribes no file name or format, so this file mirrors
+# pr-delivery.yaml's form (flat keys, comments carry the enforcement words).
+#
+# Recorded operator decisions: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md
+# Canon: submodules/constitution/Constitution.md §11.4.276 (H.1), (H.2), (H.4), (H.5); read the block, do not trust this file.
+#
+# Enforcement words: ENFORCED — nothing here. PROVISIONAL — every value (PILOT values, tuned on the (H.8) log).
+# The only script that reads this file is scripts/pre-review-checklist.sh (slice_line_limit); no gate enforces the rest.
+decision_id: "operator-2026-12-19-review-protocol-v2 (id UNCONFIRMED; answers to AskUserQuestion)"
+review_round_cap: 3                 # (H.5) default 3, never above 5; critical-surface items follow (H.9)/(H.5)
+reviewer_mutant_cap: 15             # (H.2) round-1 reviewer-authored mutants, at most this many
+slice_line_limit: 400               # (H.1) split a slice of more than this many changed lines before round 1
+# (H.4) operator decision: a late (round 2+) non-regression finding of severity `important`, off every (H.9)
+# surface, may become a tracked follow-up. Regressions, critical findings and (G.2)-excluded surfaces still block.
+late_important_nonregression_may_be_followup: true
+followup_record_fields: [item_id, owner, deadline]   # verdict is GO-with-follow-ups, never a clean GO

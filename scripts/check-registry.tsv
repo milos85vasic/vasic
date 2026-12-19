@@ -506,3 +506,6 @@ check	evidence-stability	scripts/verify-evidence-stability.sh	flag	--prove-failu
 
 # issues-sync -- registered 2026-11-25 (§11.4.300): umbrella wrapper over the constitution workable-items Issues mirror verifier; plan-only, no tracker written.
 check	issues-sync	scripts/verify-issues-sync.sh	flag	--prove-failure	--root /nonexistent
+
+# pre-review-checklist -- registered 2026-12-19 (§11.4.276(H.10)(A1)): read-only author pre-review checklist over a BASE..HEAD range; a review is not dispatched while it fails.
+check	pre-review-checklist	scripts/pre-review-checklist.sh	flag	--prove-failure	--root /nonexistent
