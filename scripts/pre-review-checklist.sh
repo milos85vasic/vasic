@@ -6,15 +6,23 @@
 #        pre-review-checklist.sh --prove-failure
 # RULES  trailers  every non-merge commit: `Roadmap-Item:` directly above `Co-Authored-By:`, a blank line before that
 #                  block, a non-empty author email in <user@host> form
-#        revision  an ADDED docs/**/*.md carries a Revision header in its first 40 lines; a MODIFIED one that had it
-#                  keeps it and changes its value
-#        counts    within one touched .md file's ADDED lines the same counted noun ("N findings") is not quoted with
-#                  two different numbers
-#        username  no home-directory path (/home/<name>/, /Users/<name>/) in any added line (a bare username without
-#                  a path is NOT detected: honest limit)
+#                  EVERY Co-Authored-By line must carry a non-empty <email>
+#        revision  an ADDED docs/**/*.md (extension case-insensitive) carries a Revision header line in its first 40
+#                  lines; a MODIFIED one that had it keeps it and changes its value. Accepted forms (a prose mention of
+#                  the word does NOT count): table row `| **Revision** | 3 |` or `| Revision | 3 |`; `**Revision:** 3`;
+#                  `Revision: 3` (optionally after `>`, `-`, `*`, `_`). The line must start with the word Revision.
+#        counts    within one paragraph of one touched .md file's ADDED lines (a blank line, a heading or a new hunk
+#                  starts a new paragraph) the same counted noun ("N findings") is not quoted with two different numbers
+#        username  no home-directory path (/home/<name>/, /Users/<name>/, any non-ASCII <name> included) in any added
+#                  line; binary files are scanned as bytes (a hit is a finding) and counted in the summary, never skipped
+#                  silently (a bare username without a path is NOT detected: honest limit)
 #        slice     changed lines (added + deleted) <= slice_line_limit (--limit, else docs/governance/review-budget.yaml);
-#                  over the limit is a finding carrying split advice (H.1)
-# EXIT   0 clean | 1 finding | 2 cannot determine (bad root/range, no limit, git failure) -- 2 is never a pass
+#                  each changed BINARY file weighs max(1, ceil(bytes/1024)) lines (its larger side, KiB); over the limit
+#                  is a finding carrying split advice (H.1)
+# ROOT   --root defaults to THIS script's own repository (the one containing it); to check another repository pass --root DIR
+#        (its toplevel) with a range valid in that repository.
+# EXIT   0 clean | 1 finding | 2 cannot determine (bad root/range, EMPTY or reversed range with no commits, no limit,
+#        git failure) -- 2 is never a pass
 # PRC_DISABLE=rule[,rule]  switches rules off; exists only so --prove-failure can show each rule is what catches its case.
 set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); ROOT=$(cd "$HERE/.." && pwd); LIMIT=""; RANGE=""; PROVE=0
@@ -23,7 +31,7 @@ while [ $# -gt 0 ]; do
     --root) ROOT="${2:-}"; shift 2 ;;
     --limit) LIMIT="${2:-}"; shift 2 ;;
     --prove-failure) PROVE=1; shift ;;
-    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,29p' "$0"; exit 0 ;;
     -*) echo "pre-review-checklist: unknown argument: $1" >&2; exit 2 ;;
     *) RANGE="$1"; shift ;;
   esac
@@ -46,6 +54,22 @@ if [ "$PROVE" = 1 ]; then
   mk counts 'printf "%s\n3 findings\n5 findings\n" "$GOODDOC" > "$R/docs/c.md"' "$MSG"
   mk username 'printf "%s\n$(printf "/home/%s/x" alice)\n" "$GOODDOC" > "$R/docs/u.md"' "$MSG"
   mk slice 'for i in $(seq 1 60); do echo "l$i"; done > "$R/docs/s.txt"' "$MSG"
+  # --- VSC-439..445 fixtures: bad commit per fix + a control that must stay clean ---
+  MSG2=$'subj\n\nbody\n\nRoadmap-Item: VSC-1\nCo-Authored-By: A <a@example.invalid>\nCo-Authored-By: B <b@example.invalid>'
+  MSG3=$'subj\n\nbody\n\nRoadmap-Item: VSC-1\nCo-Authored-By: A <a@example.invalid>\nCo-Authored-By: B <>'
+  mk f2bad 'printf "%s" "$GOODDOC" > "$R/docs/g.md"' "$MSG3"
+  mk f2ok 'printf "%s" "$GOODDOC" > "$R/docs/g.md"' "$MSG2"
+  mk f3prose 'printf "# t\n\nsee the revision history below\n" > "$R/docs/p.md"' "$MSG"
+  mk f3forms 'printf "# a\n\n**Revision:** 2\n" > "$R/docs/a.md"; printf "# b\n\nRevision: 1\n" > "$R/docs/b.md"; printf "# c\n\n| **Revision** | 3 |\n" > "$R/docs/c.md"' "$MSG"
+  mk f3upper 'printf "# u\n\nno header\n" > "$R/docs/UP.MD"' "$MSG"
+  mk f3upperok 'printf "%s" "$GOODDOC" > "$R/docs/UP.MD"' "$MSG"
+  mk f4uni 'printf "%s\n/home/%s/x\n" "$GOODDOC" "милош" > "$R/docs/u.md"' "$MSG"
+  mk f4quoted 'printf "%s\n/home/%s/x\n" "$GOODDOC" "alice" > "$R/docs/q \"é\" x.md"' "$MSG"
+  mk f4bin 'printf "\000\001/home/%s/y\000" alice > "$R/docs/b.bin"' "$MSG"
+  mk f4binok 'printf "\000\001clean\000" > "$R/docs/b.bin"' "$MSG"
+  mk f5bin '{ printf "\000"; head -c 61440 /dev/zero | tr "\0" "\1"; } > "$R/docs/big.bin"' "$MSG"
+  mk f6diffpara 'printf "%s\n3 findings in alpha\n\n5 findings in beta\n" "$GOODDOC" > "$R/docs/c.md"' "$MSG"
+  mk f6upper 'printf "%s\n3 findings\n5 findings\n" "$GOODDOC" > "$R/docs/C.MD"' "$MSG"
   P=0; F=0; N=0
   chk() { # name want-rc cmd...
     local n="$1" want="$2"; shift 2; local o rc; o=$("$@" 2>&1); rc=$?; N=$((N+1))
@@ -57,11 +81,27 @@ if [ "$PROVE" = 1 ]; then
     chk "M-$r: the $r finding is named" 0 has "$r" "$r"
     chk "M-$r: with rule $r disabled the case passes" 0 env PRC_DISABLE="$r" bash "$SELF" --root "$R" --limit 50 "$BASE..$r"
   done
+  chk "F1: empty range H..H is rc 2" 2 bash "$SELF" --root "$R" --limit 50 "$BASE..$BASE"
+  chk "F1: reversed range is rc 2" 2 bash "$SELF" --root "$R" --limit 50 "good..$BASE"
+  chk "F2: second Co-Authored-By without email is a finding" 0 has trailers f2bad
+  chk "F2 control: two valid Co-Authored-By lines are clean" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..f2ok"
+  chk "F3: prose mention of revision is a finding" 0 has revision f3prose
+  chk "F3 control: the documented Revision forms are clean" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..f3forms"
+  chk "F3/F6: uppercase .MD without header is a finding" 0 has revision f3upper
+  chk "F3/F6 control: uppercase .MD with header is clean" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..f3upperok"
+  chk "F4: non-ASCII username path is a finding" 0 has username f4uni
+  chk "F4: quoted filename keeps its label" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..f4quoted" | grep -qF "docs/q \"é\" x.md: home path"' _ "$SELF" "$R" "$BASE"
+  chk "F4: binary file with a home path is a finding" 0 has username f4bin
+  chk "F4 control: clean binary passes (and is noted, not silent)" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..f4binok"
+  chk "F5: a 60 KiB binary counts toward the slice limit" 0 has slice f5bin
+  chk "F6: same noun, two numbers, same paragraph in an uppercase .MD is a finding" 0 has counts f6upper
+  chk "F6 control: different numbers in different paragraphs are clean" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..f6diffpara"
+  chk "F7: -h says --root defaults to the script's own repository" 0 bash -c 'bash "$1" -h | grep -q "defaults to THIS"' _ "$SELF"
   chk "rc2: unresolvable range" 2 bash "$SELF" --root "$R" --limit 50 "nonexistent1..nonexistent2"
   chk "rc2: root is not a repository" 2 bash "$SELF" --root "$W" --limit 50 "$BASE..good"
   chk "rc2: no slice limit declared anywhere" 2 bash "$SELF" --root "$R" "$BASE..good"
   chk "rc2: no range given" 2 bash "$SELF" --root "$R" --limit 50
-  echo "MUTATION PROOF: $N cases, $P passed, $F failed (M-* are the 5 rule mutations, each shown caught and shown rule-specific)"
+  echo "MUTATION PROOF: $N cases, $P passed, $F failed (M-* are the 5 rule mutations, each shown caught and shown rule-specific; F1-F7 add a bad case and a control per fix)"
   [ "$F" = 0 ] && exit 0 || exit 1
 fi
 
@@ -75,7 +115,9 @@ g() { git -C "$ROOT" "$@"; }
 g rev-parse -q --verify "$BASE^{commit}" >/dev/null && g rev-parse -q --verify "$HEAD^{commit}" >/dev/null \
   || { echo "UNDET cannot resolve range $RANGE" >&2; exit 2; }
 COMMITS=$(g rev-list --no-merges "$BASE..$HEAD") || { echo "UNDET git rev-list failed" >&2; exit 2; }
-DIFF=$(g diff -U0 --no-color --no-renames "$BASE" "$HEAD") || { echo "UNDET git diff failed" >&2; exit 2; }
+[ "$(g rev-list --count "$BASE..$HEAD" 2>/dev/null)" -gt 0 ] 2>/dev/null \
+  || { echo "UNDET range $RANGE contains no commits (empty or reversed): nothing to check, never a pass" >&2; exit 2; }
+DIFF=$(g -c core.quotePath=false diff -U0 --no-color --no-renames "$BASE" "$HEAD") || { echo "UNDET git diff failed" >&2; exit 2; }
 if [ -z "$LIMIT" ]; then
   if g cat-file -e "$HEAD:docs/governance/review-budget.yaml" 2>/dev/null; then
     LIMIT=$(g show "$HEAD:docs/governance/review-budget.yaml" | sed -n 's/^slice_line_limit:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -1)
@@ -90,22 +132,24 @@ if on trailers; then
     s=$(printf '%s\n' "$msg" | awk -v c="${c:0:12}" '
       { L[NR]=$0 } END { ca=0; for(i=1;i<=NR;i++) if (L[i] ~ /^Co-Authored-By:/) { ca=i; break }
         if (!ca) { print c ": no Co-Authored-By trailer"; exit }
-        if (L[ca] !~ /<[^<>@ ]+@[^<>@ ]+>/) print c ": Co-Authored-By has no non-empty <email>"
+        for(i=1;i<=NR;i++) if (L[i] ~ /^Co-Authored-By:/ && L[i] !~ /<[^<>@ ]+@[^<>@ ]+>/) print c ": Co-Authored-By line " i " has no non-empty <email>"
         if (ca<2 || L[ca-1] !~ /^Roadmap-Item:[ ]*[^ ]/) { print c ": Roadmap-Item is not directly above Co-Authored-By"; exit }
         if (ca<3 || L[ca-2] !~ /^[ \t]*$/) print c ": no blank line before the trailer block" }')
     [ -n "$s" ] && while IFS= read -r l; do find_ trailers "$l"; done <<<"$s"
   done
 fi
 
+REVRE='^[[:space:]>|*_-]*revision[[:space:]*_]*(:|\|)[[:space:]*_|]*[A-Za-z0-9]'
+revline() { head -40 | grep -iE -m1 "$REVRE"; }
 if on revision; then
   while IFS=$'\t' read -r st path; do
-    case "$path" in docs/*.md) : ;; *) continue ;; esac
+    lp=$(printf '%s' "$path" | tr 'A-Z' 'a-z'); case "$lp" in docs/*.md) : ;; *) continue ;; esac
     if [ "$st" = A ]; then
-      g show "$HEAD:$path" | head -40 | grep -qi 'revision' || find_ revision "$path: added doc has no Revision header in its first 40 lines"
+      g show "$HEAD:$path" | revline >/dev/null || find_ revision "$path: added doc has no Revision header in its first 40 lines"
     elif [ "$st" = M ]; then
-      b=$(g show "$BASE:$path" | head -40 | grep -i 'revision' | head -1)
+      b=$(g show "$BASE:$path" | revline)
       if [ -n "$b" ]; then
-        h=$(g show "$HEAD:$path" | head -40 | grep -i 'revision' | head -1)
+        h=$(g show "$HEAD:$path" | revline)
         [ -n "$h" ] || find_ revision "$path: Revision header was removed"
         [ -z "$h" ] || [ "$h" != "$b" ] || find_ revision "$path: modified but its Revision header is unchanged"
       fi
@@ -115,7 +159,9 @@ fi
 
 if on counts; then
   s=$(printf '%s\n' "$DIFF" | awk '
-    /^\+\+\+ b\// { f=substr($0,7); md=(f ~ /\.md$/); next } /^\+\+\+ / { md=0; next }
+    /^\+\+\+ / { f=substr($0,5); sub(/[ \t]+$/,"",f); gsub(/^"|"$/,"",f); gsub(/\\"/,"\"",f); sub(/^b\//,"",f); md=(tolower(f) ~ /\.md$/); delete seen; delete rep; next }
+    /^@@/ { delete seen; next }
+    md && /^\+([[:space:]]*$|#)/ { delete seen }
     md && /^\+/ { line=$0
       while (match(line, /[0-9]+ (commits?|files?|findings?|rounds?|gates?|checks?|rows?|items?|mutants?|mutations?)/)) {
         t=substr(line,RSTART,RLENGTH); line=substr(line,RSTART+RLENGTH); split(t,a," "); n=a[2]; sub(/s$/,"",n)
@@ -124,15 +170,29 @@ if on counts; then
 fi
 
 if on username; then
-  s=$(printf '%s\n' "$DIFF" | awk '
-    /^\+\+\+ b\// { f=substr($0,7); next } /^\+\+\+ / { next }
-    /^\+/ && match($0, /\/(home|Users)\/[A-Za-z0-9_.-]+\//) { p=substr($0,RSTART,RLENGTH)
-      if (p !~ /\/(home|Users)\/(user|runner|you|me|name|username|example)\//) print f ": home path " p }')
+  s=$(printf '%s\n' "$DIFF" | LC_ALL=C awk '
+    /^\+\+\+ / { f=substr($0,5); sub(/[ \t]+$/,"",f); gsub(/^"|"$/,"",f); gsub(/\\"/,"\"",f); sub(/^b\//,"",f); next }
+    /^\+/ && match($0, /\/(home|Users)\/[^\/[:space:]"\047`<>)(]+\//) { p=substr($0,RSTART,RLENGTH)
+      if (p !~ /\/(home|Users)\/(user|runner|you|me|name|username|example|[%$][^/]*)\//) print f ": home path " p }')
   [ -n "$s" ] && while IFS= read -r l; do find_ username "$l"; done <<<"$s"
+  NBIN=0
+  while IFS=$'\t' read -r -d '' a d path; do
+    [ "$a" = "-" ] || continue; NBIN=$((NBIN+1))
+    ref="$HEAD"; g cat-file -e "$HEAD:$path" 2>/dev/null || ref="$BASE"
+    hit=$(g show "$ref:$path" 2>/dev/null | LC_ALL=C grep -aoE -m1 '/(home|Users)/[^/[:space:]"`<>)(]+/' | LC_ALL=C grep -avE '/(home|Users)/(user|runner|you|me|name|username|example)/' | head -1)
+    [ -z "$hit" ] || find_ username "$path: binary file contains home path $hit"
+  done < <(g diff -z --numstat --no-renames "$BASE" "$HEAD")
+  [ "$NBIN" = 0 ] || echo "NOTE username: $NBIN binary file(s) scanned as bytes"
 fi
 
 if on slice; then
-  n=$(g diff --numstat --no-renames "$BASE" "$HEAD" | awk '$1 ~ /^[0-9]+$/ { t+=$1+$2 } END { print t+0 }')
+  n=0
+  while IFS=$'\t' read -r -d '' a d path; do
+    if [ "$a" = "-" ]; then # binary: weight = max(1, ceil(KiB)) of the larger side
+      sz=0; for r in "$BASE" "$HEAD"; do x=$(g cat-file -s "$r:$path" 2>/dev/null || echo 0); [ "$x" -gt "$sz" ] && sz=$x; done
+      w=$(( (sz+1023)/1024 )); [ "$w" -ge 1 ] || w=1; n=$((n+w))
+    else n=$((n+a+d)); fi
+  done < <(g diff -z --numstat --no-renames "$BASE" "$HEAD")
   [ "$n" -le "$LIMIT" ] || find_ slice "$n changed lines exceed slice_line_limit $LIMIT: split into separate items before round 1 (H.1)"
 fi
 
