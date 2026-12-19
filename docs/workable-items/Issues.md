@@ -4398,56 +4398,6 @@ WHAT: the operator adopted the PILOT values for the umbrella, job_seeker and mil
 
 WHAT: five nested constitution pins lag their upstreams. This repository does not own those repositories. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
 
-## VSC-449 — pre-review-checklist: Revision header with a non-integer value (N/A, x) is accepted (PR #175 review a)
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: scripts/pre-review-checklist.sh accepts '| Revision | N/A |' and 'revision: x' as a Revision header although canon wants a positive integer. HOW IT MANIFESTS: a doc with a non-numeric revision passes the revision rule. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the revision rule requires a positive integer, with a bad case and a control in --prove-failure.
-
-## VSC-450 — pre-review-checklist: bare /home/alice without a trailing slash is not detected by the username rule (PR #175 review b)
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: the username rule matches /home/<name>/ only, so a path ending at the user name is missed. HOW IT MANIFESTS: an added line holding /home/alice passes. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: detected, or documented as an honest limit, with a case in --prove-failure.
-
-## VSC-451 — pre-review-checklist: -h prints 3 extra code lines, sed range 2,29p should be 2,26 (PR #175 review c)
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: the usage printer uses sed -n 2,29p, which runs past the header comment into code. HOW IT MANIFESTS: bash scripts/pre-review-checklist.sh -h prints three lines of script code. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: -h prints only the header comment, with a case in --prove-failure.
-
-## VSC-452 — pre-review-checklist: placeholder exemption [%$][^/]* also passes /home/$alice/ and /home/%salice/ (PR #175 review d)
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: the username rule exempts any name starting with percent or dollar, so real-looking paths such as /home/$alice/ pass. HOW IT MANIFESTS: those paths are not reported. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: a tighter pattern (for example only printf conversions and shell variable names alone) with a bad case and a control in --prove-failure.
-
-## VSC-453 — pre-review-checklist: lowercase co-authored-by is a finding although git trailer keys are case-insensitive (PR #175 review e)
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: the trailers rule matches Co-Authored-By case-sensitively. HOW IT MANIFESTS: a lowercase trailer is reported as missing. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: either accept case-insensitively or document the strict form in the usage header, with a case in --prove-failure.
-
 ## VSC-454 — Per-gate timing log and T0-T3 tiering in scripts/pre-push-gates.sh (§11.4.276(I); CON-PENDING-GATE-TIMING-STORE, CON-PENDING-GATE-RATCHETS)
 
 **Status:** Queued
@@ -4480,4 +4430,49 @@ WHAT: the release-candidate run job_seeker-0.1.0-dev-0.0.2 ended with verdict FA
 **Assigned-To:** conductor
 
 WHAT: after job_seeker PRs #418 to #422 (coverage floors) merge, move the umbrella job_seeker gitlink with the helix-deps.yaml ref in the same change, then re-run the release-candidate run under a new dev version. Depends on the Operator-blocked RC item. Owner: conductor. Deadline: after the coverage PRs merge. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the pointer equals job_seeker main after an authorized ff-only move and a new RC run record exists.
+
+## VSC-458 — pre-review-checklist: document the [] fallback of delta_scanned_binaries (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: when delta_scanned_binaries is written as an empty list [] the script's dlist() sed captures an empty string and silently falls back to the default docs/workable_items.db. HOW IT MANIFESTS: an operator who writes [] to disable delta scanning still gets the default DB delta-scanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: either [] means no delta-scanned DBs, or the fallback is stated in the usage header and in docs/governance/review-budget.yaml, with a case in --prove-failure.
+
+## VSC-459 — pre-review-checklist: BLOB blind spot of the DB delta scan documented where operators read it (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: a username stored in a BLOB column appears as X'hex' in the sqlite3 dump and is not seen by the delta scan. The limit is stated in the script header and docs/check-registry.md only. HOW IT MANIFESTS: a reader of docs/governance/review-budget.yaml or the review protocol does not learn that BLOB columns are unscanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the limit is stated beside delta_scanned_binaries in docs/governance/review-budget.yaml, or the dump is hex-decoded for BLOB values, with a case in --prove-failure.
+
+## VSC-460 — review-budget.yaml: delta_scanned_binaries exists only in the umbrella copy and the header does not say so (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md says job_seeker and milosvasic.ru need the same data in their own repositories, while the key delta_scanned_binaries exists only in the umbrella docs/governance/review-budget.yaml (the file's own header does not say it is umbrella-only). HOW IT MANIFESTS: the other copies lack the key and nothing says that is intended. Raised in the PR #177 review as the 'same keys' header concern. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change or VSC-447. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: review-budget.yaml names delta_scanned_binaries as umbrella-only optional (script default stated), or the key is declared in the other copies.
+
+## VSC-461 — review-v2 decision record should carry the operator quotation verbatim (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md quotes the operator's order and the two multiple-choice answers, but the decision identifier is recorded as UNCONFIRMED and the operator's wording for the pilot-value and DB-delta choices is not carried verbatim. HOW IT MANIFESTS: a later reader cannot tell the operator's wording from the conductor's paraphrase. Raised in the PR #177 review. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next review-protocol change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the decision record carries the operator quotation verbatim with its date, or states that the exact wording is not preserved.
+
+## VSC-462 — PR body note: stale containers override on the umbrella working tree (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: PR bodies from the umbrella conductor tree do not say that a locally modified submodules/containers gitlink (stale override in the primary working tree) is not part of the PR. HOW IT MANIFESTS: a reviewer cannot tell whether a dirty containers gitlink is intended. Raised in the PR #177 review. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next pointer change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: PR bodies authored from a tree with a dirty submodule gitlink state it and say it is not in the PR, or the pre-review checklist reports it.
 

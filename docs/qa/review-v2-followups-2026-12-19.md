@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | `docs/qa/review-v2-followups-2026-12-19.md` |
-| **Revision** | 4 |
+| **Revision** | 5 |
 | **Created** | 2026-12-19 |
 | **Anchors** | §11.4.276 (H.4), §11.4.15, §11.4.16, §11.4.148, §11.4.292, §11.4.300 |
 | **Status of this document** | Evidence for items VSC-437 to VSC-456 in `docs/workable_items.db`. Items are registered by the canonical binary; this note is the evidence path they cite. |
@@ -113,3 +113,37 @@ VSC-449 non-integer Revision value accepted, VSC-450 bare `/home/alice` without 
 - VSC-454: per-gate timing log and T0 to T3 tiering in `scripts/pre-push-gates.sh` (§11.4.276(I); constitution placeholders CON-PENDING-GATE-TIMING-STORE, CON-PENDING-GATE-RATCHETS).
 - VSC-455: `job_seeker` release-candidate run `job_seeker-0.1.0-dev-0.0.2`, verdict FAIL (Operator-blocked). Evidence: PR #417 merged as `8f695ae0` in `vasic-digital/job_seeker`; hardening coverage floors 5 BELOW and 11 NO FLOOR; fix PRs #418 to #422 under review. Owed by the operator: ADR 0021 Operator-Accepted line, credentials `JSK_FULL_TERMS_ACCEPTED` and `JSK_ANDROID_SIGN_HOOK_DEBUG`, Windows, macOS and iOS hardware.
 - VSC-456: umbrella `job_seeker` pointer bump after the coverage PRs merge, then a new RC run under a new dev version.
+
+## Reproduction and closure of VSC-457, closure of VSC-449 to VSC-453 (2026-12-19)
+
+PR #177 (merged as `7ada2796a494f305db5593c6a879a32c8d1ef834`) delta-scans the tracked workable-items DB in
+`scripts/pre-review-checklist.sh` and, after its round 1 review, validates listed DBs and reads the DB list from BASE.
+
+VSC-457 recorded RED then GREEN, host fixture (scratch git repo outside the tree: base commit holds a valid SQLite DB at
+`docs/workable_items.db` and `delta_scanned_binaries: [docs/workable_items.db]`; head commit overwrites that path with a
+non-database file holding a home path with a real name; the old script is `scripts/pre-review-checklist.sh` at `5a2b9cfc`, the new one at
+`7ada2796`):
+
+```
+--- old (5a2b9cfc)
+NOTE username: 1 binary file(s) scanned as bytes
+pre-review-checklist: clean in 6fd105b8..HEAD (1 commit(s), limit 400)
+rc=0
+--- new (7ada2796)
+UNDET cannot dump docs/workable_items.db at 6fd105b8... or HEAD: not a valid SQLite database, so the delta cannot be determined (rc 2, never clean)
+rc=2
+```
+
+VSC-449 to VSC-453: each acceptance named a bad case and a control in `--prove-failure`; PR #177 added them (cases VSC-449
+x2, VSC-450, VSC-452 bad and control, VSC-453, VSC-451) and the registry note in `docs/check-registry.md` states each
+behaviour (VSC-453 documents the strict case-sensitive form, which its acceptance allowed).
+
+Follow-ups registered from the PR #177 review: VSC-458 (`[]` fallback of `delta_scanned_binaries`), VSC-459 (BLOB blind
+spot documented), VSC-460 (`delta_scanned_binaries` is umbrella-only), VSC-461 (decision record operator quotation),
+VSC-462 (PR body note on a dirty containers gitlink). VSC-446 (wiring into every review dispatch) is NOT closed by #177.
+
+Recorded RED/GREEN for VSC-449 to VSC-453 (scratch repo outside the tree, old script = `c9f5f0fc`, new = `7ada2796`, `rc` of
+`--root <scratch> --limit 400 BASE..HEAD`): VSC-449 `| Revision | N/A |` old rc=0, new rc=1; VSC-450 added line
+with a home prefix and a real name, no trailing slash, old rc=0, new rc=1; VSC-452 added a home path whose name is a dollar sign plus a real-looking name, old rc=0, new rc=1; VSC-451 `-h` prints lines
+matching `^(set -u|HERE=)` old 2, new 0; VSC-453 a lowercase `co-authored-by:` trailer is a finding in both (old rc=1, new
+rc=1): the item's acceptance allowed documenting the strict form, which #177 did in the usage header and the registry note.

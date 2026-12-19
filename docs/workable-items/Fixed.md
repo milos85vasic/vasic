@@ -6173,3 +6173,80 @@ WHAT: the counts rule reports false positives on large ranges, and files ending 
 
 WHAT: the usage block does not say which repository --root defaults to, so a run from another checkout reads the wrong tree silently. Follow-up under §11.4.276 H.4 from the PR #171 review. Owner: conductor. Deadline: with the next checklist-wiring change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: fixed with a paired mutation in scripts/pre-review-checklist.sh --prove-failure.
 
+## VSC-449 — pre-review-checklist: Revision header with a non-integer value (N/A, x) is accepted (PR #175 review a)
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+**Reproduction:** reproduced-live — REPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash <c9f5f0fc script> --root <scratch> --limit 400 BASE..HEAD (added docs/v.md with | Revision | N/A |)` — green-command `bash scripts/pre-review-checklist.sh --prove-failure; echo rc=$?  (at 7ada2796, 58 cases)` — env `host fixture: throwaway scratch git repo outside the tree; scripts/pre-review-checklist.sh at c9f5f0fc (RED) vs 7ada2796 (GREEN)` — signature `RED rc=0, GREEN rc=1` — updated 2026-12-19T21:57:42Z — by `Claude`
+**Investigation:** root-cause-found-with-evidence — root-cause `REVRE accepted any alphanumeric after the Revision key` — evidence `docs/qa/review-v2-followups-2026-12-19.md` — updated 2026-12-19T21:57:42Z — by `Claude`
+
+WHAT: scripts/pre-review-checklist.sh accepts '| Revision | N/A |' and 'revision: x' as a Revision header although canon wants a positive integer. HOW IT MANIFESTS: a doc with a non-numeric revision passes the revision rule. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the revision rule requires a positive integer, with a bad case and a control in --prove-failure.
+
+## VSC-450 — pre-review-checklist: a home-directory path ending at the user name, without a trailing slash, is not detected by the username rule (PR #175 review b)
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+**Reproduction:** reproduced-live — REPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash <c9f5f0fc script> --root <scratch> --limit 400 BASE..HEAD (added a line with a home prefix, a real name and no trailing slash)` — green-command `bash scripts/pre-review-checklist.sh --prove-failure; echo rc=$?  (at 7ada2796, 58 cases)` — env `host fixture: throwaway scratch git repo outside the tree; scripts/pre-review-checklist.sh at c9f5f0fc (RED) vs 7ada2796 (GREEN)` — signature `RED rc=0, GREEN rc=1` — updated 2026-12-19T21:58:26Z — by `Claude`
+**Investigation:** root-cause-found-with-evidence — root-cause `username regex required a trailing slash after the name` — evidence `docs/qa/review-v2-followups-2026-12-19.md` — updated 2026-12-19T21:57:42Z — by `Claude`
+
+WHAT: the username rule matches a home prefix, a name and a trailing slash only, so a path ending at the user name is missed. HOW IT MANIFESTS: an added line holding a home path with a real name and no trailing slash passes. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: detected, or documented as an honest limit, with a case in --prove-failure.
+
+## VSC-451 — pre-review-checklist: -h prints 3 extra code lines, sed range 2,29p should be 2,26 (PR #175 review c)
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+**Reproduction:** reproduced-live — REPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash <c9f5f0fc script> -h | grep -cE "^(set -u|HERE=)"` — green-command `bash scripts/pre-review-checklist.sh --prove-failure; echo rc=$?  (at 7ada2796, 58 cases)` — env `host fixture: throwaway scratch git repo outside the tree; scripts/pre-review-checklist.sh at c9f5f0fc (RED) vs 7ada2796 (GREEN)` — signature `RED count 2, GREEN count 0` — updated 2026-12-19T21:57:42Z — by `Claude`
+**Investigation:** root-cause-found-with-evidence — root-cause `usage printer used sed -n 2,29p which ran past the header comment` — evidence `docs/qa/review-v2-followups-2026-12-19.md` — updated 2026-12-19T21:57:42Z — by `Claude`
+
+WHAT: the usage printer uses sed -n 2,29p, which runs past the header comment into code. HOW IT MANIFESTS: bash scripts/pre-review-checklist.sh -h prints three lines of script code. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: -h prints only the header comment, with a case in --prove-failure.
+
+## VSC-452 — pre-review-checklist: placeholder exemption [%$][^/]* also passes real-looking names that start with a dollar or percent sign (PR #175 review d)
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+**Reproduction:** reproduced-live — REPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash <c9f5f0fc script> --root <scratch> --limit 400 BASE..HEAD (added a home path whose name is a dollar sign plus a real-looking name and a suffix)` — green-command `bash scripts/pre-review-checklist.sh --prove-failure; echo rc=$?  (at 7ada2796, 58 cases)` — env `host fixture: throwaway scratch git repo outside the tree; scripts/pre-review-checklist.sh at c9f5f0fc (RED) vs 7ada2796 (GREEN)` — signature `RED rc=0, GREEN rc=1` — updated 2026-12-19T21:58:26Z — by `Claude`
+**Investigation:** root-cause-found-with-evidence — root-cause `placeholder exemption [%$][^/]* accepted any name starting with percent or dollar` — evidence `docs/qa/review-v2-followups-2026-12-19.md` — updated 2026-12-19T21:57:42Z — by `Claude`
+
+WHAT: the username rule exempts any name starting with percent or dollar, so a real-looking name with a dollar or percent prefix passes. HOW IT MANIFESTS: those home paths are not reported. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: a tighter pattern (for example only printf conversions and shell variable names alone) with a bad case and a control in --prove-failure.
+
+## VSC-457 — pre-review-checklist: a non-database file at a listed delta-scanned DB path was cleared, and the DB list was read from the PR's own HEAD
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** high
+**Created-By:** Claude
+**Reproduction:** reproduced-live — REPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash <5a2b9cfc script> --root <scratch> --limit 400 BASE..HEAD; echo rc=$?  (head overwrites the listed docs/workable_items.db with a non-database file whose bytes hold a home path with a real name)` — green-command `bash scripts/pre-review-checklist.sh --prove-failure; echo rc=$?  (and the same scratch case against 7ada2796 gives rc=2)` — env `host fixture: throwaway scratch git repo outside the tree, sqlite3 available; scripts/pre-review-checklist.sh at 5a2b9cfc (before PR #177 round 1 hardening) as the RED, 7ada2796 as the GREEN` — signature `RED rc=0 clean; GREEN rc=2 UNDET not a valid SQLite database` — updated 2026-12-19T21:58:26Z — by `Claude`
+**Investigation:** root-cause-found-with-evidence — root-cause `sqlite3 <non-database> .dump exits 0 with an ERROR stub, so the dump delta was empty; and the list was read from the PR HEAD` — evidence `docs/qa/review-v2-followups-2026-12-19.md` — updated 2026-12-19T21:51:21Z — by `Claude`
+
+WHAT: scripts/pre-review-checklist.sh at 5a2b9cfc read delta_scanned_binaries from the PR HEAD and ran sqlite3 .dump on listed paths. HOW IT MANIFESTS: a listed DB path overwritten by a non-database file holding a home path exits rc 0 clean (sqlite3 .dump of garbage exits 0 with an ERROR stub), and a PR could list its own blob to dodge size weighing. Found by the round 1 independent review of PR #177. Fixed by PR #177 (merged as 7ada2796). HOW TO REPRODUCE: see docs/qa/review-v2-followups-2026-12-19.md section Reproduction and closure of VSC-457. Owner: conductor.
+
+## VSC-453 — pre-review-checklist: lowercase co-authored-by is a finding although git trailer keys are case-insensitive (PR #175 review e)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+**Reproduction:** reproduced-live — REPRODUCED — surface host-only — evidence `docs/qa/review-v2-followups-2026-12-19.md` — red-command `bash <c9f5f0fc script> --root <scratch> --limit 400 BASE..HEAD (commit with a lowercase co-authored-by trailer)` — green-command `bash scripts/pre-review-checklist.sh --prove-failure; echo rc=$?  (at 7ada2796, 58 cases)` — env `host fixture: throwaway scratch git repo outside the tree; scripts/pre-review-checklist.sh at c9f5f0fc (RED) vs 7ada2796 (GREEN)` — signature `rc=1 in both; acceptance met by documenting the strict form` — updated 2026-12-19T21:57:42Z — by `Claude`
+**Investigation:** root-cause-found-with-evidence — root-cause `trailers rule is case-sensitive by design; the gap was documentation and a proof case` — evidence `docs/qa/review-v2-followups-2026-12-19.md` — updated 2026-12-19T21:57:42Z — by `Claude`
+
+WHAT: the trailers rule matches Co-Authored-By case-sensitively. HOW IT MANIFESTS: a lowercase trailer is reported as missing. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: either accept case-insensitively or document the strict form in the usage header, with a case in --prove-failure.
+
