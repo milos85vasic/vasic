@@ -1698,7 +1698,7 @@ keeps quoted file labels (F4); each changed binary weighs `max(1, ceil(KiB))` li
 `counts` is scoped to one paragraph (a blank line, heading or new hunk resets) (F6); `-h` states `--root` defaults to
 the script's own repository (F7). Registered as `check` with `--root /nonexistent` as the rc-2 probe.
 
-VSC-446 and neighbours (2026-12-19, proof now 52 cases): tracked SQLite databases named in `delta_scanned_binaries`
+VSC-457 and neighbours (2026-12-19, proof now 58 cases): tracked SQLite databases named in `delta_scanned_binaries`
 (`docs/governance/review-budget.yaml`, default `docs/workable_items.db`) are weighed and home-path-scanned by DELTA only,
 the changed/added lines of a base-vs-head `sqlite3 .dump`, so a tiny row change is not ~1 line per KiB and pre-existing
 placeholder literals are not re-flagged; a real `/home/<name>` added in a row is still caught. `sqlite3` missing or an
@@ -1707,3 +1707,7 @@ and byte-scanned as before. Also: VSC-449 Revision value must be a positive inte
 trailing slash is a finding; VSC-452 placeholders are only exactly `$NAME`, `${NAME}`, `%s`, `%d`, `$(`-style bare `$`;
 VSC-453 the `Co-Authored-By` key is case-sensitive (a lowercase `co-authored-by:` is a finding); VSC-451 `-h` prints only
 the header comment. `PRC_PROVE_TARGET=<old script>` runs the same battery against another copy (RED evidence).
+VSC-457 hardening (round 1 review): a listed DB that is not a valid SQLite database on either side (checked with
+`PRAGMA integrity_check`, because `sqlite3 <garbage> .dump` exits 0 with an ERROR stub) is rc 2, never clean; the
+`delta_scanned_binaries` list is read from BASE, not from the PR's HEAD (a changed list is NOTEd, new entries weigh as
+ordinary binaries). Honest limit: a username in a BLOB column appears as `X'hex'` in the dump and is not seen.

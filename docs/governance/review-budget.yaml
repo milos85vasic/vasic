@@ -16,5 +16,5 @@ slice_line_limit: 400               # (H.1) split a slice of more than this many
 late_important_nonregression_may_be_followup: true
 followup_record_fields: [item_id, owner, deadline]   # verdict is GO-with-follow-ups, never a clean GO
 # Tracked SQLite databases that scripts/pre-review-checklist.sh weighs and home-path-scans by DELTA only
-# (`sqlite3 .dump` base-vs-head), not as whole binaries (VSC-446). Inline list; read by that script, default docs/workable_items.db.
+# (`sqlite3 .dump` base-vs-head), not as whole binaries (VSC-457). Inline list; read by that script, default docs/workable_items.db.
 delta_scanned_binaries: [docs/workable_items.db]
