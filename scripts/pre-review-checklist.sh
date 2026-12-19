@@ -173,7 +173,7 @@ if on username; then
   s=$(printf '%s\n' "$DIFF" | LC_ALL=C awk '
     /^\+\+\+ / { f=substr($0,5); sub(/[ \t]+$/,"",f); gsub(/^"|"$/,"",f); gsub(/\\"/,"\"",f); sub(/^b\//,"",f); next }
     /^\+/ && match($0, /\/(home|Users)\/[^\/[:space:]"\047`<>)(]+\//) { p=substr($0,RSTART,RLENGTH)
-      if (p !~ /\/(home|Users)\/(user|runner|you|me|name|username|example)\//) print f ": home path " p }')
+      if (p !~ /\/(home|Users)\/(user|runner|you|me|name|username|example|[%$][^/]*)\//) print f ": home path " p }')
   [ -n "$s" ] && while IFS= read -r l; do find_ username "$l"; done <<<"$s"
   NBIN=0
   while IFS=$'\t' read -r -d '' a d path; do
