@@ -1674,3 +1674,20 @@ extensions only) by operator decision 2026-12-16. It is applied at report time, 
 every run; it is not in `SKIP` and not in `.hardcoded-paths-allow`. Record, exact scope and proof:
 [`governance/OPERATOR-DECISION-HARDCODED-PATHS-EVIDENCE-2026-12-16.md`](governance/OPERATOR-DECISION-HARDCODED-PATHS-EVIDENCE-2026-12-16.md).
 Proof cases E0-E9 in `--prove-failure`.
+
+## `pre-review-checklist` — added 2026-12-19
+
+`scripts/pre-review-checklist.sh BASE..HEAD` is the author's mechanical pre-review check of
+§11.4.276(H.10)(A1); a review is not dispatched while it exits non-zero. Read-only. Declared data:
+`docs/governance/review-budget.yaml` (`slice_line_limit` 400, a PILOT value), record
+`docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md`.
+
+Rules: `trailers` (`Roadmap-Item:` directly above `Co-Authored-By:`, blank line before the block, non-empty email),
+`revision` (added docs carry a Revision header; modified ones keep and change it), `counts` (one counted noun not
+quoted with two numbers in a file's added lines), `username` (no `/home/<name>/` or `/Users/<name>/` in added lines;
+a bare username without a path is not detected), `slice` (changed lines over the limit: split advice).
+Exit `0` clean, `1` finding, `2` cannot determine (bad root or range, no limit); `2` is never a pass.
+
+Paired proof (`--prove-failure`): a control commit must be clean, each of the five rules is shown caught by its own
+bad commit, shown rule-specific (the same commit passes with only that rule disabled via `PRC_DISABLE`), and four
+rc-2 states are shown. Registered as `check` with `--root /nonexistent` as the rc-2 probe.

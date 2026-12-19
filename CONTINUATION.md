@@ -525,6 +525,10 @@ deviation is not an override** and must never be written up as one.
 
 ## §3 Active work
 
+## UPDATE 2026-12-19 (review protocol v2 data + pre-review checklist; branch `task/review-v2-pilot-data-2026-12-19`; VSC-436)
+
+Operator decisions of 2026-12-19 recorded: H.4 late non-regression `important` finding may be a follow-up; PILOT 3/15/400 declared as data in `docs/governance/review-budget.yaml` (record `docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md`). New read-only `scripts/pre-review-checklist.sh BASE..HEAD` (registered, `--prove-failure`). PROVISIONAL, nothing enforced. Open: same data in `job_seeker` and `milosvasic.ru` repos; constitution pin bump is PR #170.
+
 ## UPDATE 2026-12-18 (private Firebase config submodule; branch `task/add-jobseeker-firebase-config`; VSC-436)
 
 `jobseeker_firebase_config` added as a private submodule at the root, pinned at `dc8ea0fe3641` (gitlink and helix-deps ref together, cascade C9). State: PR open, not merged. Companion: job_seeker PR #350 (guarded Firebase distribution wrapper; nothing distributed). To verify: `bash scripts/verify-manifest-pins.sh`. A fresh clone needs access to the private repository.
