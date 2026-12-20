@@ -4584,7 +4584,7 @@ Reported by a conductor run: job_seeker gates/verify_public_readiness.sh reports
 
 ## VSC-475 — CV fa: Harness role title 'Staff' renders as ارشد, the same word used for Senior (VSC-470 follow-up)
 
-**Status:** Queued
+**Status:** In progress
 **Type:** Task
 **Severity:** low
 **Created-By:** Claude
@@ -4606,7 +4606,7 @@ Found while closing VSC-470: the page-4 footer of the fa CV PDF reads 5 / 4. It 
 
 ## VSC-477 — CV sr: the key-projects sentence containing 'Главни програмер' has not been checked by a native-quality reviewer (VSC-470 follow-up)
 
-**Status:** Queued
+**Status:** In progress
 **Type:** Task
 **Severity:** low
 **Created-By:** Claude
