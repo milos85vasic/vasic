@@ -4494,14 +4494,14 @@ Measured 2026-12-19 on the umbrella DB: 0 of 691 items carry a closure_date, and
 
 The states freeze subcommand arms the closure gate once and exempts items already closed. The umbrella DB has 13 items with a non-UNSET reproduction_state and no recorded freeze, so closure is not yet gated on a reproduction record. Needs an operator decision on when to arm it and on whether open items must first be classified; run the freeze only after that decision, with a dry-run first.
 
-## VSC-465 — verify-upstream-sync.sh labels a submodule checkout that is BEHIND its gitlink as AHEAD or DIFFERS
+## VSC-465 — verify-upstream-sync.sh: AHEAD and DIFFERS are remote-perspective labels, so a local checkout that is BEHIND its gitlink reads as a local problem
 
 **Status:** Queued
 **Type:** Task
 **Severity:** medium
 **Created-By:** Claude
 
-Measured 2026-12-19: the local checkouts of milosvasic.ru, vasic.digital and submodules/containers are plain ancestors of their gitlinks with 0 local-only commits, yet the check reports them as AHEAD or DIFFERS. The classification should use git rev-list --left-right --count between the gitlink and the checkout so BEHIND, AHEAD, DIVERGED and EQUAL are told apart. Fix belongs in the wrapper or the constitution instrument; this item is tracker-only.
+Measured 2026-12-19: the local checkouts of milosvasic.ru, vasic.digital and submodules/containers were BEHIND their gitlinks (plain ancestors, 0 local-only commits), yet verify-upstream-sync.sh reported them as AHEAD or DIFFERS. The wording matters: AHEAD and DIFFERS are labels from the remote's perspective (the remote is ahead of, or differs from, the local ref), not statements that the local checkout holds unpushed work, and the report does not say so. A reader sees AHEAD and looks for local commits that do not exist. Fix: classify with git rev-list --left-right --count between the gitlink and the checkout so BEHIND, AHEAD, DIVERGED and EQUAL are told apart from the local side, and state the perspective in the usage header and in each row. Fix belongs in the wrapper or the constitution instrument; this item is tracker-only.
 
 ## VSC-466 — verify-upstream-sync.sh reports undetermined for the uninitialised private submodules jobseeker_android_keys and jobseeker_firebase_config: document the expected state
 
@@ -4511,4 +4511,74 @@ Measured 2026-12-19: the local checkouts of milosvasic.ru, vasic.digital and sub
 **Created-By:** Claude
 
 Both are private submodules that a plain clone leaves uninitialised, so the check exits 2 (could not determine) for them, which is never a pass. Document in the check usage header and the release process which fleet rows are expected to be undetermined without access, how an operator with access initialises them, and that the exit code must not be silenced. Tracker-only; no script change in this item.
+
+## VSC-467 — Record a gate-timing-store baseline in docs/qa now; tag the umbrella gates with T0-T3 tiers later (VSC-454); constitution CON-PENDING-GATE-RATCHETS and CON-PENDING-FULLSUITE-HANG-GUARD are owed upstream
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+The constitution pin e74ca256 carries the gate-timing store. Record one baseline run of the umbrella gates (per-gate wall time, host, commit, date) under docs/qa/ so later ratchets have something to compare against; do not claim a ratchet from it. Tagging every gate in scripts/pre-push-gates.sh with T0 to T3 stays under VSC-454 and follows the baseline. Two upstream items are owed by the constitution and are NOT fixable in this repository: CON-PENDING-GATE-RATCHETS (gate-count and T0 wall-time ratchets) and CON-PENDING-FULLSUITE-HANG-GUARD (a hang guard for the full-suite run); they are recorded here so the umbrella does not read them as done. Owner: conductor. Acceptance: a docs/qa baseline file with the raw timing rows and the command that produced them, run on a quiet host; the two upstream placeholders cited by name with the pin they were read at.
+
+## VSC-468 — Umbrella job_seeker gitlink sits at 95d66728 while job_seeker main is far ahead: a bump needs a fresh operator decision
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+The umbrella gitlink job_seeker records 95d66728743f (bumped by PR #180, 42 commits ahead of the previous pin). job_seeker main has moved far beyond it since (release-candidate, mutation-evidence and tracker work). Bumping a gitlink in this repository is an operator decision per bump (the standing authorization covers only submodules/constitution), and the earlier approvals do not carry over. Do not bump on an agent's own initiative. Owner: conductor. Acceptance: the operator decides bump or hold, with the target commit named; if bump, a fast-forward-only bump PR with helix-deps.yaml ref in the same change, verify-manifest-pins.sh green, and the diff stat reported.
+
+## VSC-469 — CV ja: missing separator before ベオグラード in the Tehnicom Solutions entry of _content_ja/docs/cv.md (PR #162 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+_content_ja/docs/cv.md line 88: the Tehnicom Solutions role line runs the bold company name straight into ベオグラード、セルビア with no separator, unlike the other roles, which separate company and place. Found by the independent review of PR #162; non-blocking and not fixed there. Owner: conductor. Acceptance: the separator used by the other ja role lines (check them first) is applied, the ja CV PDF is regenerated and re-validated, and the change is independently reviewed.
+
+## VSC-470 — CV sr, fa, kk non-blocking terminology items from the independent review of PR #162
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+Non-blocking findings, to be judged by a native-quality reviewer before any edit. fa: Android is written in more than one form (اندروید and Android variants) and Lead versus Senior titles are not consistent across roles. kk: Аға versus жетекші for the lead title, ЖИ versus AI for artificial intelligence, the Constitution naming, and mixed tense and person. sr: job-title capitalisation is inconsistent. Owner: conductor. Acceptance: each point is decided and applied consistently per language through the translation pipeline, with an independent per-language review recorded (11.4.256), and the CV PDFs for those languages regenerated and validated.
+
+## VSC-471 — Four older commits on the CV branch lack a proper Roadmap-Item trailer (PR #162): history is not rewritten, record the exception
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+Four commits earlier on task/cv-main-chronology, merged by PR #162, do not carry a proper single Roadmap-Item trailer. History cannot be rewritten (force-push and history rewrite are forbidden), so the defect stays in main's history. Owner: conductor. Acceptance: the four commit hashes are listed in docs/qa with the reason, the merge was accepted under a recorded decision or the omission is noted as a known exception, and the branch workflow check that should have caught it is identified so the next branch is covered.
+
+## VSC-472 — CV PDF build step lives only in a work directory: scripts/pdfs.sh used wrong validate-pdf.js flags; move a corrected build step into the repository or document it
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work directory only, not tracked) called validate-pdf.js with wrong flags, so its validation step did not do what it claimed. The corrected build and validation step is not in the repository, so the next regeneration depends on a lost script. Owner: conductor. Acceptance: a tracked script or documented procedure builds the CV PDFs for every language and runs the validator with the flags it actually accepts (read from the validator), its output is recorded, and a mutation (a deliberately broken PDF) is shown to fail it.
+
+## VSC-473 — Clean stale scratch under ~/.cache/claude-tmp left by earlier sessions
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+~/.cache/claude-tmp holds scratch directories from earlier agent sessions (the main disk is the full one on this host). Clean only what is provably ours and stale: list by age, confirm no live session or running process uses an entry, and remove with the operator's approval. Owner: conductor. Acceptance: a recorded before and after size, a list of what was removed, and nothing removed that a live session was using.
 
