@@ -4532,7 +4532,7 @@ The constitution pin e74ca256 carries the gate-timing store. Record one baseline
 
 The umbrella gitlink job_seeker records 95d66728743f (bumped by PR #180, 42 commits ahead of the previous pin). job_seeker main has moved far beyond it since (release-candidate, mutation-evidence and tracker work). Bumping a gitlink in this repository is an operator decision per bump (the standing authorization covers only submodules/constitution), and the earlier approvals do not carry over. Do not bump on an agent's own initiative. Owner: conductor. Acceptance: the operator decides bump or hold, with the target commit named; if bump, a fast-forward-only bump PR with helix-deps.yaml ref in the same change, verify-manifest-pins.sh green, and the diff stat reported.
 
-## VSC-469 — CV ja: missing separator before ベオグラード in the Tehnicom Solutions entry of _content_ja/docs/cv.md (PR #162 review)
+## VSC-469 — CV ja: missing separator before ベオグラード in the Enreach (line 82) and Tehnicom Solutions (line 88) entries of _content_ja/docs/cv.md (PR #162 review)
 
 **Status:** Queued
 **Type:** Task
@@ -4540,7 +4540,7 @@ The umbrella gitlink job_seeker records 95d66728743f (bumped by PR #180, 42 comm
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-_content_ja/docs/cv.md line 88: the Tehnicom Solutions role line runs the bold company name straight into ベオグラード、セルビア with no separator, unlike the other roles, which separate company and place. Found by the independent review of PR #162; non-blocking and not fixed there. Owner: conductor. Acceptance: the separator used by the other ja role lines (check them first) is applied, the ja CV PDF is regenerated and re-validated, and the change is independently reviewed.
+_content_ja/docs/cv.md lines 82 (Enreach) and 88 (Tehnicom Solutions): each role line runs the bold company name straight into the place name (ベオグラード、セルビア) with no separator, unlike the other roles, which separate company and place. Found by the independent review of PR #162 (line 88) and widened after a re-check (line 82); non-blocking. Owner: conductor. Acceptance: the separator used by the other ja role lines (check them first) is applied to BOTH lines, the ja CV PDF is regenerated and re-validated, and the change is independently reviewed. Note on PR #182: its repair-bodies run normalised the body_md of 515 items (511 had a Severity: unset line removed, 3 had Severity/Assigned-To populated from columns, 1 other); no field value changed.
 
 ## VSC-470 — CV sr, fa, kk non-blocking terminology items from the independent review of PR #162
 
