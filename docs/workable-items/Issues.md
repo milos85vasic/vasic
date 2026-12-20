@@ -4542,16 +4542,6 @@ The umbrella gitlink job_seeker records 95d66728743f (bumped by PR #180, 42 comm
 
 _content_ja/docs/cv.md lines 82 (Enreach) and 88 (Tehnicom Solutions): each role line runs the bold company name straight into the place name (ベオグラード、セルビア) with no separator, unlike the other roles, which separate company and place. Found by the independent review of PR #162 (line 88) and widened after a re-check (line 82); non-blocking. Owner: conductor. Acceptance: the separator used by the other ja role lines (check them first) is applied to BOTH lines, the ja CV PDF is regenerated and re-validated, and the change is independently reviewed. Note on PR #182: its repair-bodies run normalised the body_md of 515 items (511 had a Severity: unset line removed, 3 had Severity/Assigned-To populated from columns, 1 other); no field value changed.
 
-## VSC-470 — CV sr, fa, kk non-blocking terminology items from the independent review of PR #162
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-Non-blocking findings, to be judged by a native-quality reviewer before any edit. fa: Android is written in more than one form (اندروید and Android variants) and Lead versus Senior titles are not consistent across roles. kk: Аға versus жетекші for the lead title, ЖИ versus AI for artificial intelligence, the Constitution naming, and mixed tense and person. sr: job-title capitalisation is inconsistent. Owner: conductor. Acceptance: each point is decided and applied consistently per language through the translation pipeline, with an independent per-language review recorded (11.4.256), and the CV PDFs for those languages regenerated and validated.
-
 ## VSC-471 — Four older commits on the CV branch lack a proper Roadmap-Item trailer (PR #162): history is not rewritten, record the exception
 
 **Status:** Queued
@@ -4581,4 +4571,44 @@ The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work direct
 **Assigned-To:** conductor
 
 ~/.cache/claude-tmp holds scratch directories from earlier agent sessions (the main disk is the full one on this host). Clean only what is provably ours and stale: list by age, confirm no live session or running process uses an entry, and remove with the operator's approval. Owner: conductor. Acceptance: a recorded before and after size, a list of what was removed, and nothing removed that a live session was using.
+
+## VSC-474 — job_seeker verify_public_readiness.sh is red on main: 4 findings in Issues.md (owner contact address x3, one absolute home-directory path)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+Reported by a conductor run: job_seeker scripts/verify_public_readiness.sh reports 4 findings in job_seeker docs Issues.md, three occurrences of the owner contact address and one absolute home-directory path. The same result is seen on job_seeker main, so it predates the recent PRs and was not caused by them. Not re-measured by this tracker PR. Fix belongs in job_seeker (use the repo's allowed contact form or allow-list it with a reason, and use a repo-relative path) and is deferred because job_seeker main is frozen for a mutation run and any tracker DB change there alters the tree hash. Owner: conductor. Acceptance: after the freeze lifts, verify_public_readiness.sh exits 0 on job_seeker main with no allow-list row added without a recorded reason, and the umbrella gitlink bump stays a separate operator decision (VSC-468).
+
+## VSC-475 — CV fa: Harness role title 'Staff' renders as ارشد, the same word used for Senior (VSC-470 follow-up)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+Found while closing VSC-470: in the fa CV the Harness entry title Staff is rendered as ارشد, which is also the rendering of Senior, so the two levels are indistinguishable. Needs a native-quality decision on a distinct fa term for Staff and a consistent application through the translation pipeline with an independent per-language review (11.4.256). Owner: conductor. Acceptance: Staff and Senior render differently in fa, the CV PDF for fa is regenerated and validated.
+
+## VSC-476 — CV fa PDF: page-4 footer shows '5 / 4'; check whether it is RTL display or a real page-count defect (VSC-470 follow-up)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+Found while closing VSC-470: the page-4 footer of the fa CV PDF reads 5 / 4. It may be an RTL display of 4 / 5 or a real numbering defect. Not yet determined. Owner: conductor. Acceptance: the footer is inspected with pdftotext and a rendered page image, the cause is stated as measured, and either the display is confirmed correct or fixed with the PDF regenerated and validated.
+
+## VSC-477 — CV sr: the key-projects sentence containing 'Главни програмер' has not been checked by a native-quality reviewer (VSC-470 follow-up)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+Found while closing VSC-470: the sr key-projects sentence that uses Главни програмер was not reviewed in the VSC-470 polish. Needs a native-quality read for term choice and consistency with the other sr job titles, then an independent per-language review (11.4.256). Owner: conductor. Acceptance: the sentence is judged, applied through the translation pipeline if changed, and the sr CV PDF is regenerated and validated.
 

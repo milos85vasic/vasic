@@ -6250,3 +6250,14 @@ WHAT: scripts/pre-review-checklist.sh at 5a2b9cfc read delta_scanned_binaries fr
 
 WHAT: the trailers rule matches Co-Authored-By case-sensitively. HOW IT MANIFESTS: a lowercase trailer is reported as missing. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: either accept case-insensitively or document the strict form in the usage header, with a case in --prove-failure.
 
+## VSC-470 — CV sr, fa, kk non-blocking terminology items from the independent review of PR #162
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-470-closure-2026-12-20.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+Non-blocking findings, to be judged by a native-quality reviewer before any edit. fa: Android is written in more than one form (اندروید and Android variants) and Lead versus Senior titles are not consistent across roles. kk: Аға versus жетекші for the lead title, ЖИ versus AI for artificial intelligence, the Constitution naming, and mixed tense and person. sr: job-title capitalisation is inconsistent. Owner: conductor. Acceptance: each point is decided and applied consistently per language through the translation pipeline, with an independent per-language review recorded (11.4.256), and the CV PDFs for those languages regenerated and validated.
+
