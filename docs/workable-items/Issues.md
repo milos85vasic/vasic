@@ -4572,7 +4572,7 @@ The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work direct
 
 ~/.cache/claude-tmp holds scratch directories from earlier agent sessions (the main disk is the full one on this host). Clean only what is provably ours and stale: list by age, confirm no live session or running process uses an entry, and remove with the operator's approval. Owner: conductor. Acceptance: a recorded before and after size, a list of what was removed, and nothing removed that a live session was using.
 
-## VSC-474 — job_seeker verify_public_readiness.sh is red on main: 4 findings in Issues.md (owner contact address x3, one absolute home-directory path)
+## VSC-474 — job_seeker gates/verify_public_readiness.sh is red on main: 4 findings in Issues.md (owner contact address x3, one absolute home-directory path)
 
 **Status:** Queued
 **Type:** Task
@@ -4580,7 +4580,7 @@ The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work direct
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-Reported by a conductor run: job_seeker scripts/verify_public_readiness.sh reports 4 findings in job_seeker docs Issues.md, three occurrences of the owner contact address and one absolute home-directory path. The same result is seen on job_seeker main, so it predates the recent PRs and was not caused by them. Not re-measured by this tracker PR. Fix belongs in job_seeker (use the repo's allowed contact form or allow-list it with a reason, and use a repo-relative path) and is deferred because job_seeker main is frozen for a mutation run and any tracker DB change there alters the tree hash. Owner: conductor. Acceptance: after the freeze lifts, verify_public_readiness.sh exits 0 on job_seeker main with no allow-list row added without a recorded reason, and the umbrella gitlink bump stays a separate operator decision (VSC-468).
+Reported by a conductor run: job_seeker gates/verify_public_readiness.sh reports 4 findings in job_seeker docs Issues.md, three occurrences of the owner contact address and one absolute home-directory path. The same result is seen on job_seeker main, so it predates the recent PRs and was not caused by them. Not re-measured by this tracker PR. Fix belongs in job_seeker (use the repo's allowed contact form or allow-list it with a reason, and use a repo-relative path) and is deferred because job_seeker main is frozen for a mutation run and any tracker DB change there alters the tree hash. Owner: conductor. Acceptance: after the freeze lifts, gates/verify_public_readiness.sh exits 0 on job_seeker main with no allow-list row added without a recorded reason, and the umbrella gitlink bump stays a separate operator decision (VSC-468).
 
 ## VSC-475 — CV fa: Harness role title 'Staff' renders as ارشد, the same word used for Senior (VSC-470 follow-up)
 
