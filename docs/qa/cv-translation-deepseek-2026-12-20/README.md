@@ -1,0 +1,4 @@
+# CV translation fr/fa/sr/kk/be via DeepSeek (2026-12-20)
+Engine: HelixTranslate (helixtranslate-local.sh) with `-provider deepseek`; models deepseek-flash (default) and deepseek-v4-pro (only after Flash attempts failed). Built-in review: groq qwen/qwen3.8-27b (NOT the independent §11.4.256 review; that is dispatched separately).
+`*.translated.md` = final selected pipeline output (sr: after cyrillize_sr.py). Review JSONs = built-in reviewer verdicts per selected attempt. Several files were ACCEPTED-SOFT (built-in reviewer FAIL on style only, accuracy>=4, completeness>=4, terms preserved) and need independent review; see summary*.txt.
+Known: be career-strings reviewer flagged script_ok=False (Latin proper nouns/tech terms only) and a typo 'касдымізацыя'; kk/be/fa/sr items need native-quality independent review.

@@ -1,0 +1,2 @@
+fr cv-experience deepseek-flash try1 maxchars=800 rc=1 output=yes
+fr cv-experience deepseek-flash try2 maxchars=500 rc=1 output=yes

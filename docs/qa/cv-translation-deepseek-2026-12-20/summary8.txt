@@ -1,0 +1,23 @@
+fr cv-experience deepseek-flash try1 maxchars=800 rc=1 output=yes
+fr cv-experience deepseek-flash try1 ACCEPTED-SOFT (reviewer FAIL on style only; accuracy>=4 completeness>=4 terms/script ok) - needs independent review
+fa cv-experience deepseek-flash try1 maxchars=800 rc=0 output=yes
+fa career-strings deepseek-flash try1 maxchars=800 rc=1 output=no
+fa career-strings deepseek-flash try2 maxchars=500 rc=0 output=yes
+sr cv-experience deepseek-flash try1 maxchars=800 rc=1 output=yes
+sr cv-experience deepseek-flash try2 maxchars=500 rc=1 output=yes
+sr cv-experience deepseek-flash try2 ACCEPTED-SOFT (reviewer FAIL on style only; accuracy>=4 completeness>=4 terms/script ok) - needs independent review
+sr career-strings deepseek-flash try1 maxchars=800 rc=1 output=no
+sr career-strings deepseek-flash try2 maxchars=500 rc=1 output=yes
+sr career-strings deepseek-flash try3 maxchars=500 rc=1 output=yes
+sr career-strings deepseek-flash try3 ACCEPTED-SOFT (reviewer FAIL on style only; accuracy>=4 completeness>=4 terms/script ok) - needs independent review
+kk cv-experience deepseek-flash try1 maxchars=800 rc=1 output=no
+kk cv-experience deepseek-flash try2 maxchars=500 rc=0 output=yes
+kk career-strings deepseek-flash try1 maxchars=800 rc=1 output=no
+kk career-strings deepseek-flash try2 maxchars=500 rc=1 output=no
+kk career-strings deepseek-flash try3 maxchars=500 rc=1 output=no
+kk career-strings deepseek-v4-pro try4 maxchars=500 rc=1 output=no
+be cv-experience deepseek-flash try1 maxchars=800 rc=1 output=no
+be cv-experience deepseek-flash try2 maxchars=500 rc=1 output=no
+be cv-experience deepseek-flash try3 maxchars=500 rc=1 output=no
+be cv-experience deepseek-v4-pro try4 maxchars=500 rc=1 output=no
+be career-strings deepseek-flash try1 maxchars=800 rc=1 output=no
