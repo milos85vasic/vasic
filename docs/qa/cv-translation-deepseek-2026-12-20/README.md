@@ -8,3 +8,6 @@ Known: be career-strings reviewer flagged script_ok=False (Latin proper nouns/te
 - fr/be/fa/kk: minimal hand-edits per reviewer findings, recorded as replace scripts in `handfix-2026-12-20/`. `unify.py` aligns cv.md experience role/location strings with the locale yaml.
 - `fix_common.py`: all 14 `_content_*/docs/cv.md`: stale "15 years" -> 16 and stray one-word lines left by chunk boundaries removed.
 - Truncated HelixTrack bullet completed in kk and be. `*.translated.md` hold the re-pipeline output; they pre-date the hand edits (the shipped cv.md/yaml are authoritative).
+
+## Round 3 (delta-review follow-ups)
+sr llama.cpp tags and em-dash spacing; ja Red Elf list item (ASCII dash, Latin name); kk "жүйелік образ" and "сақтау кезіндегі шифрлау"; fa ezafe on "توسعه‌دهندهٔ ارشد اندروید". PDFs for sr/kk/fa/ja rebuilt and validated (rc 0, PASS); yaml/cv.md role+location agreement re-checked (no mismatch in fr/sr/be/fa/kk).

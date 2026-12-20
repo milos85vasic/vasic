@@ -86,8 +86,8 @@ Go・Kotlin・Kotlin Multiplatform・TypeScript・JavaScript・Python・Swift・
 - **Androidチームリーダー — Deploy Inc.**、ベオグラード、セルビア · 2014年9月 – 2016年4月。Androidチームをリードした。 *技術: Android、Java。*
 - **シニアソフトウェアエンジニア、モバイルチーム ― youngculture AG**、ベオグラード、セルビア（youngculture AG、チューリッヒ向け） · 2013年3月 – 2014年7月。Swisscom TV Androidクライアント（2013年3月〜11月）、プロジェクトリーダーから「代替不可能なチームメンバー」と評価。Feller KNXおよびzeptrion（2013年12月〜2014年6月、Sophisticode AGと共同）：両iOSアプリをAndroidへ移植、期限通りに完了。また、モバイルEEGシステム初のAndroidアプリ（mBrainTrain Smarting、2013年）にも貢献。 *技術: Android、Java、MVC。*
 - **シニアデベロッパー、AndroidおよびWeb — Tehnicom Solutions**ベオグラード、セルビア · 2010年11月 – 2013年3月。セルビアおよびイギリスにおける主要クライアントプロジェクトのリード開発者を担当：セルビアのメディア向けAndroidアプリおよびWebプロジェクト。 *技術：Android、Java、Web。*
-－**創業者、自営業 — レッド・エルフ**、ベオグラード、セルビア · 2020年4月 – 現在。オープンソースのAndroidおよびモバイルツール（Android-Toolkitなど）の開発。 *技術仕様: Kotlin、Android*
-- **オープンソース / 自社組織**— HelixTrack、Server Factory（Mail Server Factory、Parallels-Utils、Qemu-Utils）、およびVasic Digital（Android-Toolkit、Network-Binder）。詳細は上記「Selected projects」を参照。
+- **創業者、自営業 — Red Elf**、ベオグラード、セルビア · 2020年4月 – 現在。オープンソースのAndroidおよびモバイルツール（Android-Toolkitなど）の開発。 *技術仕様: Kotlin、Android*
+- **オープンソース / 自社組織** — HelixTrack、Server Factory（Mail Server Factory、Parallels-Utils、Qemu-Utils）、およびVasic Digital（Android-Toolkit、Network-Binder）。詳細は上記「Selected projects」を参照。
 
 ## 刊行物
 
