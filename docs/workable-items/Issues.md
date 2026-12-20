@@ -4369,3 +4369,146 @@ WHAT: one-way fresh-history snapshot of vasic-digital/job_seeker (publish_snapsh
 
 WHAT: operator order of 2026-12-01 to run an exhaustive check first, then continue where the Pi agent stopped, to full completion of all work for milosvasic.ru and job_seeker (recorded answer: MVP plus product). Constraint: ai_interviewing and workshop stay untouched; milosvasic.ru is live production. Record: docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md. Acceptance: the work for both is complete with captured evidence and independent review, with neither excluded submodule changed.
 
+## VSC-446 — wire scripts/pre-review-checklist.sh into every review dispatch (F-wire)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+
+WHAT: the checklist exists but nothing runs it before a review is dispatched, so the H.10 A1 rule is not enforced. Owner: conductor. Deadline: with the next checklist-wiring change. ACCEPTANCE: every review dispatch runs it and a failing checklist blocks the dispatch, shown by a recorded negative run.
+
+## VSC-447 — declare review-budget data (3/15/400 and the H.4 flag) in job_seeker and milosvasic.ru (F-data)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: the operator adopted the PILOT values for the umbrella, job_seeker and milosvasic.ru; only the umbrella declares them (docs/governance/review-budget.yaml). Owner: conductor. Deadline: with the next checklist-wiring change. ACCEPTANCE: each of the two repositories carries the same keys as data, merged on its main.
+
+## VSC-448 — five lagging nested constitution pins are upstream-owned (F-pins): MVT, claude_toolkit, containers, open_design, verify
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: Upstream-owned pins: the owning repositories must move them; nothing in this repository can. Alternatives exhausted: a local bump would commit into repositories this project does not own. UNBLOCK: - [1] upstream owners bump the five pins (cost: waits on upstream)
+- [2] operator authorizes a per-bump ff-only move here (cost: operator decision per pin) WHO: Claude
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: five nested constitution pins lag their upstreams. This repository does not own those repositories. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
+
+## VSC-454 — Per-gate timing log and T0-T3 tiering in scripts/pre-push-gates.sh (§11.4.276(I); CON-PENDING-GATE-TIMING-STORE, CON-PENDING-GATE-RATCHETS)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** normal
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the gate budget of §11.4.276(I) is owed: a per-gate timing store, T0 to T3 tiering, and gate-count and T0 wall-time ratchets (the constitution lists them as placeholders CON-PENDING-GATE-TIMING-STORE and CON-PENDING-GATE-RATCHETS). Start a per-gate timing log in scripts/pre-push-gates.sh and tag each gate T0, T1, T2 or T3. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: every gate in scripts/pre-push-gates.sh carries a tier tag and a run appends one timing row per gate to a log; the ratchets may follow as a separate item.
+
+## VSC-455 — job_seeker release-candidate run job_seeker-0.1.0-dev-0.0.2 verdict FAIL: coverage floors, operator acceptances, credentials, Windows/macOS/iOS hardware
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: Operator-owned inputs for the RC re-run: the ADR 0021 Operator-Accepted line, credentials JSK_FULL_TERMS_ACCEPTED and JSK_ANDROID_SIGN_HOOK_DEBUG, Windows/macOS/iOS hardware; coverage fix PRs #418-#422 await review. WHY: Alternatives exhausted: none of these can be created or accepted by an agent. UNBLOCK: - [1] operator adds the ADR 0021 Operator-Accepted line (cost: operator decision)
+- [2] operator provides the two credentials by env-var name (cost: operator action)
+- [3] operator provides Windows, macOS and iOS hardware (cost: hardware) WHO: Claude
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the release-candidate run job_seeker-0.1.0-dev-0.0.2 ended with verdict FAIL. Evidence: PR #417 merged as 8f695ae0 in vasic-digital/job_seeker. Hardening coverage floors: 5 BELOW, 11 NO FLOOR; fix PRs #418 to #422 are under review. Owed by the operator: the ADR 0021 Operator-Accepted line; the credentials JSK_FULL_TERMS_ACCEPTED and JSK_ANDROID_SIGN_HOOK_DEBUG; Windows, macOS and iOS hardware. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: a release-candidate run with a new dev version passes the release gate on connected target hardware.
+
+## VSC-456 — Umbrella: bump job_seeker pointer after the coverage PRs merge and re-run the release candidate with a new dev version
+
+**Status:** Queued
+**Type:** Task
+**Severity:** normal
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: after job_seeker PRs #418 to #422 (coverage floors) merge, move the umbrella job_seeker gitlink with the helix-deps.yaml ref in the same change, then re-run the release-candidate run under a new dev version. Depends on the Operator-blocked RC item. Owner: conductor. Deadline: after the coverage PRs merge. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the pointer equals job_seeker main after an authorized ff-only move and a new RC run record exists.
+
+## VSC-458 — pre-review-checklist: document the [] fallback of delta_scanned_binaries (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: when delta_scanned_binaries is written as an empty list [] the script's dlist() sed captures an empty string and silently falls back to the default docs/workable_items.db. HOW IT MANIFESTS: an operator who writes [] to disable delta scanning still gets the default DB delta-scanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: either [] means no delta-scanned DBs, or the fallback is stated in the usage header and in docs/governance/review-budget.yaml, with a case in --prove-failure.
+
+## VSC-459 — pre-review-checklist: BLOB blind spot of the DB delta scan documented where operators read it (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: a username stored in a BLOB column appears as X'hex' in the sqlite3 dump and is not seen by the delta scan. The limit is stated in the script header and docs/check-registry.md only. HOW IT MANIFESTS: a reader of docs/governance/review-budget.yaml or the review protocol does not learn that BLOB columns are unscanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the limit is stated beside delta_scanned_binaries in docs/governance/review-budget.yaml, or the dump is hex-decoded for BLOB values, with a case in --prove-failure.
+
+## VSC-460 — review-budget.yaml: delta_scanned_binaries exists only in the umbrella copy and the header does not say so (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md says job_seeker and milosvasic.ru need the same data in their own repositories, while the key delta_scanned_binaries exists only in the umbrella docs/governance/review-budget.yaml (the file's own header does not say it is umbrella-only). HOW IT MANIFESTS: the other copies lack the key and nothing says that is intended. Raised in the PR #177 review as the 'same keys' header concern. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change or VSC-447. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: review-budget.yaml names delta_scanned_binaries as umbrella-only optional (script default stated), or the key is declared in the other copies.
+
+## VSC-461 — review-v2 decision record should carry the operator quotation verbatim (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md quotes the operator's order and the two multiple-choice answers, but the decision identifier is recorded as UNCONFIRMED and the operator's wording for the pilot-value and DB-delta choices is not carried verbatim. HOW IT MANIFESTS: a later reader cannot tell the operator's wording from the conductor's paraphrase. Raised in the PR #177 review. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next review-protocol change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the decision record carries the operator quotation verbatim with its date, or states that the exact wording is not preserved.
+
+## VSC-462 — PR body note: stale containers override on the umbrella working tree (PR #177 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: PR bodies from the umbrella conductor tree do not say that a locally modified submodules/containers gitlink (stale override in the primary working tree) is not part of the PR. HOW IT MANIFESTS: a reviewer cannot tell whether a dirty containers gitlink is intended. Raised in the PR #177 review. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next pointer change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: PR bodies authored from a tree with a dirty submodule gitlink state it and say it is not in the PR, or the pre-review checklist reports it.
+
+## VSC-463 — closure_date is empty on every item in the workable-items DB, including the 392 Fixed ones (PR #178 review)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+Measured 2026-12-19 on the umbrella DB: 0 of 691 items carry a closure_date, and all 392 Fixed items have it empty, so the items closed in PR #178 are not an exception. The close and move subcommands show no flag that sets it. Decide whether to populate it at closure (and backfill) or to document that closure time is read from the Fixed.md body and the item history; tracker-only, no tool change in this item.
+
+## VSC-464 — Reproduction closure gate (section 11.4.292) is unarmed: workable-items states freeze has not been run on the umbrella DB
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+
+The states freeze subcommand arms the closure gate once and exempts items already closed. The umbrella DB has 13 items with a non-UNSET reproduction_state and no recorded freeze, so closure is not yet gated on a reproduction record. Needs an operator decision on when to arm it and on whether open items must first be classified; run the freeze only after that decision, with a dry-run first.
+
+## VSC-465 — verify-upstream-sync.sh labels a submodule checkout that is BEHIND its gitlink as AHEAD or DIFFERS
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+
+Measured 2026-12-19: the local checkouts of milosvasic.ru, vasic.digital and submodules/containers are plain ancestors of their gitlinks with 0 local-only commits, yet the check reports them as AHEAD or DIFFERS. The classification should use git rev-list --left-right --count between the gitlink and the checkout so BEHIND, AHEAD, DIVERGED and EQUAL are told apart. Fix belongs in the wrapper or the constitution instrument; this item is tracker-only.
+
+## VSC-466 — verify-upstream-sync.sh reports undetermined for the uninitialised private submodules jobseeker_android_keys and jobseeker_firebase_config: document the expected state
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+Both are private submodules that a plain clone leaves uninitialised, so the check exits 2 (could not determine) for them, which is never a pass. Document in the check usage header and the release process which fleet rows are expected to be undetermined without access, how an operator with access initialises them, and that the exit code must not be silenced. Tracker-only; no script change in this item.
+

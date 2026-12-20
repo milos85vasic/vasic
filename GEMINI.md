@@ -27,7 +27,7 @@ Nothing is copied here. This file is a pointer; the authority is the submodule.
 
 | What | Canonical path in this repository |
 |---|---|
-| The universal constitution (13,585 lines, 287 `### §` anchors, 2,440,750 bytes, blob `0e64476ca14c`, sha256 `8ed59d04f016…`, re-measured 2026-12-15 at the index pin `a420d8c748a8` with `wc -l`, `grep -c '^### §'`, `wc -c`, `git rev-parse HEAD:Constitution.md` and `sha256sum` on `Constitution.md`; re-derive, do not quote; historical and withdrawn as current: 13,174 lines, 281 anchors, 2,284,976 bytes, blob `bfb1759f2ac2`, sha256 `fbcc519647e7…` at `2c0b3ad16a12` (2026-12-01); 2,283,524 bytes, blob `1cab1d0726bb`, sha256 `d72bd3b45236…` at `0d9e638f69d9` (2026-11-25); 11,965 lines, 257 anchors, 1,908,339 bytes at `a71b1767b402` (2026-10-12), and the 11,787 lines, 255 anchors, 1,801,862 bytes, sha256 `973e473c823b4a13…` of 2026-09-03) | `submodules/constitution/Constitution.md` |
+| The universal constitution (13,585 lines, 287 `### §` anchors, 2,440,750 bytes, blob `0e64476ca14c`, sha256 `8ed59d04f016…`, re-measured 2026-12-19 at the index pin `289c137b9a89` with `wc -l`, `grep -c '^### §'`, `wc -c`, `git rev-parse HEAD:Constitution.md` and `sha256sum` on `Constitution.md`; re-derive, do not quote; historical and withdrawn as current: 13,174 lines, 281 anchors, 2,284,976 bytes, blob `bfb1759f2ac2`, sha256 `fbcc519647e7…` at `2c0b3ad16a12` (2026-12-01); 2,283,524 bytes, blob `1cab1d0726bb`, sha256 `d72bd3b45236…` at `0d9e638f69d9` (2026-11-25); 11,965 lines, 257 anchors, 1,908,339 bytes at `a71b1767b402` (2026-10-12), and the 11,787 lines, 255 anchors, 1,801,862 bytes, sha256 `973e473c823b4a13…` of 2026-09-03) | `submodules/constitution/Constitution.md` |
 | Claude Code carrier | `submodules/constitution/CLAUDE.md` |
 | Codex / Cursor / Aider / OpenCode / Crush / Kimi CLI carrier | `submodules/constitution/AGENTS.md` |
 | Qwen Code carrier | `submodules/constitution/QWEN.md` |
@@ -266,14 +266,14 @@ above, a `--fetch` may then be run to classify WHICH WAY:
 git -C submodules/constitution rev-parse HEAD                   # the local pin
 git ls-remote git@github.com:HelixDevelopment/HelixConstitution.git HEAD
 git -C submodules/constitution rev-parse HEAD:Constitution.md   # blob identity
-grep -c '^### §' submodules/constitution/Constitution.md        # 287 (re-measured 2026-12-15 at pin a420d8c748a8; 281, 280, 279 and 257 SUPERSEDED)
-wc -l < submodules/constitution/Constitution.md                 # 13585 (re-measured 2026-12-15 at pin a420d8c748a8; 13174, 13142, 13108 and 11965 SUPERSEDED)
+grep -c '^### §' submodules/constitution/Constitution.md        # 287 (re-measured 2026-12-19 at pin 289c137b9a89; 281, 280, 279 and 257 SUPERSEDED)
+wc -l < submodules/constitution/Constitution.md                 # 13585 (re-measured 2026-12-19 at pin 289c137b9a89; 13174, 13142, 13108 and 11965 SUPERSEDED)
 bash scripts/verify-manifest-pins.sh                            # 0 = ref == gitlink
 ```
 
 **Current gitlinks of the five modules whose pins this carrier narrates — a dated reading, 2026-12-15, from the index.**
 Re-derive each with `git ls-files -s <path>`; these move with every bump and the `pointer-drift` sweep class
-reports the carrier again when one does: `submodules/constitution` `a420d8c748a8`, `design-toolkit` `e5fee6c660b9`, `submodules/containers` `8d701549b2aa`, `submodules/curriculum-kit` `277b96efcca4`, `workshop` `fdd84aa85f63`.
+reports the carrier again when one does: `submodules/constitution` `289c137b9a89`, `design-toolkit` `e5fee6c660b9`, `submodules/containers` `39b4865ae717`, `submodules/curriculum-kit` `277b96efcca4`, `workshop` `fdd84aa85f63`.
 
 **Re-measured 2026-09-09, and the whole fleet is level — no move was made and
 none was needed.** `git -C submodules/constitution rev-parse HEAD` and
@@ -373,7 +373,7 @@ read them; do not guess.
 
 ## Anchors 11.4.289 through 11.4.299, and the recorded PR-delivery decision
 
-Re-measured 2026-12-15 at the pin `a420d8c748a8`: `Constitution.md` defines anchors through `11.4.305` (the list below is a pointer and stops at `11.4.300`). Read each block in
+Re-measured 2026-12-19 at the pin `289c137b9a89`: `Constitution.md` defines anchors through `11.4.305` (the list below is a pointer and stops at `11.4.300`). Read each block in
 `submodules/constitution/Constitution.md` before relying on it; this list is a pointer, not the rule (the canon wins).
 
 - `11.4.289` no stub, mock or fixture server as evidence: results are validated LIVE; a test double proves only the
@@ -421,6 +421,11 @@ nested gitlinks (ADR 0008); visibility read with `gh api` on 2026-12-16. The
 rule below applies to it: name its paths, copy nothing from inside it. The count
 and roster above are the 2026-09-01 reading, not the current private total;
 re-derive it with `bash scripts/verify-content-boundary.sh --list-fleet`.
+
+**Added 2026-12-18 (operator directive: Firebase configs are git-versioned in private
+submodule repos).** `jobseeker_firebase_config` (`vasic-digital/jobseeker_firebase_config`)
+is a further **PRIVATE** submodule at this root (ADR 0008 again); visibility read with
+`gh api` on 2026-12-18. Name its paths, copy nothing from inside it.
 
 **`design-toolkit` is no longer one of them.** It was flipped **public** on
 2026-09-01 after a clean full-history privacy audit, so the four-private roster
@@ -806,7 +811,7 @@ agent does not have to guess. The authoritative source for each is `README.md`.
 
 ### Owned submodules
 
-`.gitmodules` declares **26** gitlinks (re-measured 2026-12-16; 25 on 2026-12-01 SUPERSEDED, re-measured then: the two undeclared index gitlinks `HelixQA` and `challenges` were removed on 2026-12-01 (PR #135, VSC-436); pre-push gate G watches for recurrence; 23 on 2026-11-24 SUPERSEDED; 22 on 2026-09-22 SUPERSEDED; the 14 measured 2026-09-01 is SUPERSEDED, and the roster sentence that follows is the 2026-09-01 roster — re-derive the current one with the commands below rather than reading it). **11** are owned
+`.gitmodules` declares **27** gitlinks (re-measured 2026-12-19; 26 on 2026-12-16 SUPERSEDED; 25 on 2026-12-01 SUPERSEDED, re-measured then: the two undeclared index gitlinks `HelixQA` and `challenges` were removed on 2026-12-01 (PR #135, VSC-436); pre-push gate G watches for recurrence; 23 on 2026-11-24 SUPERSEDED; 22 on 2026-09-22 SUPERSEDED; the 14 measured 2026-09-01 is SUPERSEDED, and the roster sentence that follows is the 2026-09-01 roster — re-derive the current one with the commands below rather than reading it). **11** are owned
 consumers of the governance cascade: `milosvasic.ru`, `vasic.digital`,
 `design-toolkit`, `ai_interviewing`, `monetization`, `workshop`,
 `submodules/containers`, `submodules/LLMProvider`, `submodules/RAG`,
@@ -819,6 +824,9 @@ propagation purposes.
 **Added 2026-12-16.** `jobseeker_android_keys` (private, key custody for
 `job_seeker`, flat layout at the root) is an owned submodule; the roster below is
 the older reading and is not rewritten.
+
+**Added 2026-12-18.** `jobseeker_firebase_config` (private, Firebase client configs for
+`job_seeker`, flat layout at the root) is an owned submodule, like `jobseeker_android_keys`.
 
 **Four of those 11 joined on 2026-09-01**, and the earlier "nine gitlinks,
 seven owned" figure is WITHDRAWN, not restated:

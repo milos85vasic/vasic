@@ -1674,3 +1674,40 @@ extensions only) by operator decision 2026-12-16. It is applied at report time, 
 every run; it is not in `SKIP` and not in `.hardcoded-paths-allow`. Record, exact scope and proof:
 [`governance/OPERATOR-DECISION-HARDCODED-PATHS-EVIDENCE-2026-12-16.md`](governance/OPERATOR-DECISION-HARDCODED-PATHS-EVIDENCE-2026-12-16.md).
 Proof cases E0-E9 in `--prove-failure`.
+
+## `pre-review-checklist` — added 2026-12-19
+
+`scripts/pre-review-checklist.sh BASE..HEAD` is the author's mechanical pre-review check of
+§11.4.276(H.10)(A1); a review is not dispatched while it exits non-zero. Read-only. Declared data:
+`docs/governance/review-budget.yaml` (`slice_line_limit` 400, a PILOT value), record
+`docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md`.
+
+Rules: `trailers` (`Roadmap-Item:` directly above `Co-Authored-By:`, blank line before the block, non-empty email),
+`revision` (added docs carry a Revision header; modified ones keep and change it), `counts` (one counted noun not
+quoted with two numbers in a file's added lines), `username` (no `/home/<name>/` or `/Users/<name>/` in added lines;
+a bare username without a path is not detected), `slice` (changed lines over the limit: split advice).
+Exit `0` clean, `1` finding, `2` cannot determine (bad root or range, no limit); `2` is never a pass.
+
+Paired proof (`--prove-failure`, 36 cases): a control commit must be clean, each of the five rules is shown caught by
+its own bad commit, shown rule-specific (the same commit passes with only that rule disabled via `PRC_DISABLE`), and
+four rc-2 states are shown. VSC-439..445 (2026-12-19) add one bad case plus a control per fix: an empty or reversed
+range is rc 2 (F1); every `Co-Authored-By` line needs an email (F2); `revision` needs a real header line, accepted forms
+`| **Revision** | N |`, `| Revision | N |`, `**Revision:** N`, `Revision: N` (prose mention does not count), extension
+case-insensitive (F3, F6); `username` also catches non-ASCII names, scans binaries as bytes (noted, never skipped) and
+keeps quoted file labels (F4); each changed binary weighs `max(1, ceil(KiB))` lines toward the slice limit (F5);
+`counts` is scoped to one paragraph (a blank line, heading or new hunk resets) (F6); `-h` states `--root` defaults to
+the script's own repository (F7). Registered as `check` with `--root /nonexistent` as the rc-2 probe.
+
+VSC-457 and neighbours (2026-12-19, proof now 58 cases): tracked SQLite databases named in `delta_scanned_binaries`
+(`docs/governance/review-budget.yaml`, default `docs/workable_items.db`) are weighed and home-path-scanned by DELTA only,
+the changed/added lines of a base-vs-head `sqlite3 .dump`, so a tiny row change is not ~1 line per KiB and pre-existing
+placeholder literals are not re-flagged; a real `/home/<name>` added in a row is still caught. `sqlite3` missing or an
+unreadable DB is rc 2, never an exemption (`PRC_SQLITE3` overrides the binary for the proof). Other binaries are weighed
+and byte-scanned as before. Also: VSC-449 Revision value must be a positive integer; VSC-450 a home-prefix name without a
+trailing slash is a finding; VSC-452 placeholders are only exactly `$NAME`, `${NAME}`, `%s`, `%d`, `$(`-style bare `$`;
+VSC-453 the `Co-Authored-By` key is case-sensitive (a lowercase `co-authored-by:` is a finding); VSC-451 `-h` prints only
+the header comment. `PRC_PROVE_TARGET=<old script>` runs the same battery against another copy (RED evidence).
+VSC-457 hardening (round 1 review): a listed DB that is not a valid SQLite database on either side (checked with
+`PRAGMA integrity_check`, because `sqlite3 <garbage> .dump` exits 0 with an ERROR stub) is rc 2, never clean; the
+`delta_scanned_binaries` list is read from BASE, not from the PR's HEAD (a changed list is NOTEd, new entries weigh as
+ordinary binaries). Honest limit: a username in a BLOB column appears as `X'hex'` in the dump and is not seen.

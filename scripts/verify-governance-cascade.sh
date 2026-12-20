@@ -839,11 +839,32 @@ c4_third_party() {
     #        tree demonstrably OWNS is a contradiction: it would drop one of our
     #        own repositories out of C2/C3 silently, which is exactly the
     #        cascade gap §11.4.26 step 6 forbids.
-    local phantom="" selfexcl="" u ns
+    local phantom="" selfexcl="" unreadable="" u ns parent
     while IFS= read -r p; do
         [ -n "$p" ] || continue
         u="$(fleet_url "$p")"
         if [ -z "$u" ]; then
+            # A NESTED exclusion (<declared-submodule>/<child>) is declared by
+            # that submodule's OWN .gitmodules, which derive_fleet can only read
+            # when the submodule is checked out. When the parent is declared but
+            # not checked out the absence of a URL is NOT evidence of a phantom:
+            # it is COULD NOT DETERMINE (rc 2, ENV), never a FAIL (measured
+            # 2026-12-18: a clone with only submodules/constitution initialised
+            # reported job_seeker/submodules/job-ops and
+            # milosvasic.ru/Upstreamable as phantoms). A parent that IS checked
+            # out and does not declare the child stays a real phantom FAIL.
+            # Nearest DECLARED ancestor (job_seeker/submodules/job-ops is a
+            # child of job_seeker, not of job_seeker/submodules).
+            parent="$p"
+            while [ "$parent" != "${parent%/*}" ]; do
+                parent="${parent%/*}"
+                [ -n "$(fleet_url "$parent")" ] && break
+            done
+            if [ "$parent" != "$p" ] && [ -n "$(fleet_url "$parent")" ] \
+               && [ ! -r "${root}/${parent}/.gitmodules" ]; then
+                unreadable="${unreadable} ${p}(parent ${parent}/ has no readable .gitmodules)"
+                continue
+            fi
             phantom="${phantom} ${p}"
             continue
         fi
@@ -864,6 +885,10 @@ c4_third_party() {
         echo "              carriers, so the gap is invisible. Either remove the exclusion (and let C2/C3"
         echo "              cover it) or explain why the namespace is not ours (§4 / §11.4.28(A))."
         rc=1
+    fi
+    if [ -n "$unreadable" ]; then
+        env_ "C4 THIRD-PARTY-EXCLUDED — nested exclusion(s) cannot be confirmed against a declaration, COULD NOT VERIFY (not a pass):${unreadable}. fix: git submodule update --init <parent> (never workshop or ai_interviewing unless you intend to)"
+        [ "$rc" -eq 0 ] && rc=2
     fi
     if [ "$rc" -eq 0 ]; then
         ok "C4 THIRD-PARTY-EXCLUDED — $(printf '%s\n' "$excluded" | grep -c .) documented exclusion(s), each naming a really-declared gitlink outside every owned namespace (§4 / §11.4.156(C))"
@@ -1647,6 +1672,17 @@ prove_failure() {
     #      documented as third-party, which would drop one of our own
     #      repositories out of C2/C3 silently. Also previously unproven.
     m10() { printf '#   syn-alpha  -> %s/syn-alpha.git\n' "$SYN_OWNED_NS" >> "$1/helix-deps.yaml"; }
+    # M16 — C4 NESTED exclusion whose parent is declared but NOT checked out is
+    #      COULD NOT DETERMINE (rc 2, ENV), never a phantom FAIL (the measured
+    #      2026-12-18 false FAIL). Paired with M17 so the relaxation cannot be
+    #      mistaken for a blanket pass.
+    m16() { rm -rf "$1/syn-beta"; mkdir -p "$1/syn-beta"
+            printf '#   syn-beta/nested-vendor  -> %s\n' "$SYN_VENDOR_URL" >> "$1/helix-deps.yaml"; }
+    # M17 — C4 NESTED exclusion whose parent IS checked out and reads its own
+    #      .gitmodules but does not declare the child is a REAL phantom (rc 1).
+    m17() { printf '[submodule "real-vendor"]\n\tpath = real-vendor\n\turl = %s\n' "$SYN_VENDOR_URL" \
+                > "$1/syn-alpha/.gitmodules"
+            printf '#   syn-alpha/ghost-nested  -> %s\n' "$SYN_VENDOR_URL" >> "$1/helix-deps.yaml"; }
     # M11 — C7 §11.4.28(C) forbidden own-org chain: an owned module nests a
     #      further submodule from an owned namespace. Previously unproven.
     m11() { printf '[submodule "nested-own"]\n\tpath = nested-own\n\turl = %s/nested-own.git\n' \
@@ -1676,6 +1712,8 @@ prove_failure() {
     mutate_and_assert "M10 self-exclusion       " "an OWNED-namespace module documented as third-party                 " 1 "C4" "syn-alpha" m10
     mutate_and_assert "M11 own-org-nesting      " "an owned module nests a further own-org submodule (§11.4.28(C))     " 1 "C7" "syn-alpha/nested-own" m11
     mutate_and_assert "M12 lockstep-blind-window" "root GEMINI.md line 21 edited IN PLACE — the window C5 could not see " 1 "C5" "GEMINI.md" m12
+    mutate_and_assert "M16 nested-parent-uninit " "nested exclusion under a NOT-checked-out parent is not a phantom     " 2 "C4" "syn-beta/nested-vendor" m16
+    mutate_and_assert "M17 nested-phantom       " "nested exclusion the CHECKED-OUT parent does not declare           " 1 "C4" "syn-alpha/ghost-nested" m17
 
     # ── M13, the RATCHET, proved separately ──────────────────────────────────
     # mutate_and_assert always runs the REAL "$0" against a mutated ROOT, so it

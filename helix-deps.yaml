@@ -123,7 +123,7 @@ deps:
   # ─── Governance submodule (grouped layout, submodules/<name>/) ──────────
   - name: constitution
     ssh_url: git@github.com:HelixDevelopment/HelixConstitution.git
-    ref: "a420d8c748a83b212972774b588ec151eff27561"   # bumped 2026-12-15 to match index gitlink; ff-only, 0 divergent / 886 behind (7ed4d708559e -> a420d8c748a8); manifest ref was stale at 2c0b3ad16a12; prior note: bumped 2026-11-28 to match index gitlink; ff-only, 0 divergent; prior pin eaf106992643d83c777f53ac429b280286b14a51
+    ref: "e74ca256f69f34f9459f6abd19fde4ecf5c2f8ef"   # bumped 2026-12-20 ff-only, 0 divergent / 7 ahead (654a0f8d79ff -> e74ca256f69f); Constitution.md UNCHANGED (blob 77fc44bc92ff both sides); gate-timing store implementation (§11.4.276(I)); prior note: bumped 2026-12-19 ff-only, 0 divergent / 7 ahead (289c137b9a89 -> 654a0f8d79ff); Constitution.md CHANGED (blob 0e64476ca14c -> 77fc44bc92ff; §11.4.276(H)/(I) review protocol v2 + gate budget, PILOT); prior note: bumped 2026-12-19 (a420d8c748a8 -> 289c137b9a89); bumped 2026-12-15 to match index gitlink; ff-only, 0 divergent / 886 behind (7ed4d708559e -> a420d8c748a8); manifest ref was stale at 2c0b3ad16a12; prior note: bumped 2026-11-28 to match index gitlink; ff-only, 0 divergent; prior pin eaf106992643d83c777f53ac429b280286b14a51
     # REF FIELD RESYNCED 2026-09-19: this field had drifted from the live gitlink,
     # which the umbrella's own commit 026a95e ("gitlink: bump constitution —
     # §11.4.184(I) HawkScan/ZAP/gitleaks/Trivy security tooling") had already
@@ -212,7 +212,7 @@ deps:
   # ─── Infrastructure library submodule (grouped layout, submodules/<name>/) ─
   - name: containers
     ssh_url: git@github.com:vasic-digital/containers.git
-    ref: "8d701549b2aa5570df18a3b54c1baca9e75487a9"   # ref resynced 2026-12-15 to the existing gitlink (gitlink unchanged); prior ref 68e6ca86d8f4; prior note: bumped 2026-12-01 qa-infra wrap-up (ff-only, 0 divergent: containers PR 10, 11, 12; read back on GitHub and GitLab); bumped 2026-12-01 qa-infra (ff-only, 7 commits, 0 divergent: containers PR 8 imagebuild + PR 9 host-direct emulator fix; read back on GitHub and GitLab); bumped 2026-11-24 batch3 (ff-only, 0 divergent, target = main on all declared upstreams; PR pr/gitlink-bumps-batch3-2026-11-24; prior pin d71b62058502) -- prior: bumped 2026-11-24 batch2 (ff-only, 0 divergent; PR pr/gitlink-bumps-batch2-2026-11-24; prior pin eb70e05439f3) -- prior: bumped 2026-11-24 cmd/boot exits 2 (not 1) for a forced runner that is not installed (ff from 2d18551c6c99, 0 divergent / 3 ahead) -- prior: bumped 2026-11-24 forced-runner selector (--runner / CONTAINERS_RUNNER, containers PR #3, ff from 22b49707f9bb) -- prior: bumped 2026-10-15 VSC-368 (CONST-033 scanner paired proof, ff-only, local) -- gitlink tracks heads/main; tags exist upstream but none names this commit, so a sha is the only exact pin; spec-008 T106: host-shaped hardcoded paths removed from 13 test/doc files
+    ref: "39b4865ae717705b462f46af20488ec3d7e669e3"   # 2026-12-19 ff-only, 0 divergent / 8 ahead (7e63eab97341 -> 39b4865ae717); prior note: 2026-12-18 ff-only, 0 divergent / 23 ahead (8d701549b2aa -> 7e63eab97341); prior note: ref resynced 2026-12-15 to the existing gitlink (gitlink unchanged); prior ref 68e6ca86d8f4; prior note: bumped 2026-12-01 qa-infra wrap-up (ff-only, 0 divergent: containers PR 10, 11, 12; read back on GitHub and GitLab); bumped 2026-12-01 qa-infra (ff-only, 7 commits, 0 divergent: containers PR 8 imagebuild + PR 9 host-direct emulator fix; read back on GitHub and GitLab); bumped 2026-11-24 batch3 (ff-only, 0 divergent, target = main on all declared upstreams; PR pr/gitlink-bumps-batch3-2026-11-24; prior pin d71b62058502) -- prior: bumped 2026-11-24 batch2 (ff-only, 0 divergent; PR pr/gitlink-bumps-batch2-2026-11-24; prior pin eb70e05439f3) -- prior: bumped 2026-11-24 cmd/boot exits 2 (not 1) for a forced runner that is not installed (ff from 2d18551c6c99, 0 divergent / 3 ahead) -- prior: bumped 2026-11-24 forced-runner selector (--runner / CONTAINERS_RUNNER, containers PR #3, ff from 22b49707f9bb) -- prior: bumped 2026-10-15 VSC-368 (CONST-033 scanner paired proof, ff-only, local) -- gitlink tracks heads/main; tags exist upstream but none names this commit, so a sha is the only exact pin; spec-008 T106: host-shaped hardcoded paths removed from 13 test/doc files
     # ⚠ STAGED, NOT YET COMMITTED (2026-09-01). This gitlink is
     # `git submodule add`-ed and staged, so `git ls-tree HEAD
     # submodules/containers` is still empty. That is precisely why
@@ -473,7 +473,7 @@ deps:
 
   - name: job_seeker
     ssh_url: git@github.com:vasic-digital/job_seeker.git
-    ref: "e2e4bea5316cdcd2a9be0b21f3818f658e3ce216"   # bumped 2026-12-18 ff-only (592418ea55a6 -> e2e4bea5316c; remote main equal on all three upstreams); prior note: bumped 2026-12-16 ff-only, 0 divergent / 62 ahead (412770573c8e -> 592418ea55a6; remote main on all three upstreams); prior note: bumped 2026-12-15 ff-only, 0 divergent / 137 ahead (fe990666c588 -> 412770573c8e); prior note: bumped 2026-11-28 merge remote main into evidence branch (JSK-T032 evidence + hook-ssh-keepalive); ff-only, 0 divergent; prior pin 0f2c1b16a52ac95265c800137cadd88bd85b8475
+    ref: "95d66728743f53662429e1f35179555f109b0707"   # bumped 2026-12-20 ff-only, 0 divergent / 42 ahead (6abf69dd6150 -> 95d66728743f; remote main equal on vasic-digital and milos85vasic GitHub); prior note: bumped 2026-12-19 ff-only, 0 divergent / 22 ahead (03d9875e0777 -> 6abf69dd6150; remote main equal on all three upstreams); prior note: bumped 2026-12-19 ff-only, 0 divergent / 71 ahead (93cb6daafa36 -> 03d9875e0777; remote main equal on all three upstreams); prior note: bumped 2026-12-19 ff-only, 0 divergent / 38 ahead (236892b74af8 -> 93cb6daafa36; remote main equal on all three upstreams); prior note: bumped 2026-12-19 ff-only, 0 divergent / 321 ahead (e2e4bea5316c -> 236892b74af8; remote main on github vasic-digital); prior note: bumped 2026-12-18 ff-only (592418ea55a6 -> e2e4bea5316c; remote main equal on all three upstreams); prior note: bumped 2026-12-16 ff-only, 0 divergent / 62 ahead (412770573c8e -> 592418ea55a6; remote main on all three upstreams); prior note: bumped 2026-12-15 ff-only, 0 divergent / 137 ahead (fe990666c588 -> 412770573c8e); prior note: bumped 2026-11-28 merge remote main into evidence branch (JSK-T032 evidence + hook-ssh-keepalive); ff-only, 0 divergent; prior pin 0f2c1b16a52ac95265c800137cadd88bd85b8475
     why: "Private single-operator job-search tool: job-source adapters, per-position ATS CVs, human-in-the-loop applying (dry-run default). Personal data only in the git-ignored career_private overlay."
     layout: flat
 
@@ -487,6 +487,12 @@ deps:
     ssh_url: git@github.com:vasic-digital/jobseeker_android_keys.git
     ref: "8235a74efd863a1084e1efed6003aafddaec21f1"   # added 2026-12-16 at the remote main read with git ls-remote
     why: "Private key-custody repository for the job_seeker Android app (operator decision 2026-12-16: keys are git-versioned in private submodule repos). Carried at the umbrella because job_seeker declares no nested gitlinks (ADR 0008)."
+    layout: flat
+
+  - name: jobseeker_firebase_config
+    ssh_url: git@github.com:vasic-digital/jobseeker_firebase_config.git
+    ref: "dc8ea0fe3641d2280abb39400183e3f60605b37d"   # added 2026-12-18 at the remote main read with git ls-remote
+    why: "Private Firebase client-config repository for job_seeker (operator directive 2026-12-18: configs versioned in private submodule repos). Carried at the umbrella because job_seeker declares no nested gitlinks (ADR 0008)."
     layout: flat
 
   - name: monetization

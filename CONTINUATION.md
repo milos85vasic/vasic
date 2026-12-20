@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-16T00:00:00Z
+    Last-Updated: 2026-12-19T00:00:00Z
     Synced-Commit: 01fac94923d0
     Authority-Root: submodules/constitution
 
@@ -27,6 +27,20 @@ quoted from `submodules/constitution/Constitution.md`:
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
 
+> **2026-12-20 constitution pin bump (branch `task/bump-constitution-e74ca256`; Roadmap-Item VSC-436).** `submodules/constitution` 654a0f8d79ff -> e74ca256f69f (standing ff-only authorization, 0 divergent / 7 ahead). `Constitution.md` UNCHANGED: blob 77fc44bc92ff, 13,609 lines, 287 anchors, 2,463,034 bytes both sides. Range = gate-timing store implementation (§11.4.276(I)); no governance document text. `helix-deps.yaml` ref moved in the same change. PR opened, not merged.
+
+> **2026-12-19 constitution pin bump (branch `task/constitution-pin-654a0f8d`; Roadmap-Item VSC-436).** `submodules/constitution` 289c137b9a89 -> 654a0f8d79ff (standing ff-only authorization, 0 divergent / 7 ahead). `Constitution.md` CHANGED: blob 0e64476ca14c -> 77fc44bc92ff, 13,585 -> 13,609 lines, 287 -> 287 anchors, 2,440,750 -> 2,463,034 bytes (new clause §11.4.276(H) review protocol v2 + (I) gate budget, PILOT). `helix-deps.yaml` ref moved in the same change. job_seeker vendors no constitution (resolves via the umbrella gitlink). PR opened, not merged.
+>
+> **2026-12-19 end-of-run pointer bump (branch `task/bump-pointers-2026-12-19`; Roadmap-Item VSC-436).** `job_seeker` e2e4bea5316c -> 236892b74af8 (ff-only, 0 divergent / 321 ahead; remote main), `submodules/containers` 7e63eab97341 -> 39b4865ae717 (ff-only, 0 / 8), `submodules/constitution` a420d8c748a8 -> 289c137b9a89 (standing ff-only authorization, 0 divergent / 19 ahead; Constitution.md blob 0e64476ca14c, 13,585 lines, 287 anchors, 2,440,750 bytes identical on both sides). helix-deps.yaml refs moved in the same change. workshop and ai_interviewing untouched. PR opened, not merged.
+
+> **2026-12-20 job_seeker pin bump (branch `task/bump-job-seeker-95d6672`; Roadmap-Item VSC-436).** `job_seeker` 6abf69dd6150 -> 95d66728743f, ff-only (0 divergent / 42 ahead), operator decision 2026-12-20; remote main read with `git ls-remote` equal on vasic-digital and milos85vasic GitHub; `helix-deps.yaml` ref moved in the same change. workshop, ai_interviewing, constitution, containers gitlinks NOT touched. PR opened, not merged.
+
+> **2026-12-19 job_seeker pin bump (branch `task/bump-job-seeker-6abf69dd`; Roadmap-Item VSC-436).** `job_seeker` 03d9875e0777 -> 6abf69dd6150, ff-only (0 divergent / 22 ahead), remote main read with `git ls-remote` equal on all three upstreams; `helix-deps.yaml` ref moved in the same change. workshop, ai_interviewing, constitution and containers gitlinks NOT touched. PR opened, not merged.
+
+> **2026-12-19 job_seeker pin bump (branch `task/bump-job-seeker-03d9875`; Roadmap-Item VSC-436).** `job_seeker` 93cb6daafa36 -> 03d9875e0777, ff-only (0 divergent / 71 ahead), remote main read with `git ls-remote` equal on all three upstreams (github vasic-digital, github milos85vasic, git.m3w.org); `helix-deps.yaml` ref moved in the same change. workshop, ai_interviewing, constitution and containers gitlinks NOT touched. PR opened, not merged.
+
+> **2026-12-19 job_seeker pin bump (branch `task/bump-job-seeker-93cb6da`; Roadmap-Item VSC-436).** `job_seeker` 236892b74af8 -> 93cb6daafa36, ff-only (0 divergent / 38 ahead), remote main read with `git ls-remote` equal on all three upstreams (github vasic-digital, github milos85vasic, git.m3w.org); `helix-deps.yaml` ref moved in the same change. workshop, ai_interviewing, constitution and containers gitlinks NOT touched. PR opened, not merged.
+
 > **2026-12-16 milosvasic.ru language-aware nav (PR #153).** `milosvasic.ru` 59ce7709b9d7 -> 6730acd05803, ff-only, 0 divergent: site PR #15 (section eyebrow, CV label) and PR #16 (brand and section links follow the page language; localized portfolio cards link localized products). Site is deployed; GitHub and GitFlic read back at 6730acd05803. Generator fix: `_tools/gen/portfolio.go`; spec `_tests/tests/milosvasic-ru-lang-nav.spec.js`. Open, unchanged by this: nav labels follow the stored language choice while the links follow the page language.
 
 > **2026-12-18 job_seeker pin bump (branch `task/bump-job-seeker-e2e4bea`; Roadmap-Item VSC-436).** `job_seeker` 592418ea55a6 -> e2e4bea5316c, ff-only (0 divergent / 109 ahead), remote main read with `git ls-remote` equal on all three upstreams (github vasic-digital, github milos85vasic, git.m3w.org); `helix-deps.yaml` ref moved in the same change and the third-party comment block gained `job_seeker/submodules/job-ops -> git@github.com:DaKheera47/job-ops.git` (pinned 7fac74fc709a) so cascade C7 classifies it from evidence. workshop, ai_interviewing, constitution and containers gitlinks NOT touched. PR opened, not merged.
@@ -48,6 +62,8 @@ quoted from `submodules/constitution/Constitution.md`:
 
 
 > **2026-12-01 follow-ups (branch `task/followups-2026-12-01`; Roadmap-Item VSC-436).** Evidence in `docs/qa/followups-2026-12-01/`. (1) `scripts/worktree-bootstrap.sh` now checks the exit status of `git submodule status` and exits 2, naming the index gitlinks that have no `.gitmodules` entry. While `HelixQA` and `challenges` stay undeclared (operator decision pending; both untouched) it therefore ends 2 on this tree even when every declared submodule initialised; read its `post-condition` line. (2) `_tools/audit-hardcoding.sh` check 1: a page with no `<footer>` is now UNDETERMINED, and only 19xx-21xx numbers inside a copyright notice (opened by the © sign, "Copyright" or "(c)") are judged. Remaining gap, found by the reviewer: when a correct notice is present, a bare hardcoded year with none of those marks, or after the notice has ended (for example after its full stop), passes; judging it would again fail legitimate numbers such as "since 2015". The generator emits a single © notice shape. (3) `milosvasic-ru-unpublished-files.spec.js` is in the live Playwright config and in `LIVE_SPECS`; read-only live run 7 passed; nothing deployed. (4) `verify-workable-items.sh`: the 11 canonical-validator findings were one record-format error (enumerated unblock choices stored on one line) and were repaired with the canonical `block` command. Within the unblock choices only whitespace changed; the command also added the rendered block-details line to each item body, set `last_modified`, trimmed a trailing space in `who` and appended one history row per item. That leg is now OK. STILL RED, left open on purpose: 53 umbrella findings (19 elapsed `plan_due`, 30 elapsed classification rechecks, which need new plans or fresh per-item evidence; WSP-169 twice, a workshop item; `submodules/_private` and `submodules/spec-kit-epic` have no identifier, a naming decision) and the G4 UNDETERMINED for those two. Its `--prove-failure` reads 8 passed / 1 failed with both the old and new database (the CONTROL case needs a clean live database).
+
+> **2026-12-19 claim-ledger repair (Roadmap-Item VSC-436).** `carriers-gitlink-count` re-measured 26 -> 27 (`.gitmodules` now declares 27; the two private `jobseeker_*` repos joined) and the four carriers updated as one artifact; the zero-findings TOTAL had risen 7 -> 8 because `_tools/career/test_posting_cover.py:57` carried a `# placeholder left` comment on an assertion that tests the placeholder detector (a todo-fixme marker, not a TODO); the comment was reworded, so the live TOTAL is 7 again and the ratchet was NOT touched.
 
 > **2026-12-01 housekeeping and C3 resync (branch `task/housekeeping-2026-12-01`; Roadmap-Item VSC-436).** Details in the §3 update of the same date. In short: the operator order of 2026-12-01 is recorded (`docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md`, item VSC-436); Synced-Commit advanced from `399fd08` to `d279fe51cad5`, which accounts for the six commits C3 named (`f7d6eaf`, `674c3ab`, `6eb4877`, `a35f2d3`, `76ba4e2`, `47d1030`), each of which changed `helix-deps.yaml` without changing this file; `/WORK_LOG.md` and new `.pi/todos/` files are ignored.
 
@@ -516,6 +532,14 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-19 (review protocol v2 data + pre-review checklist; branch `task/review-v2-pilot-data-2026-12-19`; VSC-436)
+
+Operator decisions of 2026-12-19 recorded: H.4 late non-regression `important` finding may be a follow-up; PILOT 3/15/400 declared as data in `docs/governance/review-budget.yaml` (record `docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md`). New read-only `scripts/pre-review-checklist.sh BASE..HEAD` (registered, `--prove-failure`). PROVISIONAL, nothing enforced. Open: same data in `job_seeker` and `milosvasic.ru` repos; constitution pin bump is PR #170.
+
+## UPDATE 2026-12-18 (private Firebase config submodule; branch `task/add-jobseeker-firebase-config`; VSC-436)
+
+`jobseeker_firebase_config` added as a private submodule at the root, pinned at `dc8ea0fe3641` (gitlink and helix-deps ref together, cascade C9). State: PR open, not merged. Companion: job_seeker PR #350 (guarded Firebase distribution wrapper; nothing distributed). To verify: `bash scripts/verify-manifest-pins.sh`. A fresh clone needs access to the private repository.
 
 ## UPDATE 2026-12-16 (private key submodule; branch `task/add-jobseeker-android-keys`; VSC-436)
 
