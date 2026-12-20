@@ -27,7 +27,7 @@ from .fonts import FontMissing, missing_families, require_fonts  # noqa: E402
 
 _CSS = """
 @page { size: A4; margin: 12mm 24mm 14mm 24mm;
-  @bottom-center { content: counter(page) " / " counter(pages);
+  @bottom-center { content: "\\2066" counter(page) " / " counter(pages) "\\2069";
     font-size: 8pt; color: #4A5361; } }
 html { font-family: %(fonts)s; font-size: 10.5pt; line-height: 1.32; color: #111418; }
 body { margin: 0; }

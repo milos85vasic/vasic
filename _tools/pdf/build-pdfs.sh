@@ -193,6 +193,63 @@ portable_mtime() {
   return 1
 }
 
+# ---- page-counter footer content (VSC-476) -----------------------------------
+# ONE shared definition of the "N / M" footer, used by brand_css for every
+# document and language. In an RTL document (ar/fa/he/ur) the neutral " / "
+# between the two numbers makes the bidi algorithm lay the run out right-to-left,
+# so page 4 of 5 printed "5 / 4" (measured on the fa CV PDF, 2026-12-20). U+2066
+# (LEFT-TO-RIGHT ISOLATE) .. U+2069 (POP DIRECTIONAL ISOLATE) pins the run to
+# left-to-right; in LTR documents it is a no-op. Written as CSS escapes so the
+# source stays ASCII.
+PAGE_COUNTER_CONTENT='"\2066" counter(page) " / " counter(pages) "\2069"'
+
+# ---- §1.1 paired-mutation gate for the RTL page-counter footer (VSC-476) ----
+#   bash _tools/pdf/build-pdfs.sh --prove-page-counter
+# Three-valued: 0 the footer reads "4 / 5" on page 4 of a 5-page RTL document,
+# 1 it does not, 2 COULD NOT DETERMINE (missing tool, or the mutation control
+# failed to reproduce the defect, which would make a pass meaningless). It
+# renders a synthetic 5-page document with the REAL PAGE_COUNTER_CONTENT and
+# needs only weasyprint + pdftotext (no pandoc, no tracked artifact touched).
+# Mutation M1: the old unisolated content (counter(page) " / " counter(pages))
+# MUST still print "5 / 4" in the RTL fixture, else the fixture proves nothing.
+if [ "${1:-}" = "--prove-page-counter" ]; then
+  for tool in weasyprint pdftotext; do
+    command -v "$tool" >/dev/null 2>&1 || { echo "UNDETERMINED: '$tool' not on PATH" >&2; exit 2; }
+  done
+  pw="$(mktemp -d)"; trap 'rm -rf "$pw"' EXIT
+  render() {   # $1 name  $2 dir  $3 content
+    {
+      printf '<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><style>\n' \
+        "$([ "$2" = rtl ] && echo fa || echo en)" "$2"
+      printf '@page { size: A4; margin: 20mm; @bottom-right { content: %s; font-size: 9pt; } }\n' "$3"
+      printf 'section { break-after: page; } section:last-child { break-after: auto; }\n</style></head><body>\n'
+      for n in 1 2 3 4 5; do printf '<section><p>page %s</p></section>\n' "$n"; done
+      printf '</body></html>\n'
+    } > "$pw/$1.html"
+    weasyprint "$pw/$1.html" "$pw/$1.pdf" >/dev/null 2>&1 || return 1
+  }
+  foot() { pdftotext -f "$2" -l "$2" "$pw/$1.pdf" - 2>/dev/null | grep -Eo '[0-9]+ ?/ ?[0-9]+' | head -1 | tr -d ' '; }
+  pf=0
+  render rtl_fix rtl "$PAGE_COUNTER_CONTENT" && render ltr_fix ltr "$PAGE_COUNTER_CONTENT" \
+    && render rtl_mut rtl 'counter(page) " / " counter(pages)' || { echo "UNDETERMINED: fixture render failed" >&2; exit 2; }
+  mut="$(foot rtl_mut 4)"
+  echo "--prove-page-counter: M1 unisolated RTL page 4 footer = <<<$mut>>>"
+  if [ "$mut" != "5/4" ]; then
+    echo "UNDETERMINED: control did not reproduce the defect on this host - a pass would prove nothing" >&2; exit 2
+  fi
+  for chk in rtl_fix:4:4/5 rtl_fix:1:1/5 rtl_fix:5:5/5 ltr_fix:4:4/5 ltr_fix:2:2/5; do
+    f="${chk%%:*}"; rest="${chk#*:}"; pg="${rest%%:*}"; want="${rest#*:}"
+    got="$(foot "$f" "$pg")"
+    if [ "$got" = "$want" ]; then echo "  PASS  $f page $pg = '$got'"
+    else echo "  FAIL  $f page $pg = '$got' (expected '$want')"; pf=1; fi
+  done
+  # The python-rendered career PDFs carry the same footer; assert it is isolated too.
+  if grep -q '"\\\\2066" counter(page) " / " counter(pages) "\\\\2069"' "$HERE/../career/render/html.py"; then
+    echo "  PASS  _tools/career/render/html.py footer is LRI/PDI-isolated"
+  else echo "  FAIL  _tools/career/render/html.py footer is not LRI/PDI-isolated"; pf=1; fi
+  exit "$pf"
+fi
+
 # ---- §1.1 paired-mutation gate for the mtime probe --------------------------
 #   bash _tools/pdf/build-pdfs.sh --prove-mtime
 # Three-valued, as every check in this tree must be: 0 the probe works, 1 the
@@ -440,7 +497,7 @@ brand_css() {
                   text-transform: uppercase; color: ${accent}; }
   @bottom-left  { content: "milosvasic.ru · digital.vasic.dev"; font-size: 7.5pt;
                   color: var(--od-text-muted); }
-  @bottom-right { content: counter(page) " / " counter(pages); font-size: 7.5pt;
+  @bottom-right { content: ${PAGE_COUNTER_CONTENT}; font-size: 7.5pt;
                   color: var(--od-text-muted); }
   @bottom-center { content: ""; }
 }
