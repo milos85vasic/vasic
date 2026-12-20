@@ -28,7 +28,7 @@ note: Skills and projects are evidence-based (repository READMEs + analysis). Ex
 
 ## Zusammenfassung
 
-AI/Software-Ingenieur, der AI-Entwicklungssysteme von Anfang bis Ende aufbaut – von der Multi-Provider-LLM-Infrastruktur und autonomen Agenten bis zu den QA- und Governance-Ebenen, die für ihre Zuverlässigkeit sorgen. Ich liefere keine Demos; ich liefere Plattformen. Über 15 Jahre Berufserfahrung im Ingenieurswesen (seit 2009) in den Bereichen Mobile SDKs, Echtzeit-Hardware-Integration und verteilte Backends münden nun in einen einzigen Fokus: autonome AI-Entwicklung skalierbar und vertrauenswürdig zu gestalten.
+AI/Software-Ingenieur, der AI-Entwicklungssysteme von Anfang bis Ende aufbaut – von der Multi-Provider-LLM-Infrastruktur und autonomen Agenten bis zu den QA- und Governance-Ebenen, die für ihre Zuverlässigkeit sorgen. Ich liefere keine Demos; ich liefere Plattformen. Über 16 Jahre Berufserfahrung im Ingenieurswesen (seit 2009) in den Bereichen Mobile SDKs, Echtzeit-Hardware-Integration und verteilte Backends münden nun in einen einzigen Fokus: autonome AI-Entwicklung skalierbar und vertrauenswürdig zu gestalten.
 
 Ich entwerfe Flotten, keine Monolithen – große Produktanwendungen, die auf Dutzenden kleinen, entkoppelten und unabhängig getesteten Modulen basieren, von denen jedes eine gemeinsame technische Constitution erbt und durch eine „Anti-Bluff"-QA-Disziplin mit evidenzbasierten Prüfpunkten verifiziert wird. Hauptsprache Go, mit Kotlin/KMP, TypeScript/React, Python, Swift und Shell. Leitprinzip, mechanisch durchgesetzt statt nur proklamiert: Ein Feature gilt erst dann als fertig, wenn ein echter Nutzer es verwenden kann und es nachweisbare Belege dafür gibt.
 
@@ -44,7 +44,6 @@ Ich entwerfe Flotten, keine Monolithen – große Produktanwendungen, die auf Du
 - **QA / Qualitätssicherung:** „Anti-Bluff"-QA mit evidenzbasierten Prüfpunkten (HelixQA), Challenge-Harnesses mit Mutations-Gates, `go test -race`, visuelle Regressionstests, ADB-Gerätetests, SonarQube, Sicherheits-Scans (semgrep/gosec/trivy/snyk/gitleaks/nancy).
 - **Engineering-Governance:** Constitution als Submodul; Vererbungs- und Propagations-Gates; Dokumentations- und Coverage-Disziplin über eine Flotte von 140+ Repositories.
 
-
 ## Ausgewählte Projekte
 
 ### Governance & QA
@@ -58,7 +57,6 @@ Ich entwerfe Flotten, keine Monolithen – große Produktanwendungen, die auf Du
 - **LLMProvider / LLMOrchestrator / LLMsVerifier** — das Rückgrat der LLM-Infrastruktur: eine Schnittstelle für 43 Anbieter mit Circuit Breakern, Gesundheitsüberwachung, verzögerten Wiederholungsversuchen und ehrlicher (kein hartcodierter Fallback) Modellsuche; eine thread-sichere Steuerungsebene, die headlose CLI-Agenten (OpenCode, Claude Code, Gemini, Junie, Qwen Code) über ein hybrides Pipe- und Dateiprotokoll startet und steuert; sowie eine Verifizierungsinstanz, deren verpflichtende „Siehst du meinen Code?"-Kontrolle sicherstellt, dass nur nachweislich funktionierende Modelle als nutzbar markiert oder exportiert werden.
 - **HelixMemory / HelixSpecifier** — eine einheitliche Kognitions- und Gedächtnis-Engine, die vier erstklassige Backends (Mem0, Cognee, Letta, Graphiti) hinter einer einzigen Schnittstelle mit paralleler Suche und quellenübergreifender Neurangordnung vereint; sowie eine spezifikationsgetriebene Entwicklungs-Fusionsengine, die ihre eigene Zeremonie an den Arbeitsumfang anpasst und Spezifikationen durch Multi-Agenten-Debatten absichert.
 - **HelixTrack** — eine freiheitliche JIRA- + Confluence-Alternative (Flaggschiff der Helix-Track-Reihe): Go-Mikrodienste mit einer einheitlichen, aktionsgesteuerten API über HTTP/3, SQLCipher-Verschlüsselung im Ruhezustand und nativen Web-/Desktop-/Android-/iOS-Clients.
-
 
 ### Produktreife Tools (vasic-digital utils)
 - **Catalogizer** — Multiprotokoll-fähiges, verschlüsseltes, selbstgehostetes Medienverwaltungssystem (Go/Gin + React), robust gegenüber instabilen Netzwerkspeichern, aufgebaut auf 21 wiederverwendbaren Submodulen.
@@ -76,19 +74,20 @@ Go · Kotlin · Kotlin Multiplatform · TypeScript · JavaScript · Python · Sw
 
 ## Berufserfahrung
 
-*Seit 2009 als Softwareentwickler tätig – über den gesamten Entwicklungszyklus hinweg: Planung, Entwicklung, Teamleitung und Deployment. Die vollständige Historie basiert auf dem verifizierten Nachweis des Kandidaten (milosvasic.ru).*
+*Softwareentwickler seit 2009, über den gesamten Entwicklungszyklus hinweg — Planung, Entwicklung, Teamführung und Deployment. Chronologie gemäß dem verifizierten Werdegang des Kandidaten, in umgekehrter Reihenfolge.*
 
-### Festanstellungen
-
-- **SDK-Entwickler — Harness** (harness.io), Belgrad, Serbien · 03/2020 – 12/2024. Leitender Entwickler für die SDK-Familie der Feature-Flag-Abteilung des Unternehmens, mit Fokus auf alle wichtigen mobilen Plattformen und darüber hinaus. Kunden und Partner umfassten AWS, Google sowie verschiedene Banken. *Technologien: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
-- **Softwareentwickler — Leica Geosystems** (leica-geosystems.com), Heerbrugg, Schweiz · 02/2016 – 02/2020. Hauptsächlich iOS- und Android-Entwicklung für die hochmodernen 3D-Scanner von Leica Geosystems – Echtzeitkommunikation mit der Hardware, Datenverarbeitung und Synchronisation. Partner: Autodesk. *Technologien: Android, iOS, Java, Kotlin, Swift, C++.*
-- **SDK-Entwickler — Bosch** (bosch.rs), Belgrad, Serbien · 01/2010 – 01/2016. Leitender SDK-Entwickler für das Connected-Vehicles-SDK-Projekt – Echtzeit-Bluetooth-Kommunikation mit dem OBD2-Bus, Hochleistungs-Datenverarbeitung und -persistenz. *Technologien: Android, Java, Kotlin.*
-
-### Weitere Tätigkeiten
-
-- **TN-TECH** (tn-tech.co.rs), Novi Sad, Serbien · Teilzeit, seit 03/2017. Arbeit für Globex Data (Kanada und Schweiz) — Sekur (SekurMessenger), SekurMail, SekurSuite — sowie die BusRide-Plattform. *Technologien: Android, Java, Kotlin, C++, Qt.*
-- **Increment Loop** (incrementloop.com), Belgrad, Serbien · Teilzeit, seit 09/2023. Die Yuno-Anwendung. *Technologien: Android, Kotlin.*
-- **Open-Source / eigene Organisationen** — HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils) und Vasic Digital (Android-Toolkit, Network-Binder), näher beschrieben unter „Ausgewählte Projekte" oben.
+- **Android AOSP Engineer (befristet) — Svord Industries**, Kasachstan, remote · 2025 – Gegenwart. Android 15 (AOSP) Basis-Betriebssystem-Projekt: vollständige OS-Anpassung, vom System-Image und der Build-Konfiguration bis hin zu privilegierten System-Apps und -Diensten. VPN- und Sicherheitsintegration, Gerätebereitstellung und Over-the-Air-Systemupdates bereitgestellt mit HelixOTA (A/B update_engine Images, AVB / dm-verity, gestaffelte Rollouts). *Technologien: AOSP 15, Android-Plattform, Kotlin, Java, Go, SELinux, VPN, OTA, ADB.*
+- **SDK Entwickler, Staff Software Engineer — Harness** (harness.io), Belgrad, Serbien · 05/2021 – 12/2024. Leitender Entwickler der Feature-Flag-Familie SDK für alle wichtigen mobilen Plattformen und darüber hinaus; Kunden und Partner umfassten AWS, Google und Banken. SDKs mit einer gemeinsamen Evaluierungs-Engine und idiomatischen plattformspezifischen APIs ausgeliefert; Release-Engineering über sieben Sprachen und vier Paket-Ökosysteme hinweg verantwortet. *Technologien: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
+- **Mobile Entwickler (React Native) — Gelato**, Oslo, Norwegen (remote) · 07/2022 – 07/2023. Mobile Entwicklung in React Native. *Technologien: React Native, TypeScript.*
+- **Lead Android-Entwickler — Enreach (ehemals Summa)**, Belgrad, Serbien · 02/2020 – 05/2021. Leitete die Android-Entwicklung bei Enreach, der europäischen Softwaregruppe für Cloud-Telefonie und Unified Communications. *Technologien: Android, Kotlin, Java.*
+- **Leiter der mobilen Entwicklung (befristet, Teilzeit) — TN-TECH** (tn-tech.co.rs), Novi Sad, Serbien · 03/2017 – Gegenwart. Sichere Messaging-, Mail- und Suite-Clients (Sekur: SekurMessenger, SekurMail, SekurSuite) für Globex Data (Kanada, Schweiz) sowie der mobile Client der BusRide-Plattform. *Technologien: Android, Java, Kotlin, C++, Qt.*
+- **Software Engineer — Leica Geosystems** (leica-geosystems.com), Heerbrugg, Schweiz · 05/2019 – 01/2020. Android- und iOS-Apps für Leica-3D-Laserscanner: Echtzeit-Hardwarekommunikation über Bluetooth und WLAN, Datenverarbeitung und -synchronisation; Partner: Autodesk. Smartphone-Unterstützung zur bestehenden Tablet-Anwendung hinzugefügt; Fehler behoben und die Codebasis optimiert. *Technologien: Android, iOS, Java, Kotlin, Swift, C++.*
+- **Android SDK Entwickler — Bosch** (bosch.rs), Belgrad, Serbien · 04/2016 – 01/2018. Connected Vehicles SDK: Echtzeit-Bluetooth-Kommunikation mit dem OBD2-Bus und hochleistungsfähige Datenverarbeitung und -persistenz. *Technologien: Android, Java.*
+- **Android-Teamleiter — Deploy Inc.**, Belgrad, Serbien · 09/2014 – 04/2016. Leitete das Android-Team. *Technologien: Android, Java.*
+- **Senior Softwareentwickler, Mobile-Team — youngculture AG**Belgrad, Serbien (für youngculture AG, Zürich) · 03/2013 – 07/2014. Swisscom TV Android-Client (03–11/2013), vom Projektleiter als unverzichtbares Teammitglied beschrieben. Feller KNX und zeptrion (12/2013–06/2014, mit Sophisticode AG): beide iOS-Apps termingerecht auf Android portiert. Trug zudem zur ersten mobilen Android-App für mobile EEG-Systeme bei (mBrainTrain Smarting, 2013). *Technologien: Android, Java, MVC.*
+- **Senior-Entwickler, Android und Web — Tehnicom Solutions**, Belgrad, Serbien · 11/2010 – 03/2013. Leitender Entwickler bei wichtigen Kundenprojekten in Serbien und dem Vereinigten Königreich: Android-Apps für serbische Medien und Webprojekte. *Technologien: Android, Java, Web.*
+- **Gründer, selbstständig – Red Elf**, Belgrad, Serbien · 04/2020 – heute. Open-Source-Android- und Mobile-Tooling (Android-Toolkit u. a.). *Technologien: Kotlin, Android.*
+- **Open Source / eigene Organisationen**— HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils) und Vasic Digital (Android-Toolkit, Network-Binder), detailliert unter Ausgewählte Projekte oben.
 
 ## Veröffentlichungen
 

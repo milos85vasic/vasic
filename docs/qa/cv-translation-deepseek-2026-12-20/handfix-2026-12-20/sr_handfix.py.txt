@@ -1,0 +1,22 @@
+# Minimal recorded hand-edits for sr (operator-review 2026-12-20). Each (file, old, new) must match >=1 time.
+CV='_content_sr/docs/cv.md'; Y='_content/career/locales/sr.yaml'
+E=[(CV,'Повезана возила SDK:','Connected Vehicles SDK:'),
+(CV,'превео обе iOS апликације на Android','портовао обе iOS апликације на Android'),
+(CV,'SDK Програмер, главни','SDK програмер, главни'),
+(CV,'постепена увођења','постепено увођење'),
+(CV,'**Фундаментални Kotlin**','**Fundamental Kotlin**'),(CV,'(Фундаментални Kotlin, 3. издање)','(Fundamental Kotlin, 3. издање)'),
+(CV,'Packt Публисхинг','Packt Publishing'),
+(CV,'Redux Тоолкит','Redux Toolkit'),(CV,'Docker и Цомпосе','Docker и Compose'),(CV,'Бацкенд инжењеринг','Backend инжењеринг'),
+(CV,'цросс-платформ','cross-platform'),(CV,'као Гит подмодул','као Git подмодул'),
+(CV,'на Андроиду/Android TV/Webu/десктопу','на Android/Android TV/Web/десктоп платформама'),
+(CV,'ллама.цпп (CUDA/Метал/ROCm)','llama.cpp (CUDA/Metal/ROCm)'),
+(CV,'бацкенд система','backend система'),(CV,'бацкенд-а','backend-а'),(CV,'маил сервери','mail сервери'),
+(Y,'Радио на повезаним возилима SDK, комуницирајући','Радио на Connected Vehicles SDK-у, комуницирајући'),
+(Y,'Повезана возила SDK —','Connected Vehicles SDK —'),
+(Y,'exp.enreach.role: Водећи Android програмер','exp.enreach.role: Главни Android програмер'),
+(Y,'постепена увођења','постепено увођење'),
+]
+for f,o,n in E:
+    t=open(f,encoding='utf-8').read()
+    if o not in t: print('MISS',f,o); continue
+    print('ok',t.count(o),o[:40]); open(f,'w',encoding='utf-8').write(t.replace(o,n))

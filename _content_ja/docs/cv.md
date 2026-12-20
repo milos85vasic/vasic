@@ -28,7 +28,7 @@ note: Skills and projects are evidence-based (repository READMEs + analysis). Ex
 
 ## 概要
 
-AI/ソフトウェアエンジニアとして、マルチプロバイダーのLLMインフラや自律エージェントから、それらの信頼性を担保するQAやガバナンスレイヤーまで、エンドツーエンドで開発システムを構築しています。私はデモを作るのではなく、プラットフォームを提供します。15年以上（2009年以降）のプロフェッショナルなエンジニアリング経験を持ち、モバイルSDK、リアルタイムハードウェア統合、分散バックエンドなどの分野で培った知見を、一つの焦点に集約しています。それは、自律的なAI開発を大規模かつ信頼性の高いものにすることです。
+AI/ソフトウェアエンジニアとして、マルチプロバイダーのLLMインフラや自律エージェントから、それらの信頼性を担保するQAやガバナンスレイヤーまで、エンドツーエンドで開発システムを構築しています。私はデモを作るのではなく、プラットフォームを提供します。16年以上（2009年以降）のプロフェッショナルなエンジニアリング経験を持ち、モバイルSDK、リアルタイムハードウェア統合、分散バックエンドなどの分野で培った知見を、一つの焦点に集約しています。それは、自律的なAI開発を大規模かつ信頼性の高いものにすることです。
 
 私はモノリスではなく、フリートを設計します。数十もの小規模で疎結合、独立してテストされたモジュールの上に成り立つ大規模なプロダクトアプリケーションを構築し、それぞれが共通のエンジニアリングConstitutionを継承し、証拠に基づく厳格なQAプロセスによって検証されます。主な使用言語はGoで、Kotlin/KMP、TypeScript/React、Python、Swift、Shellも扱います。機械的に強制される指針として、実際のユーザーが利用でき、かつその証拠が記録されて初めて、機能は完成したとみなされます。
 
@@ -44,8 +44,6 @@ AI/ソフトウェアエンジニアとして、マルチプロバイダーのLL
 - **QA / 品質エンジニアリング：** 証拠に基づく厳格なQA（HelixQA）、ミューテーションゲート付きチャレンジハーネス、`go test -race`、ビジュアルリグレッションテスト、ADBデバイステスト、SonarQube、セキュリティスキャン（semgrep/gosec/trivy/snyk/gitleaks/nancy）。
 - **エンジニアリングガバナンス：** Constitutionをサブモジュールとして活用；継承と伝播のゲート；140以上のリポジトリにまたがるドキュメント/カバレッジ規律。
 
-目次
-
 ## 選定プロジェクト
 
 ### ガバナンス＆品質保証
@@ -59,8 +57,6 @@ AI/ソフトウェアエンジニアとして、マルチプロバイダーのLL
 - **LLMProvider / LLMOrchestrator / LLMsVerifier** — LLMインフラの基盤。43のプロバイダーを統合する単一インターフェースに、サーキットブレーカー、ヘルスモニタリング、ジッターバックオフ再試行、そして（ハードコードされたフォールバックなしの）正直なモデル検出を実装。スレッドセーフなコントロールプレーンは、ヘッドレスのCLIエージェント（OpenCode、Claude Code、Gemini、Junie、Qwen Code）をハイブリッドなパイプ＋ファイルプロトコルで生成・駆動。さらに、「私のコードが見えますか？」という必須ゲートを持つ検証真実源泉により、実際に動作することが証明されたモデルのみが使用可能またはエクスポートされる。
 - **HelixMemory / HelixSpecifier** — 4つの最先端バックエンド（Mem0、Cognee、Letta、Graphiti）を統合し、並列検索とクロスソースの再ランキングを備えた単一インターフェースの認知記憶エンジン。また、作業規模に応じて自身のセレモニーをスケールし、仕様をマルチエージェントディベートで裏付ける仕様駆動開発融合エンジン。
 - **HelixTrack** — フリーなJIRA + Confluence代替（Helix-Trackラインのフラッグシップ）。Goマイクロサービスと、HTTP/3上の統一アクションルーティングAPI、保存時のSQLCipher暗号化、ネイティブWeb/Desktop/Android/iOSクライアントを搭載。
-
-コンテンツ
 
 ### プロダクトグレードのツール（vasic-digital utils）
 - **Catalogizer** — マルチプロトコル対応、暗号化、自己ホスティング可能なメディアコレクション管理ツール（Go/Gin + React）。不安定なネットワークストレージにも耐性があり、21の再利用可能なサブモジュールで構築。
@@ -78,27 +74,20 @@ Go・Kotlin・Kotlin Multiplatform・TypeScript・JavaScript・Python・Swift・
 
 ## 経歴
 
-*2009年からソフトウェアエンジニアとして、開発ライフサイクル全般（計画、開発、チームリーダー、デプロイメント）に携わる。以下の全経歴は、候補者の認証済み記録（milosvasic.ru）に基づく。*
+*2009年よりソフトウェアエンジニアとして従事し、開発ライフサイクル全般—企画、開発、チームリーディング、デプロイ—を担当。候補者の実証済み実績に基づき、経歴を逆順で記載。*
 
-### 常勤ポジション
-
-- **SDK開発者 — Harness**（harness.io）、ベオグラード、セルビア（2020年3月～2024年12月）
-  同社のFeature Flag部門向けSDKファミリーのリード開発者。主要なモバイルプラットフォームを中心に開発を担当。顧客・パートナーにはAWS、Google、および複数の銀行が含まれる。
-  *使用技術：Android、iOS、Flutter、React Native、TypeScript、JavaScript、Java、Kotlin、Swift、Go、Ruby。*
-
-- **ソフトウェアエンジニア — Leica Geosystems**（leica-geosystems.com）、ヘールブルッグ、スイス（2016年2月～2020年2月）
-  主にiOSおよびAndroidエンジニアリングを担当。Leica Geosystemsの最先端3Dスキャナー向けに、ハードウェアとのリアルタイム通信、データ処理、同期を実装。パートナー：Autodesk。
-  *使用技術：Android、iOS、Java、Kotlin、Swift、C++。*
-
-- **SDK開発者 — Bosch**（bosch.rs）、ベオグラード、セルビア（2010年1月～2016年1月）
-  Connected Vehicles SDKプロジェクトのリードSDK開発者。OBD2バスとのリアルタイムBluetooth通信、高性能データ処理および永続化を担当。
-  *使用技術：Android、Java、Kotlin。*
-
-### その他の活動
-
-- **TN-TECH**（tn-tech.co.rs）、セルビア・ノヴィサド　・　2017年3月よりパートタイム。Globex Data（カナダおよびスイス）向け業務—Sekur（SekurMessenger）、SekurMail、SekurSuite—およびBusRideプラットフォームに従事。*技術：Android、Java、Kotlin、C++、Qt。*
-- **Increment Loop**（incrementloop.com）、セルビア・ベオグラード　・　2023年9月よりパートタイム。Yunoアプリケーションの開発に携わる。*技術：Android、Kotlin。*
-- **オープンソース／自主プロジェクト** — HelixTrack、Server Factory（Mail Server Factory、Parallels-Utils、Qemu-Utils）、およびVasic Digital（Android-Toolkit、Network-Binder）。詳細は上記「選択プロジェクト」を参照。
+- **Android AOSPエンジニア（契約） ― スヴォード・インダストリーズ**カザフスタン、リモート · 2025年 - 現在。Android 15（AOSP）ベースのオペレーティングシステムプロジェクト：システムイメージおよびビルド設定からシステム権限アプリおよびサービスに至るまで、OSのフルカスタマイズを実施。VPNおよびセキュリティ統合、デバイスプロビジョニング、OTAシステムアップデートをHelixOTAにて提供（A/B update_engineイメージ、AVB / dm-verity、段階的ロールアウト対応）。 *技術: AOSP 15、Androidプラットフォーム、Kotlin、Java、Go、SELinux、VPN、OTA、ADB。*
+- **SDK デベロッパー、スタッフ ソフトウェア エンジニア — Harness** (harness.io)、ベオグラード、セルビア · 2021年5月 – 2024年12月。主要モバイルプラットフォームすべておよびそれ以外向けの Feature Flag SDK ファミリーのリード開発者。顧客およびパートナーには AWS、Google、銀行が含まれる。共通評価エンジンと各プラットフォームにイディオマチックな API を備えた SDK を提供。7 言語および 4 つのパッケージエコシステムにおけるリリースエンジニアリングを統括。 *Tech: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
+- **モバイル開発者 (React Native) — Gelato**、オスロ、ノルウェー（リモート） · 2022年7月 – 2023年7月。React Nativeにおけるモバイル開発。 *技術: React Native, TypeScript。*
+- **リード Android デベロッパー — Enreach（旧 Summa）**ベオグラード、セルビア · 2020年2月 – 2021年5月。欧州のクラウドテレフォニーおよびユニファイドコミュニケーションソフトウェアグループであるEnreachにおいて、Android開発をリード。 *技術: Android、Kotlin、Java*
+- **モバイル開発責任者（契約社員、パートタイム） — TN-TECH** (tn-tech.co.rs)、ノヴィ・サド、セルビア　·　2017年3月 – 現在。Globex Data（カナダ、スイス）向けのセキュアなメッセージング、メール、スイートクライアント（Sekur：SekurMessenger、SekurMail、SekurSuite）およびBusRideプラットフォームのモバイルクライアントを開発。 *技術: Android、Java、Kotlin、C++、Qt。*
+- **ソフトウェアエンジニア — Leica Geosystems**レカ・ジオシステムズ（leica-geosystems.com）、ヘルブルック、スイス · 2019年5月 – 2020年1月。Leica 3Dレーザースキャナー向けAndroidおよびiOSアプリ：BluetoothおよびWi-Fiを介したリアルタイムハードウェア通信、データ処理および同期；パートナー：Autodesk。既存のタブレットアプリケーションにスマートフォン対応を追加；不具合を修正し、コードベースを最適化。 *技術: Android、iOS、Java、Kotlin、Swift、C++。*
+- **Android SDK デベロッパー — Bosch** (bosch.rs)、ベオグラード、セルビア · 2016年4月 – 2018年1月。コネクテッドビークル SDK：OBD2 バスとのリアルタイム Bluetooth 通信、および高性能データ処理と永続化を担当。 *技術: Android、Java*
+- **Androidチームリーダー — Deploy Inc.**、ベオグラード、セルビア · 2014年9月 – 2016年4月。Androidチームをリードした。 *技術: Android、Java。*
+- **シニアソフトウェアエンジニア、モバイルチーム ― youngculture AG**、ベオグラード、セルビア（youngculture AG、チューリッヒ向け） · 2013年3月 – 2014年7月。Swisscom TV Androidクライアント（2013年3月〜11月）、プロジェクトリーダーから「代替不可能なチームメンバー」と評価。Feller KNXおよびzeptrion（2013年12月〜2014年6月、Sophisticode AGと共同）：両iOSアプリをAndroidへ移植、期限通りに完了。また、モバイルEEGシステム初のAndroidアプリ（mBrainTrain Smarting、2013年）にも貢献。 *技術: Android、Java、MVC。*
+- **シニアデベロッパー、AndroidおよびWeb — Tehnicom Solutions**ベオグラード、セルビア · 2010年11月 – 2013年3月。セルビアおよびイギリスにおける主要クライアントプロジェクトのリード開発者を担当：セルビアのメディア向けAndroidアプリおよびWebプロジェクト。 *技術：Android、Java、Web。*
+- **創業者、自営業 — Red Elf**、ベオグラード、セルビア · 2020年4月 – 現在。オープンソースのAndroidおよびモバイルツール（Android-Toolkitなど）の開発。 *技術仕様: Kotlin、Android*
+- **オープンソース / 自社組織** — HelixTrack、Server Factory（Mail Server Factory、Parallels-Utils、Qemu-Utils）、およびVasic Digital（Android-Toolkit、Network-Binder）。詳細は上記「Selected projects」を参照。
 
 ## 刊行物
 

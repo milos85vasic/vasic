@@ -112,33 +112,60 @@ strings:
   edu.bsc.location: 塞尔维亚，贝尔格莱德
   edu.msc.degree: 理学硕士，当代信息技术
   edu.msc.location: 塞尔维亚，贝尔格莱德
-  exp.bosch.b1: 主导车联网 SDK 开发，通过蓝牙与 OBD2 总线实现实时通信
+  exp.bosch.b1: 从事互联汽车 SDK 工作，通过 Bluetooth 实时与 OBD2 总线通信
   exp.bosch.b2: 为持续产生的车辆遥测数据构建了高性能的解析、缓冲与持久化模块
   exp.bosch.b3: 交付的 SDK 被多个汽车行业合作伙伴的集成方案所采用
   exp.bosch.location: 塞尔维亚，贝尔格莱德
-  exp.bosch.role: SDK 开发工程师
-  exp.bosch.summary: 车联网 SDK 的首席 SDK 开发者——通过蓝牙与 OBD2 总线实现实时通信，以及高性能数据处理与持久化。
+  exp.bosch.role: Android SDK 开发工程师
+  exp.bosch.summary: 互联汽车 SDK — 通过 Bluetooth 与 OBD2 总线进行实时通信，高性能数据处理与持久化。
+  exp.deploy.b1: 领导 Android 团队
+  exp.deploy.location: 塞尔维亚，贝尔格莱德
+  exp.deploy.role: Android 团队负责人
+  exp.deploy.summary: 领导 Android 团队。
+  exp.enreach.b1: 在 Enreach 领导 Android 开发，Enreach 为欧洲云电话与统一通信软件集团
+  exp.enreach.location: 塞尔维亚，贝尔格莱德
+  exp.enreach.role: Android 首席开发工程师
+  exp.enreach.summary: 在 Enreach 领导 Android 开发工作，该公司是欧洲云电话与统一通信软件集团。
+  exp.gelato.b1: 使用 React Native 开发移动应用
+  exp.gelato.location: 挪威奥斯陆（远程）
+  exp.gelato.role: 移动开发工程师 (React Native)
+  exp.gelato.summary: 使用 React Native 进行移动开发。
   exp.harness.b1: 主导 Feature Flag 业务线的多平台 SDK 系列开发——涵盖 Android、iOS、Flutter、React Native 及服务端运行时
   exp.harness.b2: 交付了被 AWS、Google 及银行类合作伙伴使用的 SDK，采用共享的评估引擎，并为各平台提供符合其惯用风格的 API
   exp.harness.b3: 负责覆盖七种语言、四个包生态系统的发布工程
   exp.harness.location: 塞尔维亚，贝尔格莱德
-  exp.harness.role: SDK 开发工程师
+  exp.harness.role: SDK 开发工程师，资深软件工程师
   exp.harness.summary: 公司 Feature Flag 业务线 SDK 系列的首席开发者，重点覆盖各大主流移动平台及其他平台。客户与合作伙伴包括 AWS、Google 及多家银行。
-  exp.increment.b1: 使用 Kotlin 开发了 Yuno Android 应用
-  exp.increment.location: 塞尔维亚，贝尔格莱德
-  exp.increment.role: 软件工程师（合同制）
-  exp.increment.summary: Yuno 应用——Android、Kotlin。
   exp.leica.b1: 通过蓝牙和 Wi-Fi 实现了与 3D 扫描硬件的实时设备通信
   exp.leica.b2: 为大规模点云数据设计了设备端数据处理与同步管线
   exp.leica.b3: 为 Android 与 iOS 客户端交付了 Autodesk 合作伙伴集成
   exp.leica.location: 瑞士，赫尔布鲁格
   exp.leica.role: 软件工程师
   exp.leica.summary: 负责徕卡测量系统（Leica Geosystems）3D 扫描仪的 iOS 与 Android 开发——与硬件的实时通信、数据处理与同步。合作伙伴：Autodesk。
+  exp.redelf.b1: 维护开源 Android 与移动端工具库（Android-Toolkit 等）
+  exp.redelf.location: 塞尔维亚贝尔格莱德
+  exp.redelf.role: 创始人，自由职业
+  exp.redelf.summary: 开源 Android 与移动端工具链（Android-Toolkit 等）。
+  exp.svord.b1: 定制 Android 15 (AOSP) 操作系统，涵盖系统镜像、构建配置至特权系统应用与服务。
+  exp.svord.b2: 集成 VPN 与安全功能、设备配置及无线空中下载 (OTA) 系统更新，基于 HelixOTA 交付（A/B update_engine 镜像、AVB / dm-verity、分阶段推送）。
+  exp.svord.location: 哈萨克斯坦，远程办公
+  exp.svord.role: Android AOSP 工程师（合同制）
+  exp.svord.summary: Android 15 (AOSP) 基础操作系统项目 — 全栈 OS 定制，涵盖系统镜像、构建配置至特权系统应用与服务。
+  exp.tehnicom.b1: 主导为塞尔维亚媒体开发 Android 应用，并为塞尔维亚及英国客户开发 Web 项目。
+  exp.tehnicom.location: 塞尔维亚，贝尔格莱德
+  exp.tehnicom.role: 高级开发工程师，Android与Web方向
+  exp.tehnicom.summary: 塞尔维亚和英国关键客户项目主开发工程师：塞尔维亚媒体Android应用及Web项目。
   exp.tntech.b1: 为 Globex Data 交付了安全的即时通讯、邮件与办公套件客户端（Android 与桌面端）
   exp.tntech.b2: 开发了 BusRide 平台的移动端客户端
   exp.tntech.location: 塞尔维亚，诺维萨德
-  exp.tntech.role: 软件工程师（合同制）
+  exp.tntech.role: 移动开发负责人（合同制，兼职）
   exp.tntech.summary: 参与 Globex Data（加拿大与瑞士）Sekur 产品线（SekurMessenger、SekurMail、SekurSuite）及 BusRide 平台的开发。
+  exp.youngculture.b1: 构建Swisscom TV Android客户端（2013年3月-11月），获项目负责人评价为不可替代的团队成员
+  exp.youngculture.b2: Feller KNX与zeptrion项目（2013年12月-2014年6月，与Sophisticode AG合作）：按时完成两款iOS应用向Android平台的移植
+  exp.youngculture.b3: 亦参与移动EEG系统首个移动端Android应用的开发（mBrainTrain Smarting，2013年）
+  exp.youngculture.location: 塞尔维亚贝尔格莱德（为youngculture AG，苏黎世提供服务）
+  exp.youngculture.role: 高级软件工程师，移动团队
+  exp.youngculture.summary: 为youngculture AG苏黎世移动团队工作：Swisscom TV Android客户端，以及Feller KNX与zeptrion iOS应用的Android移植版本。
   identity.headline: AI 工程师——LLM 基础设施、自主智能体，以及使其值得信赖的治理体系
   identity.location: 塞尔维亚，贝尔格莱德 · 远程（欧盟）
   identity.role: AI 工程师 / 软件工程师

@@ -1,0 +1,67 @@
+{
+  "schema": "export-validator/1",
+  "generatedAt_omitted_for_determinism": true,
+  "pdf": "/home/milosvasic/.cache/claude-tmp/work-cv/pdf/fa/Milos_Vasic_CV_FA.pdf",
+  "name": "CV_FA",
+  "tools": {
+    "pdftotext": true,
+    "pdfimages": true,
+    "pdftoppm": true,
+    "tesseract": true
+  },
+  "ocrEngine": {
+    "kind": "host",
+    "reason": "host tesseract binary on PATH"
+  },
+  "thresholds": {
+    "minWords": 40,
+    "minOcrWords": 15,
+    "minImages": 1,
+    "expect": []
+  },
+  "checks": [
+    {
+      "id": "content.nonempty",
+      "family": "CONTENT",
+      "status": "PASS",
+      "detail": "extracted 390 words (min 40)"
+    },
+    {
+      "id": "textual.no-leak",
+      "family": "TEXTUAL",
+      "status": "PASS",
+      "detail": "no raw markup / mermaid source found in body text"
+    },
+    {
+      "id": "visual.images",
+      "family": "FULL-VISUAL",
+      "status": "PASS",
+      "detail": "pdfimages found 1 embedded image(s) (min 1)"
+    },
+    {
+      "id": "visual.ocr",
+      "family": "FULL-VISUAL",
+      "status": "PASS",
+      "detail": "OCR (host) of 5 rendered page(s) [page-1.png, page-2.png, page-3.png, page-4.png, page-5.png] recovered 1871 legible words (min 15)"
+    }
+  ],
+  "verdict": "PASS",
+  "pdftotextFile": "/home/milosvasic/.cache/claude-tmp/work-cv/val/fa/CV_FA.pdftotext.txt",
+  "ocrPages": 5,
+  "ocrPageFiles": [
+    "page-1.png",
+    "page-2.png",
+    "page-3.png",
+    "page-4.png",
+    "page-5.png"
+  ],
+  "ocrPageDir": "/home/milosvasic/.cache/claude-tmp/work-cv/val/fa/CV_FA.pages",
+  "ocrEngineStatus": 0,
+  "counts": {
+    "total": 4,
+    "pass": 4,
+    "fail": 0,
+    "skip": 0
+  },
+  "skippedChecks": []
+}

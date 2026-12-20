@@ -79,72 +79,99 @@ strings:
   cl.open.mobile: Натыўная і кросплатформенная распрацоўка для Android, iOS, Flutter і React Native.
   cl.open.reactnative: TypeScript праз мост — натыўныя модулі, пакеты SDK і аўтаматызацыя рэлізаў.
   cl.open.web: TypeScript, React і Angular — дызайн-сістэмы, даступнасць і бюджэты прадукцыйнасці.
-  comp.ai.label: Сістэмы ШІ і LLM
-  comp.android.label: Android і Android TV
-  comp.backend.label: Backend-распрацоўка
-  comp.cross.label: Кросплатформенныя і мабільныя SDK
-  comp.data.label: Даныя
-  comp.frontend.label: Frontend і дэсктоп
-  comp.gov.label: Інжынернае кіраванне
-  comp.infra.label: Інфраструктура і DevOps
-  comp.qa.label: QA і забеспячэнне якасці
   comp.ai.item1: Абстракцыя LLM для многіх правайдэраў (40+ правайдэраў), інтэграцыя інструментаў MCP, RAG, вектарныя базы даных і эмбедынгі
   comp.ai.item2: Аркестрацыя агентаў — headless CLI-агенты, графавыя працоўныя працэсы, шматраундавыя дэбаты і кансенсус
   comp.ai.item3: Планаванне (HiPlan / MCTS / Tree-of-Thoughts), LLMOps, бенчмаркінг (SWE-bench, HumanEval, MMLU)
   comp.ai.item4: Верыфікацыя LLM, абарончыя guardrails для LLM, камп’ютарны зрок і LLM-зрок
-  comp.backend.item1: Go (Gin), gRPC + Protobuf, HTTP/3 (QUIC), WebSockets
-  comp.backend.item2: Размеркаваныя сістэмы, уключаючы фармальныя спецыфікацыі на TLA+
-  comp.backend.item3: Высокапрадукцыйныя REST-сэрвісы і паралельныя воркеры
-  comp.data.item1: PostgreSQL, SQLite, SQLCipher (шыфраванне захаваных даных), Redis, Neo4j, ClickHouse
-  comp.data.item2: Аб’ектнае сховішча — MinIO, S3, GCS, Azure Blob
+  comp.ai.label: Сістэмы ШІ і LLM
   comp.android.item1: Kotlin і Java на Android, Android TV і AOSP; Jetpack Compose, Leanback, ExoPlayer
   comp.android.item2: Інтэграцыя з абсталяваннем у рэжыме рэальнага часу — Bluetooth, OBD2, 3D-сканеры, канвееры даных датчыкаў
   comp.android.item3: Праектаванне SDK, інжынерыя зборкі Gradle, тэсціраванне прылад праз ADB, аўтаматызацыя рэлізаў
+  comp.android.label: Android і Android TV
+  comp.backend.item1: Go (Gin), gRPC + Protobuf, HTTP/3 (QUIC), WebSockets
+  comp.backend.item2: Размеркаваныя сістэмы, уключаючы фармальныя спецыфікацыі на TLA+
+  comp.backend.item3: Высокапрадукцыйныя REST-сэрвісы і паралельныя воркеры
+  comp.backend.label: Backend-распрацоўка
   comp.cross.item1: Flutter/Dart і React Native на ўзроўні SDK — апублікаваныя пакеты, якімі карыстаюцца AWS, Google і банкі
   comp.cross.item2: Kotlin Multiplatform і агульная бізнес-логіка для Android і iOS
   comp.cross.item3: iOS на Swift; натыўныя масты і платформенныя каналы
+  comp.cross.label: Кросплатформенныя і мабільныя SDK
+  comp.data.item1: PostgreSQL, SQLite, SQLCipher (шыфраванне захаваных даных), Redis, Neo4j, ClickHouse
+  comp.data.item2: Аб’ектнае сховішча — MinIO, S3, GCS, Azure Blob
+  comp.data.label: Даныя
   comp.frontend.item1: TypeScript/React (Tailwind, Redux Toolkit, i18next), Angular
   comp.frontend.item2: Дэсктопныя праграмы на Electron і Tauri/Rust
   comp.frontend.item3: Даступнасць (WCAG 2.2 AA), бюджэты прадукцыйнасці, дызайн-сістэмы
+  comp.frontend.label: Frontend і дэсктоп
+  comp.gov.item1: Канстытуцыя як Git-падмодуль з наследаваннем і шлюзамі распаўсюджвання
+  comp.gov.item2: Дысцыпліна дакументацыі і пакрыцця тэстамі у парку з больш чым 140 рэпазіторыяў
+  comp.gov.label: Інжынернае кіраванне
   comp.infra.item1: Docker і Compose, Kubernetes + Helm, Prometheus + Grafana, OpenTelemetry
   comp.infra.item2: QEMU, Libvirt, Parallels; інструменты для вобразаў віртуальных машын і іх канфігураванне
   comp.infra.item3: CI/CD праз GitHub Actions, Gradle і Make
+  comp.infra.label: Інфраструктура і DevOps
   comp.qa.item1: Anti-bluff QA з абавязковым пацверджаннем доказамі (HelixQA); challenge-харнэсы з мутацыйнымі шлюзамі
   comp.qa.item2: go test -race, візуальна-рэгрэсійнае тэсціраванне, тэсціраванне прылад праз ADB
   comp.qa.item3: SonarQube і сканаванне бяспекі — Semgrep, gosec, Trivy, Snyk, Gitleaks, Nancy
-  comp.gov.item1: Канстытуцыя як Git-падмодуль з наследаваннем і шлюзамі распаўсюджвання
-  comp.gov.item2: Дысцыпліна дакументацыі і пакрыцця тэстамі у парку з больш чым 140 рэпазіторыяў
+  comp.qa.label: QA і забеспячэнне якасці
   edu.bsc.degree: Бакалаўр, інфарматыка і вылічальная тэхніка
   edu.bsc.location: Бялград, Сербія
   edu.msc.degree: Магістр, сучасныя інфармацыйныя тэхналогіі
   edu.msc.location: Бялград, Сербія
-  exp.bosch.b1: Узначальваў распрацоўку SDK для Connected Vehicles, які ў рэжыме рэальнага часу абменьваўся данымі з шынай OBD2 праз Bluetooth
+  exp.bosch.b1: Працаваў над Connected Vehicles SDK, узаемадзейнічаючы з шынай OBD2 праз Bluetooth у рэальным часе
   exp.bosch.b2: Распрацаваў высокапрадукцыйныя механізмы разбору, буферызацыі і захавання бесперапыннай тэлеметрыі аўтамабіляў
   exp.bosch.b3: Выпусціў SDK, якім карысталіся ў інтэграцыях з аўтамабільнымі партнёрамі
   exp.bosch.location: Бялград, Сербія
-  exp.bosch.role: SDK-распрацоўшчык
-  exp.bosch.summary: Вядучы распрацоўшчык SDK для Connected Vehicles — сувязь з шынай OBD2 праз Bluetooth у рэжыме рэальнага часу, высокапрадукцыйная апрацоўка і захаванне даных.
+  exp.bosch.role: Распрацоўшчык Android SDK
+  exp.bosch.summary: Connected Vehicles SDK — сувязь Bluetooth у рэжыме рэальнага часу з шынай OBD2, высокапрадукцыйная апрацоўка і захоўванне даных.
+  exp.deploy.b1: Узначальваў каманду Android
+  exp.deploy.location: Бялград, Сербія
+  exp.deploy.role: Кіраўнік каманды Android
+  exp.deploy.summary: Узначальваў каманду Android.
+  exp.enreach.b1: Узначальваў распрацоўку для Android у Enreach, еўрапейскай групе праграмнага забеспячэння для воблачнай тэлефаніі і ўніфікаваных камунікацый
+  exp.enreach.location: Бялград, Сербія
+  exp.enreach.role: Вядучы распрацоўшчык Android
+  exp.enreach.summary: Кіраваў распрацоўкай Android у Enreach, еўрапейскай групе праграмнага забеспячэння ў сферы хмарнай тэлефаніі і ўніфікаваных камунікацый.
+  exp.gelato.b1: Распрацаваў мабільныя дадаткі ў React Native
+  exp.gelato.location: Осла, Нарвегія (аддалена)
+  exp.gelato.role: Мабільны распрацоўшчык (React Native)
+  exp.gelato.summary: Мабільная распрацоўка ў React Native.
   exp.harness.b1: Узначальваў сямейства SDK для падраздзялення Feature Flag — Android, iOS, Flutter, React Native і серверныя асяроддзі выканання
   exp.harness.b2: Выпусціў SDK, якімі карысталіся AWS, Google і банкаўскія партнёры, з агульным рухавіком ацэнкі флагаў і ідыяматычнымі API для кожнай платформы
   exp.harness.b3: Адказваў за рэліз-інжынерыю для сямі моў праграмавання і чатырох экасістэм пакетаў
   exp.harness.location: Бялград, Сербія
-  exp.harness.role: SDK-распрацоўшчык
+  exp.harness.role: Распрацоўшчык SDK, галоўны інжынер-праграміст
   exp.harness.summary: Вядучы распрацоўшчык сямейства SDK для падраздзялення Feature Flag, арыентаванага на ўсе асноўныя мабільныя платформы і не толькі. Сярод кліентаў і партнёраў — AWS, Google і розныя банкі.
-  exp.increment.b1: Распрацаваў Android-праграму Yuno на Kotlin
-  exp.increment.location: Бялград, Сербія
-  exp.increment.role: Інжынер-праграміст (кантракт)
-  exp.increment.summary: Праграма Yuno — Android, Kotlin.
   exp.leica.b1: Рэалізаваў сувязь у рэжыме рэальнага часу з 3D-сканерамі праз Bluetooth і Wi-Fi
   exp.leica.b2: Спраектаваў апрацоўку даных на прыладзе і канвееры сінхранізацыі для вялікіх аб’ёмаў хмар кропак
   exp.leica.b3: Выканаў інтэграцыю з партнёрам Autodesk у кліентах для Android і iOS
-  exp.leica.location: Хербруг, Швейцарыя
+  exp.leica.location: Heerbrugg, Швейцарыя
   exp.leica.role: Інжынер-праграміст
   exp.leica.summary: 'Распрацоўка iOS- і Android-праграм для 3D-сканераў Leica Geosystems — сувязь з абсталяваннем у рэжыме рэальнага часу, апрацоўка і сінхранізацыя даных. Партнёр: Autodesk.'
+  exp.redelf.b1: Падтрымлівае інструменты з адкрытым зыходным кодам для Android і мабільных прылад (Android-Toolkit і іншыя)
+  exp.redelf.location: Бялград, Сербія
+  exp.redelf.role: Заснавальнік, самазаняты
+  exp.redelf.summary: Android і мабільны інструментарый з адкрытым зыходным кодам (Android-Toolkit і іншыя).
+  exp.svord.b1: Кастамізаваў аперацыйную сістэму Android 15 (AOSP), ад сістэмнага вобраза і канфігурацыі зборкі да прывілеяваных сістэмных праграм і службаў
+  exp.svord.b2: Інтэграваў функцыі VPN і бяспекі, забеспячэнне прылад і абнаўленні сістэмы па паветры (OTA), якія пастаўляюцца з HelixOTA (вобразы A/B update_engine, AVB / dm-verity, паэтапныя разгортванні)
+  exp.svord.location: Казахстан, аддалена
+  exp.svord.role: Інжынер Android AOSP (па кантракце)
+  exp.svord.summary: Базавы праект аперацыйнай сістэмы Android 15 (AOSP) - поўная кастамізацыя АС, ад сістэмнага вобраза і канфігурацыі зборкі да прывілеяваных сістэмных праграм і службаў.
+  exp.tehnicom.b1: Кіраваў распрацоўкай Android-дадаткаў для сербскіх медыя і вэб-праектаў для кліентаў у Сербіі і Вялікабрытаніі
+  exp.tehnicom.location: Бялград, Сербія
+  exp.tehnicom.role: Старшы распрацоўшчык, Android і вэб
+  exp.tehnicom.summary: 'Вядучы распрацоўшчык ключавых кліенцкіх праектаў у Сербіі і Вялікабрытаніі: Android-дадаткі для сербскіх медыя- і вэб-праектаў.'
   exp.tntech.b1: Выпусціў кліенты для бяспечных паведамленняў, пошты і пакета праграм Globex Data на Android і дэсктопе
   exp.tntech.b2: Распрацаваў мабільны кліент платформы BusRide
-  exp.tntech.location: Нові-Сад, Сербія
-  exp.tntech.role: Інжынер-праграміст (кантракт)
+  exp.tntech.location: Новы Сад, Сербія
+  exp.tntech.role: Кіраўнік мабільнай распрацоўкі (па кантракце, частковая занятасць)
   exp.tntech.summary: Праца для Globex Data (Канада і Швейцарыя) над Sekur — SekurMessenger, SekurMail, SekurSuite — і над платформай BusRide.
+  exp.youngculture.b1: Распрацаваў Android-кліент Swisscom TV (03-11/2013); кіраўнік праекта ахарактарызаваў яго як незаменнага ўдзельніка каманды
+  exp.youngculture.b2: 'Feller KNX і zeptrion (12/2013-06/2014, сумесна з Sophisticode AG): партаваў абодва iOS-дадаткі на Android у тэрмін'
+  exp.youngculture.b3: Таксама ўнёс уклад у стварэнне першай мабільнай Android-праграмы для мабільных сістэм ЭЭГ (mBrainTrain Smarting, 2013)
+  exp.youngculture.location: Бялград, Сербія (для youngculture AG, Цюрых)
+  exp.youngculture.role: Старшы інжынер-праграміст, мабільная каманда
+  exp.youngculture.summary: 'Праца мабільнай каманды для youngculture AG, Цюрых: Android-кліент Swisscom TV і Android-версіі iOS-дадаткаў Feller KNX і zeptrion.'
   identity.headline: Інжынер ШІ — інфраструктура LLM, аўтаномныя агенты і кіраванне, дзякуючы якому ім можна давяраць
   identity.location: Бялград, Сербія · Дыстанцыйна (ЕС)
   identity.role: Інжынер ШІ / распрацоўшчык праграмнага забеспячэння

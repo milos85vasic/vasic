@@ -1,0 +1,22 @@
+# chunk-boundary artifacts across all _content_*/docs/cv.md (operator review 2026-12-20): stale "15 years" -> 16; stray isolated one-word lines
+import glob,re
+for f in sorted(glob.glob('_content_*/docs/cv.md')):
+    L=open(f,encoding='utf-8').read().split('\n'); ch=[]
+    for i,x in enumerate(L):
+        if x.startswith('**') or i<25 or i>40: continue
+        pass
+    # line 31 (index 30): summary
+    s=L[30]
+    n=re.sub(r'(?<![0-9۰-۹])15(?![0-9])','16',s,count=1)
+    n=n.replace('۱۵','۱۶',1) if n==s else n
+    if n!=s: L[30]=n; ch.append('15->16')
+    out=[]; 
+    for i,x in enumerate(L):
+        if 20<i<85 and x.strip() and len(x.strip())<20 and not re.match(r'^(#|-|\*|\||---|\d)',x.strip()) and i>0 and not L[i-1].strip() and i+1<len(L) and not L[i+1].strip():
+            ch.append('stray:'+x.strip()); 
+            # drop it and the following blank line
+            L[i]=None; L[i+1]=L[i+1] if False else L[i+1]; 
+            continue
+        out.append(x)
+    t='\n'.join(out); t=re.sub(r'\n{3,}','\n\n',t)
+    if ch: open(f,'w',encoding='utf-8').write(t); print(f,ch)

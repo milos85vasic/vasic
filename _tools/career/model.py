@@ -41,6 +41,8 @@ PLACEHOLDER_PATTERNS = (
 )
 
 _MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+#: Experience dates may be year-only (YYYY) where the verified record carries no month.
+_JOB_DATE_RE = re.compile(r"^(\d{4})(-(0[1-9]|1[0-2]))?$")
 _HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
@@ -323,10 +325,10 @@ def validate(profile: Profile, areas: list[Area]) -> list[str]:
             value = job.get(key)
             if value in ("", None):
                 continue
-            if not _MONTH_RE.match(str(value)):
-                errors.append(f"{where}.{key}: expected YYYY-MM, got {value!r}")
+            if not _JOB_DATE_RE.match(str(value)):
+                errors.append(f"{where}.{key}: expected YYYY-MM or YYYY, got {value!r}")
         start, end = job.get("start"), job.get("end")
-        if _MONTH_RE.match(str(start or "")) and _MONTH_RE.match(str(end or "")):
+        if _JOB_DATE_RE.match(str(start or "")) and _JOB_DATE_RE.match(str(end or "")):
             if str(end) < str(start):
                 errors.append(f"{where}: end {end} precedes start {start}")
         if job.get("current") and job.get("end"):

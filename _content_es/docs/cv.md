@@ -28,7 +28,7 @@ note: Skills and projects are evidence-based (repository READMEs + analysis). Ex
 
 ## Resumen
 
-Ingeniero AI/software que construye sistemas de desarrollo AI de principio a fin —desde infraestructura LLM multi-proveedor y agentes autónomos hasta las capas de control de calidad y gobernanza que garantizan su fiabilidad. No entrego demostraciones; entrego plataformas. Más de 15 años de experiencia profesional en ingeniería (desde 2009) en SDKs móviles, integración de hardware en tiempo real y backends distribuidos, que ahora convergen en un único objetivo: hacer que el desarrollo AI autónomo sea confiable a escala.
+Ingeniero AI/software que construye sistemas de desarrollo AI de principio a fin —desde infraestructura LLM multi-proveedor y agentes autónomos hasta las capas de control de calidad y gobernanza que garantizan su fiabilidad. No entrego demostraciones; entrego plataformas. Más de 16 años de experiencia profesional en ingeniería (desde 2009) en SDKs móviles, integración de hardware en tiempo real y backends distribuidos, que ahora convergen en un único objetivo: hacer que el desarrollo AI autónomo sea confiable a escala.
 
 Diseño flotas, no monolitos —grandes aplicaciones de producto compuestas por docenas de módulos pequeños, desacoplados y probados de forma independiente, cada uno heredando un Constitution de ingeniería compartido y verificado mediante una disciplina de control de calidad basada en evidencia y con compuertas anti-engaño. Lenguaje principal: Go, con Kotlin/KMP, TypeScript/React, Python, Swift y Shell. Principio rector, aplicado de forma mecánica y no solo enunciado: una funcionalidad está terminada solo cuando un usuario real puede utilizarla y existe evidencia capturada que lo demuestra.
 
@@ -44,7 +44,6 @@ Diseño flotas, no monolitos —grandes aplicaciones de producto compuestas por 
 - **Control de calidad / ingeniería de calidad:** control de calidad basado en evidencia y compuertas anti-engaño (HelixQA), arneses de desafío con compuertas de mutación, `go test -race`, pruebas de regresión visual, pruebas en dispositivos ADB, SonarQube, escaneo de seguridad (semgrep/gosec/trivy/snyk/gitleaks/nancy).
 - **Gobernanza de ingeniería:** Constitution como submódulo; compuertas de herencia y propagación; disciplina de documentación y cobertura en una flota de más de 140 repositorios.
 
-
 ## Proyectos seleccionados
 
 ### Gobernanza y control de calidad
@@ -58,7 +57,6 @@ Diseño flotas, no monolitos —grandes aplicaciones de producto compuestas por 
 - **LLMProvider / LLMOrchestrator / LLMsVerifier** — la columna vertebral de la infraestructura LLM: una única interfaz sobre 43 proveedores con *circuit breakers*, monitoreo de salud, reintentos con *backoff* aleatorio y descubrimiento de modelos honesto (sin *fallbacks* codificados); un plano de control *thread-safe* que genera y dirige agentes CLI sin interfaz gráfica (OpenCode, Claude Code, Gemini, Junie, Qwen Code) mediante un protocolo híbrido de tuberías y archivos; y una fuente de verdad de verificación cuyo *gate* obligatorio "¿Ves mi código?" garantiza que solo los modelos probados como funcionales se marquen como utilizables o se exporten.
 - **HelixMemory / HelixSpecifier** — un motor unificado de memoria cognitiva que fusiona cuatro *backends* de primera categoría (Mem0, Cognee, Letta, Graphiti) bajo una única interfaz con búsqueda paralela y reordenamiento entre fuentes; y un motor de fusión para desarrollo basado en especificaciones que ajusta su propio protocolo a la escala del trabajo y respalda las especificaciones con debates multiagente.
 - **HelixTrack** — una alternativa JIRA + Confluence de código abierto (buque insignia de la línea Helix-Track): microservicios Go con una API API unificada y enrutada por acciones sobre HTTP/3, cifrado SQLCipher en reposo y clientes nativos para Web/Escritorio/Android/iOS.
-
 
 ### Herramientas de nivel profesional (utilidades vasic-digitales)
 - **Catalogizer** — gestión de colecciones multimedia con soporte multiprotocolo, cifrado y autoalojamiento (Go/Gin + React), resistente a almacenamiento en red inestable, construida sobre 21 submódulos reutilizables.
@@ -76,20 +74,20 @@ Go · Kotlin · Kotlin Multiplatform · TypeScript · JavaScript · Python · Sw
 
 ## Experiencia
 
-*Ingeniero de software desde 2009, con experiencia en todo el ciclo de desarrollo: planificación, desarrollo, liderazgo de equipos e implementación. El historial completo a continuación proviene del registro verificado del candidato (milosvasic.ru).*
+*Ingeniero de software desde 2009, en todo el ciclo de vida del desarrollo — planificación, desarrollo, liderazgo de equipos y despliegue. Cronología según el historial verificado del candidato, en orden inverso.*
 
-### Puestos a tiempo completo
-
-- **Desarrollador SDK — Harness** (harness.io), Belgrado, Serbia · 03/2020 – 12/2024. Desarrollador principal en la familia de SDKs para la división de Feature Flag de la empresa, enfocado en todas las principales plataformas móviles y más allá. Clientes y socios incluyeron AWS, Google y varios bancos. *Tecnologías: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
-- **Ingeniero de Software — Leica Geosystems** (leica-geosystems.com), Heerbrugg, Suiza · 02/2016 – 02/2020. Ingeniería principalmente en iOS y Android para los escáneres 3D de vanguardia de Leica Geosystems: comunicación en tiempo real con el hardware, procesamiento de datos y sincronización. Socio: Autodesk. *Tecnologías: Android, iOS, Java, Kotlin, Swift, C++.*
-- **Desarrollador SDK — Bosch** (bosch.rs), Belgrado, Serbia · 01/2010 – 01/2016. Desarrollador principal de SDK para el proyecto Vehículos Conectados: comunicación Bluetooth en tiempo real con el bus OBD2, procesamiento de datos de alto rendimiento y persistencia. *Tecnologías: Android, Java, Kotlin.*
-
-
-### Otros compromisos
-
-- **TN-TECH** (tn-tech.co.rs), Novi Sad, Serbia · media jornada, desde 03/2017. Trabajo para Globex Data (Canadá y Suiza) — Sekur (SekurMessenger), SekurMail, SekurSuite — y la plataforma BusRide. *Tecnologías: Android, Java, Kotlin, C++, Qt.*
-- **Increment Loop** (incrementloop.com), Belgrado, Serbia · media jornada, desde 09/2023. La aplicación Yuno. *Tecnologías: Android, Kotlin.*
-- **Organizaciones propias / de código abierto** — HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils) y Vasic Digital (Android-Toolkit, Network-Binder), detalladas en Proyectos seleccionados más arriba.
+- **Ingeniero Android AOSP (contrato) — Svord Industries**, Kazajistán, remoto · 2025 - Presente. Proyecto de sistema operativo base Android 15 (AOSP): personalización completa del SO, desde la imagen del sistema y la configuración de compilación hasta aplicaciones y servicios de sistema privilegiados. Integración de VPN y seguridad, aprovisionamiento de dispositivos y actualizaciones del sistema over-the-air entregadas con HelixOTA (imágenes update_engine A/B, AVB / dm-verity, despliegues escalonados). *Tecnologías: AOSP 15, plataforma Android, Kotlin, Java, Go, SELinux, VPN, OTA, ADB.*
+- **SDK Desarrollador, Ingeniero de Software Staff — Harness** (harness.io), Belgrado, Serbia · 05/2021 – 12/2024. Desarrollador principal de la familia Feature Flag SDK para todas las principales plataformas móviles y más allá; clientes y socios incluyeron AWS, Google y bancos. Entregó SDKs con un motor de evaluación compartido e APIs idiomáticas por plataforma; dirigió la ingeniería de lanzamientos en siete lenguajes y cuatro ecosistemas de paquetes. *Tecnologías: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
+- **Desarrollador móvil (React Native) — Gelato**, Oslo, Noruega (remoto) · 07/2022 – 07/2023. Desarrollo móvil en React Native. *Tecnologías: React Native, TypeScript.*
+- **Desarrollador Android Principal — Enreach (formerly Summa)**, Belgrado, Serbia · 02/2020 – 05/2021. Lideré el desarrollo de Android en Enreach, el grupo europeo de software de telefonía en la nube y comunicaciones unificadas. *Tecnologías: Android, Kotlin, Java.*
+- **Jefe de Desarrollo Móvil (contrato, tiempo parcial) — TN-TECH** (tn-tech.co.rs), Novi Sad, Serbia · 03/2017 – Presente. Clientes seguros de mensajería, correo y suite (Sekur: SekurMessenger, SekurMail, SekurSuite) para Globex Data (Canadá, Suiza) y el cliente móvil de la plataforma BusRide. *Tecnologías: Android, Java, Kotlin, C++, Qt.*
+- **Ingeniero de software — Leica Geosystems** (leica-geosystems.com), Heerbrugg, Suiza · 05/2019 – 01/2020. Aplicaciones para Android e iOS para escáneres láser 3D Leica: comunicación de hardware en tiempo real mediante Bluetooth y Wi-Fi, procesamiento y sincronización de datos; socio: Autodesk. Se añadió soporte para smartphones a la aplicación de tablet existente; se corrigieron defectos y se optimizó la base de código. *Tecnologías: Android, iOS, Java, Kotlin, Swift, C++.*
+- **Android SDK Desarrollador — Bosch** (bosch.rs), Belgrado, Serbia · 04/2016 – 01/2018. Vehículos Conectados SDK: comunicación Bluetooth en tiempo real con el bus OBD2 y procesamiento y persistencia de datos de alto rendimiento. *Tecnologías: Android, Java.*
+- **Líder de equipo Android — Deploy Inc.**, Belgrado, Serbia · 09/2014 – 04/2016. Lideré el equipo de Android. *Tecnologías: Android, Java.*
+- **Ingeniero de Software Senior, equipo móvil — youngculture AG**Belgrado, Serbia (para youngculture AG, Zúrich) · 03/2013 – 07/2014. Cliente Android Swisscom TV (03-11/2013), descrito por el responsable del proyecto como un miembro insustituible del equipo. Feller KNX y zeptrion (12/2013-06/2014, con Sophisticode AG): porté ambas aplicaciones de iOS a Android, cumpliendo los plazos. También contribuí a la primera aplicación móvil Android para sistemas EEG móviles (mBrainTrain Smarting, 2013). *Tecnologías: Android, Java, MVC.*
+- **Desarrollador Senior, Android y Web — Tehnicom Solutions**, Belgrado, Serbia · 11/2010 – 03/2013. Desarrollador principal en proyectos clave para clientes en Serbia y el Reino Unido: aplicaciones Android para medios de comunicación serbios y proyectos web. *Tecnologías: Android, Java, Web.*
+- **Fundador, autónomo — Red Elf**, Belgrado, Serbia · 04/2020 – Presente. Herramientas de código abierto para Android y móvil (Android-Toolkit y otras). *Tecnologías: Kotlin, Android.*
+- **Código abierto / organizaciones propias**— HelixTrack, Server Factory (Mail Server Factory, Parallels-Utils, Qemu-Utils) y Vasic Digital (Android-Toolkit, Network-Binder), detallados en Proyectos seleccionados arriba.
 
 ## Publicaciones
 

@@ -1,0 +1,2 @@
+fa career-strings deepseek-flash try1 maxchars=600 rc=1 output=yes
+fa career-strings deepseek-flash try2 maxchars=300 rc=1 output=yes

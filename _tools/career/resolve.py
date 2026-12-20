@@ -77,6 +77,8 @@ def _templates(profile: Any, bundle: LocaleBundle) -> dict[str, str]:
 
 
 def _fmt_month(value: str, bundle: LocaleBundle) -> str:
+    if "-" not in str(value):  # year-only date: the record carries no month
+        return str(year_number(value))
     month = bundle.months[month_number(value)]
     return bundle.date_month_year.format(month=month, year=year_number(value))
 
