@@ -28,7 +28,7 @@ note: Skills and projects are evidence-based (repository READMEs + analysis). Ex
 
 ## Resumen
 
-Ingeniero AI/software que construye sistemas de desarrollo AI de principio a fin —desde infraestructura LLM multi-proveedor y agentes autónomos hasta las capas de control de calidad y gobernanza que garantizan su fiabilidad. No entrego demostraciones; entrego plataformas. Más de 15 años de experiencia profesional en ingeniería (desde 2009) en SDKs móviles, integración de hardware en tiempo real y backends distribuidos, que ahora convergen en un único objetivo: hacer que el desarrollo AI autónomo sea confiable a escala.
+Ingeniero AI/software que construye sistemas de desarrollo AI de principio a fin —desde infraestructura LLM multi-proveedor y agentes autónomos hasta las capas de control de calidad y gobernanza que garantizan su fiabilidad. No entrego demostraciones; entrego plataformas. Más de 16 años de experiencia profesional en ingeniería (desde 2009) en SDKs móviles, integración de hardware en tiempo real y backends distribuidos, que ahora convergen en un único objetivo: hacer que el desarrollo AI autónomo sea confiable a escala.
 
 Diseño flotas, no monolitos —grandes aplicaciones de producto compuestas por docenas de módulos pequeños, desacoplados y probados de forma independiente, cada uno heredando un Constitution de ingeniería compartido y verificado mediante una disciplina de control de calidad basada en evidencia y con compuertas anti-engaño. Lenguaje principal: Go, con Kotlin/KMP, TypeScript/React, Python, Swift y Shell. Principio rector, aplicado de forma mecánica y no solo enunciado: una funcionalidad está terminada solo cuando un usuario real puede utilizarla y existe evidencia capturada que lo demuestra.
 
@@ -44,7 +44,6 @@ Diseño flotas, no monolitos —grandes aplicaciones de producto compuestas por 
 - **Control de calidad / ingeniería de calidad:** control de calidad basado en evidencia y compuertas anti-engaño (HelixQA), arneses de desafío con compuertas de mutación, `go test -race`, pruebas de regresión visual, pruebas en dispositivos ADB, SonarQube, escaneo de seguridad (semgrep/gosec/trivy/snyk/gitleaks/nancy).
 - **Gobernanza de ingeniería:** Constitution como submódulo; compuertas de herencia y propagación; disciplina de documentación y cobertura en una flota de más de 140 repositorios.
 
-
 ## Proyectos seleccionados
 
 ### Gobernanza y control de calidad
@@ -58,7 +57,6 @@ Diseño flotas, no monolitos —grandes aplicaciones de producto compuestas por 
 - **LLMProvider / LLMOrchestrator / LLMsVerifier** — la columna vertebral de la infraestructura LLM: una única interfaz sobre 43 proveedores con *circuit breakers*, monitoreo de salud, reintentos con *backoff* aleatorio y descubrimiento de modelos honesto (sin *fallbacks* codificados); un plano de control *thread-safe* que genera y dirige agentes CLI sin interfaz gráfica (OpenCode, Claude Code, Gemini, Junie, Qwen Code) mediante un protocolo híbrido de tuberías y archivos; y una fuente de verdad de verificación cuyo *gate* obligatorio "¿Ves mi código?" garantiza que solo los modelos probados como funcionales se marquen como utilizables o se exporten.
 - **HelixMemory / HelixSpecifier** — un motor unificado de memoria cognitiva que fusiona cuatro *backends* de primera categoría (Mem0, Cognee, Letta, Graphiti) bajo una única interfaz con búsqueda paralela y reordenamiento entre fuentes; y un motor de fusión para desarrollo basado en especificaciones que ajusta su propio protocolo a la escala del trabajo y respalda las especificaciones con debates multiagente.
 - **HelixTrack** — una alternativa JIRA + Confluence de código abierto (buque insignia de la línea Helix-Track): microservicios Go con una API API unificada y enrutada por acciones sobre HTTP/3, cifrado SQLCipher en reposo y clientes nativos para Web/Escritorio/Android/iOS.
-
 
 ### Herramientas de nivel profesional (utilidades vasic-digitales)
 - **Catalogizer** — gestión de colecciones multimedia con soporte multiprotocolo, cifrado y autoalojamiento (Go/Gin + React), resistente a almacenamiento en red inestable, construida sobre 21 submódulos reutilizables.

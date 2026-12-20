@@ -24,7 +24,7 @@
       "id": "content.nonempty",
       "family": "CONTENT",
       "status": "PASS",
-      "detail": "extracted 436 words (min 40)"
+      "detail": "extracted 488 words (min 40)"
     },
     {
       "id": "textual.no-leak",

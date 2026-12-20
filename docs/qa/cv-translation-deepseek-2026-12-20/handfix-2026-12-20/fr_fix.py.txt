@@ -1,0 +1,29 @@
+import sys,re; sys.path.insert(0,'WORKDIR')
+from apply import run
+CV='_content_fr/docs/cv.md'; Y='_content/career/locales/fr.yaml'
+E=[(CV,'SDK Développeur, Ingénieur logiciel principal','Développeur SDK, ingénieur logiciel Staff'),
+(CV,'Développeur Android Lead','Développeur Android principal'),
+(CV,'Dirigé le développement','A dirigé le développement'),(CV,'Dirigé l’équipe Android','A dirigé l’équipe Android'),
+(CV,'Développement mobile au sein de React Native','Développement mobile avec React Native'),
+(Y,'applications mobiles dans React Native','applications mobiles avec React Native'),(Y,'Développement mobile dans React Native','Développement mobile avec React Native'),
+(CV,'Véhicules Connectés SDK :','SDK Connected Vehicles :'),
+(Y,'A travaillé sur les véhicules connectés SDK, en dialoguant en temps réel avec le bus OBD2 via Bluetooth','A travaillé sur le SDK Connected Vehicles, en communiquant en temps réel avec le bus OBD2 via Bluetooth'),
+(Y,'Véhicules connectés SDK —','SDK Connected Vehicles —'),
+(CV,'par ordre inverse','par ordre antéchronologique'),
+(CV,'organisations internes**—','organisations propres** —'),
+(CV,'une API API unifiée','une API unifiée'),
+(CV,'Technos :','Technologies :'),
+(Y,'Open-source / organisations internes','Open-source / organisations propres'),
+(Y,'(AOSP) - personnalisation','(AOSP) : personnalisation'),
+]
+run(E,'fr')
+t=open(CV,encoding='utf-8').read()
+t=re.sub(r'(Présent|Aujourd’hui|aujourd’hui)','aujourd’hui',t)
+t=re.sub(r'(\d{4}) - aujourd','\\1 – aujourd',t)
+t=re.sub(r"(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])",'’',t)
+open(CV,'w',encoding='utf-8').write(t)
+y=open(Y,encoding='utf-8').read()
+y=y.replace("''","’") if False else y
+y=re.sub(r"(?<=[A-Za-zÀ-ÿ])''(?=[A-Za-zÀ-ÿ])",'’',y)
+y=re.sub(r"(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])",'’',y)
+open(Y,'w',encoding='utf-8').write(y)

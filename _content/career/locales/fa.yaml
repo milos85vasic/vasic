@@ -112,12 +112,12 @@ strings:
   edu.bsc.location: 'بلگراد، صربستان'
   edu.msc.degree: 'کارشناسی ارشد — فناوری‌های نوین اطلاعات'
   edu.msc.location: 'بلگراد، صربستان'
-  exp.bosch.b1: روی خودروهای متصل SDK کار کردم و به‌صورت لحظه‌ای از طریق Bluetooth با باس OBD2 ارتباط برقرار می‌کردم
+  exp.bosch.b1: روی Connected Vehicles SDK کار کرد و به‌صورت بی‌درنگ از طریق Bluetooth با گذرگاه OBD2 ارتباط برقرار می‌کرد
   exp.bosch.b2: 'مهندسی تجزیه (parsing)، بافرینگ و ذخیره‌سازی با کارایی بالا برای تله‌متری پیوستهٔ خودرو'
   exp.bosch.b3: 'تحویل SDKای که در یکپارچه‌سازی با شرکای خودروسازی به کار گرفته شد'
   exp.bosch.location: 'بلگراد، صربستان'
   exp.bosch.role: توسعه‌دهندهٔ اندروید SDK
-  exp.bosch.summary: خودروهای متصل SDK — ارتباط زمان‌واقعی Bluetooth با گذرگاه OBD2، پردازش و ماندگاری داده با کارایی بالا.
+  exp.bosch.summary: Connected Vehicles SDK — ارتباط بی‌درنگ Bluetooth با گذرگاه OBD2، پردازش و ماندگاری داده با کارایی بالا.
   exp.deploy.b1: تیم اندروید را رهبری کرد
   exp.deploy.location: بلگراد، صربستان
   exp.deploy.role: سرپرست تیم اندروید
@@ -126,7 +126,7 @@ strings:
   exp.enreach.location: بلگراد، صربستان
   exp.enreach.role: توسعه‌دهنده ارشد اندروید
   exp.enreach.summary: توسعه اندروید را در Enreach، گروه نرم‌افزاری اروپاییِ تلفن ابری و ارتباطات یکپارچه، رهبری کرد.
-  exp.gelato.b1: اپلیکیشن‌های موبایلی را در React Native توسعه داد.
+  exp.gelato.b1: اپلیکیشن‌های موبایلی را در React Native توسعه داد
   exp.gelato.location: اسلو، نروژ (دورکاری)
   exp.gelato.role: توسعه‌دهندهٔ موبایل (React Native)
   exp.gelato.summary: توسعهٔ موبایل در React Native.
@@ -134,7 +134,7 @@ strings:
   exp.harness.b2: 'تحویل SDKهایی که شرکای AWS، Google و بانکی از آن‌ها استفاده می‌کردند، با موتور ارزیابی مشترک و APIهای متناسب با هر پلتفرم'
   exp.harness.b3: 'مسئولیت مهندسی انتشار در هفت زبان و چهار اکوسیستم بسته‌بندی'
   exp.harness.location: 'بلگراد، صربستان'
-  exp.harness.role: SDK توسعه‌دهنده، مهندس ارشد نرم‌افزار
+  exp.harness.role: توسعه‌دهندهٔ SDK، مهندس ارشد نرم‌افزار
   exp.harness.summary: 'توسعه‌دهندهٔ ارشد خانوادهٔ SDKهای بخش Feature Flag شرکت، با تمرکز بر همهٔ پلتفرم‌های اصلی موبایل و فراتر از آن. مشتریان و شرکا شامل AWS، Google و چند بانک بودند.'
   exp.leica.b1: 'ساخت ارتباط بی‌درنگ با سخت‌افزار اسکن سه‌بعدی از طریق Bluetooth و Wi-Fi'
   exp.leica.b2: 'طراحی خط لوله‌های پردازش روی دستگاه و همگام‌سازی برای دادهٔ حجیم ابر نقاط'
@@ -144,13 +144,13 @@ strings:
   exp.leica.summary: 'مهندسی iOS و Android برای اسکنرهای سه‌بعدی Leica Geosystems — ارتباط بی‌درنگ با سخت‌افزار، پردازش داده و همگام‌سازی. شریک: Autodesk.'
   exp.redelf.b1: ابزارهای متن‌باز اندروید و موبایل (Android-Toolkit و موارد دیگر) را نگهداری می‌کند
   exp.redelf.location: بلگراد، صربستان
-  exp.redelf.role: بنیان‌گذار، خودکارفرما
+  exp.redelf.role: بنیان‌گذار، خوداشتغال
   exp.redelf.summary: ابزارهای متن‌باز اندروید و موبایل (Android-Toolkit و موارد دیگر).
   exp.svord.b1: سیستم‌عامل Android 15 (AOSP) را از تصویر سیستم و پیکربندی ساخت گرفته تا برنامه‌ها و سرویس‌های سیستمی دارای دسترسی ویژه، سفارشی‌سازی کرد
-  exp.svord.b2: ویژگی‌های یکپارچهٔ VPN و امنیتی، تأمین دستگاه و به‌روزرسانی‌های سیستمی بی‌سیم که همراه با HelixOTA ارائه می‌شوند (تصاویر A/B update_engine، AVB / dm-verity، استقرار مرحله‌ای)
-  exp.svord.location: قزاقستان، دورافتاده
+  exp.svord.b2: ادغام قابلیت‌های VPN و امنیتی، تأمین دستگاه و به‌روزرسانی‌های سیستمی بی‌سیم (OTA) که با HelixOTA ارائه می‌شود (تصاویر A/B update_engine، AVB / dm-verity، استقرار مرحله‌ای)
+  exp.svord.location: قزاقستان، دورکاری
   exp.svord.role: مهندس اندروید AOSP (قراردادی)
-  exp.svord.summary: پروژه سیستم‌عامل پایه Android 15 (AOSP) - سفارشی‌سازی کامل سیستم‌عامل، از ایمیج سیستم و پیکربندی بیلد تا اپلیکیشن‌ها و سرویس‌های سیستمی ممتاز.
+  exp.svord.summary: پروژه سیستم‌عامل پایه Android 15 (AOSP) - سفارشی‌سازی کامل سیستم‌عامل، از تصویر سیستم و پیکربندی ساخت تا اپلیکیشن‌ها و سرویس‌های سیستمی ممتاز.
   exp.tehnicom.b1: توسعهٔ اپلیکیشن‌های اندروید برای رسانه‌های صربستان و پروژه‌های وب برای مشتریان در صربستان و بریتانیا را رهبری کرد
   exp.tehnicom.location: بلگراد، صربستان
   exp.tehnicom.role: توسعه‌دهنده ارشد، اندروید و وب
@@ -160,12 +160,12 @@ strings:
   exp.tntech.location: 'نووی ساد، صربستان'
   exp.tntech.role: مدیر توسعه موبایل (قراردادی، پاره‌وقت)
   exp.tntech.summary: 'کار برای Globex Data (کانادا و سوئیس) روی Sekur — SekurMessenger، SekurMail، SekurSuite — و پلتفرم BusRide.'
-  exp.youngculture.b1: کلاینت اندروید Swisscom TV را ساخت (03-11/2013)؛ سرپرست پروژه او را عضوی بی‌جایگزین در تیم توصیف کرد.
+  exp.youngculture.b1: کلاینت اندروید Swisscom TV را ساخت (۰۳–۱۱/۲۰۱۳)؛ سرپرست پروژه او را عضوی بی‌جایگزین در تیم توصیف کرد
   exp.youngculture.b2: 'Feller KNX و zeptrion (۱۲/۲۰۱۳–۰۶/۲۰۱۴، با Sophisticode AG): هر دو اپلیکیشن iOS را به‌موقع به Android پورت کرد'
   exp.youngculture.b3: همچنین در توسعهٔ نخستین اپلیکیشن اندروید موبایل برای سیستم‌های EEG همراه (mBrainTrain Smarting، ۲۰۱۳) مشارکت کرد
   exp.youngculture.location: بلگراد، صربستان (برای youngculture AG، زوریخ)
   exp.youngculture.role: مهندس ارشد نرم‌افزار، تیم موبایل
-  exp.youngculture.summary: 'کار تیم موبایل برای youngculture AG، زوریخ: کلاینت اندروید Swisscom TV و نسخه‌های اندرویدیِ اپلیکیشن‌های iOS فِلر KNX و zeptrion.'
+  exp.youngculture.summary: 'کار تیم موبایل برای youngculture AG، زوریخ: کلاینت اندروید Swisscom TV و نسخه‌های اندرویدیِ اپلیکیشن‌های iOS Feller KNX و zeptrion.'
   identity.headline: 'مهندس هوش مصنوعی — زیرساخت LLM، عامل‌های خودکار و حاکمیت مهندسی‌ای که آن‌ها را قابل‌اعتماد می‌کند'
   identity.location: 'بلگراد، صربستان · دورکاری (اتحادیهٔ اروپا)'
   identity.role: 'مهندس هوش مصنوعی / مهندس نرم‌افزار'

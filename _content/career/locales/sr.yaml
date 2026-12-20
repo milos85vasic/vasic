@@ -118,20 +118,20 @@ strings:
   edu.bsc.location: "Београд, Србија"
   edu.msc.degree: "M.Sc, Савремене информационе технологије"
   edu.msc.location: "Београд, Србија"
-  exp.bosch.b1: Радио на повезаним возилима SDK, комуницирајући са OBD2 магистралом преко Bluetooth у реалном времену
+  exp.bosch.b1: Радио на Connected Vehicles SDK-у, комуницирајући са OBD2 магистралом преко Bluetooth у реалном времену
   exp.bosch.b2: "Развио високоперформантно парсирање, баферовање и перзистенцију за континуирану телеметрију возила"
   exp.bosch.b3: "Испоручио SDK који је усвојен у интеграцијама партнера из аутомобилске индустрије"
   exp.bosch.location: "Београд, Србија"
   exp.bosch.role: Android SDK програмер
-  exp.bosch.summary: Повезана возила SDK — комуникација Bluetooth у реалном времену са OBD2 магистралом, високоперформантна обрада података и перзистенција.
+  exp.bosch.summary: Connected Vehicles SDK — комуникација Bluetooth у реалном времену са OBD2 магистралом, високоперформантна обрада података и перзистенција.
   exp.deploy.b1: Водио Android тим
   exp.deploy.location: Београд, Србија
   exp.deploy.role: Вођа Android тима
   exp.deploy.summary: Водио Android тим.
-  exp.enreach.b1: Водио Android развој у компанији Енреацх, европској софтверској групи за цлоуд телефонију и обједињене комуникације
+  exp.enreach.b1: Водио Android развој у компанији Enreach, европској софтверској групи за cloud телефонију и обједињене комуникације
   exp.enreach.location: Београд, Србија
-  exp.enreach.role: Водећи Android програмер
-  exp.enreach.summary: Водио је Android развој у компанији Енреацх, европској софтверској групи за цлоуд телефонију и обједињене комуникације.
+  exp.enreach.role: Главни Android програмер
+  exp.enreach.summary: Водио је Android развој у компанији Enreach, европској софтверској групи за cloud телефонију и обједињене комуникације.
   exp.gelato.b1: Развијао је мобилне апликације у React Native
   exp.gelato.location: Осло, Норвешка (рад на даљину)
   exp.gelato.role: Програмер мобилних апликација (React Native)
@@ -145,18 +145,18 @@ strings:
   exp.leica.b1: "Изградио комуникацију у реалном времену са хардвером 3D скенера преко Bluetooth-а и Wi-Fi-ја"
   exp.leica.b2: "Пројектовао токове обраде и синхронизације података на самом уређају за велике количине података облака тачака"
   exp.leica.b3: "Реализовао партнерску интеграцију са компанијом Autodesk у Android и iOS клијентима"
-  exp.leica.location: "Хербруг, Швајцарска"
+  exp.leica.location: "Heerbrugg, Швајцарска"
   exp.leica.role: "Инжењер софтвера"
   exp.leica.summary: "iOS и Android инжењерство за 3D скенере компаније Leica Geosystems — комуникација са хардвером у реалном времену, обрада и синхронизација података. Партнер: Autodesk."
-  exp.redelf.b1: Одржава опен-соурце алате за Android и мобилне платформе (Android-Тоолкит и друге)
+  exp.redelf.b1: Одржава open-source алате за Android и мобилне платформе (Android-Toolkit и друге)
   exp.redelf.location: Београд, Србија
   exp.redelf.role: Оснивач, самозапослени
-  exp.redelf.summary: Android и мобилни алати отвореног кода (Android-Тоолкит и други).
-  exp.svord.b1: Прилагодио Android 15 (AOSP) оперативни систем, од системске слике и конфигурације буилд-а до привилегованих системских апликација и сервиса
-  exp.svord.b2: Интегрисао ВПН и безбедносне функције, провизионирање уређаја и OTA ажурирања система испоручена са HelixOTA (А/Б упдате_енгине слике, АВБ / дм-verity, постепена увођења)
+  exp.redelf.summary: Android и мобилни алати отвореног кода (Android-Toolkit и други).
+  exp.svord.b1: Прилагодио Android 15 (AOSP) оперативни систем, од системске слике и конфигурације build-а до привилегованих системских апликација и сервиса
+  exp.svord.b2: Интегрисао VPN и безбедносне функције, провизионирање уређаја и OTA ажурирања система испоручена са HelixOTA (A/B update_engine слике, AVB / dm-verity, постепено увођење)
   exp.svord.location: Казахстан, рад на даљину
   exp.svord.role: Android AOSP инжењер (по уговору)
-  exp.svord.summary: Пројекат основног оперативног система Android 15 (AOSP) – потпуна прилагодба OS-а, од системске слике и конфигурације буилд-а до привилегованих системских апликација и сервиса.
+  exp.svord.summary: Пројекат основног оперативног система Android 15 (AOSP) – потпуна прилагодба OS-а, од системске слике и конфигурације build-а до привилегованих системских апликација и сервиса.
   exp.tehnicom.b1: Водио развој Android апликација за српске медије и веб пројеката за клијенте у Србији и Уједињеном Краљевству
   exp.tehnicom.location: Београд, Србија
   exp.tehnicom.role: Виши програмер, Android и веб
@@ -167,11 +167,11 @@ strings:
   exp.tntech.role: Руководилац мобилног развоја (по уговору, непуно радно време)
   exp.tntech.summary: "Рад за компанију Globex Data (Канада и Швајцарска) на производу Sekur — SekurMessenger, SekurMail, SekurSuite — и на платформи BusRide."
   exp.youngculture.b1: Развио Android клијент за Swisscom TV (03–11/2013), а вођа пројекта га је описао као незаменљивог члана тима
-  exp.youngculture.b2: 'Феллер KNX и зептрион (12/2013–06/2014, са Сопхистицоде АГ): портовао обе iOS апликације на Android, у предвиђеном року'
-  exp.youngculture.b3: Такође је допринео првој мобилној Android апликацији за мобилне ЕЕГ системе (мБраинТраин Смартинг, 2013)
-  exp.youngculture.location: Београд, Србија (за youngculture АГ, Цирих)
+  exp.youngculture.b2: 'Feller KNX и zeptrion (12/2013–06/2014, са Sophisticode AG): портовао обе iOS апликације на Android, у предвиђеном року'
+  exp.youngculture.b3: Такође је допринео првој мобилној Android апликацији за мобилне ЕЕГ системе (mBrainTrain Smarting, 2013)
+  exp.youngculture.location: Београд, Србија (за youngculture AG, Цирих)
   exp.youngculture.role: Виши софтверски инжењер, мобилни тим
-  exp.youngculture.summary: 'Рад у мобилном тиму за youngculture АГ, Цирих: Android клијент за Swisscom TV и Android портови iOS апликација Феллер KNX и зептрион.'
+  exp.youngculture.summary: 'Рад у мобилном тиму за youngculture AG, Цирих: Android клијент за Swisscom TV и Android портови iOS апликација Feller KNX и zeptrion.'
   identity.headline: "AI инжењер — инфраструктура за LLM, аутономни агенти и управљање које их чини поузданим"
   identity.location: "Београд, Србија · Рад на даљину (ЕУ)"
   identity.role: "AI инжењер / инжењер софтвера"

@@ -112,12 +112,12 @@ strings:
   edu.bsc.location: "Belgrade, Serbie"
   edu.msc.degree: "Master en technologies de l’information contemporaines (M.Sc.)"
   edu.msc.location: "Belgrade, Serbie"
-  exp.bosch.b1: A travaillé sur les véhicules connectés SDK, en dialoguant en temps réel avec le bus OBD2 via Bluetooth
+  exp.bosch.b1: A travaillé sur le SDK Connected Vehicles, en communiquant en temps réel avec le bus OBD2 via Bluetooth
   exp.bosch.b2: "Conception de l’analyse, de la mise en tampon et de la persistance haute performance pour la télémétrie continue des véhicules."
   exp.bosch.b3: "Livraison d’un SDK adopté par les partenaires automobiles dans leurs intégrations."
   exp.bosch.location: "Belgrade, Serbie"
   exp.bosch.role: Développeur Android SDK
-  exp.bosch.summary: Véhicules connectés SDK — communication en temps réel Bluetooth avec le bus OBD2, traitement et persistance de données à haute performance.
+  exp.bosch.summary: SDK Connected Vehicles — communication en temps réel Bluetooth avec le bus OBD2, traitement et persistance de données à haute performance.
   exp.deploy.b1: A dirigé l’équipe Android
   exp.deploy.location: Belgrade, Serbie
   exp.deploy.role: Chef d’équipe Android
@@ -126,10 +126,10 @@ strings:
   exp.enreach.location: Belgrade, Serbie
   exp.enreach.role: Développeur Android principal
   exp.enreach.summary: A dirigé le développement Android chez Enreach, le groupe européen de logiciels de téléphonie cloud et de communications unifiées.
-  exp.gelato.b1: A développé des applications mobiles dans React Native
+  exp.gelato.b1: A développé des applications mobiles avec React Native
   exp.gelato.location: Oslo, Norvège (télétravail)
   exp.gelato.role: Développeur mobile (React Native)
-  exp.gelato.summary: Développement mobile dans React Native.
+  exp.gelato.summary: Développement mobile avec React Native.
   exp.harness.b1: "Direction de la famille de SDK multiplateformes de la division Feature Flag : Android, iOS, Flutter, React Native et environnements d’exécution côté serveur."
   exp.harness.b2: "Livraison de SDK utilisés par AWS, Google et des partenaires bancaires, avec un moteur d’évaluation partagé et des API idiomatiques pour chaque plateforme."
   exp.harness.b3: "Responsabilité de l’ingénierie des releases sur sept langages et quatre écosystèmes de packages."
@@ -150,7 +150,7 @@ strings:
   exp.svord.b2: Intégration de fonctionnalités VPN et de sécurité, de l’approvisionnement des appareils et de mises à jour système OTA livrées avec HelixOTA (images A/B update_engine, AVB / dm-verity, déploiements progressifs)
   exp.svord.location: Kazakhstan, à distance
   exp.svord.role: Ingénieur Android AOSP (contrat)
-  exp.svord.summary: Projet de système d’exploitation de base Android 15 (AOSP) - personnalisation complète du système d’exploitation, de l’image système et de la configuration de build aux applications et services système privilégiés.
+  exp.svord.summary: "Projet de système d’exploitation de base Android 15 (AOSP) : personnalisation complète du système d’exploitation, de l’image système et de la configuration de build aux applications et services système privilégiés."
   exp.tehnicom.b1: A dirigé le développement d’applications Android pour des médias serbes et de projets web pour des clients en Serbie et au Royaume-Uni
   exp.tehnicom.location: Belgrade, Serbie
   exp.tehnicom.role: Développeur senior, Android et Web
@@ -160,12 +160,12 @@ strings:
   exp.tntech.location: "Novi Sad, Serbie"
   exp.tntech.role: Responsable du développement mobile (contrat, temps partiel)
   exp.tntech.summary: "Travaux pour Globex Data (Canada et Suisse) sur Sekur — SekurMessenger, SekurMail, SekurSuite — et sur la plateforme BusRide."
-  exp.youngculture.b1: Développement du client Android Swisscom TV (03-11/2013), décrit par le chef de projet comme un membre d'équipe irremplaçable
+  exp.youngculture.b1: Développement du client Android Swisscom TV (03-11/2013), décrit par le chef de projet comme un membre d’équipe irremplaçable
   exp.youngculture.b2: 'Feller KNX et zeptrion (12/2013-06/2014, avec Sophisticode AG) : portage des deux applications iOS vers Android, dans les délais'
   exp.youngculture.b3: A également contribué à la première application mobile Android pour systèmes EEG mobiles (mBrainTrain Smarting, 2013)
   exp.youngculture.location: Belgrade, Serbie (pour youngculture AG, Zurich)
   exp.youngculture.role: Ingénieur logiciel senior, équipe mobile
-  exp.youngculture.summary: 'Travail au sein de l''équipe mobile de youngculture AG, Zurich : le client Android Swisscom TV et les portages Android des applications iOS Feller KNX et zeptrion.'
+  exp.youngculture.summary: 'Travail au sein de l’équipe mobile de youngculture AG, Zurich : le client Android Swisscom TV et les portages Android des applications iOS Feller KNX et zeptrion.'
   identity.headline: "Ingénieur IA — infrastructure LLM, agents autonomes et la gouvernance qui les rend fiables"
   identity.location: "Belgrade, Serbie · Télétravail (UE)"
   identity.role: "Ingénieur IA / Ingénieur logiciel"

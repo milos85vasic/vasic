@@ -28,7 +28,7 @@ note: Skills and projects are evidence-based (repository READMEs + analysis). Ex
 
 ## 概述
 
-我是一名AI/软件工程师，专注于端到端构建AI开发系统——从多供应商LLM基础设施与自主代理，到确保其可靠性的质量保证与治理层。我交付的不是演示产品，而是成熟的平台。拥有15年以上专业工程经验（自2009年起），涵盖移动SDK、实时硬件集成及分布式后端，如今专注于一个核心目标：在规模化应用中确保自主AI开发的可信度。
+我是一名AI/软件工程师，专注于端到端构建AI开发系统——从多供应商LLM基础设施与自主代理，到确保其可靠性的质量保证与治理层。我交付的不是演示产品，而是成熟的平台。拥有16年以上专业工程经验（自2009年起），涵盖移动SDK、实时硬件集成及分布式后端，如今专注于一个核心目标：在规模化应用中确保自主AI开发的可信度。
 
 我设计的是机群而非单体架构——庞大的产品应用由数十个小型、解耦且独立测试的模块支撑，每个模块均继承共享的工程Constitution，并通过反虚假、证据驱动的质量保证流程验证。主要编程语言为Go，辅以Kotlin/KMP、TypeScript/React、Python、Swift及Shell。核心原则通过机械化手段强制执行，而非仅停留于口号：功能只有在真实用户能够使用且有确凿证据证明其有效时，才算完成。
 
@@ -57,8 +57,6 @@ note: Skills and projects are evidence-based (repository READMEs + analysis). Ex
 - **LLMProvider / LLMOrchestrator / LLMsVerifier** —— LLM 基础设施的核心支柱：统一接口覆盖 43 家供应商，内置熔断机制、健康监控、抖动退避重试及诚实的模型发现机制（无硬编码降级）；线程安全的控制平面，可生成并驱动无头 CLI 代理（OpenCode、Claude Code、Gemini、Junie、Qwen Code），基于混合管道+文件协议通信；验证真值源，其强制性的"能否看到我的代码？"检查机制确保仅经过实际验证的模型才会被标记为可用或导出。
 - **HelixMemory / HelixSpecifier** —— 统一认知记忆引擎，融合四大顶尖后端（Mem0、Cognee、Letta、Graphiti），通过单一接口实现并行搜索与跨源重排序；基于规范驱动开发的融合引擎，能根据工作规模自动调整流程复杂度，并通过多智能体辩论为规范提供支撑。
 - **HelixTrack** —— 自由世界的 JIRA + Confluence 替代方案（Helix-Track 系列的旗舰产品）：基于 Go 微服务架构，通过统一的动作路由 API 实现 HTTP/3 服务，支持静态数据加密，并提供原生 Web/桌面/Android/iOS 客户端。
-
-内容
 
 ### 产品级工具（vasic-digital 实用工具）
 - **Catalogizer** —— 多协议、加密、可自托管的媒体资源管理系统（Go/Gin + React），对不稳定的网络存储具有高容错性，基于21个可复用子模块构建。

@@ -28,7 +28,7 @@ note: Skills and projects are evidence-based (repository READMEs + analysis). Ex
 
 ## Özet
 
-Uçtan uca AI geliştirme sistemleri inşa eden bir AI/yazılım mühendisi — çoklu sağlayıcı LLM altyapısından otonom ajanlara ve bunları güvenilir kılan QA ve yönetişim katmanlarına kadar. Demo sunmuyorum; platform teslim ediyorum. 15 yılı aşkın profesyonel mühendislik deneyimim (2009’dan bu yana) mobil SDK’lar, gerçek zamanlı donanım entegrasyonları ve dağıtık arka uç sistemleri üzerineydi; şimdi tüm bu birikim tek bir odak noktasında buluşuyor: otonom AI geliştirmeyi ölçekte güvenilir kılmak.
+Uçtan uca AI geliştirme sistemleri inşa eden bir AI/yazılım mühendisi — çoklu sağlayıcı LLM altyapısından otonom ajanlara ve bunları güvenilir kılan QA ve yönetişim katmanlarına kadar. Demo sunmuyorum; platform teslim ediyorum. 16 yılı aşkın profesyonel mühendislik deneyimim (2009’dan bu yana) mobil SDK’lar, gerçek zamanlı donanım entegrasyonları ve dağıtık arka uç sistemleri üzerineydi; şimdi tüm bu birikim tek bir odak noktasında buluşuyor: otonom AI geliştirmeyi ölçekte güvenilir kılmak.
 
 Monolitler değil, filolar tasarlıyorum — düzinelerce küçük, birbirinden bağımsız, ayrı ayrı test edilmiş modül üzerine kurulu büyük ürün uygulamaları. Her bir modül, ortak bir mühendislik Constitution’ini devralır ve sahtekârlığa karşı korumalı, kanıta dayalı bir QA disipliniyle doğrulanır. Ana dilim Go; Kotlin/KMP, TypeScript/React, Python, Swift ve Shell dillerini de kullanıyorum. Mekanik olarak uygulanan temel ilkem şu: bir özellik, ancak gerçek bir kullanıcı tarafından kullanılabildiğinde ve bunun kanıtı yakalandığında tamamlanmış sayılır.
 
@@ -44,8 +44,6 @@ Monolitler değil, filolar tasarlıyorum — düzinelerce küçük, birbirinden 
 - **QA / kalite mühendisliği:** sahtekârlığa karşı korumalı, kanıta dayalı QA (HelixQA), mutasyon kapılı zorluk testleri, `go test -race`, görsel regresyon testleri, ADB cihaz testleri, SonarQube, güvenlik taramaları (semgrep/gosec/trivy/snyk/gitleaks/nancy).
 - **Mühendislik yönetişimi:** Constitution alt modül olarak; kalıtım ve yayılım kapıları; 140’tan fazla depodan oluşan bir filoda belge ve kapsama disiplini.
 
-İçerik
-
 ## Seçilmiş Projeler
 
 ### Yönetişim ve Kalite Güvencesi
@@ -59,8 +57,6 @@ Monolitler değil, filolar tasarlıyorum — düzinelerce küçük, birbirinden 
 - **LLMProvider / LLMOrchestrator / LLMsVerifier** — LLM altyapısının omurgası: 43 sağlayıcı üzerinde tek arayüz, devre kesiciler, sağlık izleme, gecikmeli yeniden denemeler ve dürüst (sabit yedekleme içermeyen) model keşfi; hibrit boru+dosya protokolü üzerinden başsız CLI ajanlarını (OpenCode, Claude Code, Gemini, Junie, Qwen Code) başlatan ve yöneten iş parçacığı güvenli kontrol düzlemi; ve zorunlu "Kodumu görüyor musun?" kapısıyla yalnızca gerçekten çalıştığı kanıtlanan modellerin kullanılabilir veya dışa aktarılabilir olarak işaretlendiği bir doğrulama gerçek kaynağı.
 - **HelixMemory / HelixSpecifier** — dört en iyi sınıf arka uç (Mem0, Cognee, Letta, Graphiti) tek bir arayüz altında birleştiren birleşik bilişsel bellek motoru; paralel arama ve çapraz kaynak yeniden sıralama ile; ve işin boyutuna göre kendi törenini ölçekleyen, spesifikasyonları çok ajanlı tartışmayla destekleyen bir spesifikasyon odaklı geliştirme füzyon motoru.
 - **HelixTrack** — özgür dünya için JIRA + Confluence alternatifi (Helix-Track serisinin amiral gemisi): Go mikro hizmetleri, HTTP/3 üzerinde birleşik eylem yönlendirmeli API, beklemedeki veriler için SQLCipher şifrelemesi ve yerel Web/Masaüstü/Android/iOS istemcileri.
-
-İçerik
 
 ### Ürün düzeyinde araçlar (vasic-dijital araçları)
 - **Catalogizer** — çok protokollü, şifreli, kendi sunucunuzda barındırılabilir medya koleksiyonu yönetimi (Go/Gin + React), güvenilmez ağ depolamasına karşı dayanıklı, 21 yeniden kullanılabilir alt modül üzerine inşa edilmiştir.

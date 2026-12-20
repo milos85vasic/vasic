@@ -24,7 +24,7 @@
       "id": "content.nonempty",
       "family": "CONTENT",
       "status": "PASS",
-      "detail": "extracted 383 words (min 40)"
+      "detail": "extracted 390 words (min 40)"
     },
     {
       "id": "textual.no-leak",
@@ -42,19 +42,18 @@
       "id": "visual.ocr",
       "family": "FULL-VISUAL",
       "status": "PASS",
-      "detail": "OCR (host) of 6 rendered page(s) [page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png] recovered 1858 legible words (min 15)"
+      "detail": "OCR (host) of 5 rendered page(s) [page-1.png, page-2.png, page-3.png, page-4.png, page-5.png] recovered 1871 legible words (min 15)"
     }
   ],
   "verdict": "PASS",
   "pdftotextFile": "/home/milosvasic/.cache/claude-tmp/work-cv/val/fa/CV_FA.pdftotext.txt",
-  "ocrPages": 6,
+  "ocrPages": 5,
   "ocrPageFiles": [
     "page-1.png",
     "page-2.png",
     "page-3.png",
     "page-4.png",
-    "page-5.png",
-    "page-6.png"
+    "page-5.png"
   ],
   "ocrPageDir": "/home/milosvasic/.cache/claude-tmp/work-cv/val/fa/CV_FA.pages",
   "ocrEngineStatus": 0,
