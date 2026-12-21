@@ -80,9 +80,10 @@ VSC-471 acceptance has three parts:
 3. "the branch workflow check that should have caught it is identified so the next branch is covered": identified above
    (`pre-review-checklist.sh` rule `trailers`). It is **not yet covering the next branch**, because it is not wired (VSC-446).
 
-## Closure
+## Status of VSC-471 (revised after independent review)
 
-Items 1 and 2 of the acceptance are met. Item 3 is met as an identification; the stated purpose ("so the next branch is covered")
-depends on VSC-446. VSC-471 is closed as **Completed** on the strength of its three acceptance clauses as written (list with reason,
-known-exception note, check identified), and the coverage gap is carried by VSC-446, which remains Queued. The operator may still
-reject the exception note; if they do, reopen VSC-471.
+VSC-471 is **open (Queued)**, not closed. Done: the four commits are listed with reasons, the omission is recorded as a known
+exception (a note of fact, not an operator acceptance), and the check is identified. Not done: acceptance clause 3 says the check is
+identified "so the next branch is covered", and it does not cover the next branch until it is wired into review dispatch. **Dependency:
+VSC-446 (still Queued).** VSC-471 is to be closed together with VSC-446, or when that wiring exists. The operator triage question
+(accept the exception as recorded?) is still open; if they reject it, the exception note is withdrawn.

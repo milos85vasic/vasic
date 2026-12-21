@@ -162,16 +162,18 @@ Closed (Completed): VSC-458, VSC-459, VSC-460, VSC-461, VSC-466. Left open with 
 | VSC-465 | usage header of `scripts/verify-upstream-sync.sh` states the labels are remote-perspective; NOT closed, because the local-side `rev-list --left-right --count` classification is not implemented | open |
 | VSC-466 | expected exit 2 on a plain clone stated in the usage header and in `docs/release-process.md` | `bash scripts/verify-upstream-sync.sh -h` |
 
-Proof run (2026-12-21, `nice -n 19` direct run, because `agent-admit.sh --slots 1` refused twice with "all 1 heavy slot(s) busy" after a 3600 s wait; the battery uses only scratch git repos and sqlite3):
+Proof run (2026-12-21, THROUGH `agent-admit.sh --slots 1 --wait 3600`, ADMITTED after a long wait; one admitted wrapper ran the two mutants and then the real battery). The VSC-458 case asserts the distinguishing text `DB delta adds home path` and the absence of `binary file contains`, because both finding kinds start with `FINDING username`.
 
 ```
-$ bash scripts/pre-review-checklist.sh --prove-failure; echo rc=$?
-ok   VSC-458: delta_scanned_binaries: [] falls back to the default DB (a real name added in it is still caught) (rc 0)
-ok   VSC-459: a home path stored in a BLOB column is not seen by the delta scan (documented limit, rc 0) (rc 0)
-MUTATION PROOF: 66 cases, 66 passed, 0 failed
-rc=0
+real script        : MUTATION PROOF: 67 cases, 67 passed, 0 failed          (REAL rc=0)
+mutant m458 (`[]` treated as "no delta scan": dlist returns '-' when the key is present but empty)
+                   : 67 cases, 65 passed, 2 failed -> both VSC-458 cases FAIL (want rc 0 got 1), VSC-459 ok     (MUTANT rc=1)
+mutant m459 (BLOB blind spot closed: X'hex' hex-decoded before the home-path scan)
+                   : 67 cases, 66 passed, 1 failed -> the VSC-459 case FAILS (want rc 0 got 1), VSC-458 ok       (MUTANT rc=1)
 ```
 
-The two new cases characterize documented behaviour (fallback, blind spot) rather than fix it; they fail if either behaviour changes, which then forces the header and `review-budget.yaml` text to be revisited.
+Mutants were scratch copies run with `PRC_PROVE_TARGET`; the real script is unchanged by them.
 
-VSC-471 has its own note: `docs/qa/vsc-471-trailerless-commits-2026-12-21.md`.
+VSC-471 revision after independent review: the item was closed too early and is reopened (Queued). Its clause 3 ("so the next branch is covered") depends on VSC-446, still Queued.
+
+VSC-471 has its own note: `docs/qa/vsc-471-trailerless-commits-2026-12-21.md`. It is OPEN (Queued): identification and the known-exception record are done, but "the next branch is covered" depends on VSC-446 (wire the checklist into review dispatch, still Queued); close VSC-471 together with VSC-446. The operator triage question stays open.

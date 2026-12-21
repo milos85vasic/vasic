@@ -6298,17 +6298,6 @@ Found while closing VSC-470: the sr key-projects sentence that uses Главни
 
 Found while closing VSC-470: in the fa CV the Harness entry title Staff is rendered as ارشد, which is also the rendering of Senior, so the two levels are indistinguishable. Needs a native-quality decision on a distinct fa term for Staff and a consistent application through the translation pipeline with an independent per-language review (11.4.256). Owner: conductor. Acceptance: Staff and Senior render differently in fa, the CV PDF for fa is regenerated and validated. 2026-12-21: closed. fa Lead developer renders as سرپرست فنی, Senior keeps ارشد, Staff stays Staff; the live fa CV PDF was regenerated (milosvasic.ru PR #23) and checked on rendered page images. The fa/sr per-language review (11.4.256) returned GO on 2026-12-21; that is an operator-session fact and is not stored as a repository file (see docs/qa/vsc-475-476-477-closure-2026-12-21.md).
 
-## VSC-471 — Four older commits on the CV branch lack a proper Roadmap-Item trailer (PR #162): history is not rewritten, record the exception
-
-**Status:** Completed (→ Fixed.md)
-**Type:** Task
-**Evidence:** docs/qa/vsc-471-trailerless-commits-2026-12-21.md
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-Four commits earlier on task/cv-main-chronology, merged by PR #162, do not carry a proper single Roadmap-Item trailer. History cannot be rewritten (force-push and history rewrite are forbidden), so the defect stays in main's history. Owner: conductor. Acceptance: the four commit hashes are listed in docs/qa with the reason, the merge was accepted under a recorded decision or the omission is noted as a known exception, and the branch workflow check that should have caught it is identified so the next branch is covered.
-
 ## VSC-460 — review-budget.yaml: delta_scanned_binaries exists only in the umbrella copy and the header does not say so (PR #177 review)
 
 **Status:** Completed (→ Fixed.md)

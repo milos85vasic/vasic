@@ -4527,3 +4527,15 @@ The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work direct
 
 Reported by a conductor run: job_seeker gates/verify_public_readiness.sh reports 4 findings in job_seeker docs Issues.md, three occurrences of the owner contact address and one absolute home-directory path. The same result is seen on job_seeker main, so it predates the recent PRs and was not caused by them. Not re-measured by this tracker PR. Fix belongs in job_seeker (use the repo's allowed contact form or allow-list it with a reason, and use a repo-relative path) and is deferred because job_seeker main is frozen for a mutation run and any tracker DB change there alters the tree hash. Owner: conductor. Acceptance: after the freeze lifts, gates/verify_public_readiness.sh exits 0 on job_seeker main with no allow-list row added without a recorded reason, and the umbrella gitlink bump stays a separate operator decision (VSC-468).
 
+## VSC-471 — Four older commits on the CV branch lack a proper Roadmap-Item trailer (PR #162): history is not rewritten, record the exception
+
+**Status:** Queued
+**Type:** Task
+**Reopened-Details:** By: AI On: 2026-12-21 Reason: design-reconsidered Evidence: docs/qa/vsc-471-trailerless-commits-2026-12-21.md
+**Evidence:** docs/qa/vsc-471-trailerless-commits-2026-12-21.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+ STATUS 2026-12-21: identification done (docs/qa/vsc-471-trailerless-commits-2026-12-21.md) and known exception recorded (not an operator acceptance); REOPENED because acceptance clause 3 (next branch covered) depends on VSC-446 (wiring the checklist into review dispatch), still Queued: close together with VSC-446 or when the wiring exists. Operator triage question (accept the exception?) still open.
+

@@ -178,7 +178,8 @@ if [ "$PROVE" = 1 ]; then
   chk "VSC-457: corrupt base and corrupt head is rc 2" 2 bash "$SELF" --root "$R" --limit 50 "$CB..dbcboth"
   chk "VSC-457: a PR listing its own blob in the YAML does not dodge size weighing" 0 hasd slice dbevil
   chk "VSC-457: ...and the changed list is NOTEd" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..dbevil" | grep -q "^NOTE delta_scanned_binaries changed"' _ "$SELF" "$R" "$DBB"
-  chk "VSC-458: delta_scanned_binaries: [] falls back to the default DB (a real name added in it is still caught)" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..dbemptyhome" | grep -q "^FINDING username"' _ "$SELF" "$R" "$EB"
+  chk "VSC-458: delta_scanned_binaries: [] falls back to the default DB (a real name added in it is still caught)" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..dbemptyhome" | grep -q "^FINDING username .*DB delta adds home path"' _ "$SELF" "$R" "$EB"
+  chk "VSC-458: ...and it is the DB-delta path, not the raw-binary scan (no 'binary file contains')" 0 bash -c '! bash "$1" --root "$2" --limit 50 "$3..dbemptyhome" | grep -q "binary file contains"' _ "$SELF" "$R" "$EB"
   chk "VSC-459: a home path stored in a BLOB column is not seen by the delta scan (documented limit, rc 0)" 0 bash "$SELF" --root "$R" --limit 50 "$DBB..dbblob"
   chk "VSC-449: non-numeric Revision value is a finding" 0 has revision v449
   chk "VSC-449: Revision 0 is a finding" 0 has revision v449zero
