@@ -13,6 +13,10 @@
 #                  `Revision: 3` (optionally after `>`, `-`, `*`, `_`). The line must start with the word Revision.
 #        counts    within one paragraph of one touched .md file's ADDED lines (a blank line, a heading or a new hunk
 #                  starts a new paragraph) the same counted noun ("N findings") is not quoted with two different numbers
+#                  EXEMPT (operator decision 2026-12-21, docs/governance/OPERATOR-DECISION-GENERATED-SUMMARIES-COUNTS-2026-12-21.md):
+#                  exactly the tracker-generated summaries listed in GENSUM (docs/workable-items/Issues_Summary.md and
+#                  Fixed_Summary.md, exact paths); every other .md, whatever its name, is still checked. The number of
+#                  exempt files in the range is printed on every run when `counts` is on.
 #        username  no home-directory path (/home/<name>/, /Users/<name>/, any non-ASCII <name> included) in any added
 #                  line; binary files are scanned as bytes (a hit is a finding) and counted in the summary, never skipped
 #                  silently (a bare username without a path is NOT detected: honest limit). A name directly after
@@ -55,6 +59,7 @@ SQL3="${PRC_SQLITE3:-sqlite3}"
 HOMEFN='function bad(n){ if (n ~ /^(user|runner|you|me|name|username|example|\$)$/) return 0; if (n ~ /^\$[A-Za-z_][A-Za-z0-9_]*$/) return 0; if (n ~ /^\$\{[A-Za-z_][A-Za-z0-9_]*\}$/) return 0; if (n ~ /^%[0-9]*[sd]$/) return 0; return 1 }'
 HOMETOK='/(home|Users)/[^/[:space:]"\047`<>)(]+'
 badtok() { LC_ALL=C awk "$HOMEFN"' { n=$0; sub(/^\/(home|Users)\//,"",n); if (bad(n)) print }'; }
+GENSUM="docs/workable-items/Issues_Summary.md docs/workable-items/Fixed_Summary.md"
 on() { case ",${PRC_DISABLE:-}," in *",$1,"*) return 1 ;; *) return 0 ;; esac; }
 
 if [ "$PROVE" = 1 ]; then
@@ -88,6 +93,10 @@ if [ "$PROVE" = 1 ]; then
   mk f5bin '{ printf "\000"; head -c 61440 /dev/zero | tr "\0" "\1"; } > "$R/docs/big.bin"' "$MSG"
   mk f6diffpara 'printf "%s\n3 findings in alpha\n\n5 findings in beta\n" "$GOODDOC" > "$R/docs/c.md"' "$MSG"
   mk f6upper 'printf "%s\n3 findings\n5 findings\n" "$GOODDOC" > "$R/docs/C.MD"' "$MSG"
+  # --- generated-summaries exemption (operator decision 2026-12-21) ---
+  SUMTXT=$'| Revision | 1 |\n\n5 rows\n8 rows\n'
+  mk gsum 'mkdir -p "$R/docs/workable-items"; printf "%s" "$SUMTXT" > "$R/docs/workable-items/Issues_Summary.md"' "$MSG"
+  mk gsumfake 'mkdir -p "$R/docs/workable-items" "$R/docs/other"; printf "%s" "$SUMTXT" > "$R/docs/workable-items/Other_Summary.md"; printf "%s" "$SUMTXT" > "$R/docs/other/Issues_Summary.md"' "$MSG"
   # --- VSC-457 delta-scanned DB fixtures (need sqlite3) + VSC-449/450/452/453 ---
   HM=/home
   command -v "$SQL3" >/dev/null 2>&1 || { echo "UNDET --prove-failure needs sqlite3 for the DB cases" >&2; exit 2; }
@@ -139,6 +148,12 @@ if [ "$PROVE" = 1 ]; then
   chk "F6: same noun, two numbers, same paragraph in an uppercase .MD is a finding" 0 has counts f6upper
   chk "F6 control: different numbers in different paragraphs are clean" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..f6diffpara"
   chk "F7: -h says --root defaults to the script's own repository" 0 bash -c 'bash "$1" -h | grep -q "defaults to THIS"' _ "$SELF"
+  chk "GS1: a tracker-generated summary with mixed counts is exempt (clean)" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..gsum"
+  chk "GS1: ...and the exemption count is printed (1 file)" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..gsum" | grep -qF "generated summaries exempt by operator decision 2026-12-21: 1 file(s)"' _ "$SELF" "$R" "$BASE"
+  chk "GS2: same content in a hand-written doc is still a finding" 0 has counts counts
+  chk "GS3: files merely NAMED like a summary (not allow-listed paths) are NOT exempt" 1 bash "$SELF" --root "$R" --limit 50 "$BASE..gsumfake"
+  chk "GS3: ...the counts finding is named" 0 has counts gsumfake
+  chk "GS4: the exemption count prints on every run, also 0" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..good" | grep -qF "exempt by operator decision 2026-12-21: 0 file(s)"' _ "$SELF" "$R" "$BASE"
   hasd() { local rule="$1" b="$2" o; o=$(bash "$SELF" --root "$R" --limit 50 "$DBB..$b" 2>&1); case "$o" in *"FINDING $rule "*) return 0 ;; *) return 1 ;; esac; }
   chk "VSC-457: tiny row change in a 100+ KiB DB stays clean (slice by delta)" 0 bash "$SELF" --root "$R" --limit 50 "$DBB..dbsmall"
   chk "VSC-457: DB with pre-existing placeholder-ish home literal and unrelated delta is clean" 0 bash "$SELF" --root "$R" --limit 50 "$DBB..dbpre"
@@ -248,8 +263,9 @@ if on revision; then
 fi
 
 if on counts; then
-  s=$(printf '%s\n' "$DIFF" | awk '
-    /^\+\+\+ / { f=substr($0,5); sub(/[ \t]+$/,"",f); gsub(/^"|"$/,"",f); gsub(/\\"/,"\"",f); sub(/^b\//,"",f); md=(tolower(f) ~ /\.md$/); delete seen; delete rep; next }
+  s=$(printf '%s\n' "$DIFF" | awk -v gen="$GENSUM" '
+    BEGIN { n=split(gen, G, " "); for (i=1;i<=n;i++) EX[G[i]]=1 }
+    /^\+\+\+ / { f=substr($0,5); sub(/[ \t]+$/,"",f); gsub(/^"|"$/,"",f); gsub(/\\"/,"\"",f); sub(/^b\//,"",f); md=(tolower(f) ~ /\.md$/) && !(f in EX); delete seen; delete rep; next }
     /^@@/ { delete seen; next }
     md && /^\+([[:space:]]*$|#)/ { delete seen }
     md && /^\+/ { line=$0
@@ -257,6 +273,8 @@ if on counts; then
         t=substr(line,RSTART,RLENGTH); line=substr(line,RSTART+RLENGTH); split(t,a," "); n=a[2]; sub(/s$/,"",n)
         k=f SUBSEP n; if (!(k in seen)) { seen[k]=a[1]; } else if (seen[k]!=a[1] && !(k in rep)) { rep[k]=1; print f ": \"" n "\" quoted as " seen[k] " and " a[1] } } }')
   [ -n "$s" ] && while IFS= read -r l; do find_ counts "$l"; done <<<"$s"
+  nx=0; for x in $GENSUM; do g diff --quiet "$BASE" "$HEAD" -- "$x" 2>/dev/null || nx=$((nx+1)); done
+  echo "NOTE counts: generated summaries exempt by operator decision 2026-12-21: $nx file(s)"
 fi
 
 if on username; then
