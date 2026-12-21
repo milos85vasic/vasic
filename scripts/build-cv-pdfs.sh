@@ -14,9 +14,15 @@
 #   bash scripts/build-cv-pdfs.sh --prove-failure                      paired mutation proof
 # Default langs: en plus every _content_<lang>/docs/cv.md present.
 #
-# SAFETY: PDFs are only ever written under --out. --out inside milosvasic.ru/ or
-# vasic.digital/ (the live site submodules) is refused (rc 2); publishing a
-# regenerated PDF is a separate, approved deploy step, never this script.
+# SAFETY: PDFs and logs are only ever written under --out (or --validate-dir).
+# Both must resolve, PHYSICALLY (symlinks followed, longest existing prefix
+# resolved), to a path OUTSIDE this repository checkout; anything inside it,
+# including the live site submodules milosvasic.ru/ and vasic.digital/, is
+# refused (rc 2) BEFORE any directory is created. Publishing a regenerated PDF
+# is a separate, approved deploy step, never this script.
+# Proof-only switches: CVPDFS_ROOT (fixture root, --check-out/--out only) and
+# CVPDFS_DISABLE=physical|checkfirst|argcount weaken one guard so
+# --prove-failure can show each guard is what catches its case.
 # build-pdfs.sh builds all three documents per language; only the CV is judged.
 #
 # Exit (2 is never a pass): 0 every CV PDF validated PASS; 1 a PDF is missing or
@@ -28,16 +34,57 @@ ROOT="$(cd "$HERE/.." && pwd)"
 VAL="$ROOT/_tests/export/validate-pdf.js"
 BUILD="$ROOT/_tools/pdf/build-pdfs.sh"
 
-OUT="" ; VDIR="" ; LANGS="" ; PROVE=0
+OUT="" ; VDIR="" ; LANGS="" ; PROVE=0 ; CHECK=""
+dis() { case " ${CVPDFS_DISABLE:-} " in *" $1 "*) return 0 ;; esac; return 1; }
+# need_value <opt> <argc> <value>: an option needing a value must have a non-empty one.
+need_value() {
+  dis argcount && return 0
+  if [ "$2" -lt 2 ] || [ -z "$3" ]; then echo "build-cv-pdfs: option $1 needs a non-empty value" >&2; exit 2; fi
+}
 while [ $# -gt 0 ]; do
   case "$1" in
-    --out) OUT="${2:-}"; shift 2 ;;
-    --validate-dir) VDIR="${2:-}"; shift 2 ;;
-    --langs) LANGS="${2:-}"; shift 2 ;;
+    --out) need_value "$1" "$#" "${2:-}"; OUT="${2:-}"; shift 2 ;;
+    --validate-dir) need_value "$1" "$#" "${2:-}"; VDIR="${2:-}"; shift 2 ;;
+    --langs) need_value "$1" "$#" "${2:-}"; LANGS="${2:-}"; shift 2 ;;
+    --check-out) need_value "$1" "$#" "${2:-}"; CHECK="${2:-}"; shift 2 ;;
     --prove-failure) PROVE=1; shift ;;
     *) echo "build-cv-pdfs: unknown argument '$1'" >&2; exit 2 ;;
   esac
 done
+
+# phys_path <path>: physical absolute path; resolves the longest existing prefix
+# with `cd -P` (so symlinks anywhere in it are followed) and appends the rest.
+# A not-yet-existing remainder containing '..' is refused (rc 1).
+phys_path() {
+  local p="$1" rest="" base d
+  case "$p" in /*) ;; *) p="$PWD/$p" ;; esac
+  while [ ! -e "$p" ]; do
+    base="${p##*/}"; [ "$base" = ".." ] && return 1
+    rest="/$base$rest"; p="${p%/*}"; [ -n "$p" ] || p="/"
+  done
+  if [ -d "$p" ]; then d="$(cd -P "$p" 2>/dev/null && pwd -P)" || return 1
+  else d="$(cd -P "$(dirname "$p")" 2>/dev/null && pwd -P)/$(basename "$p")" || return 1; fi
+  [ "$d" = "/" ] && d=""
+  printf '%s%s\n' "$d" "$rest"
+}
+
+# guard_out <dir>: rc 0 only if <dir> is physically outside the repo checkout.
+# Creates nothing.
+guard_out() {
+  local want="$1" proot pout
+  if dis physical; then proot="$ROOT"; pout="$(case "$want" in /*) printf %s "$want" ;; *) printf '%s/%s' "$PWD" "$want" ;; esac)"
+  else
+    proot="$(cd -P "$ROOT" && pwd -P)" || return 2
+    pout="$(phys_path "$want")" || { echo "build-cv-pdfs: cannot resolve '$want' ('..' in a missing path?)" >&2; return 2; }
+  fi
+  case "$pout/" in
+    "$proot/"*) echo "build-cv-pdfs: refusing '$want' (resolves to $pout, inside the repository checkout; live site dirs milosvasic.ru/ and vasic.digital/ included)" >&2; return 2 ;;
+  esac
+  return 0
+}
+
+[ -n "${CVPDFS_ROOT:-}" ] && ROOT="$CVPDFS_ROOT"
+if [ -n "$CHECK" ]; then guard_out "$CHECK"; exit $?; fi
 
 default_langs() {
   printf 'en'
@@ -97,6 +144,39 @@ if [ "$PROVE" = 1 ]; then
   # M4: validator must reject an unknown flag (the original VSC-472 defect), not ignore it
   node "$VAL" --pdf "$FIX/golden-good.pdf" --out "$T/m4" --name m4 --expects zzz >/dev/null 2>&1; rc=$?
   if [ "$rc" -eq 2 ]; then echo "PASS M4 unknown validator flag rejected (rc=2)"; else echo "FAIL M4 unknown flag gave rc=$rc"; fail=1; fi
+  # ---- guard arms (VSC-472 review round): fixture root, nothing live is touched ----
+  FR="$T/fixroot"; OUTSIDE="$T/outside"; mkdir -p "$FR/milosvasic.ru/downloads" "$FR/vasic.digital" "$OUTSIDE"
+  ln -s "$FR/milosvasic.ru" "$OUTSIDE/lnk"; ln -s "$FR" "$OUTSIDE/rootlnk"
+  # arm <name> <mutation|-> <expect-refused:yes|no> -- args...   runs under timeout so a hang cannot stall the gate
+  g() { local name="$1" mut="$2" want="$3"; shift 4
+    local rc; CVPDFS_ROOT="$FR" CVPDFS_DISABLE="$([ "$mut" = - ] || echo "$mut")" timeout 10 bash "$0" "$@" >/dev/null 2>&1; rc=$?
+    if [ "$want" = yes ] && [ "$rc" -eq 2 ]; then echo "PASS $name (rc=2)"; return 0; fi
+    if [ "$want" = no ]  && [ "$rc" -ne 2 ]; then echo "CAUGHT $name: mutated guard no longer refuses (rc=$rc)"; return 0; fi
+    echo "FAIL $name: expected refusal=$want, rc=$rc"; return 1; }
+  # live-state tests: each arm needs the guard to refuse; its mutation must stop refusing
+  g "G1 symlink to live site dir refused" - yes -- --check-out "$OUTSIDE/lnk" || fail=1
+  g "G1m (mutation: logical paths) is caught" physical no -- --check-out "$OUTSIDE/lnk" || fail=1
+  g "G2 symlink under a parent refused" - yes -- --check-out "$OUTSIDE/lnk/downloads" || fail=1
+  g "G2m (mutation) is caught" physical no -- --check-out "$OUTSIDE/lnk/downloads" || fail=1
+  g "G2b symlink to repo root, missing child, refused" - yes -- --check-out "$OUTSIDE/rootlnk/vasic.digital/new/deep" || fail=1
+  g "G2c '..' in a missing path refused" - yes -- --check-out "$OUTSIDE/nope/../../x" || fail=1
+  g "G3 plain in-repo path refused" - yes -- --check-out "$FR/milosvasic.ru/downloads" || fail=1
+  CVPDFS_ROOT="$FR" timeout 10 bash "$0" --check-out "$OUTSIDE/ok" >/dev/null 2>&1; rc=$?
+  if [ "$rc" -eq 0 ]; then echo "PASS G3c outside path accepted (rc=0)"; else echo "FAIL G3c guard refuses a legitimate outside path (rc=$rc)"; fail=1; fi
+  # G4: refusal must precede mkdir (nonexistent --out under the live site path)
+  CVPDFS_ROOT="$FR" timeout 10 bash "$0" --out "$FR/vasic.digital/x/y" --langs en >/dev/null 2>&1; rc=$?
+  if [ "$rc" -eq 2 ] && [ ! -e "$FR/vasic.digital/x" ]; then echo "PASS G4 refused, directory not created"; else echo "FAIL G4 rc=$rc created=$([ -e "$FR/vasic.digital/x" ] && echo yes || echo no)"; fail=1; fi
+  CVPDFS_ROOT="$FR" CVPDFS_DISABLE=checkfirst timeout 10 bash "$0" --out "$FR/vasic.digital/z/y" --langs en >/dev/null 2>&1
+  if [ -e "$FR/vasic.digital/z" ]; then echo "CAUGHT G4m mutation (mkdir before check) leaves a directory"; else echo "FAIL G4m mutation not detectable"; fail=1; fi
+  # A: missing option value => rc 2, never a hang
+  for o in --out --langs --validate-dir --check-out; do
+    timeout 10 bash "$0" "$o" >/dev/null 2>&1; rc=$?
+    if [ "$rc" -eq 2 ]; then echo "PASS A1 '$o' without value rc=2"; else echo "FAIL A1 '$o' without value rc=$rc (124 = hang)"; fail=1; fi
+    timeout 10 bash "$0" "$o" "" >/dev/null 2>&1; rc=$?
+    if [ "$rc" -eq 2 ]; then echo "PASS A1e '$o' empty value rc=2"; else echo "FAIL A1e '$o' empty value rc=$rc"; fail=1; fi
+  done
+  CVPDFS_DISABLE=argcount timeout 5 bash "$0" --langs >/dev/null 2>&1; rc=$?
+  if [ "$rc" -eq 124 ]; then echo "CAUGHT A1m mutation (no arg count check) hangs (rc=124)"; else echo "FAIL A1m mutation not detectable (rc=$rc)"; fail=1; fi
   [ "$fail" = 1 ] && exit 1
   [ "$undet" = 1 ] && exit 2
   echo "prove-failure: all mutations caught, control green"; exit 0
@@ -107,14 +187,13 @@ for l in $LANGS; do
   [ -d "$ROOT/_content_$l/docs" ] || [ "$l" = en ] || { echo "build-cv-pdfs: no content for language '$l'" >&2; exit 2; }
 done
 
-if [ -n "$VDIR" ]; then validate_dir "$VDIR" "$LANGS"; exit $?; fi
+if [ -n "$VDIR" ]; then guard_out "$VDIR" || exit 2; validate_dir "$VDIR" "$LANGS"; exit $?; fi
 
 [ -n "$OUT" ] || { echo "build-cv-pdfs: --out <dir> required" >&2; exit 2; }
+if dis checkfirst; then mkdir -p "$OUT" || exit 2; fi
+guard_out "$OUT" || exit 2
 mkdir -p "$OUT" || exit 2
-ABS="$(cd "$OUT" && pwd)"
-case "$ABS/" in
-  "$ROOT/milosvasic.ru/"*|"$ROOT/vasic.digital/"*) echo "build-cv-pdfs: refusing --out inside a live site submodule" >&2; exit 2 ;;
-esac
+ABS="$(cd -P "$OUT" && pwd -P)"
 for t in pandoc weasyprint pdftoppm; do
   command -v "$t" >/dev/null 2>&1 || { echo "build-cv-pdfs: $t missing" >&2; exit 2; }
 done

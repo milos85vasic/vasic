@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Revision | 1 |
+| Revision | 2 |
 | Date | 2026-12-21 |
 | Item | VSC-472 (roadmap VSC-436) |
 | Base | main 46de0d86af76 |
@@ -64,9 +64,26 @@ prove-failure: all mutations caught, control green
 
 Also on the real EN CV truncated to 20000 bytes: driver rc=2, never 0.
 
+## Review round 1 (NO-GO) — three more defects, reproduced RED then fixed
+
+1. **Symlink bypass (blocking).** The guard compared logical paths. With a symlink to `milosvasic.ru`, `--out <link>/downloads --langs en`
+   passed the refusal, built, and wrote into the tracked `milosvasic.ru/downloads/` (reproduced here: rc 0, `build-en.log` appeared there).
+   Fix: `--out` and `--validate-dir` are resolved physically (`cd -P`, longest existing prefix, `..` in a missing remainder refused) and
+   must be OUTSIDE the repository checkout (the stricter rule; the documented usage already uses a scratch dir outside the repo).
+2. **Check before write.** `mkdir -p` ran before the refusal (`--out vasic.digital/x` returned rc 2 yet created the directory). Now refuse first.
+3. **Hang on a missing option value.** `--out` as the last argument looped forever (`shift 2` fails with one argument left; reproduced as
+   rc 124 under `timeout 10`). Now every value option needs a non-empty value, else rc 2.
+
+After the fix, `milosvasic.ru`, `milosvasic.ru/`, `./milosvasic.ru/downloads`, `../vasic/milosvasic.ru/x`, `vasic.digital/x`, a symlink to the
+site and a path under that symlink are all refused with rc 2, `vasic.digital/x` is not created, and `--out` with no value is rc 2.
+
+New `--prove-failure` arms (each guard has a paired mutation switch, `CVPDFS_DISABLE=physical|checkfirst|argcount`, run against a fixture
+root so nothing live is touched; every arm runs under `timeout`): G1/G2 symlink and symlink-under-parent refused (mutation `physical` stops
+refusing), G2b/G2c repo-root symlink and `..` refused, G3/G3c in-repo refused and outside accepted, G4 refused without creating the
+directory (mutation `checkfirst` leaves a directory), A1 missing and empty value for each option rc 2 (mutation `argcount` hangs, rc 124).
+
 ## Honest boundary
 
-Only the languages listed in the PR description were built and validated in this change; the driver covers all 15
-by default. `verify-check-registry.sh` shows 3 FACT DRIFT rows (`_tools/pdf/build-pdfs.sh`,
-`_tools/helixtranslate-local.sh`, `_tools/translate/translate-content.sh`) that are present on an untouched main
-checkout of these files (this change edits none of them).
+ONLY the English CV was built end to end (`build-pdfs.sh en` then the validator, PASS). The other languages are covered by the same
+driver but were NOT built or validated in this change. `verify-check-registry.sh` shows 3 FACT DRIFT rows (`_tools/pdf/build-pdfs.sh`,
+`_tools/helixtranslate-local.sh`, `_tools/translate/translate-content.sh`) on files this change does not edit.
