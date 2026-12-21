@@ -56,6 +56,14 @@ function parseArgs(argv) {
     else if (k === '--min-ocr-words') a.minOcrWords = Number(argv[++i]);
     else if (k === '--min-images') a.minImages = Number(argv[++i]);
     else if (k === '--expect') a.expect.push(argv[++i]);
+    else {
+      // VSC-472: an unknown flag used to be IGNORED, so a typo such as
+      // `--expects "phrase"` silently dropped the check and the run still PASSed.
+      // Refuse it: rc 2 (could not run as asked), never a pass.
+      console.error('validate-pdf: unknown argument ' + JSON.stringify(k) +
+        ' (accepted: --pdf --out --name --min-words --min-ocr-words --min-images --expect)');
+      process.exit(2);
+    }
   }
   return a;
 }
