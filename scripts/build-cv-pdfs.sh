@@ -20,9 +20,13 @@
 # including the live site submodules milosvasic.ru/ and vasic.digital/, is
 # refused (rc 2) BEFORE any directory is created. Publishing a regenerated PDF
 # is a separate, approved deploy step, never this script.
-# Proof-only switches: CVPDFS_ROOT (fixture root, --check-out/--out only) and
+# Proof-only switches: CVPDFS_ROOT (fixture root) and
 # CVPDFS_DISABLE=physical|checkfirst|argcount weaken one guard so
-# --prove-failure can show each guard is what catches its case.
+# --prove-failure can show each guard is what catches its case. They are IGNORED
+# (unset at startup) in every normal invocation, even if inherited from the
+# environment: they are honoured only when CVPDFS_PROVE_TOKEN matches the secret
+# file a running --prove-failure created under CVPDFS_PROVE_DIR, which only the
+# prove child invocations receive.
 # build-pdfs.sh builds all three documents per language; only the CV is judged.
 #
 # Exit (2 is never a pass): 0 every CV PDF validated PASS; 1 a PDF is missing or
@@ -34,8 +38,17 @@ ROOT="$(cd "$HERE/.." && pwd)"
 VAL="$ROOT/_tests/export/validate-pdf.js"
 BUILD="$ROOT/_tools/pdf/build-pdfs.sh"
 
+# Proof-only switches are stripped from the environment unless this process is a
+# prove child carrying the per-run secret token (see header).
+PROOF_ROOT="" ; PROOF_DISABLE=""
+if [ -n "${CVPDFS_PROVE_TOKEN:-}" ] && [ -n "${CVPDFS_PROVE_DIR:-}" ] \
+   && [ -f "$CVPDFS_PROVE_DIR/.token" ] && [ "$(cat "$CVPDFS_PROVE_DIR/.token" 2>/dev/null)" = "$CVPDFS_PROVE_TOKEN" ]; then
+  PROOF_ROOT="${CVPDFS_ROOT:-}"; PROOF_DISABLE="${CVPDFS_DISABLE:-}"
+fi
+unset CVPDFS_ROOT CVPDFS_DISABLE CVPDFS_PROVE_TOKEN CVPDFS_PROVE_DIR
+
 OUT="" ; VDIR="" ; LANGS="" ; PROVE=0 ; CHECK=""
-dis() { case " ${CVPDFS_DISABLE:-} " in *" $1 "*) return 0 ;; esac; return 1; }
+dis() { case " $PROOF_DISABLE " in *" $1 "*) return 0 ;; esac; return 1; }
 # need_value <opt> <argc> <value>: an option needing a value must have a non-empty one.
 need_value() {
   dis argcount && return 0
@@ -59,6 +72,7 @@ phys_path() {
   local p="$1" rest="" base d
   case "$p" in /*) ;; *) p="$PWD/$p" ;; esac
   while [ ! -e "$p" ]; do
+    [ -L "$p" ] && return 1   # dangling symlink: its target is unknown, refuse
     base="${p##*/}"; [ "$base" = ".." ] && return 1
     rest="/$base$rest"; p="${p%/*}"; [ -n "$p" ] || p="/"
   done
@@ -83,7 +97,7 @@ guard_out() {
   return 0
 }
 
-[ -n "${CVPDFS_ROOT:-}" ] && ROOT="$CVPDFS_ROOT"
+[ -n "$PROOF_ROOT" ] && ROOT="$PROOF_ROOT"
 if [ -n "$CHECK" ]; then guard_out "$CHECK"; exit $?; fi
 
 default_langs() {
@@ -119,6 +133,7 @@ if [ "$PROVE" = 1 ]; then
   FIX="$ROOT/_tests/export/fixtures"
   T="$(mktemp -d "${TMPDIR:-/tmp}/cvpdfs-prove.XXXXXX")" || exit 2
   trap 'rm -rf "$T"' EXIT
+  REALROOT="$ROOT"; TOK="$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"; printf '%s' "$TOK" > "$T/.token"
   [ -f "$FIX/golden-good.pdf" ] && [ -f "$FIX/golden-bad.pdf" ] \
     || { echo "prove: fixtures missing (run _tests/export/build-fixtures.sh)" >&2; exit 2; }
   fail=0; undet=0
@@ -149,7 +164,7 @@ if [ "$PROVE" = 1 ]; then
   ln -s "$FR/milosvasic.ru" "$OUTSIDE/lnk"; ln -s "$FR" "$OUTSIDE/rootlnk"
   # arm <name> <mutation|-> <expect-refused:yes|no> -- args...   runs under timeout so a hang cannot stall the gate
   g() { local name="$1" mut="$2" want="$3"; shift 4
-    local rc; CVPDFS_ROOT="$FR" CVPDFS_DISABLE="$([ "$mut" = - ] || echo "$mut")" timeout 10 bash "$0" "$@" >/dev/null 2>&1; rc=$?
+    local rc; CVPDFS_PROVE_DIR="$T" CVPDFS_PROVE_TOKEN="$TOK" CVPDFS_ROOT="$FR" CVPDFS_DISABLE="$([ "$mut" = - ] || echo "$mut")" timeout 10 bash "$0" "$@" >/dev/null 2>&1; rc=$?
     if [ "$want" = yes ] && [ "$rc" -eq 2 ]; then echo "PASS $name (rc=2)"; return 0; fi
     if [ "$want" = no ]  && [ "$rc" -ne 2 ]; then echo "CAUGHT $name: mutated guard no longer refuses (rc=$rc)"; return 0; fi
     echo "FAIL $name: expected refusal=$want, rc=$rc"; return 1; }
@@ -161,12 +176,12 @@ if [ "$PROVE" = 1 ]; then
   g "G2b symlink to repo root, missing child, refused" - yes -- --check-out "$OUTSIDE/rootlnk/vasic.digital/new/deep" || fail=1
   g "G2c '..' in a missing path refused" - yes -- --check-out "$OUTSIDE/nope/../../x" || fail=1
   g "G3 plain in-repo path refused" - yes -- --check-out "$FR/milosvasic.ru/downloads" || fail=1
-  CVPDFS_ROOT="$FR" timeout 10 bash "$0" --check-out "$OUTSIDE/ok" >/dev/null 2>&1; rc=$?
+  CVPDFS_PROVE_DIR="$T" CVPDFS_PROVE_TOKEN="$TOK" CVPDFS_ROOT="$FR" timeout 10 bash "$0" --check-out "$OUTSIDE/ok" >/dev/null 2>&1; rc=$?
   if [ "$rc" -eq 0 ]; then echo "PASS G3c outside path accepted (rc=0)"; else echo "FAIL G3c guard refuses a legitimate outside path (rc=$rc)"; fail=1; fi
   # G4: refusal must precede mkdir (nonexistent --out under the live site path)
-  CVPDFS_ROOT="$FR" timeout 10 bash "$0" --out "$FR/vasic.digital/x/y" --langs en >/dev/null 2>&1; rc=$?
+  CVPDFS_PROVE_DIR="$T" CVPDFS_PROVE_TOKEN="$TOK" CVPDFS_ROOT="$FR" timeout 10 bash "$0" --out "$FR/vasic.digital/x/y" --langs en >/dev/null 2>&1; rc=$?
   if [ "$rc" -eq 2 ] && [ ! -e "$FR/vasic.digital/x" ]; then echo "PASS G4 refused, directory not created"; else echo "FAIL G4 rc=$rc created=$([ -e "$FR/vasic.digital/x" ] && echo yes || echo no)"; fail=1; fi
-  CVPDFS_ROOT="$FR" CVPDFS_DISABLE=checkfirst timeout 10 bash "$0" --out "$FR/vasic.digital/z/y" --langs en >/dev/null 2>&1
+  CVPDFS_PROVE_DIR="$T" CVPDFS_PROVE_TOKEN="$TOK" CVPDFS_ROOT="$FR" CVPDFS_DISABLE=checkfirst timeout 10 bash "$0" --out "$FR/vasic.digital/z/y" --langs en >/dev/null 2>&1
   if [ -e "$FR/vasic.digital/z" ]; then echo "CAUGHT G4m mutation (mkdir before check) leaves a directory"; else echo "FAIL G4m mutation not detectable"; fail=1; fi
   # A: missing option value => rc 2, never a hang
   for o in --out --langs --validate-dir --check-out; do
@@ -175,8 +190,30 @@ if [ "$PROVE" = 1 ]; then
     timeout 10 bash "$0" "$o" "" >/dev/null 2>&1; rc=$?
     if [ "$rc" -eq 2 ]; then echo "PASS A1e '$o' empty value rc=2"; else echo "FAIL A1e '$o' empty value rc=$rc"; fail=1; fi
   done
-  CVPDFS_DISABLE=argcount timeout 5 bash "$0" --langs >/dev/null 2>&1; rc=$?
+  CVPDFS_PROVE_DIR="$T" CVPDFS_PROVE_TOKEN="$TOK" CVPDFS_DISABLE=argcount timeout 5 bash "$0" --langs >/dev/null 2>&1; rc=$?
   if [ "$rc" -eq 124 ]; then echo "CAUGHT A1m mutation (no arg count check) hangs (rc=124)"; else echo "FAIL A1m mutation not detectable (rc=$rc)"; fail=1; fi
+  # G2d: dangling symlink (target unknown) refused
+  ln -s "$T/nonexistent-target/x" "$OUTSIDE/dangling"
+  timeout 10 bash "$0" --check-out "$OUTSIDE/dangling" >/dev/null 2>&1; rc=$?
+  if [ "$rc" -eq 2 ]; then echo "PASS G2d dangling symlink refused (rc=2)"; else echo "FAIL G2d dangling symlink rc=$rc"; fail=1; fi
+  # ---- N arms: the proof-only switches must be IGNORED in NORMAL mode (no token) ----
+  # Uses the REAL repo root as the thing to protect; --check-out creates nothing.
+  ln -s "$REALROOT/milosvasic.ru" "$OUTSIDE/reallnk"; mkdir -p "$T/decoy"
+  CVPDFS_ROOT="$T/decoy" timeout 10 bash "$0" --check-out "$REALROOT/milosvasic.ru/downloads" >/dev/null 2>&1; rc=$?
+  if [ "$rc" -eq 2 ]; then echo "PASS N1 inherited CVPDFS_ROOT ignored in normal mode, live path refused (rc=2)"; else echo "FAIL N1 inherited CVPDFS_ROOT defeated the guard (rc=$rc)"; fail=1; fi
+  CVPDFS_PROVE_DIR="$T" CVPDFS_PROVE_TOKEN="$TOK" CVPDFS_ROOT="$T/decoy" timeout 10 bash "$0" --check-out "$REALROOT/milosvasic.ru/downloads" >/dev/null 2>&1; rc=$?
+  if [ "$rc" -ne 2 ]; then echo "CAUGHT N1m mutation (switch honoured in normal mode) accepts live path (rc=$rc)"; else echo "FAIL N1m mutation not detectable"; fail=1; fi
+  CVPDFS_DISABLE=physical timeout 10 bash "$0" --check-out "$OUTSIDE/reallnk" >/dev/null 2>&1; rc=$?
+  if [ "$rc" -eq 2 ]; then echo "PASS N2 inherited CVPDFS_DISABLE=physical ignored, symlink to live site refused (rc=2)"; else echo "FAIL N2 rc=$rc"; fail=1; fi
+  CVPDFS_PROVE_DIR="$T" CVPDFS_PROVE_TOKEN="$TOK" CVPDFS_DISABLE=physical timeout 10 bash "$0" --check-out "$OUTSIDE/reallnk" >/dev/null 2>&1; rc=$?
+  if [ "$rc" -ne 2 ]; then echo "CAUGHT N2m mutation (switch honoured) accepts symlink to live site (rc=$rc)"; else echo "FAIL N2m mutation not detectable"; fail=1; fi
+  NZ="$REALROOT/vasic.digital/zz-prove-$$"
+  CVPDFS_DISABLE=checkfirst timeout 10 bash "$0" --out "$NZ" --langs en >/dev/null 2>&1; rc=$?
+  if [ "$rc" -eq 2 ] && [ ! -e "$NZ" ]; then echo "PASS N3 inherited CVPDFS_DISABLE=checkfirst ignored, refused, nothing created"; else echo "FAIL N3 rc=$rc created=$([ -e "$NZ" ] && echo yes || echo no)"; [ -d "$NZ" ] && rmdir "$NZ"; fail=1; fi
+  CVPDFS_PROVE_DIR="$T" CVPDFS_PROVE_TOKEN="$TOK" CVPDFS_ROOT="$FR" CVPDFS_DISABLE=checkfirst timeout 10 bash "$0" --out "$FR/vasic.digital/n3m/y" --langs en >/dev/null 2>&1
+  if [ -e "$FR/vasic.digital/n3m" ]; then echo "CAUGHT N3m mutation (switch honoured) creates the directory"; else echo "FAIL N3m mutation not detectable"; fail=1; fi
+  CVPDFS_DISABLE=argcount timeout 5 bash "$0" --langs >/dev/null 2>&1; rc=$?
+  if [ "$rc" -eq 2 ]; then echo "PASS N4 inherited CVPDFS_DISABLE=argcount ignored (rc=2)"; else echo "FAIL N4 rc=$rc"; fail=1; fi
   [ "$fail" = 1 ] && exit 1
   [ "$undet" = 1 ] && exit 2
   echo "prove-failure: all mutations caught, control green"; exit 0
