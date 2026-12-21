@@ -27,7 +27,7 @@ Nothing is copied here. This file is a pointer; the authority is the submodule.
 
 | What | Canonical path in this repository |
 |---|---|
-| The universal constitution (13,609 lines, 287 `### §` anchors, 2,463,034 bytes, blob `77fc44bc92ff`, sha256 `29ef310e8a14…`, re-measured 2026-12-21 at the index pin `e74ca256f69f` with `wc -l`, `grep -c '^### §'`, `wc -c`, `git rev-parse HEAD:Constitution.md` and `sha256sum` on `Constitution.md`; re-derive, do not quote; historical and withdrawn as current: 13,585 lines, 287 anchors, 2,440,750 bytes, blob `0e64476ca14c`, sha256 `8ed59d04f016…` at `289c137b9a89` (2026-12-19); 13,174 lines, 281 anchors, 2,284,976 bytes, blob `bfb1759f2ac2`, sha256 `fbcc519647e7…` at `2c0b3ad16a12` (2026-12-01); 2,283,524 bytes, blob `1cab1d0726bb`, sha256 `d72bd3b45236…` at `0d9e638f69d9` (2026-11-25); 11,965 lines, 257 anchors, 1,908,339 bytes at `a71b1767b402` (2026-10-12), and the 11,787 lines, 255 anchors, 1,801,862 bytes, sha256 `973e473c823b4a13…` of 2026-09-03) | `submodules/constitution/Constitution.md` |
+| The universal constitution (13,609 lines, 287 `### §` anchors, 2,463,034 bytes, blob `77fc44bc92ff`, sha256 `29ef310e8a14…`, re-measured 2026-12-21 at the index pin `d15431cad466` with `wc -l`, `grep -c '^### §'`, `wc -c`, `git rev-parse HEAD:Constitution.md` and `sha256sum` on `Constitution.md`; re-derive, do not quote; historical and withdrawn as current: 13,585 lines, 287 anchors, 2,440,750 bytes, blob `0e64476ca14c`, sha256 `8ed59d04f016…` at `289c137b9a89` (2026-12-19); 13,174 lines, 281 anchors, 2,284,976 bytes, blob `bfb1759f2ac2`, sha256 `fbcc519647e7…` at `2c0b3ad16a12` (2026-12-01); 2,283,524 bytes, blob `1cab1d0726bb`, sha256 `d72bd3b45236…` at `0d9e638f69d9` (2026-11-25); 11,965 lines, 257 anchors, 1,908,339 bytes at `a71b1767b402` (2026-10-12), and the 11,787 lines, 255 anchors, 1,801,862 bytes, sha256 `973e473c823b4a13…` of 2026-09-03) | `submodules/constitution/Constitution.md` |
 | Claude Code carrier | `submodules/constitution/CLAUDE.md` |
 | Codex / Cursor / Aider / OpenCode / Crush / Kimi CLI carrier | `submodules/constitution/AGENTS.md` |
 | Qwen Code carrier | `submodules/constitution/QWEN.md` |
@@ -266,14 +266,14 @@ above, a `--fetch` may then be run to classify WHICH WAY:
 git -C submodules/constitution rev-parse HEAD                   # the local pin
 git ls-remote git@github.com:HelixDevelopment/HelixConstitution.git HEAD
 git -C submodules/constitution rev-parse HEAD:Constitution.md   # blob identity
-grep -c '^### §' submodules/constitution/Constitution.md        # 287 (re-measured 2026-12-21 at pin e74ca256f69f; 281, 280, 279 and 257 SUPERSEDED)
-wc -l < submodules/constitution/Constitution.md                 # 13609 (re-measured 2026-12-21 at pin e74ca256f69f; 13585, 13174, 13142, 13108 and 11965 SUPERSEDED)
+grep -c '^### §' submodules/constitution/Constitution.md        # 287 (re-measured 2026-12-21 at pin d15431cad466; 281, 280, 279 and 257 SUPERSEDED)
+wc -l < submodules/constitution/Constitution.md                 # 13609 (re-measured 2026-12-21 at pin d15431cad466; 13585, 13174, 13142, 13108 and 11965 SUPERSEDED)
 bash scripts/verify-manifest-pins.sh                            # 0 = ref == gitlink
 ```
 
 **Current gitlinks of the five modules whose pins this carrier narrates — a dated reading, 2026-12-15, from the index.**
 Re-derive each with `git ls-files -s <path>`; these move with every bump and the `pointer-drift` sweep class
-reports the carrier again when one does: `submodules/constitution` `e74ca256f69f`, `design-toolkit` `e5fee6c660b9`, `submodules/containers` `39b4865ae717`, `submodules/curriculum-kit` `277b96efcca4`, `workshop` `fdd84aa85f63`.
+reports the carrier again when one does: `submodules/constitution` `d15431cad466`, `design-toolkit` `e5fee6c660b9`, `submodules/containers` `39b4865ae717`, `submodules/curriculum-kit` `277b96efcca4`, `workshop` `fdd84aa85f63`.
 
 **Re-measured 2026-09-09, and the whole fleet is level — no move was made and
 none was needed.** `git -C submodules/constitution rev-parse HEAD` and
@@ -373,7 +373,7 @@ read them; do not guess.
 
 ## Anchors 11.4.289 through 11.4.299, and the recorded PR-delivery decision
 
-Re-measured 2026-12-21 at the pin `e74ca256f69f`: `Constitution.md` defines anchors through `11.4.305` (the list below is a pointer and stops at `11.4.300`). Read each block in
+Re-measured 2026-12-21 at the pin `d15431cad466`: `Constitution.md` defines anchors through `11.4.305` (the list below is a pointer and stops at `11.4.300`). Read each block in
 `submodules/constitution/Constitution.md` before relying on it; this list is a pointer, not the rule (the canon wins).
 
 - `11.4.289` no stub, mock or fixture server as evidence: results are validated LIVE; a test double proves only the
