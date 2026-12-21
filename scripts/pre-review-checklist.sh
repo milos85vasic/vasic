@@ -73,7 +73,7 @@ if [ "$PROVE" = 1 ]; then
   MSG=$'subj\n\nbody\n\nRoadmap-Item: VSC-1\nCo-Authored-By: A <a@example.invalid>'
   mkdir -p "$R/docs"; echo base > "$R/docs/x.txt"; G add -A; G commit -q -m base; G branch -M main; BASE=$(G rev-parse HEAD)
   mk() { # branch file-content-writer message
-    G switch -q -c "$1" main; eval "$2"; G add -A; G commit -q -m "$3"; }
+    G switch -q -c "$1" main; eval "$2"; G add -A; G commit -q -m "$3"; } # DANGER-OK: eval runs only fixed fixture-writer literals defined in this --prove-failure block, never external input
   GOODDOC=$'# t\n\n| Revision | 1 |\n\nok\n'
   mk good 'printf "%s" "$GOODDOC" > "$R/docs/good.md"' "$MSG"
   mk trailers 'printf "%s" "$GOODDOC" > "$R/docs/t.md"' $'subj\n\nRoadmap-Item: VSC-1\n\nCo-Authored-By: A <a@example.invalid>'
