@@ -12,8 +12,8 @@
 ## The decision
 
 Question put to the operator: the regenerated tracker summaries (`Issues_Summary.md`, `Fixed_Summary.md`, stale on main
-by about 30 items) trip the pre-review `counts` rule, which flags legitimate numbers quoted by different tracker rows
-(for example "0 of 691 items" in VSC-463). How should it be cleared?
+by roughly thirty entries) trip the pre-review `counts` rule, which flags legitimate numbers quoted by different tracker rows
+(for example the "0 of 691" figure in VSC-463). How should it be cleared?
 
 Answer: **"Exempt generated summaries (Recommended)"**.
 
