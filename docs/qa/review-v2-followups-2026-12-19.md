@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | `docs/qa/review-v2-followups-2026-12-19.md` |
-| **Revision** | 5 |
+| **Revision** | 6 |
 | **Created** | 2026-12-19 |
 | **Anchors** | §11.4.276 (H.4), §11.4.15, §11.4.16, §11.4.148, §11.4.292, §11.4.300 |
 | **Status of this document** | Evidence for items VSC-437 to VSC-456 in `docs/workable_items.db`. Items are registered by the canonical binary; this note is the evidence path they cite. |
@@ -147,3 +147,33 @@ Recorded RED/GREEN for VSC-449 to VSC-453 (scratch repo outside the tree, old sc
 with a home prefix and a real name, no trailing slash, old rc=0, new rc=1; VSC-452 added a home path whose name is a dollar sign plus a real-looking name, old rc=0, new rc=1; VSC-451 `-h` prints lines
 matching `^(set -u|HERE=)` old 2, new 0; VSC-453 a lowercase `co-authored-by:` trailer is a finding in both (old rc=1, new
 rc=1): the item's acceptance allowed documenting the strict form, which #177 did in the usage header and the registry note.
+
+## Doc follow-ups VSC-458 to VSC-462, VSC-465, VSC-466 (2026-12-21)
+
+Closed (Completed): VSC-458, VSC-459, VSC-460, VSC-461, VSC-466. Left open with a status note in the item: VSC-462, VSC-465.
+
+| Item | What changed | Evidence |
+|---|---|---|
+| VSC-458 | `[]` is not an off switch: stated in the usage header of `scripts/pre-review-checklist.sh` and in `docs/governance/review-budget.yaml`; `--prove-failure` case "VSC-458" shows a real name added in a DB row is still caught when the base declares `delta_scanned_binaries: []` | `bash scripts/pre-review-checklist.sh -h` shows the paragraph; proof result below |
+| VSC-459 | BLOB limit stated beside the key in `review-budget.yaml`; `--prove-failure` case "VSC-459" shows a home path stored as `X'hex'` is not seen (rc 0, documented limit) | `bash scripts/pre-review-checklist.sh --prove-failure` result below |
+| VSC-460 | `review-budget.yaml` names `delta_scanned_binaries` as umbrella-only and optional, with the script default stated | `grep -n 'UMBRELLA-ONLY' docs/governance/review-budget.yaml` |
+| VSC-461 | `docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md` (Revision 2) states what wording is verbatim and that the identifier and any free-text wording are not preserved | section "Wording preserved, and what is not (VSC-461)" |
+| VSC-462 | convention recorded in `docs/check-registry.md`; NOT closed, because nothing enforces it or has the checklist report a dirty gitlink | open |
+| VSC-465 | usage header of `scripts/verify-upstream-sync.sh` states the labels are remote-perspective; NOT closed, because the local-side `rev-list --left-right --count` classification is not implemented | open |
+| VSC-466 | expected exit 2 on a plain clone stated in the usage header and in `docs/release-process.md` | `bash scripts/verify-upstream-sync.sh -h` |
+
+Proof run (2026-12-21, THROUGH `agent-admit.sh --slots 1 --wait 3600`, ADMITTED after a long wait; one admitted wrapper ran the two mutants and then the real battery). The VSC-458 case asserts the distinguishing text `DB delta adds home path` and the absence of `binary file contains`, because both finding kinds start with `FINDING username`.
+
+```
+real script        : MUTATION PROOF: 67 cases, 67 passed, 0 failed          (REAL rc=0)
+mutant m458 (`[]` treated as "no delta scan": dlist returns '-' when the key is present but empty)
+                   : 67 cases, 65 passed, 2 failed -> both VSC-458 cases FAIL (want rc 0 got 1), VSC-459 ok     (MUTANT rc=1)
+mutant m459 (BLOB blind spot closed: X'hex' hex-decoded before the home-path scan)
+                   : 67 cases, 66 passed, 1 failed -> the VSC-459 case FAILS (want rc 0 got 1), VSC-458 ok       (MUTANT rc=1)
+```
+
+Mutants were scratch copies run with `PRC_PROVE_TARGET`; the real script is unchanged by them.
+
+VSC-471 revision after independent review: the item was closed too early and is reopened (Queued). Its clause 3 ("so the next branch is covered") depends on VSC-446, still Queued.
+
+VSC-471 has its own note: `docs/qa/vsc-471-trailerless-commits-2026-12-21.md`. It is OPEN (Queued): identification and the known-exception record are done, but "the next branch is covered" depends on VSC-446 (wire the checklist into review dispatch, still Queued); close VSC-471 together with VSC-446. The operator triage question stays open.

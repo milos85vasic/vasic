@@ -11,6 +11,10 @@
 #                    a submodule's second upstream is behind (the wrapper MUST return 1) next to a green control (0).
 # EXIT   0 every upstream of every own repository CURRENT/AHEAD/EXEMPT · 1 at least one BEHIND/DIVERGED/DIFFERS/NO-BRANCH ·
 #        2 could not determine (unreachable upstream, uninitialised own submodule, missing instrument); 2 is never a pass.
+# LABELS AHEAD / DIFFERS / BEHIND are REMOTE-perspective labels: "the remote is ahead of / differs from the local ref". They do not say the
+#        local checkout holds unpushed commits (a checkout BEHIND its gitlink can read AHEAD or DIFFERS). Local-side classification is VSC-465, open.
+# EXPECTED 2 on a plain clone: jobseeker_android_keys and jobseeker_firebase_config are private submodules left uninitialised; their rows are
+#        undetermined and the exit must not be silenced (VSC-466; docs/release-process.md). An operator with access runs `git submodule update --init` on both.
 # SAFETY read-only (ls-remote, rev-parse, merge-base). The fix for a 1 is scripts: submodules/constitution/scripts/sync/push_all_upstreams.sh.
 # Needs the constitution pin to carry §11.4.299 (scripts/sync/*); an older pin is exit 2, not a pass.
 set -u
@@ -21,7 +25,7 @@ while [ $# -gt 0 ]; do
     --root) ROOT="${2:-}"; shift 2 ;;
     --quiet) Q=(--quiet); shift ;;
     --prove-failure) PROVE=1; shift ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
     *) echo "verify-upstream-sync: unknown argument: $1" >&2; exit 2 ;;
   esac
 done

@@ -4431,42 +4431,6 @@ WHAT: the release-candidate run job_seeker-0.1.0-dev-0.0.2 ended with verdict FA
 
 WHAT: after job_seeker PRs #418 to #422 (coverage floors) merge, move the umbrella job_seeker gitlink with the helix-deps.yaml ref in the same change, then re-run the release-candidate run under a new dev version. Depends on the Operator-blocked RC item. Owner: conductor. Deadline: after the coverage PRs merge. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the pointer equals job_seeker main after an authorized ff-only move and a new RC run record exists.
 
-## VSC-458 — pre-review-checklist: document the [] fallback of delta_scanned_binaries (PR #177 review)
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-
-WHAT: when delta_scanned_binaries is written as an empty list [] the script's dlist() sed captures an empty string and silently falls back to the default docs/workable_items.db. HOW IT MANIFESTS: an operator who writes [] to disable delta scanning still gets the default DB delta-scanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: either [] means no delta-scanned DBs, or the fallback is stated in the usage header and in docs/governance/review-budget.yaml, with a case in --prove-failure.
-
-## VSC-459 — pre-review-checklist: BLOB blind spot of the DB delta scan documented where operators read it (PR #177 review)
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-
-WHAT: a username stored in a BLOB column appears as X'hex' in the sqlite3 dump and is not seen by the delta scan. The limit is stated in the script header and docs/check-registry.md only. HOW IT MANIFESTS: a reader of docs/governance/review-budget.yaml or the review protocol does not learn that BLOB columns are unscanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the limit is stated beside delta_scanned_binaries in docs/governance/review-budget.yaml, or the dump is hex-decoded for BLOB values, with a case in --prove-failure.
-
-## VSC-460 — review-budget.yaml: delta_scanned_binaries exists only in the umbrella copy and the header does not say so (PR #177 review)
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-
-WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md says job_seeker and milosvasic.ru need the same data in their own repositories, while the key delta_scanned_binaries exists only in the umbrella docs/governance/review-budget.yaml (the file's own header does not say it is umbrella-only). HOW IT MANIFESTS: the other copies lack the key and nothing says that is intended. Raised in the PR #177 review as the 'same keys' header concern. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change or VSC-447. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: review-budget.yaml names delta_scanned_binaries as umbrella-only optional (script default stated), or the key is declared in the other copies.
-
-## VSC-461 — review-v2 decision record should carry the operator quotation verbatim (PR #177 review)
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-
-WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md quotes the operator's order and the two multiple-choice answers, but the decision identifier is recorded as UNCONFIRMED and the operator's wording for the pilot-value and DB-delta choices is not carried verbatim. HOW IT MANIFESTS: a later reader cannot tell the operator's wording from the conductor's paraphrase. Raised in the PR #177 review. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next review-protocol change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the decision record carries the operator quotation verbatim with its date, or states that the exact wording is not preserved.
-
 ## VSC-462 — PR body note: stale containers override on the umbrella working tree (PR #177 review)
 
 **Status:** Queued
@@ -4474,7 +4438,7 @@ WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md quotes the opera
 **Severity:** low
 **Created-By:** Claude
 
-WHAT: PR bodies from the umbrella conductor tree do not say that a locally modified submodules/containers gitlink (stale override in the primary working tree) is not part of the PR. HOW IT MANIFESTS: a reviewer cannot tell whether a dirty containers gitlink is intended. Raised in the PR #177 review. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next pointer change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: PR bodies authored from a tree with a dirty submodule gitlink state it and say it is not in the PR, or the pre-review checklist reports it.
+ STATUS 2026-12-21: convention documented in docs/check-registry.md (PR body of a tree with locally modified submodule gitlinks states it and says it is not in the PR); NOT closed: acceptance asks that bodies state it or the checklist reports it, and no enforcement or checklist report exists yet. Evidence: docs/qa/review-v2-followups-2026-12-19.md.
 
 ## VSC-463 — closure_date is empty on every item in the workable-items DB, including the 392 Fixed ones (PR #178 review)
 
@@ -4501,16 +4465,7 @@ The states freeze subcommand arms the closure gate once and exempts items alread
 **Severity:** medium
 **Created-By:** Claude
 
-Measured 2026-12-19: the local checkouts of milosvasic.ru, vasic.digital and submodules/containers were BEHIND their gitlinks (plain ancestors, 0 local-only commits), yet verify-upstream-sync.sh reported them as AHEAD or DIFFERS. The wording matters: AHEAD and DIFFERS are labels from the remote's perspective (the remote is ahead of, or differs from, the local ref), not statements that the local checkout holds unpushed work, and the report does not say so. A reader sees AHEAD and looks for local commits that do not exist. Fix: classify with git rev-list --left-right --count between the gitlink and the checkout so BEHIND, AHEAD, DIVERGED and EQUAL are told apart from the local side, and state the perspective in the usage header and in each row. Fix belongs in the wrapper or the constitution instrument; this item is tracker-only.
-
-## VSC-466 — verify-upstream-sync.sh reports undetermined for the uninitialised private submodules jobseeker_android_keys and jobseeker_firebase_config: document the expected state
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-
-Both are private submodules that a plain clone leaves uninitialised, so the check exits 2 (could not determine) for them, which is never a pass. Document in the check usage header and the release process which fleet rows are expected to be undetermined without access, how an operator with access initialises them, and that the exit code must not be silenced. Tracker-only; no script change in this item.
+ STATUS 2026-12-21: the usage header of scripts/verify-upstream-sync.sh now states that AHEAD, DIFFERS and BEHIND are remote-perspective labels and that local-side classification is open; NOT closed: the rev-list --left-right --count classification (BEHIND, AHEAD, DIVERGED, EQUAL from the local side) and per-row perspective text are not implemented. Evidence: docs/qa/review-v2-followups-2026-12-19.md.
 
 ## VSC-467 — Record a gate-timing-store baseline in docs/qa now; tag the umbrella gates with T0-T3 tiers later (VSC-454); constitution CON-PENDING-GATE-RATCHETS and CON-PENDING-FULLSUITE-HANG-GUARD are owed upstream
 
@@ -4542,16 +4497,6 @@ The umbrella gitlink job_seeker records 95d66728743f (bumped by PR #180, 42 comm
 
 _content_ja/docs/cv.md lines 82 (Enreach) and 88 (Tehnicom Solutions): each role line runs the bold company name straight into the place name (ベオグラード、セルビア) with no separator, unlike the other roles, which separate company and place. Found by the independent review of PR #162 (line 88) and widened after a re-check (line 82); non-blocking. Owner: conductor. Acceptance: the separator used by the other ja role lines (check them first) is applied to BOTH lines, the ja CV PDF is regenerated and re-validated, and the change is independently reviewed. Note on PR #182: its repair-bodies run normalised the body_md of 515 items (511 had a Severity: unset line removed, 3 had Severity/Assigned-To populated from columns, 1 other); no field value changed.
 
-## VSC-471 — Four older commits on the CV branch lack a proper Roadmap-Item trailer (PR #162): history is not rewritten, record the exception
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-Four commits earlier on task/cv-main-chronology, merged by PR #162, do not carry a proper single Roadmap-Item trailer. History cannot be rewritten (force-push and history rewrite are forbidden), so the defect stays in main's history. Owner: conductor. Acceptance: the four commit hashes are listed in docs/qa with the reason, the merge was accepted under a recorded decision or the omission is noted as a known exception, and the branch workflow check that should have caught it is identified so the next branch is covered.
-
 ## VSC-472 — CV PDF build step lives only in a work directory: scripts/pdfs.sh used wrong validate-pdf.js flags; move a corrected build step into the repository or document it
 
 **Status:** Queued
@@ -4581,4 +4526,16 @@ The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work direct
 **Assigned-To:** conductor
 
 Reported by a conductor run: job_seeker gates/verify_public_readiness.sh reports 4 findings in job_seeker docs Issues.md, three occurrences of the owner contact address and one absolute home-directory path. The same result is seen on job_seeker main, so it predates the recent PRs and was not caused by them. Not re-measured by this tracker PR. Fix belongs in job_seeker (use the repo's allowed contact form or allow-list it with a reason, and use a repo-relative path) and is deferred because job_seeker main is frozen for a mutation run and any tracker DB change there alters the tree hash. Owner: conductor. Acceptance: after the freeze lifts, gates/verify_public_readiness.sh exits 0 on job_seeker main with no allow-list row added without a recorded reason, and the umbrella gitlink bump stays a separate operator decision (VSC-468).
+
+## VSC-471 — Four older commits on the CV branch lack a proper Roadmap-Item trailer (PR #162): history is not rewritten, record the exception
+
+**Status:** Queued
+**Type:** Task
+**Reopened-Details:** By: AI On: 2026-12-21 Reason: design-reconsidered Evidence: docs/qa/vsc-471-trailerless-commits-2026-12-21.md
+**Evidence:** docs/qa/vsc-471-trailerless-commits-2026-12-21.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+ STATUS 2026-12-21: identification done (docs/qa/vsc-471-trailerless-commits-2026-12-21.md) and known exception recorded (not an operator acceptance); REOPENED because acceptance clause 3 (next branch covered) depends on VSC-446 (wiring the checklist into review dispatch), still Queued: close together with VSC-446 or when the wiring exists. Operator triage question (accept the exception?) still open.
 

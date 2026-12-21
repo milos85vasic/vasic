@@ -5,7 +5,7 @@
 | Scope | `milosvasic.ru` site repository (`milos85vasic/milosvasic.ru`, submodule `milosvasic.ru/`) |
 | Source of truth | `milosvasic.ru/VERSION` (semver `MAJOR.MINOR.PATCH`, one line) |
 | Footer | `Website version: v<VERSION>` on every page, linked to `https://github.com/milos85vasic/milosvasic.ru/releases/tag/v<VERSION>` |
-| Revision | 2026-11-24 |
+| Revision | 2026-12-21 |
 
 The version is shown in the footer of every page. The footer link target is the
 GitHub release page of the tag `v<VERSION>`, so the tag and release MUST exist
@@ -66,3 +66,13 @@ cd _tests && npx playwright test tests/milosvasic-ru-version-footer.spec.js
 ```
 
 Exit convention: 0 held, 1 violation, 2 could not determine (never a pass).
+
+## Fleet upstream-sync check and its expected exit 2 (VSC-466)
+
+`bash scripts/verify-upstream-sync.sh` (§11.4.299) reads every own-org repository of the fleet back with `git ls-remote`.
+On a plain clone `jobseeker_android_keys` and `jobseeker_firebase_config` are PRIVATE submodules that stay uninitialised
+(the umbrella clone is made without them by design), so the check exits **2 (could not determine)** with those two rows
+undetermined. That is the expected state without access, and 2 is never a pass: do not silence it, do not map it to 0, and
+do not record it as a release pass. An operator with access to those private repositories initialises them with
+`git submodule update --init jobseeker_android_keys jobseeker_firebase_config` and re-runs the check; only then can the fleet
+be called current. Any other undetermined row is not covered by this note and needs its own investigation.
