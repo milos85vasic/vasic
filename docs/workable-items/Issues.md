@@ -4582,36 +4582,3 @@ The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work direct
 
 Reported by a conductor run: job_seeker gates/verify_public_readiness.sh reports 4 findings in job_seeker docs Issues.md, three occurrences of the owner contact address and one absolute home-directory path. The same result is seen on job_seeker main, so it predates the recent PRs and was not caused by them. Not re-measured by this tracker PR. Fix belongs in job_seeker (use the repo's allowed contact form or allow-list it with a reason, and use a repo-relative path) and is deferred because job_seeker main is frozen for a mutation run and any tracker DB change there alters the tree hash. Owner: conductor. Acceptance: after the freeze lifts, gates/verify_public_readiness.sh exits 0 on job_seeker main with no allow-list row added without a recorded reason, and the umbrella gitlink bump stays a separate operator decision (VSC-468).
 
-## VSC-475 — CV fa: Harness role title 'Staff' renders as ارشد, the same word used for Senior (VSC-470 follow-up)
-
-**Status:** In progress
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-**Reproduction:** reproduced-host-fixture — UNREPRODUCED — evidence `docs/qa/vsc-475-fa-lead-wording-2026-12-21.md` — red-command `grep -n 'توسعه‌دهندهٔ ارشد' _content/career/locales/fa.yaml _content_fa/docs/cv.md` — green-command `grep -c 'سرپرست فنی' _content/career/locales/fa.yaml _content_fa/docs/cv.md` — updated 2026-12-20T23:58:47Z — by `Claude`
-
-Found while closing VSC-470: in the fa CV the Harness entry title Staff is rendered as ارشد, which is also the rendering of Senior, so the two levels are indistinguishable. Needs a native-quality decision on a distinct fa term for Staff and a consistent application through the translation pipeline with an independent per-language review (11.4.256). Owner: conductor. Acceptance: Staff and Senior render differently in fa, the CV PDF for fa is regenerated and validated. 2026-12-21: fa Lead developer now renders as سرپرست فنی (Senior keeps ارشد); content fixed in the source, PDF regeneration and independent review still pending. See docs/qa/vsc-475-fa-lead-wording-2026-12-21.md.
-
-## VSC-476 — CV fa PDF: page-4 footer shows '5 / 4'; check whether it is RTL display or a real page-count defect (VSC-470 follow-up)
-
-**Status:** In progress
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-**Reproduction:** reproduced-host-fixture — REPRODUCED — surface host-only — evidence `docs/qa/vsc-476-rtl-footer-2026-12-20.md` — red-command `bash _tools/pdf/build-pdfs.sh fa; pdftotext -f 4 -l 4 on the CV_FA pdf` — green-command `bash _tools/pdf/build-pdfs.sh --prove-page-counter` — env `host: bash _tools/pdf/build-pdfs.sh fa, pdftotext (poppler)` — signature `base fa CV p2-5 footer pdftotext showed 5/2 5/3 5/4 5/5 (reversed counter order; page count 5 is real)` — updated 2026-12-20T23:46:08Z — by `Claude`
-**Investigation:** root-cause-found-with-evidence — root-cause `RTL bidi reorders counter(page) ' / ' counter(pages); wrapped in LRI/PDI` — evidence `docs/qa/vsc-476-rtl-footer-2026-12-20.md` — updated 2026-12-20T21:00:35Z — by `Claude`
-
-Found while closing VSC-470: the page-4 footer of the fa CV PDF reads 5 / 4. It may be an RTL display of 4 / 5 or a real numbering defect. Not yet determined. Owner: conductor. Acceptance: the footer is inspected with pdftotext and a rendered page image, the cause is stated as measured, and either the display is confirmed correct or fixed with the PDF regenerated and validated.
-
-## VSC-477 — CV sr: the key-projects sentence containing 'Главни програмер' has not been checked by a native-quality reviewer (VSC-470 follow-up)
-
-**Status:** In progress
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-Found while closing VSC-470: the sr key-projects sentence that uses Главни програмер was not reviewed in the VSC-470 polish. Needs a native-quality read for term choice and consistency with the other sr job titles, then an independent per-language review (11.4.256). Owner: conductor. Acceptance: the sentence is judged, applied through the translation pipeline if changed, and the sr CV PDF is regenerated and validated.
-
