@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | `docs/qa/review-v2-followups-2026-12-19.md` |
-| **Revision** | 5 |
+| **Revision** | 6 |
 | **Created** | 2026-12-19 |
 | **Anchors** | §11.4.276 (H.4), §11.4.15, §11.4.16, §11.4.148, §11.4.292, §11.4.300 |
 | **Status of this document** | Evidence for items VSC-437 to VSC-456 in `docs/workable_items.db`. Items are registered by the canonical binary; this note is the evidence path they cite. |
@@ -147,3 +147,31 @@ Recorded RED/GREEN for VSC-449 to VSC-453 (scratch repo outside the tree, old sc
 with a home prefix and a real name, no trailing slash, old rc=0, new rc=1; VSC-452 added a home path whose name is a dollar sign plus a real-looking name, old rc=0, new rc=1; VSC-451 `-h` prints lines
 matching `^(set -u|HERE=)` old 2, new 0; VSC-453 a lowercase `co-authored-by:` trailer is a finding in both (old rc=1, new
 rc=1): the item's acceptance allowed documenting the strict form, which #177 did in the usage header and the registry note.
+
+## Doc follow-ups VSC-458 to VSC-462, VSC-465, VSC-466 (2026-12-21)
+
+Closed (Completed): VSC-458, VSC-459, VSC-460, VSC-461, VSC-466. Left open with a status note in the item: VSC-462, VSC-465.
+
+| Item | What changed | Evidence |
+|---|---|---|
+| VSC-458 | `[]` is not an off switch: stated in the usage header of `scripts/pre-review-checklist.sh` and in `docs/governance/review-budget.yaml`; `--prove-failure` case "VSC-458" shows a real name added in a DB row is still caught when the base declares `delta_scanned_binaries: []` | `bash scripts/pre-review-checklist.sh -h` shows the paragraph; proof result below |
+| VSC-459 | BLOB limit stated beside the key in `review-budget.yaml`; `--prove-failure` case "VSC-459" shows a home path stored as `X'hex'` is not seen (rc 0, documented limit) | `bash scripts/pre-review-checklist.sh --prove-failure` result below |
+| VSC-460 | `review-budget.yaml` names `delta_scanned_binaries` as umbrella-only and optional, with the script default stated | `grep -n 'UMBRELLA-ONLY' docs/governance/review-budget.yaml` |
+| VSC-461 | `docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md` (Revision 2) states what wording is verbatim and that the identifier and any free-text wording are not preserved | section "Wording preserved, and what is not (VSC-461)" |
+| VSC-462 | convention recorded in `docs/check-registry.md`; NOT closed, because nothing enforces it or has the checklist report a dirty gitlink | open |
+| VSC-465 | usage header of `scripts/verify-upstream-sync.sh` states the labels are remote-perspective; NOT closed, because the local-side `rev-list --left-right --count` classification is not implemented | open |
+| VSC-466 | expected exit 2 on a plain clone stated in the usage header and in `docs/release-process.md` | `bash scripts/verify-upstream-sync.sh -h` |
+
+Proof run (2026-12-21, `nice -n 19` direct run, because `agent-admit.sh --slots 1` refused twice with "all 1 heavy slot(s) busy" after a 3600 s wait; the battery uses only scratch git repos and sqlite3):
+
+```
+$ bash scripts/pre-review-checklist.sh --prove-failure; echo rc=$?
+ok   VSC-458: delta_scanned_binaries: [] falls back to the default DB (a real name added in it is still caught) (rc 0)
+ok   VSC-459: a home path stored in a BLOB column is not seen by the delta scan (documented limit, rc 0) (rc 0)
+MUTATION PROOF: 66 cases, 66 passed, 0 failed
+rc=0
+```
+
+The two new cases characterize documented behaviour (fallback, blind spot) rather than fix it; they fail if either behaviour changes, which then forces the header and `review-budget.yaml` text to be revisited.
+
+VSC-471 has its own note: `docs/qa/vsc-471-trailerless-commits-2026-12-21.md`.

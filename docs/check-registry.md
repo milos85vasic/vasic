@@ -1711,3 +1711,12 @@ VSC-457 hardening (round 1 review): a listed DB that is not a valid SQLite datab
 `PRAGMA integrity_check`, because `sqlite3 <garbage> .dump` exits 0 with an ERROR stub) is rc 2, never clean; the
 `delta_scanned_binaries` list is read from BASE, not from the PR's HEAD (a changed list is NOTEd, new entries weigh as
 ordinary binaries). Honest limit: a username in a BLOB column appears as `X'hex'` in the dump and is not seen.
+
+VSC-458, VSC-459, VSC-460 (2026-12-21, proof 66 cases): `delta_scanned_binaries: []` is NOT an off switch, it falls back to
+the default `docs/workable_items.db` (usage header, `docs/governance/review-budget.yaml`, proof case "VSC-458"); the BLOB
+limit is stated beside the key in `review-budget.yaml` and shown by proof case "VSC-459" (a home path inside `X'hex'` is not
+seen, rc 0, documented limit); the key is umbrella-only and optional, other repositories get the default.
+
+PR body convention (VSC-462, convention only, not enforced): a PR authored from a working tree whose submodule gitlinks
+are locally modified (for example a stale `submodules/containers` override in the primary tree, visible as ` M <path>` in
+`git status`) states that fact in its body and says it is not part of the PR; the pre-review checklist does not report it.

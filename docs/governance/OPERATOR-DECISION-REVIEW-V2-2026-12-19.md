@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Revision | 1 |
+| Revision | 2 |
 | Recorded | 2026-12-19 |
 | Decision date | 2026-12-19 (answers to two multiple-choice questions in session; identifier UNCONFIRMED) |
 | Canon | `submodules/constitution/Constitution.md` §11.4.276 (H.1), (H.2), (H.4), (H.5), (H.10) at pin `654a0f8d79ff` (the pin bump is a separate PR) |
@@ -36,6 +36,13 @@ Answer: **"Adopt 3 / 15 / 400 (Recommended)"**.
 | `slice_line_limit` | 400 | (H.1) |
 
 These remain PILOT values tuned on the (H.8) log, not constitutional literals.
+
+## Wording preserved, and what is not (VSC-461)
+
+Revision 2 (2026-12-21). The operator's order above (as recorded in §11.4.276 H; its spelling is the operator's own and is not
+corrected) and the two selected answer labels are carried verbatim; the question texts above are the conductor's wording. What is NOT preserved: the decision identifier (`UNCONFIRMED`), any free-text elaboration the operator may have typed beside the two
+answers (only the selected option labels were recorded), and the operator's wording for the choice to delta-scan the
+tracked workable-items DB (VSC-457, PR #177), for which no operator quotation is recorded in this repository. A reader must treat anything outside the quoted strings as the conductor's paraphrase.
 
 ## Honest boundary (§11.4.6, §11.4.297(G))
 

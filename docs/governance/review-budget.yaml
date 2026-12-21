@@ -17,4 +17,8 @@ late_important_nonregression_may_be_followup: true
 followup_record_fields: [item_id, owner, deadline]   # verdict is GO-with-follow-ups, never a clean GO
 # Tracked SQLite databases that scripts/pre-review-checklist.sh weighs and home-path-scans by DELTA only
 # (`sqlite3 .dump` base-vs-head), not as whole binaries (VSC-457). Inline list; read by that script, default docs/workable_items.db.
+# UMBRELLA-ONLY, OPTIONAL (VSC-460): this key is declared only in this umbrella copy. job_seeker and milosvasic.ru carry the
+# other keys (VSC-447) but need not declare it: the script then applies its default, docs/workable_items.db.
+# Fallback (VSC-458): an EMPTY list `[]` is NOT an off switch; it is read as empty and the same default applies.
+# Limit (VSC-459): a username stored in a BLOB column shows as X'hex' in the `sqlite3 .dump` and is NOT seen by the delta scan.
 delta_scanned_binaries: [docs/workable_items.db]

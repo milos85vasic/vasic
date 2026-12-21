@@ -6298,3 +6298,64 @@ Found while closing VSC-470: the sr key-projects sentence that uses Главни
 
 Found while closing VSC-470: in the fa CV the Harness entry title Staff is rendered as ارشد, which is also the rendering of Senior, so the two levels are indistinguishable. Needs a native-quality decision on a distinct fa term for Staff and a consistent application through the translation pipeline with an independent per-language review (11.4.256). Owner: conductor. Acceptance: Staff and Senior render differently in fa, the CV PDF for fa is regenerated and validated. 2026-12-21: closed. fa Lead developer renders as سرپرست فنی, Senior keeps ارشد, Staff stays Staff; the live fa CV PDF was regenerated (milosvasic.ru PR #23) and checked on rendered page images. The fa/sr per-language review (11.4.256) returned GO on 2026-12-21; that is an operator-session fact and is not stored as a repository file (see docs/qa/vsc-475-476-477-closure-2026-12-21.md).
 
+## VSC-471 — Four older commits on the CV branch lack a proper Roadmap-Item trailer (PR #162): history is not rewritten, record the exception
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-471-trailerless-commits-2026-12-21.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+Four commits earlier on task/cv-main-chronology, merged by PR #162, do not carry a proper single Roadmap-Item trailer. History cannot be rewritten (force-push and history rewrite are forbidden), so the defect stays in main's history. Owner: conductor. Acceptance: the four commit hashes are listed in docs/qa with the reason, the merge was accepted under a recorded decision or the omission is noted as a known exception, and the branch workflow check that should have caught it is identified so the next branch is covered.
+
+## VSC-460 — review-budget.yaml: delta_scanned_binaries exists only in the umbrella copy and the header does not say so (PR #177 review)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md says job_seeker and milosvasic.ru need the same data in their own repositories, while the key delta_scanned_binaries exists only in the umbrella docs/governance/review-budget.yaml (the file's own header does not say it is umbrella-only). HOW IT MANIFESTS: the other copies lack the key and nothing says that is intended. Raised in the PR #177 review as the 'same keys' header concern. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change or VSC-447. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: review-budget.yaml names delta_scanned_binaries as umbrella-only optional (script default stated), or the key is declared in the other copies.
+
+## VSC-461 — review-v2 decision record should carry the operator quotation verbatim (PR #177 review)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md quotes the operator's order and the two multiple-choice answers, but the decision identifier is recorded as UNCONFIRMED and the operator's wording for the pilot-value and DB-delta choices is not carried verbatim. HOW IT MANIFESTS: a later reader cannot tell the operator's wording from the conductor's paraphrase. Raised in the PR #177 review. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next review-protocol change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the decision record carries the operator quotation verbatim with its date, or states that the exact wording is not preserved.
+
+## VSC-466 — verify-upstream-sync.sh reports undetermined for the uninitialised private submodules jobseeker_android_keys and jobseeker_firebase_config: document the expected state
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+Both are private submodules that a plain clone leaves uninitialised, so the check exits 2 (could not determine) for them, which is never a pass. Document in the check usage header and the release process which fleet rows are expected to be undetermined without access, how an operator with access initialises them, and that the exit code must not be silenced. Tracker-only; no script change in this item.
+
+## VSC-458 — pre-review-checklist: document the [] fallback of delta_scanned_binaries (PR #177 review)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: when delta_scanned_binaries is written as an empty list [] the script's dlist() sed captures an empty string and silently falls back to the default docs/workable_items.db. HOW IT MANIFESTS: an operator who writes [] to disable delta scanning still gets the default DB delta-scanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: either [] means no delta-scanned DBs, or the fallback is stated in the usage header and in docs/governance/review-budget.yaml, with a case in --prove-failure.
+
+## VSC-459 — pre-review-checklist: BLOB blind spot of the DB delta scan documented where operators read it (PR #177 review)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: a username stored in a BLOB column appears as X'hex' in the sqlite3 dump and is not seen by the delta scan. The limit is stated in the script header and docs/check-registry.md only. HOW IT MANIFESTS: a reader of docs/governance/review-budget.yaml or the review protocol does not learn that BLOB columns are unscanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the limit is stated beside delta_scanned_binaries in docs/governance/review-budget.yaml, or the dump is hex-decoded for BLOB values, with a case in --prove-failure.
+

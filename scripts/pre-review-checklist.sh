@@ -34,6 +34,10 @@
 #        revision  value must be a positive integer (VSC-449).
 # LIMITS delta-scanned DBs: a username stored in a BLOB column appears as X'hex' in the dump, so the delta scan cannot see it
 #        (honest limit). The list is read from BASE, not from the PR's own HEAD.
+#        An EMPTY list `delta_scanned_binaries: []` does NOT disable delta scanning: the key's value is read as empty and the
+#        default docs/workable_items.db applies (VSC-458; there is no way to switch the delta scan off by data, use PRC_DISABLE).
+#        The key is optional and exists only in the umbrella docs/governance/review-budget.yaml; a repository without it
+#        gets the default (VSC-460).
 # ROOT   --root defaults to THIS script's own repository (the one containing it); to check another repository pass --root DIR
 #        (its toplevel) with a range valid in that repository.
 # EXIT   0 clean | 1 finding | 2 cannot determine (bad root/range, EMPTY or reversed range with no commits, no limit,
@@ -114,6 +118,10 @@ if [ "$PROVE" = 1 ]; then
   G switch -q -c dbcvalid dbcbase; cp "$R/../valid.db" "$DB" 2>/dev/null || "$SQL3" "$DB.n" "create table t(a); insert into t values(1);"; [ -f "$DB.n" ] && mv -f "$DB.n" "$DB"; G add -A; G commit -q -m "$MSG"
   G switch -q -c dbcboth dbcbase; printf '\000\001%s/carol/x' "$HM" > "$DB"; G add -A; G commit -q -m "$MSG"
   G switch -q -c dbevil dbbase; mkdir -p "$R/docs/governance"; head -c 512000 /dev/urandom > "$R/docs/evil.db"; printf 'delta_scanned_binaries: [docs/evil.db]\n' > "$R/docs/governance/review-budget.yaml"; G add -A; G commit -q -m "$MSG"
+  # VSC-458: `[]` is not an off switch (fallback to the default DB); VSC-459: a home path stored in a BLOB column is NOT seen
+  G switch -q -c dbempty dbbase; mkdir -p "$R/docs/governance"; printf 'delta_scanned_binaries: []\n' > "$R/docs/governance/review-budget.yaml"; G add -A; G commit -q -m "$MSG"; EB=$(G rev-parse HEAD)
+  G switch -q -c dbemptyhome dbempty; "$SQL3" "$DB" "insert into t(v) values ('$(printf $HM/%s/z dave)')"; G add -A; G commit -q -m "$MSG"
+  G switch -q -c dbblob dbbase; "$SQL3" "$DB" "insert into t(v) values (X'$(printf '%s' "$HM/erin/b" | od -An -tx1 | tr -d ' \n')')"; G add -A; G commit -q -m "$MSG"
   G switch -q main
   mk v449 'printf "# t\n\nRevision: abc\n" > "$R/docs/v.md"' "$MSG"
   mk v449zero 'printf "# t\n\n| Revision | 0 |\n" > "$R/docs/v.md"' "$MSG"
@@ -170,6 +178,8 @@ if [ "$PROVE" = 1 ]; then
   chk "VSC-457: corrupt base and corrupt head is rc 2" 2 bash "$SELF" --root "$R" --limit 50 "$CB..dbcboth"
   chk "VSC-457: a PR listing its own blob in the YAML does not dodge size weighing" 0 hasd slice dbevil
   chk "VSC-457: ...and the changed list is NOTEd" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..dbevil" | grep -q "^NOTE delta_scanned_binaries changed"' _ "$SELF" "$R" "$DBB"
+  chk "VSC-458: delta_scanned_binaries: [] falls back to the default DB (a real name added in it is still caught)" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..dbemptyhome" | grep -q "^FINDING username"' _ "$SELF" "$R" "$EB"
+  chk "VSC-459: a home path stored in a BLOB column is not seen by the delta scan (documented limit, rc 0)" 0 bash "$SELF" --root "$R" --limit 50 "$DBB..dbblob"
   chk "VSC-449: non-numeric Revision value is a finding" 0 has revision v449
   chk "VSC-449: Revision 0 is a finding" 0 has revision v449zero
   chk "VSC-450: bare home-prefix name without trailing slash is a finding" 0 has username v450
