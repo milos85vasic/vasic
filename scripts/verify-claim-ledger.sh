@@ -195,7 +195,7 @@ SURF
     passed=0; failed=0
     # arm <label> <wanted-rc> <expect_change 0|1> <shell body applied to $LAB/w>
     arm() {
-        local label="$1" want="$2" expect_change="$3" body="$4"
+        local label="$1" want="$2" expect_change="$3" body="$4" must="${5:-}" mustnot="${6:-}"
         build_base
         local before after rc
         before="$(lab_sum)"
@@ -213,7 +213,8 @@ SURF
             failed=$((failed+1)); return
         fi
         bash "$SELF" --root "$LAB/w" --ledger docs/l.tsv >"$LAB/out" 2>&1; rc=$?
-        if [ "$rc" = "$want" ]; then
+        if [ "$rc" = "$want" ] && { [ -z "$must" ] || grep -Eq -- "$must" "$LAB/out"; } \
+            && { [ -z "$mustnot" ] || ! grep -Eq -- "$mustnot" "$LAB/out"; }; then
             printf 'PASS %s  (rc %s)\n' "$label" "$rc"; passed=$((passed+1))
         else
             printf 'FAIL %s  (wanted rc %s, got %s)\n' "$label" "$want" "$rc"
@@ -276,7 +277,20 @@ SURF
     arm "P1  PRECEDENCE — a FALSE claim outranks an UNDETERMINED one (1, not 2)" 1 1 \
         "printf 'delta\n' >> data/widgets.txt; sed 's|test -f data/gate-ledger.tsv \&\& echo present |absolutely-not-a-binary-qqq |' docs/l.tsv > docs/l.tsv.new && mv docs/l.tsv.new docs/l.tsv"
 
-    printf '\n== %d passed / %d failed / 13 arms ==\n' "$passed" "$failed"
+    # -- ENV-hint arms (VSC-436). The lab is not a git repo; the hint only
+    #    reads .gitmodules via `git config -f`, so a plain file suffices.
+    ENVSET="printf '[submodule \"sub mod\"]\n\tpath = sub mod\n\turl = x\n' > .gitmodules; mkdir -p 'sub mod'; sed 's|wc -l < data/widgets.txt|cat \"sub mod/none.txt\"|' docs/l.tsv > docs/l.tsv.new && mv docs/l.tsv.new docs/l.tsv"
+    arm "E1  ENV hint fires: failing probe reads an EMPTY declared submodule (rc 2, hint named)" 2 1 "$ENVSET" \
+        "ENV candidate.*git submodule update --init sub mod" ""
+    arm "E2  no mislabel: failing probe reads NO declared submodule (rc 2, no ENV)" 2 1 \
+        "printf '[submodule \"sub mod\"]\n\tpath = sub mod\n\turl = x\n' > .gitmodules; mkdir -p 'sub mod'; sed 's|wc -l < data/widgets.txt|cat other/none.txt|' docs/l.tsv > docs/l.tsv.new && mv docs/l.tsv.new docs/l.tsv" \
+        "UNDET" "ENV candidate"
+    arm "E3  populated submodule: same failing probe, dir non-empty (rc 2, no ENV)" 2 1 \
+        "$ENVSET; touch 'sub mod/present'" "UNDET" "ENV candidate"
+    arm "E4  hint cannot mask FALSE: a false row + an E1-style row exits 1" 1 1 \
+        "$ENVSET; touch data/gate-ledger.tsv" "FALSE" ""
+
+    printf '\n== %d passed / %d failed / 17 arms ==\n' "$passed" "$failed"
     [ "$failed" -eq 0 ] || exit 1
     exit 0
 fi
@@ -482,13 +496,14 @@ PY
         # ENV diagnosis: name an uninitialised submodule the probe reads, so the
         # cause is stated. The row STAYS UNDETERMINED (never a pass).
         envhint=""
-        for sp in $(git config -f .gitmodules --get-regexp 'submodule\..*\.path' 2>/dev/null | awk '{print $2}'); do
+        while IFS= read -r sp; do
+            [ -n "$sp" ] || continue
             case "$probe" in *"$sp/"*)
-                if [ -z "$(ls -A "$sp" 2>/dev/null)" ]; then
-                    envhint=" ENV: the probe reads submodule '$sp', which is NOT initialised in this checkout; run 'git submodule update --init $sp' and re-run (still UNDETERMINED until then, never a pass)."
+                if [ -z "$(ls -A -- "$sp" 2>/dev/null)" ]; then
+                    envhint=" ENV candidate (possible cause, not proven): the probe reads submodule '$sp', which is NOT initialised in this checkout; try 'git submodule update --init $sp' and re-run. Still UNDETERMINED until then, never a pass."
                 fi ;;
             esac
-        done
+        done < <(git config -f .gitmodules --get-regexp 'submodule\..*\.path' 2>/dev/null | sed -E 's/^submodule\..*\.path //')
         note "UNDET   [probe]    $id — the re-measurement command exited $prc, so REALITY IS UNKNOWN here.$envhint §11.4.266(D): an unchallenged claim blocks exactly as a failing one does."
         UNDET=$((UNDET+1)); continue
     fi
