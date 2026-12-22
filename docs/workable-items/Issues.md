@@ -4194,6 +4194,8 @@ Operator must decide whether the admin console and sealed vault artifacts (admin
 
 Operator must choose the release tag name between vasic-1.0.0-dev-0.0.8 and vasic-2.0.0 (the 11.4.151 project-prefixed scheme). No tag has been created by this session; naming rule and any prior tag history were not re-checked here and are UNCONFIRMED.
 
+OPERATOR DECISION 2026-12-22: the operator named the tag vasic-1.0.0-dev-0.0.8 AND stated that milosvasic.ru and job_seeker are released SEPARATELY, each with its own version and version codes, so an umbrella tag is not a product release identifier. No umbrella tag is cut now and none was created; the name is recorded only (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md)
+
 ## MVR-008 — hreflang alternates in sitemap for expertise pages
 
 **Status:** Queued
@@ -4308,6 +4310,8 @@ WHAT: the vault v1 passphrase must be backed up by the operator outside the repo
 
 WHAT: merged pr/ and feat/ branches remain on the remote and in local worktrees after PR merges. Closes when each is confirmed merged and removal is decided by the operator, per the no-silent-removal rule.
 
+OPERATOR DECISION 2026-12-22: KEEP the old merged remote branches for now. Nothing is deleted; revisit later (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md)
+
 ## VSC-425 — research programme docs/research/protocols: protocol research set
 
 **Status:** In progress
@@ -4334,6 +4338,8 @@ Deferred from wave 1: a new artifact suffix touches ENGINE_FORMATS, expected_fil
 
 WHAT: tracker referenced by SKIP-OK markers on test skips conditional on an absent tool or host condition that print an explicit SKIPPED, not-a-pass reason. Acceptance: no unconditional skip carries this marker.
 
+OPERATOR DECISION 2026-12-22: KEEP OPEN as a standing tracker. Closing would orphan 17 SKIP-OK markers in code that point at this id. Do not close. (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md)
+
 ## VSC-434 — three live-production specs deferred from gate 6 to the post-deploy live config (SKIP-OK tracker)
 
 **Status:** Queued
@@ -4342,6 +4348,8 @@ WHAT: tracker referenced by SKIP-OK markers on test skips conditional on an abse
 **Created-By:** Claude
 
 WHAT: _tests/playwright.config.js testIgnore defers three specs to playwright.live.config.js, run by _tools/deploy-langs.sh LIVE_SPECS after each deploy. Acceptance: the specs stay in the live testMatch and LIVE_SPECS.
+
+OPERATOR DECISION 2026-12-22: KEEP OPEN as a standing tracker (live-production specs deferred to post-deploy). Closing would orphan SKIP-OK markers (17 across VSC-433 and VSC-434). Do not close. (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md)
 
 ## VSC-435 — job_seeker public snapshot repository job_seeker_public published on public hosts
 
@@ -4449,6 +4457,8 @@ Measured 2026-12-19 on the umbrella DB: 0 of 691 items carry a closure_date, and
 
 The states freeze subcommand arms the closure gate once and exempts items already closed. The umbrella DB has 13 items with a non-UNSET reproduction_state and no recorded freeze, so closure is not yet gated on a reproduction record. Needs an operator decision on when to arm it and on whether open items must first be classified; run the freeze only after that decision, with a dry-run first.
 
+OPERATOR DECISION 2026-12-22: ARM the reproduction-closure gate AFTER the first dev release of Job Seeker. Nothing is armed now; states freeze was not run (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md)
+
 ## VSC-465 — verify-upstream-sync.sh: AHEAD and DIFFERS are remote-perspective labels, so a local checkout that is BEHIND its gitlink reads as a local problem
 
 **Status:** Queued
@@ -4519,6 +4529,8 @@ Reported by a conductor run: job_seeker gates/verify_public_readiness.sh reports
 **Assigned-To:** conductor
 
  STATUS 2026-12-21: identification done (docs/qa/vsc-471-trailerless-commits-2026-12-21.md) and known exception recorded (not an operator acceptance); REOPENED because acceptance clause 3 (next branch covered) depends on VSC-446 (wiring the checklist into review dispatch), still Queued: close together with VSC-446 or when the wiring exists. Operator triage question (accept the exception?) still open.
+
+OPERATOR DECISION 2026-12-22: accepted as a RECORDED EXCEPTION, no history rewrite (commits 3ab10409408a, 41c7590aa3bb, c965c9bb34b6, eb5e76745222; unfixable because they are in published main, section 11.4.113). Item deliberately NOT closed: acceptance clause 3 (next branch covered) still depends on VSC-446, still Queued; close together with VSC-446. (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md)
 
 ## VSC-475 — CV PDFs: run scripts/build-cv-pdfs.sh end to end for every language, record output (follow-up of VSC-472)
 

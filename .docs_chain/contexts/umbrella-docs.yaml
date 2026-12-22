@@ -61,6 +61,7 @@ nodes:
   docs_governance_user_index_update_proposal_md:   { kind: markdown, path: docs/governance/USER-INDEX-UPDATE-PROPOSAL.md }
   docs_governance_exports_classification_2026_11_24_md:   { kind: markdown, path: docs/governance/exports-classification-2026-11-24.md }
   docs_governance_merge_settings_2026_11_24_readme_md:   { kind: markdown, path: docs/governance/merge-settings-2026-11-24/README.md }
+  docs_governance_operator_decision_release_model_2026_12_22_md:   { kind: markdown, path: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md }
   docs_heavy_work_governor_md:   { kind: markdown, path: docs/heavy-work-governor.md }
   docs_incidents_2026_10_14_agent_respawn_audit_md:   { kind: markdown, path: docs/incidents/2026-10-14-agent-respawn-audit.md }
   docs_incidents_2026_10_14_public_forward_redaction_md:   { kind: markdown, path: docs/incidents/2026-10-14-public-forward-redaction.md }
