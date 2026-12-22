@@ -290,7 +290,14 @@ SURF
     arm "E4  hint cannot mask FALSE: a false row + an E1-style row exits 1" 1 1 \
         "$ENVSET; touch data/gate-ledger.tsv" "FALSE" ""
 
-    printf '\n== %d passed / %d failed / 17 arms ==\n' "$passed" "$failed"
+    arm "E5  path value containing '.path ' is parsed whole (rc 2, hint names the full path)" 2 1 \
+        "printf '[submodule \"s\"]\n\tpath = a.path b\n\turl = x\n' > .gitmodules; mkdir -p 'a.path b'; sed 's|wc -l < data/widgets.txt|cat \"a.path b/none.txt\"|' docs/l.tsv > docs/l.tsv.new && mv docs/l.tsv.new docs/l.tsv" \
+        "ENV candidate.*submodule 'a\.path b'.*init a\.path b" ""
+    arm "E6  substring of another token is not a read: xsub/ for submodule sub (rc 2, no ENV)" 2 1 \
+        "printf '[submodule \"s\"]\n\tpath = sub\n\turl = x\n' > .gitmodules; mkdir -p sub; sed 's|wc -l < data/widgets.txt|cat xsub/none.txt|' docs/l.tsv > docs/l.tsv.new && mv docs/l.tsv.new docs/l.tsv" \
+        "UNDET" "ENV candidate"
+
+    printf '\n== %d passed / %d failed / 19 arms ==\n' "$passed" "$failed"
     [ "$failed" -eq 0 ] || exit 1
     exit 0
 fi
@@ -496,14 +503,21 @@ PY
         # ENV diagnosis: name an uninitialised submodule the probe reads, so the
         # cause is stated. The row STAYS UNDETERMINED (never a pass).
         envhint=""
-        while IFS= read -r sp; do
+        # -z: NUL-terminated "key\nvalue" records, so the path is everything after
+        # the FIRST newline — a value containing '.path ' or spaces survives intact.
+        while IFS= read -r -d '' rec; do
+            sp="${rec#*$'\n'}"
             [ -n "$sp" ] || continue
-            case "$probe" in *"$sp/"*)
+            # path-TOKEN match: "$sp/" must start a token (line start, whitespace,
+            # quote, redirection/pipe/paren/separator char, or "./"), so a probe that
+            # merely contains it inside another token (e.g. xsub/ for sub) is ignored.
+            case " $probe" in
+                *[[:space:]\"\'=\<\>\(\;\|\&\`]"$sp/"*|*"./$sp/"*)
                 if [ -z "$(ls -A -- "$sp" 2>/dev/null)" ]; then
                     envhint=" ENV candidate (possible cause, not proven): the probe reads submodule '$sp', which is NOT initialised in this checkout; try 'git submodule update --init $sp' and re-run. Still UNDETERMINED until then, never a pass."
                 fi ;;
             esac
-        done < <(git config -f .gitmodules --get-regexp 'submodule\..*\.path' 2>/dev/null | sed -E 's/^submodule\..*\.path //')
+        done < <(git config -f .gitmodules -z --get-regexp '^submodule\..*\.path$' 2>/dev/null)
         note "UNDET   [probe]    $id — the re-measurement command exited $prc, so REALITY IS UNKNOWN here.$envhint §11.4.266(D): an unchallenged claim blocks exactly as a failing one does."
         UNDET=$((UNDET+1)); continue
     fi
