@@ -6359,3 +6359,15 @@ WHAT: a username stored in a BLOB column appears as X'hex' in the sqlite3 dump a
 
 The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work directory only, not tracked) called validate-pdf.js with wrong flags, so its validation step did not do what it claimed. Owner: conductor. Acceptance: a tracked script or documented procedure builds the CV PDFs for every language and runs the validator with the flags it actually accepts (read from the validator), its output is recorded, and a mutation (a deliberately broken PDF) is shown to fail it. CLOSURE (PR #194, merge 8c59f0c1): scripts/build-cv-pdfs.sh builds the CV for every language (en plus every _content_<lang>/docs/cv.md) into a scratch dir and validates each with the flags validate-pdf.js accepts; validate-pdf.js now rejects unknown flags (root cause: they were silently ignored, so a typo gave PASS). Mutations (broken, missing, truncated PDF, unknown flag) fail via --prove-failure rc 0. Hardened after review (physical-path guard, check-before-write, option-value check, arms with paired mutations). HONEST BOUNDARY: only the EN CV was built and validated end to end; other languages are covered by the same driver but were not run, so the recorded output is EN only. Closed Completed on that scope; the multi-language end-to-end run is registered as VSC-475. Evidence: docs/qa/vsc-472-cv-pdf-build-2026-12-21.md.
 
+## VSC-409 — Disposition of docs/BUILD-2026-11-20.md
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/archive/INDEX.md
+**Severity:** low
+**Created-By:** Claude
+
+The untracked or unreferenced file docs/BUILD-2026-11-20.md needs a disposition: keep and commit, move into the docs chain, or remove. Removal needs the 11.4.122 operator decision and a git history check per 11.4.124; its content was not assessed by this record.
+
+OPERATOR DECISION 2026-12-22: ARCHIVE IT (ballot answer). The only tracked file of that name was docs/plans/2026-11-19-milosvasic-ru-rework/BUILD-2026-11-20.md (no file exists at docs/BUILD-2026-11-20.md); moved with git mv to docs/archive/plans/2026-11-19-milosvasic-ru-rework/BUILD-2026-11-20.md with an archive header, indexed in docs/archive/INDEX.md, docs-chain context updated. Nothing deleted. Closure evidence class: documentary (operator decision plus file move); no live reproduction applies.
+

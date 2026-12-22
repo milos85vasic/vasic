@@ -4194,15 +4194,6 @@ Operator must decide whether the admin console and sealed vault artifacts (admin
 
 Operator must choose the release tag name between vasic-1.0.0-dev-0.0.8 and vasic-2.0.0 (the 11.4.151 project-prefixed scheme). No tag has been created by this session; naming rule and any prior tag history were not re-checked here and are UNCONFIRMED.
 
-## VSC-409 — Disposition of docs/BUILD-2026-11-20.md
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-
-The untracked or unreferenced file docs/BUILD-2026-11-20.md needs a disposition: keep and commit, move into the docs chain, or remove. Removal needs the 11.4.122 operator decision and a git history check per 11.4.124; its content was not assessed by this record.
-
 ## MVR-008 — hreflang alternates in sitemap for expertise pages
 
 **Status:** Queued

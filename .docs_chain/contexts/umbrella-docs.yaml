@@ -17,6 +17,8 @@ nodes:
   docs_runner_flag_md:   { kind: markdown, path: docs/RUNNER_FLAG.md }
   docs_session_report_md:   { kind: markdown, path: docs/SESSION-REPORT.md }
   docs_state_milestone_md:   { kind: markdown, path: docs/STATE-MILESTONE.md }
+  docs_archive_index_md:   { kind: markdown, path: docs/archive/INDEX.md }
+  docs_archive_plans_2026_11_19_milosvasic_ru_rework_build_2026_11_20_md:   { kind: markdown, path: docs/archive/plans/2026-11-19-milosvasic-ru-rework/BUILD-2026-11-20.md }
   docs_btws_challenge_md:   { kind: markdown, path: docs/btws/challenge.md }
   docs_career_deploy_guide_md:   { kind: markdown, path: docs/career/deploy-guide.md }
   docs_career_site_build_guide_md:   { kind: markdown, path: docs/career/site-build-guide.md }
@@ -71,7 +73,6 @@ nodes:
   docs_operator_rebuild_reseal_and_ocr_packs_md:   { kind: markdown, path: docs/operator/rebuild-reseal-and-ocr-packs.md }
   docs_operator_umbrella_gap_register_2026_11_24_md:   { kind: markdown, path: docs/operator/umbrella-gap-register-2026-11-24.md }
   docs_operator_umbrella_test_type_matrix_2026_11_24_md:   { kind: markdown, path: docs/operator/umbrella-test-type-matrix-2026-11-24.md }
-  docs_plans_2026_11_19_milosvasic_ru_rework_build_2026_11_20_md:   { kind: markdown, path: docs/plans/2026-11-19-milosvasic-ru-rework/BUILD-2026-11-20.md }
   docs_plans_2026_11_19_milosvasic_ru_rework_plan_md:   { kind: markdown, path: docs/plans/2026-11-19-milosvasic-ru-rework/PLAN.md }
   docs_plans_job_seeker_inputs_summary_md:   { kind: markdown, path: docs/plans/job-seeker-inputs-summary.md }
   docs_plans_job_seeker_kickoff_readiness_2026_11_23_md:   { kind: markdown, path: docs/plans/job-seeker-kickoff-readiness-2026-11-23.md }
