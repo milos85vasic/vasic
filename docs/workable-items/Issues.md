@@ -4497,16 +4497,6 @@ The umbrella gitlink job_seeker records 95d66728743f (bumped by PR #180, 42 comm
 
 _content_ja/docs/cv.md lines 82 (Enreach) and 88 (Tehnicom Solutions): each role line runs the bold company name straight into the place name (ベオグラード、セルビア) with no separator, unlike the other roles, which separate company and place. Found by the independent review of PR #162 (line 88) and widened after a re-check (line 82); non-blocking. Owner: conductor. Acceptance: the separator used by the other ja role lines (check them first) is applied to BOTH lines, the ja CV PDF is regenerated and re-validated, and the change is independently reviewed. Note on PR #182: its repair-bodies run normalised the body_md of 515 items (511 had a Severity: unset line removed, 3 had Severity/Assigned-To populated from columns, 1 other); no field value changed.
 
-## VSC-472 — CV PDF build step lives only in a work directory: scripts/pdfs.sh used wrong validate-pdf.js flags; move a corrected build step into the repository or document it
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work directory only, not tracked) called validate-pdf.js with wrong flags, so its validation step did not do what it claimed. The corrected build and validation step is not in the repository, so the next regeneration depends on a lost script. Owner: conductor. Acceptance: a tracked script or documented procedure builds the CV PDFs for every language and runs the validator with the flags it actually accepts (read from the validator), its output is recorded, and a mutation (a deliberately broken PDF) is shown to fail it.
-
 ## VSC-473 — Clean stale scratch under ~/.cache/claude-tmp left by earlier sessions
 
 **Status:** Queued
@@ -4538,4 +4528,14 @@ Reported by a conductor run: job_seeker gates/verify_public_readiness.sh reports
 **Assigned-To:** conductor
 
  STATUS 2026-12-21: identification done (docs/qa/vsc-471-trailerless-commits-2026-12-21.md) and known exception recorded (not an operator acceptance); REOPENED because acceptance clause 3 (next branch covered) depends on VSC-446 (wiring the checklist into review dispatch), still Queued: close together with VSC-446 or when the wiring exists. Operator triage question (accept the exception?) still open.
+
+## VSC-475 — CV PDFs: run scripts/build-cv-pdfs.sh end to end for every language, record output (follow-up of VSC-472)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+VSC-472 delivered the tracked driver scripts/build-cv-pdfs.sh (en plus every _content_<lang>/docs/cv.md) and its mutation proof, but only the EN CV was built and validated end to end (docs/qa/vsc-472-cv-pdf-build-2026-12-21.md). Other languages are covered by the same driver and were not run. Owner: conductor. Acceptance: the driver is run to scratch for every language, per-language build and validate output (rc and verdict) is recorded under docs/qa/, and any language that fails is registered as its own item. Roadmap: VSC-436.
 

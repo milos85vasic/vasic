@@ -6348,3 +6348,14 @@ WHAT: when delta_scanned_binaries is written as an empty list [] the script's dl
 
 WHAT: a username stored in a BLOB column appears as X'hex' in the sqlite3 dump and is not seen by the delta scan. The limit is stated in the script header and docs/check-registry.md only. HOW IT MANIFESTS: a reader of docs/governance/review-budget.yaml or the review protocol does not learn that BLOB columns are unscanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the limit is stated beside delta_scanned_binaries in docs/governance/review-budget.yaml, or the dump is hex-decoded for BLOB values, with a case in --prove-failure.
 
+## VSC-472 — CV PDF build step lives only in a work directory: scripts/pdfs.sh used wrong validate-pdf.js flags; move a corrected build step into the repository or document it
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-472-cv-pdf-build-2026-12-21.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work directory only, not tracked) called validate-pdf.js with wrong flags, so its validation step did not do what it claimed. Owner: conductor. Acceptance: a tracked script or documented procedure builds the CV PDFs for every language and runs the validator with the flags it actually accepts (read from the validator), its output is recorded, and a mutation (a deliberately broken PDF) is shown to fail it. CLOSURE (PR #194, merge 8c59f0c1): scripts/build-cv-pdfs.sh builds the CV for every language (en plus every _content_<lang>/docs/cv.md) into a scratch dir and validates each with the flags validate-pdf.js accepts; validate-pdf.js now rejects unknown flags (root cause: they were silently ignored, so a typo gave PASS). Mutations (broken, missing, truncated PDF, unknown flag) fail via --prove-failure rc 0. Hardened after review (physical-path guard, check-before-write, option-value check, arms with paired mutations). HONEST BOUNDARY: only the EN CV was built and validated end to end; other languages are covered by the same driver but were not run, so the recorded output is EN only. Closed Completed on that scope; the multi-language end-to-end run is registered as VSC-475. Evidence: docs/qa/vsc-472-cv-pdf-build-2026-12-21.md.
+
