@@ -479,7 +479,17 @@ PY
     real="$(bash -c "$probe" 2>/dev/null)"; prc=$?
     real="$(printf '%s' "$real" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
     if [ "$prc" -ne 0 ]; then
-        note "UNDET   [probe]    $id — the re-measurement command exited $prc, so REALITY IS UNKNOWN here. §11.4.266(D): an unchallenged claim blocks exactly as a failing one does."
+        # ENV diagnosis: name an uninitialised submodule the probe reads, so the
+        # cause is stated. The row STAYS UNDETERMINED (never a pass).
+        envhint=""
+        for sp in $(git config -f .gitmodules --get-regexp 'submodule\..*\.path' 2>/dev/null | awk '{print $2}'); do
+            case "$probe" in *"$sp/"*)
+                if [ -z "$(ls -A "$sp" 2>/dev/null)" ]; then
+                    envhint=" ENV: the probe reads submodule '$sp', which is NOT initialised in this checkout; run 'git submodule update --init $sp' and re-run (still UNDETERMINED until then, never a pass)."
+                fi ;;
+            esac
+        done
+        note "UNDET   [probe]    $id — the re-measurement command exited $prc, so REALITY IS UNKNOWN here.$envhint §11.4.266(D): an unchallenged claim blocks exactly as a failing one does."
         UNDET=$((UNDET+1)); continue
     fi
     if [ -z "$real" ]; then
