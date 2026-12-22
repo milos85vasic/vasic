@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-19T00:00:00Z
-    Synced-Commit: 01fac94923d0
+    Last-Updated: 2026-12-22T15:50:00Z
+    Synced-Commit: f1f69177da7d
     Authority-Root: submodules/constitution
 
 
@@ -532,6 +532,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-22 (job_seeker first dev release state; branch `task/docs-continuation-2026-12-22`; VSC-436)
+
+Facts recorded from the overnight work log and decisions file of 2026-12-22 (not re-read live from job_seeker in this change): job_seeker main is `adbca42eecd1` on all three upstreams after evidence PR #467 (mutation evidence 1470/1470 KILLED; one row, `device-code-ttl-doubled`, was replaced by hand with a solo-replay KILLED result, operator approved, disclosed in the PR). RC `job_seeker-0.1.0-dev-0.0.6` ran on that commit with one phone (RC_SINGLE_PHONE=1; the Galaxy S9 was absent all night) and **FAILED its `full` leg**: `JSK_RC_CLONE` survives the environment scrub that PR #466 added to stop the RC recursion (the test passes standalone and fails under the real orchestrator environment). Fix PRs for that and for the mutation-control output defect are in flight. The first dev release is therefore PENDING: fix PRs, then a full mutation re-run (evidence hashes every tracked path), then RC 0.0.7, then independent review, then the dev tag; Firebase dev distribution only after full two-phone live QA, which needs the S9. A production tag needs operator approval. `milosvasic.ru` live is unchanged. The umbrella `job_seeker` gitlink stays at `95d66728743f` (VSC-468, operator decision per bump). UNCONFIRMED: the root cause of the `internal/device` control flake (the control output is discarded by `gates/hardening_mutation.sh`); two `verify-claim-ledger.sh` rows report UNDETERMINED in a fresh clone with the constitution submodule not initialised, cause under separate investigation. Open umbrella items: VSC-468, VSC-473 (destructive, awaiting operator), VSC-475.
 
 ## UPDATE 2026-12-19 (review protocol v2 data + pre-review checklist; branch `task/review-v2-pilot-data-2026-12-19`; VSC-436)
 
