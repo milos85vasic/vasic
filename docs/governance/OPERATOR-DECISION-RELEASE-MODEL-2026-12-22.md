@@ -26,7 +26,7 @@ tag therefore identifies a state of this repository, not a product release. Ball
 | HelixQA vision test `TestHelixQAVisionPerFrame` (needs `HELIX_VISION_ENDPOINT`, `JSK_VERIFY_VISION_BIN`) | Not required for the dev baseline; it stays listed as NOT RUN, never as a pass. |
 | Firebase dev distribution of the signed dev debug APK | Dry-run first, then the operator gives an explicit APPROVE for each build. |
 | `jobseeker_firebase_config` pointer and Firebase auth | Bump the pointer together with the VSC-468 `job_seeker` pin bump after the RC and its tag; keep token authentication. |
-| VSC-473 (`~/.cache/claude-tmp`, 44,378 entries) | Deletion approved for entries older than 7 days that are unused and not worktrees; executed by another agent, not by this change. |
+| VSC-473 (`~/.cache/claude-tmp`, 44,378 entries) | Deletion approved for entries older than 7 days that are unused and not worktrees; approved; execution is tracked separately and is not claimed here. |
 
 ## 2. Item decisions
 

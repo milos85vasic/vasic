@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-22T16:30:00Z
+    Last-Updated: 2026-12-22T21:01:00Z
     Synced-Commit: f1f69177da7d
     Authority-Root: submodules/constitution
 
@@ -27,7 +27,7 @@ quoted from `submodules/constitution/Constitution.md`:
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
 
-> **2026-12-22 operator decisions: release model (Roadmap-Item VSC-436).** `milosvasic.ru` and `job_seeker` are released SEPARATELY, each with its own version and version codes; an umbrella tag is not a product release identifier, and none is cut now (VSC-408; the operator-named `vasic-1.0.0-dev-0.0.8` is recorded only). Both Android phones stay attached, awake and unlocked until RC 0.0.7 ends. The in-memory live-approval switch stays, docs stay conservative (the system never sends an application). The HelixQA vision test is not required for the dev baseline (stays NOT RUN). Firebase dev distribution is dry-run first, then an explicit operator APPROVE per build. The `jobseeker_firebase_config` pointer is bumped together with the VSC-468 `job_seeker` pin bump after the RC and its tag. VSC-473 deletion is approved (executed by another agent). VSC-433/434 stay open as standing trackers; VSC-464 is armed only after the first Job Seeker dev release; VSC-424 branches are kept; VSC-409 archived under `docs/archive/` (separate PR); VSC-471 exception accepted but the item stays Queued until VSC-446. Record: `docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md`.
+> **2026-12-22 operator decisions: release model (Roadmap-Item VSC-436).** `milosvasic.ru` and `job_seeker` are released SEPARATELY, each with its own version and version codes; an umbrella tag is not a product release identifier, and none is cut now (VSC-408; the operator-named `vasic-1.0.0-dev-0.0.8` is recorded only). Both Android phones stay attached, awake and unlocked until RC 0.0.7 ends. The in-memory live-approval switch stays, docs stay conservative (the system never sends an application). The HelixQA vision test is not required for the dev baseline (stays NOT RUN). Firebase dev distribution is dry-run first, then an explicit operator APPROVE per build. The `jobseeker_firebase_config` pointer is bumped together with the VSC-468 `job_seeker` pin bump after the RC and its tag. VSC-473 deletion is approved; execution is tracked separately and is not claimed here. VSC-433/434 stay open as standing trackers; VSC-464 is armed only after the first Job Seeker dev release; VSC-424 branches are kept; VSC-409 archived under `docs/archive/` (separate PR); VSC-471 exception accepted but the item stays Queued until VSC-446. Record: `docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md`.
 
 > **2026-12-20 constitution pin bump (branch `task/bump-constitution-e74ca256`; Roadmap-Item VSC-436).** `submodules/constitution` 654a0f8d79ff -> e74ca256f69f (standing ff-only authorization, 0 divergent / 7 ahead). `Constitution.md` UNCHANGED: blob 77fc44bc92ff, 13,609 lines, 287 anchors, 2,463,034 bytes both sides. Range = gate-timing store implementation (§11.4.276(I)); no governance document text. `helix-deps.yaml` ref moved in the same change. PR opened, not merged.
 
