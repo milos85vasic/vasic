@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-22T21:01:00Z
+    Last-Updated: 2026-12-23T15:35:00Z
     Synced-Commit: f1f69177da7d
     Authority-Root: submodules/constitution
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-23 (milosvasic.ru pin bump 70870aac2818 -> 4c7fd4d3fa47; branch `task/bump-milosvasic-ru-v2.1.0`; VSC-436)
+
+Operator-approved bump of the `milosvasic.ru` gitlink to the site `main`, ff-only, 0 divergent / 16 ahead. The range is site PRs #20 to #25: regenerated CV PDFs and two Portfolio PDFs (AR, FA) under `downloads/`, and the website release `v2.1.0` (`VERSION`, `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md`, and small edits to `_config.yml` and the site `CONTINUATION.md`). The annotated tag `v2.1.0` peels to `85323b83d00b`; the pin is site `main` after the post-release docs PR #25, so it is past the tag. `.github/workflows/pages.yml` is unchanged in the range. Read on 2026-12-23: GitHub and GitFlic `main` are both `4c7fd4d3fa47`, the Pages run for that commit succeeded, and the live home page shows `v2.1.0`. The gitlink and its `helix-deps.yaml` ref moved together; no other gitlink moved. PR opened, not merged. Re-derive, do not quote.
 
 ## UPDATE 2026-12-22 (constitution pin bump d15431cad466 -> 2fca6975a1f2; branch `task/constitution-bump-2fca6975`; VSC-436)
 
