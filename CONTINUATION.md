@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-23T15:35:00Z
-    Synced-Commit: f1f69177da7d
+    Last-Updated: 2026-12-24T14:06:21Z
+    Synced-Commit: bd77371e54ed
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-24 (constitution pin bump 2fca6975a1f2 -> 3cbb5656246b; branch `task/constitution-pin-2026-12-24`; VSC-436)
+
+Standing-authorization fast-forward (0 divergent / 131 behind). `Constitution.md` UNCHANGED: blob `34d6bd3baf8d`, 13,609 lines, 287 anchors, 2,463,289 bytes, sha256 `5ca28c03736b` on both sides; no new anchor; no carrier, template, hook or nested gitlink changed upstream. The range (291 files) hardens the constitution's own full-suite runner (per-unit timeouts, sharding, declared environment passthrough), tests and release tooling. Gitlink and `helix-deps.yaml` ref moved together (C9). The four carriers' measured-figure lines moved in lockstep, and their anchor pointer list, which stopped at 11.4.300, now reaches 11.4.305 (those anchors were already in the previous pin). `job_seeker` and `jobseeker_firebase_config` gitlinks are behind their remotes and were NOT moved (operator decision per bump). PR opened, not merged. Re-derive, do not quote.
 
 ## UPDATE 2026-12-23 (milosvasic.ru pin bump 70870aac2818 -> 4c7fd4d3fa47; branch `task/bump-milosvasic-ru-v2.1.0`; VSC-436)
 
