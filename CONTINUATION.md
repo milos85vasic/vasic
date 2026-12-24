@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-24T14:06:21Z
-    Synced-Commit: bd77371e54ed
+    Last-Updated: 2026-12-24T15:13:39Z
+    Synced-Commit: dfda1a8efd36
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-24 (job_seeker pin bump 95d66728743f -> 2f6a70be63a7; branch `task/vsc468-job-seeker-pin`; VSC-468)
+
+Operator-approved bump (ballot of 2026-12-24) of the `job_seeker` gitlink to its `main`, ff-only, 0 divergent / 152 ahead. `git ls-remote` read `main` equal on GitHub vasic-digital and git.m3w.org. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved, `jobseeker_firebase_config` included. The pinned commit is NOT a release tag. The operator will approve a second `job_seeker` bump after the 0.0.9 tag, together with the `jobseeker_firebase_config` pointer, so VSC-468 stays open. PR opened, not merged. Re-derive, do not quote.
 
 ## UPDATE 2026-12-24 (constitution pin bump 2fca6975a1f2 -> 3cbb5656246b; branch `task/constitution-pin-2026-12-24`; VSC-436)
 
