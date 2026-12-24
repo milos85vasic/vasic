@@ -4368,6 +4368,8 @@ WHAT: one-way fresh-history snapshot of vasic-digital/job_seeker (publish_snapsh
 
 WHAT: operator order of 2026-12-01 to run an exhaustive check first, then continue where the Pi agent stopped, to full completion of all work for milosvasic.ru and job_seeker (recorded answer: MVP plus product). Constraint: ai_interviewing and workshop stay untouched; milosvasic.ru is live production. Record: docs/governance/OPERATOR-DECISION-MILOSVASIC-RU-JOB-SEEKER-2026-12-01.md. Acceptance: the work for both is complete with captured evidence and independent review, with neither excluded submodule changed.
 
+PIN NOTE 2026-12-24: umbrella gitlinks moved ff-only, with their helix-deps.yaml refs in the same commit: submodules/constitution 3cbb5656246b -> ea6ee462338d (0 divergent / 62 behind; Constitution.md changed, new clause 11.4.276(J)) and milosvasic.ru 4c7fd4d3fa47 -> 1ffa88f61afd (site PR #26, carrier pointers only). No other gitlink moved. Item stays open.
+
 ## VSC-446 — wire scripts/pre-review-checklist.sh into every review dispatch (F-wire)
 
 **Status:** Queued

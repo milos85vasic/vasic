@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-24T15:13:39Z
-    Synced-Commit: dfda1a8efd36
+    Last-Updated: 2026-12-24T23:00:51Z
+    Synced-Commit: 3bd327cdc475
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,14 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-24 (constitution pin bump 3cbb5656246b -> ea6ee462338d and milosvasic.ru pin bump 4c7fd4d3fa47 -> 1ffa88f61afd; branch `task/constitution-pin-ea6ee462-site-1ffa88f`; VSC-436)
+
+**Constitution:** standing-authorization fast-forward, 0 divergent / 62 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` CHANGED: blob `34d6bd3baf8d` -> `b329e4bf21e3`, 13,609 -> 13,611 lines, 287 -> 287 anchors, 2,463,289 -> 2,474,006 bytes, sha256 `5ca28c03736b` -> `c975081ad1b6`; highest anchor still 11.4.305. The new text is clause §11.4.276(J), review speed rules (PILOT, operator decisions of 2026-12-24), with dated notes pointing to it. What changes for work here: from round 2 on, a new `important` finding that concerns only the test safety net is a tracked follow-up (J.1); an item stops after round 3 without GO and gets no automatic fresh budget (J.2). Canon marks parts of both as open for operator confirmation; read the block. The rest of the range is context-cost tooling, a parallel full-suite runner and a new gate, `cm_skill_surface_budget`. The four carriers' measured-figure lines moved in lockstep.
+
+**milosvasic.ru:** ff-only, 0 divergent / 2 ahead, to site `main`. The range is site PR #26 and touches only the four carrier files. Read on 2026-12-24: GitHub and GitFlic `main` are both `1ffa88f61afd`, the Pages run for that commit succeeded, and the live home page answers 200 and shows `v2.1.0`.
+
+Both gitlinks and their `helix-deps.yaml` refs moved together (C9), and VSC-436 carries a pin note. No other gitlink moved. PR opened, not merged. Re-derive, do not quote.
 
 ## UPDATE 2026-12-24 (job_seeker pin bump 95d66728743f -> 2f6a70be63a7; branch `task/vsc468-job-seeker-pin`; VSC-468)
 
