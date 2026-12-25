@@ -12770,3 +12770,18 @@ gitlinks, forbidden by §11.4.28(C)); the fix belongs in job_seeker (hoist to th
 State measured from a fresh recursive clone of `milos85vasic/vasic` at `2cf8f1277d71` (PR #57 merged): `bash scripts/continuation-check.sh` rc 0 (8 PASS / 0 DRIFT / 0 UNDET / 17 NOTE) and `bash scripts/verify-governance-cascade.sh` rc 0 (12 PASS / 0 FAIL / 0 ENV / 8 NOTE; C1 = 23 declared, 21 owned, 1 source, 1 third-party; C7 PASS, so the earlier C7 finding on job_seeker is closed: job_seeker is gitlink-free since 2026-11-24, ADR 0008). Constitution gitlink `7ac2926fa727` equals upstream `main` (`verify_constitution_latest.sh`: gitlink == checkout == upstream; 32 nested rows initialised and at pin). The same instrument exits 1 on nested submodules of the constitution itself (containers, design-toolkit DIFFERS; open_design, verification, verify BEHIND; video-quality-mcp, wave-dpctf UNREACHABLE from this host): their pins are recorded by the constitution repository, which this repository does not commit to; reported upstream, not fixed here.
 
 job_seeker (`vasic-digital/job_seeker`): PR #159 merged (merge commit, `3c6c06280284`) adds the §11.4.299 delivery bullet to all four carriers in lockstep (`gates/verify_carriers.sh` rc 0); both `origin` URLs read back `3c6c062`. job_seeker declares no constitution pin of its own. The umbrella's job_seeker and workshop gitlinks are intentionally NOT bumped here (batched bump planned). Open decisions carried forward: LLMProvider `master` vs `main`, doc_processor divergence, the `m3w` mirror lag.
+
+## UPDATE 2026-12-25 (spec 010 stream S5 ported from the rescue branch; branch `task/port-n7-010-spec`, Roadmap-Item VSC-436)
+
+`rescue/n7-010-umbrella` (commit `a7408c52`, 2026-10-23) was the only surviving copy of spec 010 stream S5. Its content is now
+ported onto `main`, except where `main` had moved on. Report with a port note: `docs/zero-gap/n7-s5-report.md`; evidence:
+`docs/zero-gap/n7s5/`; operator queue: `docs/zero-gap/operator-queue-S5.md`.
+
+* **Ported:** `scripts/zero-gap-{scan-records,daily,determinism-registry,module-page-check,seal-checks}.sh` (each registered with
+  `--prove-failure`), the wire-evidence rule (T063), the chain binding of `gap close` / `gap verdict` (T068), the record-scan gate of
+  `gap freeze` (T062), and the `ops/systemd/` units, which are NOT installed.
+* **Behaviour to know:** `gap close` and `gap verdict` now stop with rc 2 until a verifying evidence chain exists (the first tracked
+  anchor is operator item OQ-S5-ANCHOR), unless `--skip-chain-binding REASON` is given; the reason is printed.
+* **Not ported (main kept):** pre-push gate Z2 and the sealing of pre-push gate runs in `scripts/pre-push-gates.sh`, so T062 and T065
+  are unticked; two claim-ledger rows and the carrier text for the old submodule count. They remain readable in `a7408c52`.
+* **Open:** independent review of the stream, and whether to wire Z2 and sealing into the push path.
