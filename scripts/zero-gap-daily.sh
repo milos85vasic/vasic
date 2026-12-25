@@ -87,7 +87,7 @@ live_fp() { # fingerprint of the live tree via the shared library (rc 2 when it 
 
 # ---------------------------------------------------------------- the run
 run_daily() {
-    local OP_ID LOG REG REPORT QUEUE LOCKF COPY STEPS i rc
+    local OP_ID LOG REG REPORT QUEUE LOCKF WORK COPY STEPS i rc
     [ -n "$ROOT" ] || ROOT=$(cd "$HERE/.." && pwd)
     ROOT=$(cd "$ROOT" 2>/dev/null && pwd) || { say "root absent"; return 2; }
     git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1 || { say "root is not a git work tree"; return 2; }
@@ -145,22 +145,28 @@ run_daily() {
     local FP0 ST0 FP1 ST1 FPC
     FP0=$(live_fp "$ROOT") || FP0=""; ST0=$(status_sha "$ROOT")
     if [ -z "$FP0" ]; then finish failed UNDETERMINED "cannot fingerprint the live tree" 2; return $?; fi
-    COPY=$(mktemp -d "${ZG_SCRATCH:-${TMPDIR:-/tmp}}/zgd.XXXXXX") || { finish failed UNDETERMINED "cannot create the copy dir" 2; return $?; }
-    local LIST="$COPY.list"
-    git -C "$ROOT" ls-files -z --cached --others --exclude-standard >"$LIST.raw" 2>>"$LOG"
-    : >"$LIST"
+    # every scratch file lives inside one private 0700 directory (mktemp -d): $STEPS holds commands this job executes, so
+    # nothing may be written to a guessable name beside it in a shared temp directory
+    WORK=$(mktemp -d "${ZG_SCRATCH:-${TMPDIR:-/tmp}}/zgd.XXXXXX") || { finish failed UNDETERMINED "cannot create the private scratch dir" 2; return $?; }
+    COPY="$WORK/copy"; STEPS="$WORK/steps"
+    local LIST="$WORK/list" lrc=0
+    scratch_fail() { rm -rf "$WORK"; finish failed UNDETERMINED "cannot write scratch file: $1" 2; }
+    mkdir "$COPY" || { scratch_fail copy; return $?; }
+    git -C "$ROOT" ls-files -z --cached --others --exclude-standard >"$LIST.raw" 2>>"$LOG" || { scratch_fail list.raw; return $?; }
+    : >"$LIST" || { scratch_fail list; return $?; }
     while IFS= read -r -d '' p; do
         [ -d "$ROOT/$p" ] && [ ! -L "$ROOT/$p" ] && continue   # gitlink / nested repo: not copied
         { [ -e "$ROOT/$p" ] || [ -L "$ROOT/$p" ]; } || continue # tracked-but-deleted
-        printf '%s\0' "$p" >>"$LIST"
+        printf '%s\0' "$p" >>"$LIST" || { lrc=1; break; }
     done <"$LIST.raw"
+    [ "$lrc" -eq 0 ] || { scratch_fail list; return $?; }
     if ! rsync -a --from0 --files-from="$LIST" "$ROOT/" "$COPY/" >>"$LOG" 2>&1; then
-        rm -rf "$COPY" "$LIST" "$LIST.raw"; finish failed UNDETERMINED "rsync of the frozen copy failed" 2; return $?
+        rm -rf "$WORK"; finish failed UNDETERMINED "rsync of the frozen copy failed" 2; return $?
     fi
     (
         cd "$COPY" && git init -q && git -c user.email=zgd@localhost -c user.name=zgd add -f --pathspec-from-file="$LIST" --pathspec-file-nul &&
         git -c user.email=zgd@localhost -c user.name=zgd commit -q -m "zero-gap-daily frozen copy" ) >>"$LOG" 2>&1 ||
-        { rm -rf "$COPY" "$LIST" "$LIST.raw"; finish failed UNDETERMINED "cannot index the frozen copy" 2; return $?; }
+        { rm -rf "$WORK"; finish failed UNDETERMINED "cannot index the frozen copy" 2; return $?; }
     rm -f "$LIST" "$LIST.raw"
     FPC=$(live_fp "$COPY") || FPC=""
     hb
@@ -170,9 +176,8 @@ run_daily() {
     if [ ! -d "$FPA/.git" ]; then mkdir -p "$FPA" && ( cd "$FPA" && git init -q && echo anchor >README && git add -- README && git -c user.email=zgd@localhost -c user.name=zgd commit -q -m anchor ) >>"$LOG" 2>&1; fi
 
     # ---- steps
-    STEPS="$COPY.steps"; : >"$STEPS"
     if [ -n "${ZG_DAILY_STEPS_FILE:-}" ]; then
-        cat "$ZG_DAILY_STEPS_FILE" >"$STEPS"
+        cat "$ZG_DAILY_STEPS_FILE" >"$STEPS" || { scratch_fail steps; return $?; }
     else
         {
             printf 'registry-structure\tbash scripts/verify-check-registry.sh\n'
@@ -185,7 +190,7 @@ run_daily() {
                 printf 'determinism-sample\tbash scripts/zero-gap-determinism.sh --runs 2 --root .\n'
                 printf 'raw:seal-checks\tbash scripts/zero-gap-seal-checks.sh run\n'
             fi
-        } >"$STEPS"
+        } >"$STEPS" || { scratch_fail steps; return $?; }
     fi
     # closed-item re-checks: every recorded check of the register's closed items
     local cf cid ccmd
@@ -194,7 +199,7 @@ run_daily() {
         cid=$(basename "$cf" .check)
         ccmd=$(sed -n 's/^cmd=//p' "$cf" | head -1)
         [ -n "$ccmd" ] || continue
-        printf 'closed:%s\t%s\n' "$cid" "$ccmd" >>"$STEPS"
+        printf 'closed:%s\t%s\n' "$cid" "$ccmd" >>"$STEPS" || { scratch_fail steps; return $?; }
     done
 
     local OUT="$STATE/out-$OP_ID"; mkdir -p "$OUT"
@@ -253,10 +258,9 @@ PYEOF
         printf 'STEP %s rc=%s %ss\n' "$sname" "$rc" "$(( $(date +%s) - t0 ))" >>"$LOG"
         rc=0
     done <"$STEPS"
-    rm -f "$STEPS"
 
     FP1=$(live_fp "$ROOT") || FP1=""; ST1=$(status_sha "$ROOT")
-    rm -rf "$COPY"
+    rm -rf "$WORK"
     local UNSTABLE=0
     if [ "$FP0" != "$FP1" ] || [ "$ST0" != "$ST1" ]; then UNSTABLE=1; fi
 
@@ -345,6 +349,13 @@ echo $?)"
     rm -f "$T/raw-ran" "$S/evidence/sealed.log"
     o=$(runit); rc=$?
     chk "C6 a raw: step runs unwrapped (no adapter record for it) and still counts in the verdict" "$([ "$rc" -eq 0 ] && [ -e "$T/raw-ran" ] && [ ! -s "$S/evidence/sealed.log" ]; echo $?)"
+    # C7/M8 scratch files: the step list holds commands the job executes, so it may never sit beside the private directory
+    steps "ls\tstat -c '%a %n' \"\$ZG_SCRATCH\"/zgd.* >\"$T/scratch.seen\"\n"
+    rm -f "$T/scratch.seen"; o=$(runit); rc=$?
+    chk "C7 every scratch file lives inside ONE private 0700 directory (no sibling of it)" "$([ "$rc" -eq 0 ] && [ "$(wc -l <"$T/scratch.seen")" -eq 1 ] && grep -q '^700 ' "$T/scratch.seen"; echo $?)"
+    chk "C7b no scratch file is left behind" "$(! compgen -G "$T/zgd.*" >/dev/null; echo $?)"
+    o=$(runit ZG_SCRATCH="$T/absent-dir"); rc=$?
+    chk "M8 no private scratch directory => rc 2, no step is run" "$([ "$rc" -eq 2 ] && echo "$o" | grep -q 'scratch'; echo $?)"
     # M1 lock held
     ( exec 8>"$S/daily.lock"; flock 8; sleep 8 ) & local holder=$!
     sleep 1
