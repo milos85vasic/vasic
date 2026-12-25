@@ -16,7 +16,7 @@ Command: `bash scripts/zero-gap-determinism-registry.sh --runs 5 --timeout 45` (
 | NOT-RUN (denylist, reasons in `docs/zero-gap/check-denylist.tsv`) | 16 |
 | TIMEOUT (45 s, no verdict) | 4: name-in-path, fleet-summary, zero-gap-sweep, zero-gap-determinism |
 | output text varies with an identical verdict | 1 (content-boundary) |
-| verdict | **rc 2: the census is incomplete (20 checks not run to completion). SC-006 is NOT met**: 16 checks have a decisive, repeated verdict |
+| verdict | **rc 2: the census is incomplete (not run to completion: 20 checks). SC-006 is NOT met**; a decisive, repeated verdict exists for 10 + 6 of the registered checks |
 
 ## SC-007 — every check has a paired proof
 

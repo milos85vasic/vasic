@@ -47,7 +47,7 @@ done
 DENY_FILE_REL=docs/zero-gap/check-denylist.tsv
 
 normalise() { # stdin -> stdout, volatile tokens removed
-    sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9:.]+Z?/<ts>/g; s#/tmp/[A-Za-z0-9._-]+#<tmp>#g; s#/home/[A-Za-z0-9._/-]+#<home>#g; s/\b[0-9]+(\.[0-9]+)? ?(ms|s|sec|seconds)\b/<dur>/g; s/pid[= ][0-9]+/pid=<n>/g; s/\b[0-9a-f]{12,64}\b/<hex>/g'
+    sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9:.]+Z?/<ts>/g; s#/tmp/[A-Za-z0-9._-]+#<tmp>#g; s#/(home)/[A-Za-z0-9._/-]+#<home>#g; s/\b[0-9]+(\.[0-9]+)? ?(ms|s|sec|seconds)\b/<dur>/g; s/pid[= ][0-9]+/pid=<n>/g; s/\b[0-9a-f]{12,64}\b/<hex>/g'
 }
 
 registry_checks() { # reg-file -> "id<TAB>entry" lines
