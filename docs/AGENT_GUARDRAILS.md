@@ -129,6 +129,9 @@ subagents'.
 - [ ] The subagent's task states its own evidence obligation — what a PASS
       would have to look like. (§11.4, §11.4.5)
 
+**Before any review dispatch**
+- [ ] The review dispatch routine below was followed. (§11.4.276(H), (J))
+
 **Before any emulator / device / container action**
 - [ ] The run routes through the containers submodule CLI, not host-direct.
       (§11.4.76)
@@ -155,6 +158,26 @@ subagents'.
       into an assertion. (§11.4.6)
 - [ ] Any figure quoted from a document was RE-MEASURED, not copied. Documents
       in this tree carry dated observations, not standing facts.
+
+---
+
+## Review dispatch routine
+
+For every review round, in this order (§11.4.276(H), (J)):
+
+1. **Check first.** Run `bash scripts/pre-review-checklist.sh BASE..HEAD`; for another repository add `--root DIR`. Dispatch
+   only on exit 0. Exit 1 is a finding to fix first; exit 2 means it could not decide and is not a pass.
+2. **Log the dispatch.** Note the round number, the head SHA and the UTC time (`date -u +%FT%TZ`).
+3. **Log the verdict.** Add the UTC time and the verdict. Post both times in the pull request comment that carries the
+   verdict, so that waiting time can be measured (J.7).
+4. **Fix and re-dispatch without waiting.** From round 2 the reviewer checks the listed findings and the fix diff only.
+   Which late findings may become follow-ups is in [`review-budget.yaml`](governance/review-budget.yaml).
+5. **Land at once on GO.** Merge the exact head that holds the GO, then push to every upstream and read back (§11.4.299).
+   Holding a pull request that has its GO needs a recorded decision (J.5).
+6. **Stop after round 3 without a GO.** Land the slices that hold their own GO; more rounds need a recorded operator
+   decision (J.2).
+
+This is discipline, not enforcement: nothing refuses a dispatch that skips step 1. That wiring is VSC-446.
 
 ---
 
