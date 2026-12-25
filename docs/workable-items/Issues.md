@@ -4370,6 +4370,8 @@ WHAT: operator order of 2026-12-01 to run an exhaustive check first, then contin
 
 PIN NOTE 2026-12-24: umbrella gitlinks moved ff-only, with their helix-deps.yaml refs in the same commit: submodules/constitution 3cbb5656246b -> ea6ee462338d (0 divergent / 62 behind; Constitution.md changed, new clause 11.4.276(J)) and milosvasic.ru 4c7fd4d3fa47 -> 1ffa88f61afd (site PR #26, carrier pointers only). No other gitlink moved. Item stays open.
 
+PIN NOTE 2026-12-25: umbrella gitlink submodules/constitution moved ff-only, with its helix-deps.yaml ref in the same commit: ea6ee462338d -> 9a682835c604 (0 divergent / 42 behind; Constitution.md changed: dated amendment notes in 11.4.35, 11.4.141 and 11.4.157 for generated thin root carriers, no new anchor). No other gitlink moved. Item stays open.
+
 ## VSC-446 — wire scripts/pre-review-checklist.sh into every review dispatch (F-wire)
 
 **Status:** Queued
