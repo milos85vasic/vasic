@@ -271,7 +271,7 @@ wc -l < submodules/constitution/Constitution.md                 # 13615 (re-meas
 bash scripts/verify-manifest-pins.sh                            # 0 = ref == gitlink
 ```
 
-**Current gitlinks of the five modules whose pins this carrier narrates — a dated reading, 2026-12-15, from the index.**
+**Current gitlinks of the five modules whose pins this carrier narrates — a dated reading, 2026-12-25, from the index at umbrella `main` `25f1d4a7ee7e`.**
 Re-derive each with `git ls-files -s <path>`; these move with every bump and the `pointer-drift` sweep class
 reports the carrier again when one does: `submodules/constitution` `9a682835c604`, `design-toolkit` `e5fee6c660b9`, `submodules/containers` `39b4865ae717`, `submodules/curriculum-kit` `277b96efcca4`, `workshop` `fdd84aa85f63`.
 
