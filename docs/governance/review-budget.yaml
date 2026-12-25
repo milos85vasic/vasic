@@ -15,6 +15,10 @@ slice_line_limit: 400               # (H.1) split a slice of more than this many
 # surface, may become a tracked follow-up. Regressions, critical findings and (G.2)-excluded surfaces still block.
 late_important_nonregression_may_be_followup: true
 followup_record_fields: [item_id, owner, deadline]   # verdict is GO-with-follow-ups, never a clean GO
+# §11.4.276(J) review speed rules (PILOT, canon since pin ea6ee462338d); read the block, do not trust this file.
+pr_target_files: 15                 # (J.4) a target, never a gate; generated and fixture files are counted apart
+pr_target_inserted_lines: 1000      # (J.4) a larger PR states in its body why it cannot be split
+automatic_fresh_budget: false       # (J.2) round 3 without GO: STOP, land the slices that hold a GO; more rounds need a recorded operator decision
 # Tracked SQLite databases that scripts/pre-review-checklist.sh weighs and home-path-scans by DELTA only
 # (`sqlite3 .dump` base-vs-head), not as whole binaries (VSC-457). Inline list; read by that script, default docs/workable_items.db.
 # UMBRELLA-ONLY, OPTIONAL (VSC-460): this key is declared only in this umbrella copy. job_seeker and milosvasic.ru carry the
