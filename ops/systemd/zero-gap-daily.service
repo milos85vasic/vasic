@@ -8,6 +8,9 @@ Documentation=file://@REPO@/specs/010-zero-gap-verified-closure/contracts/daily-
 Type=oneshot
 WorkingDirectory=@REPO@
 ExecStart=/usr/bin/env bash @REPO@/scripts/zero-gap-daily.sh
+# the frozen copy holds every tracked file: keep it on disk, not on a tmpfs /tmp
+CacheDirectory=zero-gap-daily
+Environment=ZG_SCRATCH=%C/zero-gap-daily
 MemoryMax=16G
 CPUWeight=20
 Nice=10

@@ -21,6 +21,8 @@
 #      2 no UNSTABLE but at least one check was NOT-RUN/TIMEOUT or the harness could not run (an
 #      incomplete census is not a pass).
 #
+# WRITES determinism-registry.tsv and unstable-checks.tsv into --out (default: the tracked docs/zero-gap of ROOT).
+#      --only is a partial census, so it needs an explicit --out: it may not replace the tracked full one.
 # USAGE  zero-gap-determinism-registry.sh [--root DIR] [--runs N] [--timeout SEC] [--only ID]... [--out DIR]
 #        zero-gap-determinism-registry.sh --prove-failure
 set -uo pipefail
@@ -106,17 +108,17 @@ run_census() { # $1 root(copy) $2 out dir
 }
 
 frozen_copy() { # $1 root $2 dest
-    local list; list=$(mktemp) || return 2
-    git -C "$1" ls-files -z --cached --others --exclude-standard >"$list.raw" 2>/dev/null || { rm -f "$list" "$list.raw"; return 2; }
-    : >"$list"
+    local w list rc; w=$(mktemp -d) || return 2; list="$w/list"   # one private directory, no guessable sibling names
+    git -C "$1" ls-files -z --cached --others --exclude-standard >"$list.raw" 2>/dev/null || { rm -rf "$w"; return 2; }
+    : >"$list" || { rm -rf "$w"; return 2; }
     while IFS= read -r -d '' p; do
         [ -d "$1/$p" ] && [ ! -L "$1/$p" ] && continue
         { [ -e "$1/$p" ] || [ -L "$1/$p" ]; } || continue
-        printf '%s\0' "$p" >>"$list"
+        printf '%s\0' "$p" >>"$list" || { rm -rf "$w"; return 2; }
     done <"$list.raw"
-    rsync -a --from0 --files-from="$list" "$1/" "$2/" >/dev/null 2>&1; local rc=$?
+    rsync -a --from0 --files-from="$list" "$1/" "$2/" >/dev/null 2>&1; rc=$?
     ( cd "$2" && git init -q && git -c user.email=zgdr@localhost -c user.name=zgdr add -f --pathspec-from-file="$list" --pathspec-file-nul && git -c user.email=zgdr@localhost -c user.name=zgdr commit -q -m copy ) >/dev/null 2>&1 || rc=2
-    rm -f "$list" "$list.raw"; return "$rc"
+    rm -rf "$w"; return "$rc"
 }
 
 prove_failure() {
@@ -158,6 +160,9 @@ EOF
     # empty selection => rc 2
     o=$(cd "$T" && "${base[@]}" --root "$R" --only nothing --out "$T/o5" 2>&1); rc=$?
     if [ "$rc" -eq 2 ]; then echo "  ok   M4 an empty selection is rc 2"; else echo "  FAIL M4 rc=$rc"; fails=$((fails+1)); fi
+    # a partial census may not land on the tracked file
+    o=$(cd "$T" && "${base[@]}" --root "$R" --only stable 2>&1); rc=$?
+    if [ "$rc" -eq 2 ] && [ ! -e "$R/docs/zero-gap/determinism-registry.tsv" ]; then echo "  ok   M6 --only without --out is refused, nothing written (rc 2)"; else echo "  FAIL M6 rc=$rc"; fails=$((fails+1)); fi
     # absent registry => rc 2
     o=$(cd "$T" && "${base[@]}" --root "$T/none" --out "$T/o6" 2>&1); rc=$?
     if [ "$rc" -eq 2 ]; then echo "  ok   M5 an absent root is rc 2"; else echo "  FAIL M5 rc=$rc"; fails=$((fails+1)); fi
@@ -169,6 +174,7 @@ if [ "$PROVE" -eq 1 ]; then prove_failure; exit $?; fi
 [ -n "$ROOT" ] || ROOT=$(cd "$HERE/.." && pwd)
 [ -d "$ROOT" ] || { echo "zero-gap-determinism-registry: root absent"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; }
 ROOT=$(cd "$ROOT" && pwd)
+if [ "${#ONLY[@]}" -gt 0 ] && [ -z "$OUT" ]; then echo "--only is a partial census: give --out, so it cannot replace the tracked full census"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; fi
 OUT=${OUT:-$ROOT/docs/zero-gap}
 COPY=$(mktemp -d "${TMPDIR:-/tmp}/zgdr.XXXXXX") || exit 2
 trap 'rm -rf "$COPY"' EXIT

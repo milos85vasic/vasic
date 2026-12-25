@@ -58,10 +58,10 @@ check_page() { # page-file root elapsed-ms -> prints findings, returns 0/1/2
     return $rc
 }
 
-build_bin() { # prints the binary path
+build_bin() { # $1 private work dir; prints the binary path
     if [ -n "${ZG_MODPAGE_BIN:-}" ]; then echo "$ZG_MODPAGE_BIN"; return 0; fi
     command -v go >/dev/null 2>&1 || return 2
-    local out; out=$(mktemp -d) || return 2
+    local out=$1
     ( cd "$ROOT/_tools/workable-items" && GOFLAGS=-mod=mod GOPROXY=off GOTOOLCHAIN=local go build -o "$out/wivsc" . ) >"$out/build.log" 2>&1 || { cat "$out/build.log" >&2; return 2; }
     echo "$out/wivsc"
 }
@@ -69,15 +69,17 @@ build_bin() { # prints the binary path
 run_check() {
     [ -d "$ROOT" ] || { echo "COULD-NOT-DETERMINE root absent"; echo "VERDICT UNDETERMINED (rc 2)"; return 2; }
     local bin page t0 t1 rrc rc
-    bin=$(build_bin) || { echo "COULD-NOT-DETERMINE cannot build workable-items-vsc"; echo "VERDICT UNDETERMINED (rc 2)"; return 2; }
-    page=$(mktemp); t0=$(date +%s%N)
+    # one private directory for the binary, the page and stderr; removed on every exit
+    W=$(mktemp -d) || { echo "COULD-NOT-DETERMINE cannot create a scratch directory"; echo "VERDICT UNDETERMINED (rc 2)"; return 2; }
+    trap 'rm -rf "$W"' EXIT
+    bin=$(build_bin "$W") || { echo "COULD-NOT-DETERMINE cannot build workable-items-vsc"; echo "VERDICT UNDETERMINED (rc 2)"; return 2; }
+    page="$W/page"; t0=$(date +%s%N)
     "$bin" report --by-module --repo "$ROOT" >"$page" 2>"$page.err"; rrc=$?
     t1=$(date +%s%N)
-    if [ "$rrc" -eq 2 ]; then head -3 "$page.err"; echo "COULD-NOT-DETERMINE the report exited 2 (no page)"; echo "VERDICT UNDETERMINED (rc 2)"; rm -f "$page" "$page.err"; return 2; fi
+    if [ "$rrc" -eq 2 ]; then head -3 "$page.err"; echo "COULD-NOT-DETERMINE the report exited 2 (no page)"; echo "VERDICT UNDETERMINED (rc 2)"; return 2; fi
     echo "INFO report exit=$rrc (0 = register clean, 1 = the register has problems; the page is produced either way) $(grep -m1 'register problems' "$page" || true)"
     check_page "$page" "$ROOT" $(( (t1 - t0) / 1000000 )); rc=$?
     [ -z "$KEEP" ] || cp "$page" "$KEEP"
-    rm -f "$page" "$page.err"
     case $rc in 0) echo "VERDICT HOLDS (rc 0): the page answers open/closed/how-do-I-know for every roster module within ${LIMIT}s (the human timed read is NOT claimed)";;
                 1) echo "VERDICT VIOLATED (rc 1)";; *) echo "VERDICT UNDETERMINED (rc 2)";; esac
     return $rc

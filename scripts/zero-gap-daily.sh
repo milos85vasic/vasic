@@ -12,7 +12,10 @@
 #     registered.
 #   2 register the long-op in the durable ops registry BEFORE running it (op_id, purpose_key, owner,
 #     pgid, log_path), write a monotonic heartbeat; a no-progress budget reaps a hung step (its own
-#     process group only, §11.4.263) and records it failed.
+#     process group only, §11.4.263) and records it failed. Progress = growth of the step's log OR of the
+#     adapter's live capture (the adapter withholds a command's output until it is sealed, so the log
+#     alone looks idle for a whole sealed step). A step that is silent by design and bounds ITSELF
+#     (sweep, determinism-sample) gets its own bound as its budget: see step_budget.
 #   3 refuse (rc 2) when the host is already under pressure (§12.6 memory, §12.12 threads, load).
 #   4 take a frozen REAL COPY (rsync -a --files-from; NEVER hardlinks: gates rewrite tracked evidence
 #     files in place, a hardlink snapshot would write through into the live tree), fingerprint the live
@@ -37,12 +40,16 @@
 #         (adapter), ZG_DAILY_STEPS_FILE (name<TAB>command lines replacing the built-in steps; used by
 #         the proof), ZG_DAILY_MAX_MEM_USED_PCT (60), ZG_DAILY_MAX_LOAD_FACTOR (1.5 x nproc),
 #         ZG_DAILY_MAX_THREADS (20000), ZG_NOTIFY_CMD (notify-send), ZG_DAILY_STALE_HOURS (36).
+#         ZG_SCRATCH (else TMPDIR, else /tmp): where the frozen copy goes; it holds every tracked file, so
+#         point it at a disk-backed directory when /tmp is a tmpfs.
 # EXIT    0 every step holds and the tree was stable; 1 at least one step or closed-item check is
 #         violated (RED); 2 could not determine (already running, host pressure, no adapter, a step
-#         that could not run or was reaped, UNSTABLE).
+#         that could not run or was reaped, UNSTABLE, interrupted by TERM/INT/HUP).
 # HONEST LIMIT  The adapter's per-record state fingerprint is taken over a small fixed anchor
 #         repository (<state>/fp), because the steps legitimately rewrite files in the copy; stability
-#         of the LIVE tree is the job's own before/after check, not the adapter's.
+#         of the LIVE tree is the job's own before/after check, not the adapter's. Reaping signals the step's
+#         own process group; a child that made its own group (seal-checks runs each check under `timeout`)
+#         ends by its own bound instead (120 s there).
 set -uo pipefail
 export LC_ALL=C LANG=C
 
@@ -85,9 +92,30 @@ live_fp() { # fingerprint of the live tree via the shared library (rc 2 when it 
     ( . "$HERE/zero-gap-lib.sh" && zg_fingerprint "$1" ) 2>/dev/null | head -1 | cut -d' ' -f1
 }
 
+# output bytes a step has produced so far: its log plus whatever the adapter is capturing right now
+progress_bytes() { # steplog streams-dir
+    local a b
+    a=$(stat -c %s "$1" 2>/dev/null) || a=0
+    b=$(find "$2" -path '*/.incoming.*' -type f -printf '%s\n' 2>/dev/null | awk '{s+=$1} END{print s+0}')
+    echo "${a:-0}:${b:-0}"
+}
+
+# seconds without output after which a step counts as hung. These two print only at the end and enforce their
+# own hard bound (ZG_SWEEP_BUDGET per sweep; budget + 900 s per determinism run, two runs), so the outer
+# budget may not be shorter than that bound; it only has to catch a step whose own bound failed.
+step_budget() { # step-name
+    local b=$NOPROG own=0 sb=${ZG_SWEEP_BUDGET:-10800}
+    case "$1" in
+        sweep) own=$((sb + 300)) ;;
+        determinism-sample) own=$((2 * (sb + 900) + 300)) ;;
+    esac
+    [ "$own" -le "$b" ] || b=$own
+    echo "$b"
+}
+
 # ---------------------------------------------------------------- the run
 run_daily() {
-    local OP_ID LOG REG REPORT QUEUE LOCKF WORK COPY STEPS i rc
+    local OP_ID LOG REG REPORT QUEUE LOCKF WORK="" COPY STEPS i rc pid=""
     [ -n "$ROOT" ] || ROOT=$(cd "$HERE/.." && pwd)
     ROOT=$(cd "$ROOT" 2>/dev/null && pwd) || { say "root absent"; return 2; }
     git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1 || { say "root is not a git work tree"; return 2; }
@@ -131,6 +159,19 @@ run_daily() {
         rm -f "$STATE/$OP_ID.heartbeat"
         return "$4"
     }
+
+    # interrupted (systemd stop or TimeoutStartSec, Ctrl-C): end the running step, remove the copy and leave a
+    # terminal registry row; without this the copy leaks and the op stays "running" for ever
+    on_signal() { # signal-name
+        trap '' TERM INT HUP
+        if [ -n "$pid" ] && [ "$pid" != "$PGID" ] && [ "$(ps -o pgid= -p "$pid" 2>/dev/null | tr -d ' ')" = "$pid" ]; then
+            kill -TERM -- "-$pid" 2>/dev/null; sleep 2; kill -KILL -- "-$pid" 2>/dev/null
+        fi
+        [ -z "$WORK" ] || rm -rf "$WORK"
+        finish failed UNDETERMINED "interrupted by SIG$1" 2
+        exit 2
+    }
+    trap 'on_signal TERM' TERM; trap 'on_signal INT' INT; trap 'on_signal HUP' HUP
 
     local reason
     if ! reason=$(host_pressure); then
@@ -203,7 +244,7 @@ run_daily() {
     done
 
     local OUT="$STATE/out-$OP_ID"; mkdir -p "$OUT"
-    local sitem names=() rcs=() recs=() secs=() logs=() worst=0 viol=0 undet=0 steplog sname scmd t0 pid last_sz sz idle
+    local sitem names=() rcs=() recs=() secs=() logs=() worst=0 viol=0 undet=0 steplog sname scmd t0 last_sz sz idle budget
     while IFS=$'\t' read -r sname scmd; do
         [ -n "$sname" ] || continue
         steplog="$OUT/$(printf '%s' "$sname" | tr -c 'A-Za-z0-9._-' '_').log"
@@ -220,13 +261,13 @@ run_daily() {
             -- bash -c "$scmd" ) >"$steplog" 2>&1 &
         fi
         pid=$!
-        last_sz=-1; idle=0
+        last_sz=-1; idle=0; budget=$(step_budget "$sname") || budget=$NOPROG
         while kill -0 "$pid" 2>/dev/null; do
             sleep 1; hb
-            sz=$(stat -c %s "$steplog" 2>/dev/null || echo 0)
+            sz=$(progress_bytes "$steplog" "$STATE/evidence/streams")
             if [ "$sz" = "$last_sz" ]; then idle=$((idle+1)); else idle=0; last_sz=$sz; fi
-            if [ "$idle" -ge "$NOPROG" ]; then
-                say "step '$sname' made no progress for ${NOPROG}s: reaping its process group $pid"
+            if [ "$idle" -ge "$budget" ]; then
+                say "step '$sname' made no progress for ${budget}s: reaping its process group $pid"
                 # setsid made $pid its own group leader; never signal our own group (§11.4.263)
                 if [ "$(ps -o pgid= -p "$pid" 2>/dev/null | tr -d ' ')" = "$pid" ] && [ "$pid" != "$PGID" ]; then
                     kill -TERM -- "-$pid" 2>/dev/null; sleep 2; kill -KILL -- "-$pid" 2>/dev/null
@@ -235,6 +276,7 @@ run_daily() {
             fi
         done
         if [ "${rc:-}" != 124 ]; then wait "$pid"; rc=$?; fi
+        pid=""
         # a failing closed-item check leaves its sealed record as a single-record file the reopen queue can cite
         rec=""
         if [ "$rc" = 1 ] && [ "$sitem" != SWEEP ]; then
@@ -383,10 +425,30 @@ echo $?)"
     echo one >"$R/tracked.txt"
     # M5 hung step reaped
     rm -f "$R/docs/zero-gap/checks/ZZZ-001.check"; ( cd "$R" && git add -u -- docs/zero-gap/checks && git -c user.email=t@t -c user.name=t commit -q -m rm )
-    steps "hang\tsleep 120\n"
+    rm -f "$T/hang.pid"; steps "hang\techo \$\$ >\"$T/hang.pid\"; exec sleep 120\n"
     o=$(NP=3 runit); rc=$?
     chk "M5 a hung step is reaped by the no-progress budget => rc 2, step rc 124" "$([ "$rc" -eq 2 ] && grep -q '"rc": 124' "$S"/*-*-*.json; echo $?)"
-    chk "M5b no process of the hung step survives" "$(! pgrep -f 'sleep 120' >/dev/null 2>&1; echo $?)"
+    chk "M5b no process of the hung step survives" "$([ -s "$T/hang.pid" ] && ! kill -0 "$(cat "$T/hang.pid")" 2>/dev/null; echo $?)"
+    # M5c/M5d an adapter that, like the real one, captures the command's output instead of passing it on
+    cat >"$T/capture.sh" <<'EOF'
+#!/usr/bin/env bash
+streams=""; while [ $# -gt 0 ]; do case "$1" in --streams) streams=$2; shift 2 ;; --) shift; break ;; *) shift ;; esac; done
+mkdir -p "$streams"; d=$(mktemp -d "$streams/.incoming.$$.XXXXXX"); "$@" >"$d/stdout" 2>&1; rc=$?; rm -rf "$d"; exit "$rc"
+EOF
+    steps "chatty\tfor i in 1 2 3 4 5 6 7 8 9; do echo \$i; sleep 1; done\n"
+    o=$(NP=4 runit ZG_EVIDENCE="$T/capture.sh"); rc=$?
+    chk "M5c a step that keeps printing outlives the budget although the adapter captures its output (rc 0)" "$([ "$rc" -eq 0 ]; echo $?)"
+    steps "mute\techo once; sleep 60\n"
+    o=$(NP=3 runit ZG_EVIDENCE="$T/capture.sh"); rc=$?
+    chk "M5d a step that stops printing under a capturing adapter is still reaped (rc 2)" "$([ "$rc" -eq 2 ] && echo "$o" | grep -q 'made no progress'; echo $?)"
+    chk "M5e a self-bounded silent step gets a budget above its own bound, any other step the default" "$([ "$(NOPROG=5 ZG_SWEEP_BUDGET=100 step_budget sweep)" = 400 ] && [ "$(NOPROG=5 ZG_SWEEP_BUDGET=100 step_budget determinism-sample)" = 2300 ] && [ "$(NOPROG=5 step_budget coverage)" = 5 ]; echo $?)"
+    # M9 interrupted mid-step
+    rm -f "$T/started"; steps "long\ttouch \"$T/started\"; exec sleep 90\n"
+    runit >"$T/sig.out" & local bg=$!
+    for _ in $(seq 1 60); do [ -e "$T/started" ] && break; sleep 0.5; done
+    local jobpid; jobpid=$(tail -n 1 "$S/ops-registry.jsonl" | python3 -c 'import json,sys; print(json.loads(sys.stdin.read())["pid"])')
+    [ -n "$jobpid" ] && kill -TERM "$jobpid"; wait "$bg"; rc=$?
+    chk "M9 TERM mid-step => rc 2, a terminal 'interrupted' row, no scratch left behind" "$([ -e "$T/started" ] && [ "$rc" -eq 2 ] && tail -n 1 "$S/ops-registry.jsonl" | grep '"state":"failed"' | grep -q 'interrupted by SIGTERM' && ! compgen -G "$T/zgd.*" >/dev/null; echo $?)"
     # M6 no adapter
     steps "ok\ttrue\n"
     o=$(runit ZG_EVIDENCE="$T/nonexistent"); rc=$?
