@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-24T23:00:51Z
-    Synced-Commit: 3bd327cdc475
+    Last-Updated: 2026-12-25T13:18:16Z
+    Synced-Commit: e994f8a192dc
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,12 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-25 (constitution pin bump ea6ee462338d -> 9a682835c604; branch `task/constitution-pin-9a682835`; VSC-436)
+
+Standing-authorization fast-forward, 0 divergent / 42 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` CHANGED: blob `b329e4bf21e3` -> `b25ac3320334`, 13,611 -> 13,615 lines, 287 -> 287 anchors, 2,474,006 -> 2,476,445 bytes, sha256 `c975081ad1b6` -> `95cadbe6f0bb`; highest anchor still 11.4.305, and §11.4.276(J) is unchanged. The new text is three dated amendment notes: §11.4.35 (a canonical-root carrier MAY be a generated thin file whose full text stays at the path declared in `config/carrier_forms.tsv`), §11.4.141 M3 (one index row may group several anchors if every literal id is in it) and §11.4.157 (lockstep binds the full texts; the four change form together). All four canonical carriers are still declared `full`, so nothing about this repository's carriers has to change: they inherit through the `## INHERITED FROM` heading and keep it. The rest of the range is the new gate `cm_thin_carrier_delivery`, the `carrier_body.sh` helper and its wiring into existing gates, and a six-shard split of the slow pin mutation test. No hook, template or nested gitlink changed.
+
+The gitlink and its `helix-deps.yaml` ref moved together (C9), and VSC-436 carries a pin note. No other gitlink moved. PR opened, not merged. Re-derive, do not quote.
 
 ## UPDATE 2026-12-24 (constitution pin bump 3cbb5656246b -> ea6ee462338d and milosvasic.ru pin bump 4c7fd4d3fa47 -> 1ffa88f61afd; branch `task/constitution-pin-ea6ee462-site-1ffa88f`; VSC-436)
 
