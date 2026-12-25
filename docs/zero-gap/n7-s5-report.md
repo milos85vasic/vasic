@@ -6,6 +6,9 @@ Revision: 1
 commit ids in the table below belong to history that was lost. Everything here is dated 2026-10-21/22 and describes that branch.
 Not ported, because main had moved on: the `scripts/pre-push-gates.sh` changes (gate Z2 of T062, gate sealing of T065), the two
 T066 claim-ledger rows, and the carrier and `CONTINUATION.md` edits. Read the T062, T065, T066 and T075/T077 rows with that in mind.
+`T065-GREEN.txt`, `T065-dryrun-real-adapter.txt` and `T066-GREEN.txt` therefore describe code or rows that are not on main. T063, T069 and
+T071 are also unticked on main (see `tasks.md`): its file `T063-GREEN.txt` was a failing log and has been renamed, and the daily job has changed since its recorded proof
+(16 cases in `T069-prove-failure.txt`, not the 17 stated below). The determinism census is from 2026-10-21 and omits checks added later.
 
 Not a GO. Producer-prepared; every DONE below is PENDING-INDEPENDENT-REVIEW (`docs/zero-gap/n7s5/review-packets.md`). Evidence directory: `docs/zero-gap/n7s5/`. Nothing was pushed or merged; no gitlink changed.
 

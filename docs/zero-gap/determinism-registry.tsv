@@ -1,4 +1,5 @@
 # determinism census (T064): id	state	runs	verdicts	distinct_outputs	note
+# measured 2026-10-21 over the 67 checks registered then; checks registered later are absent, and 31 of the 47 STABLE rows were rc 2 on every run
 constitution-inheritance	STABLE	5	2x5	1	
 governance-cascade	STABLE	5	2x5	1	
 manifest-pins	STABLE	5	2x5	1	

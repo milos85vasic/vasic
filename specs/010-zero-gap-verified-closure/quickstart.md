@@ -39,7 +39,10 @@ could not be inspected (never 0 over an uninspected part).
 workable-items-vsc gap add ...                    # open an item from a finding
 workable-items-vsc gap close --id XXX-nnn \
   --red-evidence <pre-fix record> --green-evidence <post-fix record> --verdict-ref <verifier row>
-echo $?    # 1 unless every precondition holds; 0 only with RED(pre-fix) + GREEN(current) + independent verdict + review
+echo $?    # 0 only with RED(pre-fix) + GREEN(current) + independent verdict + review, every cited record bound to the evidence chain
+           # 1 when a precondition fails, or when the chain verifier DETECTS an alteration
+           # 2 when the chain cannot be verified: store absent (it is untracked, so ALWAYS in a fresh clone), or no committed anchor
+           # --chain-store DIR names another store; --skip-chain-binding REASON skips the binding, prints the reason, refuses an empty one
 workable-items-vsc gap classify --id XXX-nnn --reason severity-low ...   # expect rc 1: not one of the four reasons
 ```
 

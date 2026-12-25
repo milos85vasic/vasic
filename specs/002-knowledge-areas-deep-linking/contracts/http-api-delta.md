@@ -299,10 +299,9 @@ feature must not add more.
   frame), not a transcript-segment time and not a text offset. It reports its provenance as `ocr`;
   nothing else may carry that provenance, and a `screen_text` must (passage-store validation,
   `internal/passagestore/domain.go`).
-- **Producer.** Nothing produces a `screen_text` row yet: the sampler is spec 008 T449 and is gated
-  by the operator ruling on OR-04 (whether deterministic OCR over frames is a forbidden "vision
-  pass"). Until a producer lands the kind is empty, and this clause states that rather than hiding
-  it.
+- **Producer.** As recorded on 2026-10-21, no producer existed: that work is spec 008 T449, which
+  was waiting for the operator ruling on OR-04. Read T449 for the current state; not re-measured
+  when this clause was ported (2026-12-25). While no producer exists the kind stays empty.
 - **Route manifest.** No new route: the kind rides on the existing `GET /api/search` row (C4.1.5
   filters). `platform/gates/route-manifest.tsv` in the workshop module carries the filtered probe.
 

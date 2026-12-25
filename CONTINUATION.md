@@ -12780,8 +12780,12 @@ ported onto `main`, except where `main` had moved on. Report with a port note: `
 * **Ported:** `scripts/zero-gap-{scan-records,daily,determinism-registry,module-page-check,seal-checks}.sh` (each registered with
   `--prove-failure`), the wire-evidence rule (T063), the chain binding of `gap close` / `gap verdict` (T068), the record-scan gate of
   `gap freeze` (T062), and the `ops/systemd/` units, which are NOT installed.
-* **Behaviour to know:** `gap close` and `gap verdict` now stop with rc 2 until a verifying evidence chain exists (the first tracked
-  anchor is operator item OQ-S5-ANCHOR), unless `--skip-chain-binding REASON` is given; the reason is printed.
+* **Behaviour to know:** `gap close` and `gap verdict` now stop with rc 2 while the evidence chain cannot be verified, and with rc 1
+  when the verifier detects an alteration. The first tracked anchor is operator item OQ-S5-ANCHOR, but the store itself
+  (`.remember/logs/zero-gap/evidence`) is untracked, so **a fresh clone stays at rc 2 even after the anchor lands**. The only way past
+  is `--skip-chain-binding REASON`; the reason is printed and an empty one is refused.
 * **Not ported (main kept):** pre-push gate Z2 and the sealing of pre-push gate runs in `scripts/pre-push-gates.sh`, so T062 and T065
-  are unticked; two claim-ledger rows and the carrier text for the old submodule count. They remain readable in `a7408c52`.
-* **Open:** independent review of the stream, and whether to wire Z2 and sealing into the push path.
+  are unticked (T063, T069 and T071 too, for missing or failing evidence: see their port notes in `tasks.md`); two claim-ledger rows and the carrier text for the old submodule count. They remain readable in `a7408c52`.
+* **Open:** independent review of the stream; a full `zero-gap-daily.sh` run that includes `--run-proofs`; a fresh determinism census
+  (the tracked one is from 2026-10-21 and lacks later checks); `validate --chain-store` exits 0 on a detected alteration when no
+  gap item is closed; and whether to wire Z2 and sealing into the push path.
