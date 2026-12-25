@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-25T21:11:17Z
-    Synced-Commit: 25f1d4a7ee7e
+    Last-Updated: 2026-12-25T21:56:45Z
+    Synced-Commit: de89424d29c7
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-25 (operator efficiency decisions; branch `task/umbrella-efficiency-adoption-2026-12-25`; VSC-436)
+
+Operator: affected-only gates for documentation-only `job_seeker` pushes after the 0.0.9 tag; verdict reuse for the identical commit; NVMe move first, then the higher admission slot limit. Record `docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md`, data `docs/governance/efficiency-adoption.yaml`, follow-ups VSC-478 to VSC-483. In use now, by discipline only: the review dispatch routine in `docs/AGENT_GUARDRAILS.md`, and late `important` findings as follow-ups only for the test safety net (§11.4.276(J.1)). Nothing is ENFORCED and no gate behaviour changed. No gitlink moved. PR opened, not merged.
 
 ## UPDATE 2026-12-25 (constitution pin bump 9a682835c604 -> 3b38c3722ac9; branch `task/constitution-pin-3b38c372`; VSC-436)
 

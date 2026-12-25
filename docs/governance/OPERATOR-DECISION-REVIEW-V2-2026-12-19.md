@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Revision | 2 |
+| Revision | 3 |
 | Recorded | 2026-12-19 |
 | Decision date | 2026-12-19 (answers to two multiple-choice questions in session; identifier UNCONFIRMED) |
 | Canon | `submodules/constitution/Constitution.md` §11.4.276 (H.1), (H.2), (H.4), (H.5), (H.10) at pin `654a0f8d79ff` (the pin bump is a separate PR) |
@@ -23,6 +23,11 @@ Effect: a non-regression `important` finding recorded in round 2 or later, off e
 (item id, named owner, deadline in the verdict) and the verdict is `GO-with-follow-ups`, never a clean GO. Regressions,
 critical findings and findings on a (G.2)-excluded surface (data safety, security, host safety, §11.4.239 critical
 invariants, proof of the batch) still block.
+
+**Narrowed 2026-12-25 (revision 3).** The effect above is no longer applied. Canon §11.4.276(J.1), pinned since, grants the
+follow-up only to a late `important` finding that concerns the test safety net alone; every other late `important` finding
+blocks. The operator's answer is kept as recorded; [`review-budget.yaml`](review-budget.yaml) now carries the canon reading.
+A consumer may not be laxer than canon.
 
 ## Decision 2 — PILOT values as declared data (H.1, H.2, H.5)
 

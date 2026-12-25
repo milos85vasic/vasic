@@ -4548,3 +4548,63 @@ OPERATOR DECISION 2026-12-22: accepted as a RECORDED EXCEPTION, no history rewri
 
 VSC-472 delivered the tracked driver scripts/build-cv-pdfs.sh (en plus every _content_<lang>/docs/cv.md) and its mutation proof, but only the EN CV was built and validated end to end (docs/qa/vsc-472-cv-pdf-build-2026-12-21.md). Other languages are covered by the same driver and were not run. Owner: conductor. Acceptance: the driver is run to scratch for every language, per-language build and validate output (rc and verdict) is recorded under docs/qa/, and any language that fails is registered as its own item. Roadmap: VSC-436.
 
+## VSC-478 — job_seeker: run only the affected gates on documentation-only pushes (section 11.4.276(I.2))
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: every job_seeker push runs all gates and their proofs, about an hour, even when only documentation changed. Operator decision 2026-12-25: adopt an affected-only tier, starting after the 0.0.9 tag. The path map must come from what each gate reads, not from file extensions, because several gates read documents. An unmapped path or any doubt runs the full set, and a full sweep runs behind the tier. ACCEPTANCE: the tier is merged in job_seeker with a mutation proof that an unmapped path runs everything and that a gate missing from the map is caught, plus one recorded documentation-only push and the full sweep behind it on the same commit. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-479 — job_seeker: reuse a green gate verdict for the identical commit (section 11.4.276(J.6))
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the author, the reviewer and the m3w push can each run the same full suite on one commit. Operator decision 2026-12-25: adopt reuse for reruns of the same commit. Canon ships no implementation and sets the conditions: the key covers gate script, declared inputs, tool versions, environment and mutant set; a mismatch, an undeclared input or an unreadable record means run, never a hit; a known-bad control runs on every use; a sampled forced full rerun is recorded; the record is tamper-evident. Release retests are excluded. Starts after the 0.0.9 tag, because a merge to job_seeker main makes the running mutation evidence stale. ACCEPTANCE: a second push of one commit reuses the verdict with its record shown, and a changed tree, tool version or damaged record is shown to run the gates. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-480 — job_seeker: gate timing log, gate roster with completeness check, then parallel shards in gates/run_all.sh
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the gate runner is serial, keeps no per-gate time and compares the gates it finds with no list. Four slices, one pull request each: S1 append wall time and verdict per gate and phase to a log outside the tracked tree; S2 a tracked roster, where a missing, unlisted or duplicate gate is rc 2; S3 two shards in separate work trees, off by default; S4 shards on by default. From reading the code (UNCONFIRMED, not run) a deleted gate or an empty gate list ends rc 0 today: reproduce it first and register it as its own Bug. Not a duplicate of VSC-454 and VSC-467, which cover the umbrella gates. Nothing merges before the 0.0.9 tag. ACCEPTANCE: each slice merged with its mutation proofs; before S4, three sharded runs and one serial run of one commit give the same rows, with peak memory recorded. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-481 — Move agent work trees and Go caches to the NVMe, then raise heavy admission slots from 2 to 3
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: active work trees and Go caches sit on the rotating disk, which was 92 to 111 percent busy when sampled, while the NVMe was 1 to 14 percent busy. Operator decision 2026-12-25: move first, then use 3 slots. Archives stay on the large disk. Do not move anything under a running job, and keep free space on the NVMe under watch because it also holds the system. Only after the move is measured, change the default of --slots in scripts/agent-admit.sh, its header and the text in docs/AGENT_GUARDRAILS.md. ACCEPTANCE: disk load before and after the move is recorded, then three heavy jobs run together with memory pressure inside the limits of agent-admit.sh, and its --prove-failure exits 0. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-482 — Use PROVISIONAL-DONE and VERIFIED-DONE labels in the trackers (section 11.4.290)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: section 11.4.290 separates work that is implemented and wired with a verification job scheduled from work that is verified. The umbrella tracker carries no Verification line. Apply to new items and to the next dev release, with no back-fill: Status stays Ready for testing or In testing, plus a Verification line naming job, check, layer, target, artifact and due time, written in the same change that schedules the job. Reports give the verified and provisional counts separately. The Status vocabulary does not change. job_seeker uses the same labels in its own tracker after the 0.0.9 tag. ACCEPTANCE: one item in each tracker goes from provisional to verified with its evidence path, and survives sync db-to-md, diff and validate; the next dev release notes list the two groups separately. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-483 — Shrink the four root carriers: move dated history out of CLAUDE.md and its lockstep mirrors
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: CLAUDE.md is 164,972 bytes at de89424d29c7, about 41 thousand tokens at 4 bytes per token (estimate), and is loaded by every session and by subagents that read project instructions. Most of it is dated history. Move that history unchanged to a linked tracked document and keep the rules, the pointers and the current state. The four carriers change together. Claim-ledger rows, cascade checks and continuation-check read these files, so their anchors move in the same change. VSC-349 (figures with no re-measure command) covers the same text and should be settled with it. ACCEPTANCE: size before and after is recorded, no rule is lost (each removed paragraph is found in the linked document), and the cascade, claim-ledger and continuation checks give no new finding. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+
