@@ -4616,5 +4616,45 @@ WHAT: CLAUDE.md is 164,972 bytes at de89424d29c7, about 41 thousand tokens at 4 
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: the memory budget of scripts/agent-admit.sh (VSC-481) is cooperative. Known ways out: AGENT_ADMIT_MEMINFO and AGENT_ADMIT_CGROUP replace its inputs, another AGENT_SCRATCH_ROOT gives an empty ledger, and only locked slots are counted, so when agent-admit is killed with SIGKILL its bounded-run scope can keep running without being counted. Found by the round 1 review of pull request 215. Options: accept the input overrides only from the proof, count the live bounded-run-admit scopes under app.slice as well as the locked slots, or put admitted jobs in one systemd slice with its own MemoryMax (host configuration, needs an operator decision). ACCEPTANCE: each way out has a proof case that fails on the current script and passes after the fix, and agent-admit.sh --prove-failure exits 0. Owner: conductor. Roadmap: VSC-436.
+WHAT: the memory budget of scripts/agent-admit.sh (VSC-481) is cooperative. Known ways out: AGENT_ADMIT_MEMINFO and AGENT_ADMIT_CGROUP replace its inputs, another AGENT_SCRATCH_ROOT gives an empty ledger, and only locked slots are counted, so when agent-admit is killed with SIGKILL its bounded-run scope can keep running without being counted. Found by the round 1 review of pull request 215. Options: accept the input overrides only from the proof, count the live bounded-run-admit scopes under app.slice as well as the locked slots, or put admitted jobs in one systemd slice with its own MemoryMax (host configuration, needs an operator decision). Two smaller notes from the review of pull request 215 (M3, M4): --check takes the lock of idle slot files without the ledger lock, so a job admitted at the same moment can be told busy when a slot is free (the safe side); and while a holder started by the previous version of the script is still running, a slot can show the previous holder's mem= value for a few milliseconds. ACCEPTANCE: each way out has a proof case that fails on the current script and passes after the fix, and agent-admit.sh --prove-failure exits 0. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-485 — Make the zero-gap daily job able to hold and to reopen only closed items
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/zero-gap-daily.sh has three faults found by the round 1 review of pull request 216 (I5). (1) It treats every docs/zero-gap/checks/*.check file as a closed item, but 7 of 33 belong to items that are not closed (CON-002, VSC-349, VSC-351, VSC-354, HLP-001, LLP-001, VSC-367), so a failure there makes the day RED and queues a reopen request for an open item. (2) It can never return HOLDS: its copy holds no gitlinks, so scan-records has no private source, and seal-checks cannot reach the constitution recorder and seals nothing. (3) Since the fix of I2, scan-records also returns 2 on the full tree, because workshop/chapters holds recordings and other binary files it cannot read; gap freeze then stops unless --skip-scan-records REASON is given. Decide how such files are declared as data without hiding a new one. ACCEPTANCE: a check of an open item queues no reopen request; one full daily run seals its checks and can return 0; both have a proof case. Do not install the timer (OQ-S5-TIMER) before this is closed. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-486 — Store the --skip-chain-binding reason in the register
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: gap close and gap verdict print the reason given to --skip-chain-binding but do not store it, so a closure made without the evidence chain cannot be told apart later from a bound one. Found by the round 1 review of pull request 216 (I6). ACCEPTANCE: the reason is written to item_history in the same transaction as the closure or verdict, validate can list such closures, and a Go test fails on the current code and passes after the fix. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-487 — Make validate --chain-store fail when the chain is altered and no gap item is closed
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: validate --chain-store exits 0 when the verifier detected an alteration of the evidence chain but the register has no closed gap item, because the finding is only raised per closed item. The present register has 26 closed items, so there the finding does appear. Found by the round 1 review of pull request 216 (I7), from reading. ACCEPTANCE: a chain verifier result of 1 gives exit 1 and a result of 2 gives exit 2 on a register without closed gap items, each with a Go test that fails on the current code. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-488 — Settle the tick of T068 in spec 010 with evidence from main
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: specs/010-zero-gap-verified-closure/tasks.md ticks T068 although its GREEN file was recorded on the lost branch and its own note says the independent review is PENDING, while T063 is held unticked for the same reason. Found by the round 1 review of pull request 216 (I8). ACCEPTANCE: either T068 is unticked with a port note, or a targeted go test pass on main and the independent review are recorded and named in its note. Owner: conductor. Roadmap: VSC-436.
 

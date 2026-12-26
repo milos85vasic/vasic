@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T16:31:21Z
+    Last-Updated: 2026-12-26T16:51:51Z
     Synced-Commit: 30bdbd327b4f
     Authority-Root: submodules/constitution
 
@@ -535,9 +535,13 @@ deviation is not an override** and must never be written up as one.
 
 ## §3 Active work
 
+## UPDATE 2026-12-26 (spec 010 stream S5 port; branch `task/port-n7-010-spec`; VSC-436)
+
+PR #216 opened, not merged; round 1 review was NO-GO. I1 to I4 (four ways a check could pass without checking) are fixed, each with a proof case; I5 to I8 are VSC-485 to VSC-488. `zero-gap-scan-records.sh` now returns 2 on a tree with `workshop/chapters`, because recordings there cannot be read, so `gap freeze` needs `--skip-scan-records REASON` until VSC-485 is settled. Not run: the full pre-push suite and `verify-content-boundary.sh`. Do not install the daily timer before VSC-485. Keep `rescue/n7-010-umbrella`. No gitlink moved.
+
 ## UPDATE 2026-12-26 (heavy slots 3 and a memory budget; branch `task/admission-slots-3-2026-12-26`; VSC-481)
 
-`scripts/agent-admit.sh`: default 3 slots at 4G (was 2 at 6G), and the `-m` caps of all admitted jobs together may not exceed 60 % of min(RAM, `app.slice` limit), 12.70 GiB on this host; over budget is BLOCKED, rc 2. 6G and 8G jobs still run by asking with `-m`. New opt-in `scripts/env-fast.sh` puts new clones, Go caches and the temp root on the fast drive. The operator's checkout uses this only after it pulls the merge. Open in VSC-481: disk load before/after, and a live trial of three heavy jobs. The budget is cooperative; making it hard to escape is VSC-484. No gitlink moved. PR #215 opened, not merged; round 1 review was NO-GO, fixes pushed.
+`scripts/agent-admit.sh`: default 3 slots at 4G (was 2 at 6G), and the `-m` caps of all admitted jobs together may not exceed 60 % of min(RAM, `app.slice` limit), 12.70 GiB on this host; over budget is BLOCKED, rc 2. 6G and 8G jobs still run by asking with `-m`. New opt-in `scripts/env-fast.sh` puts new clones, Go caches and the temp root on the fast drive. The operator's checkout uses this only after it pulls the merge. Open in VSC-481: disk load before/after, and a live trial of three heavy jobs. The budget is cooperative; making it hard to escape is VSC-484. No gitlink moved. PR #215 is merged as `760d16a6b971` (round 1 review was NO-GO; the fixes went in before the merge).
 
 ## UPDATE 2026-12-26 (current state, after PR #212; branch `task/umbrella-docs-freshness-2026-12-25`; VSC-436)
 
@@ -12800,3 +12804,26 @@ gitlinks, forbidden by §11.4.28(C)); the fix belongs in job_seeker (hoist to th
 State measured from a fresh recursive clone of `milos85vasic/vasic` at `2cf8f1277d71` (PR #57 merged): `bash scripts/continuation-check.sh` rc 0 (8 PASS / 0 DRIFT / 0 UNDET / 17 NOTE) and `bash scripts/verify-governance-cascade.sh` rc 0 (12 PASS / 0 FAIL / 0 ENV / 8 NOTE; C1 = 23 declared, 21 owned, 1 source, 1 third-party; C7 PASS, so the earlier C7 finding on job_seeker is closed: job_seeker is gitlink-free since 2026-11-24, ADR 0008). Constitution gitlink `7ac2926fa727` equals upstream `main` (`verify_constitution_latest.sh`: gitlink == checkout == upstream; 32 nested rows initialised and at pin). The same instrument exits 1 on nested submodules of the constitution itself (containers, design-toolkit DIFFERS; open_design, verification, verify BEHIND; video-quality-mcp, wave-dpctf UNREACHABLE from this host): their pins are recorded by the constitution repository, which this repository does not commit to; reported upstream, not fixed here.
 
 job_seeker (`vasic-digital/job_seeker`): PR #159 merged (merge commit, `3c6c06280284`) adds the §11.4.299 delivery bullet to all four carriers in lockstep (`gates/verify_carriers.sh` rc 0); both `origin` URLs read back `3c6c062`. job_seeker declares no constitution pin of its own. The umbrella's job_seeker and workshop gitlinks are intentionally NOT bumped here (batched bump planned). Open decisions carried forward: LLMProvider `master` vs `main`, doc_processor divergence, the `m3w` mirror lag.
+
+## UPDATE 2026-12-25 (spec 010 stream S5 ported from the rescue branch; branch `task/port-n7-010-spec`, Roadmap-Item VSC-436)
+
+`rescue/n7-010-umbrella` (commit `a7408c52`, 2026-10-23) was the only surviving copy of spec 010 stream S5. Its content is now
+ported onto `main`, except where `main` had moved on. Report with a port note: `docs/zero-gap/n7-s5-report.md`; evidence:
+`docs/zero-gap/n7s5/`; operator queue: `docs/zero-gap/operator-queue-S5.md`.
+
+* **Ported:** `scripts/zero-gap-{scan-records,daily,determinism-registry,module-page-check,seal-checks}.sh` (each registered with
+  `--prove-failure`), the wire-evidence rule (T063), the chain binding of `gap close` / `gap verdict` (T068), the record-scan gate of
+  `gap freeze` (T062), and the `ops/systemd/` units, which are NOT installed.
+* **Behaviour to know:** `gap close` and `gap verdict` now stop with rc 2 while the evidence chain cannot be verified, and with rc 1
+  when the verifier detects an alteration. The first tracked anchor is operator item OQ-S5-ANCHOR, but the store itself
+  (`.remember/logs/zero-gap/evidence`) is untracked, so **a fresh clone stays at rc 2 even after the anchor lands**. The only way past
+  is `--skip-chain-binding REASON`; the reason is printed and an empty one is refused.
+* **Not ported (main kept):** pre-push gate Z2 and the sealing of pre-push gate runs in `scripts/pre-push-gates.sh`, so T062 and T065
+  are unticked (T063, T069 and T071 too, for missing or failing evidence: see their port notes in `tasks.md`); two claim-ledger rows and the carrier text for the old submodule count. They remain readable in `a7408c52`.
+* **Measured 2026-12-26 on `a9dc6501`:** `_tools/workable-items` Go tests fail in `internal/wi` with the same 40 failure lines on
+  `main` (the canonical validator now refuses evidence paths absent from the fixture registers; four submodules carry no identifier).
+  `zero-gap-evidence.sh --prove-failure` passes 34 of 37 (E20, E21, E25 fail; not yet compared with `main`). The pre-push suite was
+  not run on this branch.
+* **Open:** independent review of the stream; a full `zero-gap-daily.sh` run that includes `--run-proofs`; a fresh determinism census
+  (the tracked one is from 2026-10-21 and lacks later checks); `validate --chain-store` exits 0 on a detected alteration when no
+  gap item is closed; and whether to wire Z2 and sealing into the push path.
