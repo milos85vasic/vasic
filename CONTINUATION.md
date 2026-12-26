@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T17:35:12Z
-    Synced-Commit: 30bdbd327b4f
+    Last-Updated: 2026-12-26T21:10:46Z
+    Synced-Commit: f42ba4fd2872
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-26 (milosvasic.ru pin bump 1ffa88f61afd -> 74ac246aa0d5; branch `task/site-pin-74ac246a`; VSC-436)
+
+Operator-approved bump of the `milosvasic.ru` gitlink to site `main`, ff-only, 0 divergent / 5 ahead: site PR #27 (release v2.1.1) and PR #28 (post-release docs). Tag `v2.1.1` is `28fe6e0a5bf8`; the pin is past the tag. Read on 2026-12-26: `main` and the tag are equal on GitHub `milosvasic.ru`, GitHub `milosvasic.net.v2` and GitFlic, the Pages run for the pinned commit succeeded, and the live home page answers 200 and shows `v2.1.1`. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved, and the `job_seeker` pin waits for its tag. Re-derive, do not quote.
 
 ## UPDATE 2026-12-26 (follow-up of PR #216; branch `task/vsc436-scan-records-known-unreadable`; VSC-489, VSC-485)
 
