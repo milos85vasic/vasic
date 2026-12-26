@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T21:53:01Z
+    Last-Updated: 2026-12-26T21:54:40Z
     Synced-Commit: 2a817327c4eb
     Authority-Root: submodules/constitution
 
@@ -537,7 +537,9 @@ deviation is not an override** and must never be written up as one.
 
 ## UPDATE 2026-12-26 (constitution pin bump 3b38c3722ac9 -> bbb73a91ed88; branch `task/constitution-pin-bbb73a91`; VSC-436)
 
-Standing-authorization fast-forward, 0 divergent / 28 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` UNCHANGED: blob `b25ac3320334`, 13,615 lines, 287 anchors, 2,476,445 bytes, sha256 `95cadbe6f0bb` on both sides; the highest anchor is still 11.4.305, so no new rule. The range (66 files) is context-efficiency tooling: `progressive/core.md` is now generated and has a size gate (`cm_context_footprint_budget`), a census gate lists every script that reads a carrier (`cm_carrier_script_classes`), and `submodules/constitution/scripts/context/operator_trims.sh` can trim an operator's own configuration (not run). All four canonical carriers are still declared `full` in `config/carrier_forms.tsv`; check that file before every bump. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved. PR opened, not merged. Re-derive, do not quote.
+Standing-authorization fast-forward, 0 divergent / 28 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` UNCHANGED: blob `b25ac3320334`, 13,615 lines, 287 anchors, 2,476,445 bytes, sha256 `95cadbe6f0bb` on both sides; the highest anchor is still 11.4.305, so no new rule. The range (66 files) is context-efficiency tooling: `progressive/core.md` is now generated and has a size gate (`cm_context_footprint_budget`), a census gate lists every script that reads a carrier (`cm_carrier_script_classes`), and `submodules/constitution/scripts/context/operator_trims.sh` can trim an operator's own configuration (not run). All four canonical carriers are still declared `full` in `config/carrier_forms.tsv`; check that file before every bump. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved. PR #221, brought up to date with `main` `2a817327c4eb`. Re-derive, do not quote.
+
+Registered from this bump, all open: VSC-497 (the gate ledger lacks 508 of the 778 gates at this pin, and its comparison names present gates as removed on this host; the ledger is not regenerated here), VSC-498 (`cm_carrier_script_classes` fails on upstream itself; report it there), VSC-499 (operator decision: how this repository inherits once upstream makes its carriers thin).
 
 ## UPDATE 2026-12-26 (evening, current state after PR #220; branch `task/vsc436-pr217-followups-v2`; VSC-436, VSC-492, VSC-496)
 
