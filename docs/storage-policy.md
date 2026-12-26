@@ -41,6 +41,7 @@ provably regenerable caches may be dropped, and their size is recorded.
 | Podman runroot | `/run/user/1000/containers` | unchanged (tmpfs) | n/a |
 | Go build cache | `~/.cache/go-build` | `GOCACHE=$VASIC_FAST_STORE/gocache` | FAST |
 | Go module cache | `~/go/pkg/mod` | `GOMODCACHE=$VASIC_FAST_STORE/gomodcache` (and symlink) | FAST |
+| New agent clones, mutation Go cache, temp files of admitted jobs (opt-in: `. scripts/env-fast.sh`) | bulk drive, `~/.cache/bounded-run/tmp` | `$VASIC_FAST_STORE/{agent-wt,gocache-mut,bounded-tmp}` | FAST |
 | npm cache | `~/.npm` | `npm_config_cache=$VASIC_FAST_STORE/npm` (and symlink) | FAST |
 | Gradle home | `~/.gradle` | `GRADLE_USER_HOME=$VASIC_FAST_STORE/gradle` (and symlink) | FAST |
 | Maven repository | `~/.m2` | symlink to `$VASIC_FAST_STORE/m2` | FAST |

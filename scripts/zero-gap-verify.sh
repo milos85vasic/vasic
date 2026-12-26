@@ -182,7 +182,7 @@ zgv_verify() {
     # pre-check or a bounded-run timeout is rc 2 — never a pass, never a refusal of closure.
     [ -f "$ZGV_ADMIT" ] || { zgv_say "admission controller missing: $ZGV_ADMIT"; return 2; }
     if ! bash "$ZGV_ADMIT" --is-admitted; then
-        bash "$ZGV_ADMIT" --verdict3 --tag zero-gap-verify -- bash "$ZGV_HERE/zero-gap-verify.sh" "${zgv_argv[@]}"
+        bash "$ZGV_ADMIT" --verdict3 --tag zero-gap-verify -m "${AGENT_ADMIT_MEM:-6G}" -- bash "$ZGV_HERE/zero-gap-verify.sh" "${zgv_argv[@]}"
         return $?
     fi
 
@@ -326,7 +326,7 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
             # its child runs nest inside the held slot instead of each competing for one
             [ -f "$ZGV_ADMIT" ] || { zgv_say "admission controller missing: $ZGV_ADMIT"; exit 2; }
             if bash "$ZGV_ADMIT" --is-admitted; then export ZG_ADMIT="$ZGV_ADMIT"; zgv_prove_failure; exit $?; fi
-            bash "$ZGV_ADMIT" --verdict3 --tag zero-gap-verify-prove -- bash "$ZGV_HERE/zero-gap-verify.sh" --prove-failure
+            bash "$ZGV_ADMIT" --verdict3 --tag zero-gap-verify-prove -m "${AGENT_ADMIT_MEM:-6G}" -- bash "$ZGV_HERE/zero-gap-verify.sh" --prove-failure
             exit $? ;;
         -h|--help)       sed -n '2,68p' "$0"; exit 0 ;;
         *)               zgv_verify "$@"; exit $? ;;

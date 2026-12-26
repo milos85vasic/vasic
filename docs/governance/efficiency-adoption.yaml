@@ -2,7 +2,8 @@
 # Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md
 # Canon: submodules/constitution/Constitution.md §11.4.276 (I.2), (J.6), (J.7), §11.4.290; read the block, do not trust this file.
 #
-# Enforcement words: ENFORCED: nothing here. PROVISIONAL: every value. No script or gate reads this file, so changing a value
+# Enforcement words: APPLIED COOPERATIVELY (scripts/agent-admit.sh, HONEST LIMITS): heavy_admission values.
+# PROVISIONAL: every other value. No script or gate reads this file, so changing a value
 # changes no behaviour. `state` says what is true today: decided (not built) or in-use (by discipline only).
 decision_id: "operator-2026-12-25-efficiency (id UNCONFIRMED; answers to AskUserQuestion)"
 job_seeker_docs_only_push_tier: affected-gates    # unmapped path or doubt: full set; a full sweep runs behind it
@@ -10,9 +11,10 @@ job_seeker_docs_only_push_tier_state: decided
 job_seeker_docs_only_push_tier_starts: after-0.0.9-tag
 same_commit_verdict_reuse: adopt                  # identical commit only; any mismatch runs the gates; never a release retest
 same_commit_verdict_reuse_state: decided
-heavy_admission_slots_now: 2                      # the default of scripts/agent-admit.sh, unchanged
+heavy_admission_slots_now: 3                      # the default of scripts/agent-admit.sh since 2026-12-26
+heavy_admission_default_mem: 4G                   # per job; all admitted jobs together stay within the §12.6 budget
 heavy_admission_slots_target: 3
-heavy_admission_slots_precondition: work-trees-and-go-caches-on-nvme
-heavy_admission_slots_state: decided
+heavy_admission_slots_precondition: none          # was work-trees-and-go-caches-on-nvme; order changed 2026-12-26
+heavy_admission_slots_state: in-use
 review_dispatch_routine: docs/AGENT_GUARDRAILS.md
 review_dispatch_routine_state: in-use
