@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T21:18:37Z
-    Synced-Commit: 5660f4ca6f24
+    Last-Updated: 2026-12-26T21:54:40Z
+    Synced-Commit: 2a817327c4eb
     Authority-Root: submodules/constitution
 
 
@@ -535,17 +535,23 @@ deviation is not an override** and must never be written up as one.
 
 ## §3 Active work
 
-## UPDATE 2026-12-26 (evening, current state after PR #219; branch `task/vsc436-pr217-followups-v2`; VSC-436, VSC-492, VSC-496)
+## UPDATE 2026-12-26 (constitution pin bump 3b38c3722ac9 -> bbb73a91ed88; branch `task/constitution-pin-bbb73a91`; VSC-436)
+
+Standing-authorization fast-forward, 0 divergent / 28 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` UNCHANGED: blob `b25ac3320334`, 13,615 lines, 287 anchors, 2,476,445 bytes, sha256 `95cadbe6f0bb` on both sides; the highest anchor is still 11.4.305, so no new rule. The range (66 files) is context-efficiency tooling: `progressive/core.md` is now generated and has a size gate (`cm_context_footprint_budget`), a census gate lists every script that reads a carrier (`cm_carrier_script_classes`), and `submodules/constitution/scripts/context/operator_trims.sh` can trim an operator's own configuration (not run). All four canonical carriers are still declared `full` in `config/carrier_forms.tsv`; check that file before every bump. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved. PR #221, brought up to date with `main` `2a817327c4eb`. Re-derive, do not quote.
+
+Registered from this bump, all open: VSC-497 (the gate ledger lacks 508 of the 778 gates at this pin, and its comparison names present gates as removed on this host; the ledger is not regenerated here), VSC-498 (`cm_carrier_script_classes` fails on upstream itself; report it there), VSC-499 (operator decision: how this repository inherits once upstream makes its carriers thin).
+
+## UPDATE 2026-12-26 (evening, current state after PR #220; branch `task/vsc436-pr217-followups-v2`; VSC-436, VSC-492, VSC-496)
 
 Read live on 2026-12-26 in the evening. Re-derive, do not quote.
 
-- **Umbrella:** `main` is `5660f4ca6f24`. Merged on 2026-12-26: PR #215 (`760d16a6b9f8`), PR #216 (`b413a2b3bfc5`), PR #217 (`f42ba4fd2872`), PR #219 (`5660f4ca6f24`, the `milosvasic.ru` pin bump). For #216 and #217 the operator accepted the checks that were not run, `verify-content-boundary.sh` and the full pre-push suite among them.
+- **Umbrella:** `main` is `2a817327c4eb`. Merged on 2026-12-26: PR #215 (`760d16a6b9f8`), PR #216 (`b413a2b3bfc5`), PR #217 (`f42ba4fd2872`), PR #219 (`5660f4ca6f24`, the `milosvasic.ru` pin bump), PR #220 (`2a817327c4eb`, the record-scan fixes below). For #216, #217 and #220 the operator accepted the checks that were not run, `verify-content-boundary.sh` and the full pre-push suite among them.
 - **job_seeker `main`:** `1dcaa0d68c6a` (merge of job_seeker PR #492, the evidence of the mutation run on `70f8e36b1776`, 1620 of 1620 KILLED), equal on GitHub `vasic-digital` and `milos85vasic`; m3w was not read.
 - **RC 0.0.9, attempt 2: FAIL, not a release** (result as reported by the session that ran it): 18 legs PASS, 4 BLOCKED as expected (Windows and iOS), 1 FAIL. The FAIL is `hardening-chaos`: `tests/coverage_floor.tsv` has no row for the new package `internal/androidui` (measured 95.5 %).
 - **Next for 0.0.9 (operator decision 2026-12-26):** merge the floor row (local job_seeker branch `task/jsk-androidui-coverage-floor`, not on `main`), then a NEW full mutation run (about 8 hours; the fix changes the tracked tree, so the 1620 of 1620 evidence goes stale), then the release candidate again under the same version 0.0.9. Keep job_seeker `main` frozen after the fix is merged. Nothing of 0.0.9 is tagged.
 - **milosvasic.ru:** site PR #27 (v2.1.1) is merged as `82a19c14c2e9` and PR #28 (release documents) as `74ac246aa0d5`, which is the site `main`; the annotated tag `v2.1.1` points to `28fe6e0a5bf8`. The umbrella pin is at `74ac246aa0d5` too, equal to the site `main` (moved by PR #219, next entry).
 - **Submodule pin behind its `main`, not moved here:** `job_seeker` `2f6a70be63a7` by 74 commits; the `job_seeker` and `jobseeker_firebase_config` pins wait for the 0.0.9 tag (VSC-468).
-- **This change:** `zero-gap-scan-records.sh` called the evidence store absent, and passed, when a parent directory could not be entered or was a dangling symlink; that is now rc 2 (VSC-492). An empty value for `--root` or `--private-root` no longer falls back to the default tree; it is rc 2 (VSC-496). Registered and open: VSC-493 and VSC-494 (minor findings of the PR #217 review) and VSC-495 (production data volume after a restart; details only in the private job_seeker repository). This replaces PR #218, which is closed without a merge.
+- **PR #220:** `zero-gap-scan-records.sh` called the evidence store absent, and passed, when a parent directory could not be entered or was a dangling symlink; that is now rc 2 (VSC-492). An empty value for `--root` or `--private-root` no longer falls back to the default tree; it is rc 2 (VSC-496). Registered and open: VSC-493 and VSC-494 (minor findings of the PR #217 review) and VSC-495 (production data volume after a restart; details only in the private job_seeker repository). This replaces PR #218, which is closed without a merge.
 
 ## UPDATE 2026-12-26 (milosvasic.ru pin bump 1ffa88f61afd -> 74ac246aa0d5; branch `task/site-pin-74ac246a`; VSC-436)
 

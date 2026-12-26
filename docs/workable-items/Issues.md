@@ -4738,3 +4738,33 @@ WHAT: the operator must choose the method by which the production data volume is
 
 WHAT: scripts/zero-gap-scan-records.sh called with --root and an empty value, as happens when a variable is not set, scanned the repository that holds the script and could end rc 0, so a caller could take that for a pass of the intended tree. An empty --private-root fell back to the default in the same way. Found by the review of pull request 218 (F4). FIX, in the pull request that registers this item: an empty value for either option is rc 2 and names the option. Proof cases C7, M32 and M33; M32 (rc 0 where 2 is wanted) and M33 fail without the check. ACCEPTANCE: scan-records --prove-failure exits 0 with these cases, and the change is merged after an independent review. Owner: conductor. Roadmap: VSC-436.
 
+## VSC-497 — Repair the comparison of the constitution gate ledger, then regenerate the ledger
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/constitution-gate-ledger.tsv holds 270 rows and was last regenerated at constitution pin 3be10826f3d2. At pin bbb73a91ed88 the sweep finds 778 gates (817 scripts under scripts/gates, 39 of them classed as non-gates), so 508 are missing from the ledger and the sweep would not notice if one of them disappeared. No ledgered gate was removed. Regenerating takes less than a minute, but was not done in the pull request that registers this item, for two reasons. (1) The comparison in scripts/verify-all-constitution-rules.sh is wrong when sort and comm order text differently: on a host with the uutils tools and the locale en_US.UTF-8, --update-ledger named cm_killpg_pgid_guard.sh as REMOVED although the file is there. With the same commands run on a list of 778 names with one name taken out, 373 of 778 cases also named gates that were still present; with LC_ALL=C all 778 were exact. No removed gate was missed. (2) The new ledger adds 509 lines, more than slice_line_limit 400 of the review checklist. ACCEPTANCE: the sweep sorts and compares in one byte order, with a proof case that fails on the present script; the ledger is regenerated at the pin of that day, with its row count changed in the same commit in the four root carriers (claim carriers-constitution-gate-ledger-rows); the size of that change is accepted by a recorded decision or an exemption for this generated file; regeneration becomes a step of every constitution pin bump. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-498 — Report the failing carrier census gate to the constitution repository
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the gate cm_carrier_script_classes.sh of the constitution fails (rc 1) on the constitution itself at bbb73a91ed88, which was upstream main on 2026-12-26: 6 files that name a carrier have no row in its table. They are scripts/context/footprint.py, scripts/context/operator_trims.py, scripts/context/operator_trims.sh, scripts/gates/cm_context_footprint_budget_mutation_test.sh, scripts/gates/gate_ledger_deferrals.tsv and tests/context/test_operator_trims.sh. The full sweep here counts this as one more failure. This repository does not change the constitution, so the fix belongs upstream. ACCEPTANCE: the finding is reported upstream with the command and its output, and the gate exits 0 at a later pin used here; the item then names that pin. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-499 — Decide how this repository inherits the constitution before its carriers become thin
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: upstream plans to replace the full text of its carriers (CLAUDE.md, AGENTS.md, QWEN.md, GEMINI.md) with a thin form. At pin bbb73a91ed88 all four are still declared full in config/carrier_forms.tsv, and scripts/context/consumer_mode.sh check accepts the present text pointer. After the change the pointer would lead to the thin text. The operator chooses one of three ways: (a) pin the full text with consumer_mode.sh pin-full, which imports carriers/full/CLAUDE.full.md and so loads the whole text into every session; (b) accept the thin text together with the session hooks that supply the rest, after a live session has shown that they work; (c) keep the pointer form and point it at the full files. UNCONFIRMED: whether the inheritance gates accept (c). Until the decision, read config/carrier_forms.tsv before every pin bump and stop if a carrier is no longer full. ACCEPTANCE: the decision is recorded under docs/governance, the four root carriers follow it in lockstep, and consumer_mode.sh check exits 0 at the pin in use. Owner: operator for the choice, conductor for the rest. Roadmap: VSC-436.
+
