@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T17:35:12Z
+    Last-Updated: 2026-12-26T21:11:25Z
     Synced-Commit: 30bdbd327b4f
     Authority-Root: submodules/constitution
 
@@ -535,13 +535,25 @@ deviation is not an override** and must never be written up as one.
 
 ## §3 Active work
 
+## UPDATE 2026-12-26 (evening, current state after PR #217; branch `task/vsc436-pr217-followups-v2`; VSC-436, VSC-492, VSC-496)
+
+Read live on 2026-12-26 in the evening. Re-derive, do not quote.
+
+- **Umbrella:** `main` is `f42ba4fd2872`. Merged on 2026-12-26: PR #215 (`760d16a6b9f8`), PR #216 (`b413a2b3bfc5`), PR #217 (`f42ba4fd2872`). For #216 and #217 the operator accepted the checks that were not run, `verify-content-boundary.sh` and the full pre-push suite among them.
+- **job_seeker `main`:** `1dcaa0d68c6a` (merge of job_seeker PR #492, the evidence of the mutation run on `70f8e36b1776`, 1620 of 1620 KILLED), equal on GitHub `vasic-digital` and `milos85vasic`; m3w was not read.
+- **RC 0.0.9, attempt 2: FAIL, not a release** (result as reported by the session that ran it): 18 legs PASS, 4 BLOCKED as expected (Windows and iOS), 1 FAIL. The FAIL is `hardening-chaos`: `tests/coverage_floor.tsv` has no row for the new package `internal/androidui` (measured 95.5 %).
+- **Next for 0.0.9 (operator decision 2026-12-26):** merge the floor row (local job_seeker branch `task/jsk-androidui-coverage-floor`, not on `main`), then a NEW full mutation run (about 8 hours; the fix changes the tracked tree, so the 1620 of 1620 evidence goes stale), then the release candidate again under the same version 0.0.9. Keep job_seeker `main` frozen after the fix is merged. Nothing of 0.0.9 is tagged.
+- **milosvasic.ru:** site PR #27 (v2.1.1) is merged as `82a19c14c2e9` and PR #28 (release documents) as `74ac246aa0d5`, which is the site `main`; the annotated tag `v2.1.1` points to `28fe6e0a5bf8`.
+- **Submodule pins behind their `main`, not moved here:** `job_seeker` `2f6a70be63a7` by 74 commits, `milosvasic.ru` `1ffa88f61afd` by 5; the `job_seeker` and `jobseeker_firebase_config` pins wait for the 0.0.9 tag (VSC-468).
+- **This change:** `zero-gap-scan-records.sh` called the evidence store absent, and passed, when a parent directory could not be entered or was a dangling symlink; that is now rc 2 (VSC-492). An empty value for `--root` or `--private-root` no longer falls back to the default tree; it is rc 2 (VSC-496). Registered and open: VSC-493 and VSC-494 (minor findings of the PR #217 review) and VSC-495 (production data volume after a restart; details only in the private job_seeker repository). This replaces PR #218, which is closed without a merge.
+
 ## UPDATE 2026-12-26 (follow-up of PR #216; branch `task/vsc436-scan-records-known-unreadable`; VSC-489, VSC-485)
 
 PR #216 is merged as `b413a2b3bfc5` (the operator accepted the checks that were not run). `zero-gap-scan-records.sh` accepts an unread private file only when its sha256 is in the committed `docs/zero-gap/scan-records-known-unread.tsv`; a new or changed one is still rc 2. With the operator's `workshop/chapters` as private root it now ends with rc 0, so `gap freeze` no longer needs `--skip-scan-records`, which stays for emergencies and is stored in the freeze record. Also fixed: census arguments, unread records, options without a value. Open: VSC-485 (daily job; do not install the timer), VSC-490, VSC-491. No gitlink moved.
 
 ## UPDATE 2026-12-26 (spec 010 stream S5 port; branch `task/port-n7-010-spec`; VSC-436)
 
-PR #216 opened, not merged; round 1 review was NO-GO. I1 to I4 (four ways a check could pass without checking) are fixed, each with a proof case; I5 to I8 are VSC-485 to VSC-488. `zero-gap-scan-records.sh` now returns 2 on a tree with `workshop/chapters`, because recordings there cannot be read, so `gap freeze` needed `--skip-scan-records REASON` (superseded by the entry above). Not run: the full pre-push suite and `verify-content-boundary.sh`. Do not install the daily timer before VSC-485. Keep `rescue/n7-010-umbrella`. No gitlink moved.
+PR #216 is merged as `b413a2b3bfc5`; its round 1 review was NO-GO. I1 to I4 (four ways a check could pass without checking) are fixed, each with a proof case; I5 to I8 are VSC-485 to VSC-488. `zero-gap-scan-records.sh` now returns 2 on a tree with `workshop/chapters`, because recordings there cannot be read, so `gap freeze` needed `--skip-scan-records REASON` (superseded by the entry above). Not run: the full pre-push suite and `verify-content-boundary.sh`. Do not install the daily timer before VSC-485. Keep `rescue/n7-010-umbrella`. No gitlink moved.
 
 ## UPDATE 2026-12-26 (heavy slots 3 and a memory budget; branch `task/admission-slots-3-2026-12-26`; VSC-481)
 
@@ -549,7 +561,7 @@ PR #216 opened, not merged; round 1 review was NO-GO. I1 to I4 (four ways a chec
 
 ## UPDATE 2026-12-26 (current state, after PR #212; branch `task/umbrella-docs-freshness-2026-12-25`; VSC-436)
 
-Read live on 2026-12-26 about 11:45Z. Re-derive, do not quote.
+**SUPERSEDED as current state by the evening update at the top of §3.** Read live on 2026-12-26 about 11:45Z. Re-derive, do not quote.
 
 - **Umbrella:** `main` is `d8d5ff8f22ca`, the merge of PR #212. The `submodules/constitution` gitlink is `3b38c3722ac9`, equal to upstream `main`.
 - **job_seeker `main`:** `70f8e36b1776` (merge of job_seeker PR #491), equal on GitHub `vasic-digital`, GitHub `milos85vasic` and the m3w mirror (`git.m3w.org`, `milos85vasic/job_seeker`).
