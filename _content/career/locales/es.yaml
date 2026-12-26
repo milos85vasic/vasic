@@ -23,6 +23,9 @@ identical_ok:
   comp.frontend.item1:
     reason: "technology and protocol names only; nothing to translate"
     en_sha: "2993ab3641267f70"
+  exp.enreach.company:
+    reason: "company label kept exactly as in the published Spanish CV"
+    en_sha: "704e62853ba36c97"
   exp.tntech.location:
     reason: "Novi Sad, Serbia is spelled identically in Spanish"
     en_sha: "558b52abf260d3bb"
@@ -120,6 +123,7 @@ strings:
   exp.deploy.role: Líder del Equipo Android
   exp.deploy.summary: Dirigí el equipo de Android.
   exp.enreach.b1: Dirigí el desarrollo de Android en Enreach, el grupo europeo de software de telefonía en la nube y comunicaciones unificadas
+  exp.enreach.company: Enreach (formerly Summa)
   exp.enreach.location: Belgrado, Serbia
   exp.enreach.role: Desarrollador Android Principal
   exp.enreach.summary: Lideró el desarrollo de Android en Enreach, el grupo europeo de software de telefonía en la nube y comunicaciones unificadas.
@@ -131,7 +135,7 @@ strings:
   "exp.harness.b2": "Lancé SDKs consumidos por AWS, Google y socios del sector bancario, con un motor de evaluación compartido y APIs idiomáticas por plataforma"
   "exp.harness.b3": "Fui responsable de la ingeniería de lanzamientos en siete lenguajes y cuatro ecosistemas de paquetes"
   "exp.harness.location": "Belgrado, Serbia"
-  exp.harness.role: Desarrollador SDK, Ingeniero de Software Senior
+  exp.harness.role: Desarrollador SDK, Ingeniero de Software Staff
   "exp.harness.summary": "Desarrollador principal de la familia de SDKs de la división de Feature Flags de la empresa, con enfoque en todas las grandes plataformas móviles y más allá. Clientes y socios incluyeron a AWS, Google y varios bancos."
   "exp.leica.b1": "Construí la comunicación en tiempo real de dispositivos con hardware de escaneo 3D por Bluetooth y Wi-Fi"
   "exp.leica.b2": "Diseñé pipelines de procesamiento y sincronización de datos en el dispositivo para grandes cargas de nubes de puntos"
