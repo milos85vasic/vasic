@@ -127,7 +127,7 @@ strings:
   edu.bsc.location: Belgrad, Serbien
   edu.msc.degree: M.Sc., Moderne Informationstechnologien
   edu.msc.location: Belgrad, Serbien
-  exp.bosch.b1: Arbeite an Connected Vehicles SDK, Kommunikation mit dem OBD2-Bus über Bluetooth in Echtzeit
+  exp.bosch.b1: Arbeitete am Connected Vehicles SDK, Kommunikation mit dem OBD2-Bus über Bluetooth in Echtzeit
   exp.bosch.b2: Entwickelte performantes Parsing, Buffering und Persistieren für kontinuierliche Fahrzeugtelemetrie
   exp.bosch.b3: Lieferte ein SDK aus, das in Integrationen mit Automobilpartnern eingesetzt wurde
   exp.bosch.location: Belgrad, Serbien
@@ -138,6 +138,7 @@ strings:
   exp.deploy.role: Android-Teamleiter
   exp.deploy.summary: Leitete das Android-Team.
   exp.enreach.b1: Leitete die Android-Entwicklung bei Enreach, der europäischen Software-Gruppe für Cloud-Telefonie und Unified Communications
+  exp.enreach.company: Enreach (ehemals Summa)
   exp.enreach.location: Belgrad, Serbien
   exp.enreach.role: Lead Android Developer
   exp.enreach.summary: Leitete die Android-Entwicklung bei Enreach, der europäischen Software-Gruppe für Cloud-Telefonie und Unified Communications.

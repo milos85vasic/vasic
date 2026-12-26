@@ -139,7 +139,11 @@ def _experience(
         out.append(
             {
                 "id": job.get("id", ""),
-                "company": job.get("company", ""),
+                # Most names are proper nouns with no ``company_i18n``; ``t`` then
+                # falls back to the English label.
+                "company": bundle.t(
+                    str(job.get("company_i18n") or ""), str(job.get("company") or "")
+                ),
                 "url": job.get("url", ""),
                 "role": bundle.t(
                     str(job.get("role_i18n") or ""), str(job.get("role") or "")

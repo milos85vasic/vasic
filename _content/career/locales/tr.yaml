@@ -120,12 +120,13 @@ strings:
   exp.bosch.b3: Otomotiv iş ortaklarının entegrasyonlarında benimsenen bir SDK'yı yayına aldım
   exp.bosch.location: Belgrad, Sırbistan
   exp.bosch.role: Android SDK Geliştirici
-  exp.bosch.summary: Connected Vehicles SDK — Bluetooth ile OBD2 veri yolu arasında gerçek zamanlı iletişim, yüksek performanslı veri işleme ve kalıcılığı.
+  exp.bosch.summary: Connected Vehicles SDK — OBD2 veri yoluyla Bluetooth üzerinden gerçek zamanlı iletişim, yüksek performanslı veri işleme ve kalıcılığı.
   exp.deploy.b1: Android ekibini yönetti
   exp.deploy.location: Belgrad, Sırbistan
   exp.deploy.role: Android Takım Lideri
   exp.deploy.summary: Android ekibini yönetti.
   exp.enreach.b1: Avrupa bulut-telefon ve birleşik iletişim yazılım grubu Enreach'te Android geliştirme süreçlerini yönetti
+  exp.enreach.company: Enreach (eski adıyla Summa)
   exp.enreach.location: Belgrad, Sırbistan
   exp.enreach.role: Lead Android Geliştirici
   exp.enreach.summary: Enreach'te Android geliştirmeyi yönettim; Avrupa bulut telefon ve birleşik iletişim yazılım grubu.
