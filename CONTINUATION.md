@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-25T18:40:31Z
-    Synced-Commit: 25f1d4a7ee7e
+    Last-Updated: 2026-12-26T11:46:01Z
+    Synced-Commit: d8d5ff8f22ca
     Authority-Root: submodules/constitution
 
 
@@ -535,17 +535,29 @@ deviation is not an override** and must never be written up as one.
 
 ## §3 Active work
 
-## UPDATE 2026-12-25 (state after PR #210; branch `task/umbrella-docs-freshness-2026-12-25`; VSC-436)
+## UPDATE 2026-12-26 (current state, after PR #212; branch `task/umbrella-docs-freshness-2026-12-25`; VSC-436)
 
-Read live on 2026-12-25 between 18:36Z and 18:41Z. Re-derive, do not quote.
+Read live on 2026-12-26 about 11:45Z. Re-derive, do not quote.
 
-- **Umbrella:** `main` is `25f1d4a7ee7e`, the merge of PR #210. The `submodules/constitution` gitlink is `9a682835c604`, equal to upstream `main`.
-- **job_seeker `main`:** `70f8e36b1776` (merge of job_seeker PR #491) on GitHub `vasic-digital` and `milos85vasic`. The m3w mirror (`git.m3w.org`, `milos85vasic/job_seeker`) is at `a45e52fc43ca`, 53 commits behind and 0 divergent; its batch push is pending (JSK-108).
+- **Umbrella:** `main` is `d8d5ff8f22ca`, the merge of PR #212. The `submodules/constitution` gitlink is `3b38c3722ac9`, equal to upstream `main`.
+- **job_seeker `main`:** `70f8e36b1776` (merge of job_seeker PR #491), equal on GitHub `vasic-digital`, GitHub `milos85vasic` and the m3w mirror (`git.m3w.org`, `milos85vasic/job_seeker`).
 
-- **job_seeker gitlink:** `2f6a70be63a7`, 72 commits behind that `main` and 0 divergent. `jobseeker_firebase_config` is pinned at `dc8ea0fe3641`, 2 behind its `main` `46984453355a`. Neither is bumped here: both wait for the operator-approved bump after the 0.0.9 tag (VSC-468).
+- **Submodule pins behind their `main`:** the `job_seeker` gitlink `2f6a70be63a7` by 72 commits, 0 divergent, and `jobseeker_firebase_config` `dc8ea0fe3641` by 2 (its `main` is `46984453355a`). Neither is bumped here: both wait for the operator-approved bump after the 0.0.9 tag (VSC-468).
+
 - **job_seeker `main` is FROZEN:** the mutation evidence covers every tracked path outside `evidence/`, documents included, so any other merge makes the run stale (job_seeker PR #491).
-- **Mutation run for 0.0.9: IN PROGRESS, no result yet.** It runs on `70f8e36b1776` in two shards; at 18:40Z, 120 of 1,620 rows were recorded, all KILLED. Next, per the job_seeker `CONTINUATION.md`: commit its evidence, then RC 0.0.9, then the interactive run on both phones and the tag gates. Nothing of 0.0.9 is tagged; the only `job_seeker-*` tag on the three remotes is `job_seeker-0.1.0-dev-0.0.1`.
-- **This change** also replaces 16 "PR opened, not merged" style notes in this file with the merge each branch got, read with `gh pr list --state merged`.
+- **Mutation run for 0.0.9: finished on `70f8e36b1776`, 1620 of 1620 rows KILLED.** The evidence is packed but not merged. Next, per the job_seeker `CONTINUATION.md`: merge that evidence, then RC 0.0.9, then the interactive run on both phones and the tag gates. Nothing of 0.0.9 is tagged; the only `job_seeker-*` tag on the three remotes is `job_seeker-0.1.0-dev-0.0.1`.
+- **milosvasic.ru:** site `main` is `1ffa88f61afd`, equal to the gitlink. Site PR #27 (preparation of 2.1.1) is open.
+- **This change** also replaces the stale "PR opened, not merged" notes in this file with the merge each branch got, read with `gh pr list --state merged`.
+
+## UPDATE 2026-12-25 (operator efficiency decisions; branch `task/umbrella-efficiency-adoption-2026-12-25`; VSC-436)
+
+Operator: affected-only gates for documentation-only `job_seeker` pushes after the 0.0.9 tag; verdict reuse for the identical commit; NVMe move first, then the higher admission slot limit. Record `docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md`, data `docs/governance/efficiency-adoption.yaml`, follow-ups VSC-478 to VSC-483. In use now, by discipline only: the review dispatch routine in `docs/AGENT_GUARDRAILS.md`, and late `important` findings as follow-ups only for the test safety net (§11.4.276(J.1)). Nothing is ENFORCED and no gate behaviour changed. No gitlink moved. Merged as PR #212 (`d8d5ff8f22ca`, 2026-12-25).
+
+## UPDATE 2026-12-25 (constitution pin bump 9a682835c604 -> 3b38c3722ac9; branch `task/constitution-pin-3b38c372`; VSC-436)
+
+Standing-authorization fast-forward, 0 divergent / 20 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` UNCHANGED: blob `b25ac3320334`, 13,615 lines, 287 anchors, 2,476,445 bytes, sha256 `95cadbe6f0bb` on both sides; no new or changed anchor. The range (100 files) is context-efficiency tooling: a generated 5 KB topic index (`progressive/index.md`), one excerpt per anchor (`progressive/cards.json`), the gate `cm_context_layers`, and `submodules/constitution/scripts/context/consumer_mode.sh`, a read-only check that `update.sh`, `setup.sh` and `post_update_hook.sh` now run on consumers. Nothing loads the layers by itself, and all four canonical carriers are still declared `full`.
+
+Applied here, in lockstep in the four carriers: the pin figures; the `> Base agent rules:` path without backticks, because the new check otherwise reports this repository as not inheriting and advises running `setup.sh`; and a pointer to the topic index. The gitlink and its `helix-deps.yaml` ref moved together (C9), and VSC-436 carries a pin note. No other gitlink moved. Merged as PR #211 (`de89424d29c7`, 2026-12-25). Re-derive, do not quote.
 
 ## UPDATE 2026-12-25 (constitution pin bump ea6ee462338d -> 9a682835c604; branch `task/constitution-pin-9a682835`; VSC-436)
 
@@ -579,7 +591,7 @@ Standing-authorization fast-forward (0 divergent / 226 behind, `git merge --ff-o
 
 ## UPDATE 2026-12-22 (job_seeker first dev release state; branch `task/docs-continuation-2026-12-22`; VSC-436)
 
-**SUPERSEDED as current state by the 2026-12-25 update at the top of §3:** RC 0.0.7 ended FAIL (job_seeker PR #478), RC 0.0.8 ended INCOMPLETE-OR-BLOCKED, rc 2, not a pass (job_seeker PR #483), and 0.0.9 is in preparation. VSC-475 below is two items under one id in the tracker: the CV wording one is Completed, the CV PDF one is Queued. What follows is the 2026-12-22 reading.
+**SUPERSEDED as current state by the 2026-12-26 update at the top of §3:** RC 0.0.7 ended FAIL (job_seeker PR #478), RC 0.0.8 ended INCOMPLETE-OR-BLOCKED, rc 2, not a pass (job_seeker PR #483), and 0.0.9 is in preparation. VSC-475 below is two items under one id in the tracker: the CV wording one is Completed, the CV PDF one is Queued. What follows is the 2026-12-22 reading.
 
 Facts recorded from the overnight work log and decisions file of 2026-12-22 (not re-read live from job_seeker in this change): job_seeker main is `adbca42eecd1` on all three upstreams after evidence PR #467 (mutation evidence 1470/1470 KILLED; one row, `device-code-ttl-doubled`, was replaced by hand with a solo-replay KILLED result, operator approved, disclosed in the PR). The RC `job_seeker-0.1.0-dev-0.0.6` FAILED (server: 14 pass / 2 fail): the `full` and `hardening-chaos` legs, both from one root cause, JSK_RC_CLONE surviving the environment scrub added by PR #466 (the test passes standalone and fails under the real orchestrator environment). server-macos, android-apk-build and android-physical-live (single phone, Note9) PASS; Windows and iOS legs BLOCKED (not covered). FAIL-record evidence PR in progress; fix PRs in flight. It ran on that commit with one phone (RC_SINGLE_PHONE=1; the Galaxy S9 was absent all night). A separate fix PR for the mutation-control output defect is also in flight. The first dev release is therefore PENDING: fix PRs, then a full mutation re-run (evidence hashes every tracked path), then RC 0.0.7, then independent review, then the dev tag; Firebase dev distribution only after full two-phone live QA, which needs the S9. A production tag needs operator approval. `milosvasic.ru` live is unchanged. The umbrella `job_seeker` gitlink stays at `95d66728743f` (VSC-468, operator decision per bump). UNCONFIRMED: the root cause of the `internal/device` control flake (the control output is discarded by `gates/hardening_mutation.sh`). Two verify-claim-ledger.sh rows report UNDETERMINED in a clone whose constitution submodule is not initialised. The cause is CONFIRMED (PR #200, merged a7998c471cb0): the uninitialised submodule, which the script now names as the ENV cause. With the submodule initialised those rows resolve (11 VERIFIED, per PR #200 review evidence). Open umbrella items: VSC-468, VSC-473 (destructive, awaiting operator), VSC-475.
 

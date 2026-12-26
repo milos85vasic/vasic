@@ -9,7 +9,7 @@ or override any universal clause.
 
 When this file disagrees with the constitution submodule, the constitution wins.
 
-> Base agent rules: `submodules/constitution/QWEN.md` — READ IT FIRST.
+> Base agent rules: submodules/constitution/QWEN.md — READ IT FIRST.
 > The base file is authoritative for any topic not covered here.
 > Locate it from any nested depth with
 > `submodules/constitution/find_constitution.sh`.
@@ -27,7 +27,7 @@ Nothing is copied here. This file is a pointer; the authority is the submodule.
 
 | What | Canonical path in this repository |
 |---|---|
-| The universal constitution (13,615 lines, 287 `### §` anchors, 2,476,445 bytes, blob `b25ac3320334`, sha256 `95cadbe6f0bb…`, re-measured 2026-12-25 at the index pin `9a682835c604` with `wc -l`, `grep -c '^### §'`, `wc -c`, `git rev-parse HEAD:Constitution.md` and `sha256sum` on `Constitution.md`; re-derive, do not quote; historical and withdrawn as current: 13,611 lines, 287 anchors, 2,474,006 bytes, blob `b329e4bf21e3`, sha256 `c975081ad1b6…` at `ea6ee462338d` (2026-12-24); 13,609 lines, 287 anchors, 2,463,289 bytes, blob `34d6bd3baf8d`, sha256 `5ca28c03736b…` at `3cbb5656246b` (2026-12-24) and `2fca6975a1f2` (2026-12-22); 13,609 lines, 287 anchors, 2,463,034 bytes, blob `77fc44bc92ff`, sha256 `29ef310e8a14…` at `d15431cad466` (2026-12-21); 13,585 lines, 287 anchors, 2,440,750 bytes, blob `0e64476ca14c`, sha256 `8ed59d04f016…` at `289c137b9a89` (2026-12-19); 13,174 lines, 281 anchors, 2,284,976 bytes, blob `bfb1759f2ac2`, sha256 `fbcc519647e7…` at `2c0b3ad16a12` (2026-12-01); 2,283,524 bytes, blob `1cab1d0726bb`, sha256 `d72bd3b45236…` at `0d9e638f69d9` (2026-11-25); 11,965 lines, 257 anchors, 1,908,339 bytes at `a71b1767b402` (2026-10-12), and the 11,787 lines, 255 anchors, 1,801,862 bytes, sha256 `973e473c823b4a13…` of 2026-09-03) | `submodules/constitution/Constitution.md` |
+| The universal constitution (13,615 lines, 287 `### §` anchors, 2,476,445 bytes, blob `b25ac3320334`, sha256 `95cadbe6f0bb…`, re-measured 2026-12-25 at the index pin `3b38c3722ac9` with `wc -l`, `grep -c '^### §'`, `wc -c`, `git rev-parse HEAD:Constitution.md` and `sha256sum` on `Constitution.md`; re-derive, do not quote; historical and withdrawn as current: 13,611 lines, 287 anchors, 2,474,006 bytes, blob `b329e4bf21e3`, sha256 `c975081ad1b6…` at `ea6ee462338d` (2026-12-24); 13,609 lines, 287 anchors, 2,463,289 bytes, blob `34d6bd3baf8d`, sha256 `5ca28c03736b…` at `3cbb5656246b` (2026-12-24) and `2fca6975a1f2` (2026-12-22); 13,609 lines, 287 anchors, 2,463,034 bytes, blob `77fc44bc92ff`, sha256 `29ef310e8a14…` at `d15431cad466` (2026-12-21); 13,585 lines, 287 anchors, 2,440,750 bytes, blob `0e64476ca14c`, sha256 `8ed59d04f016…` at `289c137b9a89` (2026-12-19); 13,174 lines, 281 anchors, 2,284,976 bytes, blob `bfb1759f2ac2`, sha256 `fbcc519647e7…` at `2c0b3ad16a12` (2026-12-01); 2,283,524 bytes, blob `1cab1d0726bb`, sha256 `d72bd3b45236…` at `0d9e638f69d9` (2026-11-25); 11,965 lines, 257 anchors, 1,908,339 bytes at `a71b1767b402` (2026-10-12), and the 11,787 lines, 255 anchors, 1,801,862 bytes, sha256 `973e473c823b4a13…` of 2026-09-03) | `submodules/constitution/Constitution.md` |
 | Claude Code carrier | `submodules/constitution/CLAUDE.md` |
 | Codex / Cursor / Aider / OpenCode / Crush / Kimi CLI carrier | `submodules/constitution/AGENTS.md` |
 | Qwen Code carrier | `submodules/constitution/QWEN.md` |
@@ -266,14 +266,14 @@ above, a `--fetch` may then be run to classify WHICH WAY:
 git -C submodules/constitution rev-parse HEAD                   # the local pin
 git ls-remote git@github.com:HelixDevelopment/HelixConstitution.git HEAD
 git -C submodules/constitution rev-parse HEAD:Constitution.md   # blob identity
-grep -c '^### §' submodules/constitution/Constitution.md        # 287 (re-measured 2026-12-25 at pin 9a682835c604; 281, 280, 279 and 257 SUPERSEDED)
-wc -l < submodules/constitution/Constitution.md                 # 13615 (re-measured 2026-12-25 at pin 9a682835c604; 13611, 13609, 13585, 13174, 13142, 13108 and 11965 SUPERSEDED)
+grep -c '^### §' submodules/constitution/Constitution.md        # 287 (re-measured 2026-12-25 at pin 3b38c3722ac9; 281, 280, 279 and 257 SUPERSEDED)
+wc -l < submodules/constitution/Constitution.md                 # 13615 (re-measured 2026-12-25 at pin 3b38c3722ac9; 13611, 13609, 13585, 13174, 13142, 13108 and 11965 SUPERSEDED)
 bash scripts/verify-manifest-pins.sh                            # 0 = ref == gitlink
 ```
 
-**Current gitlinks of the five modules whose pins this carrier narrates — a dated reading, 2026-12-25, from the index at umbrella `main` `25f1d4a7ee7e`.**
+**Current gitlinks of the five modules whose pins this carrier narrates — a dated reading, 2026-12-25, from the index.**
 Re-derive each with `git ls-files -s <path>`; these move with every bump and the `pointer-drift` sweep class
-reports the carrier again when one does: `submodules/constitution` `9a682835c604`, `design-toolkit` `e5fee6c660b9`, `submodules/containers` `39b4865ae717`, `submodules/curriculum-kit` `277b96efcca4`, `workshop` `fdd84aa85f63`.
+reports the carrier again when one does: `submodules/constitution` `3b38c3722ac9`, `design-toolkit` `e5fee6c660b9`, `submodules/containers` `39b4865ae717`, `submodules/curriculum-kit` `277b96efcca4`, `workshop` `fdd84aa85f63`.
 
 **Re-measured 2026-09-09, and the whole fleet is level — no move was made and
 none was needed.** `git -C submodules/constitution rev-parse HEAD` and
@@ -329,11 +329,17 @@ Read the canonical text on demand, not eagerly. Useful entry points:
 # Locate the submodule from any nested depth
 bash submodules/constitution/find_constitution.sh
 
+# Find which anchors govern a topic: generated 5 KB index, trigger words -> anchor ids
+cat submodules/constitution/progressive/index.md
+
 # Read one anchor instead of the whole corpus
 grep -n '^### §11.4.35 ' submodules/constitution/Constitution.md
 awk '/^### §11.4.35 /{f=1} f{print} f&&/^### §11.4.36 /{exit}' \
     submodules/constitution/Constitution.md
 ```
+
+`progressive/cards.json` (one short excerpt per anchor) is for navigation only: the §11.4.276
+card, for example, leaves out its clauses (H) and (J). Read the block before relying on a rule.
 
 ## Critical base rules restated (for agents that do not resolve pointers)
 
@@ -373,7 +379,7 @@ read them; do not guess.
 
 ## Anchors 11.4.289 through 11.4.299, and the recorded PR-delivery decision
 
-Re-measured 2026-12-25 at the pin `9a682835c604`: `Constitution.md` defines anchors through `11.4.305` (the list below is a pointer and reaches `11.4.305`). Read each block in
+Re-measured 2026-12-25 at the pin `3b38c3722ac9`: `Constitution.md` defines anchors through `11.4.305` (the list below is a pointer and reaches `11.4.305`). Read each block in
 `submodules/constitution/Constitution.md` before relying on it; this list is a pointer, not the rule (the canon wins).
 
 - `11.4.289` no stub, mock or fixture server as evidence: results are validated LIVE; a test double proves only the
