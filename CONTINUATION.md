@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T16:31:21Z
+    Last-Updated: 2026-12-26T16:51:51Z
     Synced-Commit: 30bdbd327b4f
     Authority-Root: submodules/constitution
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-26 (spec 010 stream S5 port; branch `task/port-n7-010-spec`; VSC-436)
+
+PR #216 opened, not merged; round 1 review was NO-GO. I1 to I4 (four ways a check could pass without checking) are fixed, each with a proof case; I5 to I8 are VSC-485 to VSC-488. `zero-gap-scan-records.sh` now returns 2 on a tree with `workshop/chapters`, because recordings there cannot be read, so `gap freeze` needs `--skip-scan-records REASON` until VSC-485 is settled. Not run: the full pre-push suite and `verify-content-boundary.sh`. Do not install the daily timer before VSC-485. Keep `rescue/n7-010-umbrella`. No gitlink moved.
 
 ## UPDATE 2026-12-26 (heavy slots 3 and a memory budget; branch `task/admission-slots-3-2026-12-26`; VSC-481)
 
