@@ -4580,13 +4580,13 @@ WHAT: the gate runner is serial, keeps no per-gate time and compares the gates i
 
 ## VSC-481 — Move agent work trees and Go caches to the NVMe, then raise heavy admission slots from 2 to 3
 
-**Status:** Queued
+**Status:** In progress
 **Type:** Task
 **Severity:** medium
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: active work trees and Go caches sit on the rotating disk, which was 92 to 111 percent busy when sampled, while the NVMe was 1 to 14 percent busy. Operator decision 2026-12-25: move first, then use 3 slots. Archives stay on the large disk. Do not move anything under a running job, and keep free space on the NVMe under watch because it also holds the system. Only after the move is measured, change the default of --slots in scripts/agent-admit.sh, its header and the text in docs/AGENT_GUARDRAILS.md. ACCEPTANCE: disk load before and after the move is recorded, then three heavy jobs run together with memory pressure inside the limits of agent-admit.sh, and its --prove-failure exits 0. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+WHAT: active work trees and Go caches sit on the rotating disk, which was 92 to 111 percent busy when sampled, while the NVMe was 1 to 14 percent busy. Operator decision 2026-12-25: move first, then use 3 slots. Operator instruction 2026-12-26 changed the order: raise the limit now, host safety unchanged. DONE IN THE PULL REQUEST of branch task/admission-slots-3-2026-12-26: scripts/agent-admit.sh defaults to 3 slots at 4G and refuses (BLOCKED, rc 2) when the -m caps of all admitted jobs would exceed 60 percent of the smaller of RAM and the app.slice limit, 12.70 GiB on this host; scripts/env-fast.sh is an opt-in environment that puts new clones, Go caches and temp files on the fast drive. OPEN: use it for new runs and record disk load before and after; run three heavy jobs together and record memory pressure; switch the mutation and release-candidate scripts after the current release candidate. Archives stay on the large disk. Do not move anything under a running job, and keep 100 GiB free on the fast drive because it also holds the container storage. ACCEPTANCE: disk load before and after the move is recorded, then three heavy jobs run together with memory pressure inside the limits of agent-admit.sh, and its --prove-failure exits 0. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
 
 ## VSC-482 — Use PROVISIONAL-DONE and VERIFIED-DONE labels in the trackers (section 11.4.290)
 
@@ -4607,4 +4607,14 @@ WHAT: section 11.4.290 separates work that is implemented and wired with a verif
 **Assigned-To:** conductor
 
 WHAT: CLAUDE.md is 164,972 bytes at de89424d29c7, about 41 thousand tokens at 4 bytes per token (estimate), and is loaded by every session and by subagents that read project instructions. Most of it is dated history. Move that history unchanged to a linked tracked document and keep the rules, the pointers and the current state. The four carriers change together. Claim-ledger rows, cascade checks and continuation-check read these files, so their anchors move in the same change. VSC-349 (figures with no re-measure command) covers the same text and should be settled with it. ACCEPTANCE: size before and after is recorded, no rule is lost (each removed paragraph is found in the linked document), and the cascade, claim-ledger and continuation checks give no new finding. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-484 — Make the agent-admit memory budget hard to escape
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the memory budget of scripts/agent-admit.sh (VSC-481) is cooperative. Known ways out: AGENT_ADMIT_MEMINFO and AGENT_ADMIT_CGROUP replace its inputs, another AGENT_SCRATCH_ROOT gives an empty ledger, and only locked slots are counted, so when agent-admit is killed with SIGKILL its bounded-run scope can keep running without being counted. Found by the round 1 review of pull request 215. Options: accept the input overrides only from the proof, count the live bounded-run-admit scopes under app.slice as well as the locked slots, or put admitted jobs in one systemd slice with its own MemoryMax (host configuration, needs an operator decision). ACCEPTANCE: each way out has a proof case that fails on the current script and passes after the fix, and agent-admit.sh --prove-failure exits 0. Owner: conductor. Roadmap: VSC-436.
 
