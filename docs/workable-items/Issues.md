@@ -4688,3 +4688,43 @@ WHAT: the private-text layer of scripts/zero-gap-scan-records.sh compares runs o
 
 WHAT: in a loop that parses options with shift 2, a last option without its value makes the shift fail and the loop never ends. Fixed with a proof case in scan-records, determinism-registry, seal-checks, daily and module-page-check (F6 of the round 2 review of pull request 216). The other scripts/zero-gap-*.sh files that use shift 2 were not changed; zero-gap-coverage.sh was reported with the same fault, the rest were found by reading and are UNCONFIRMED. ACCEPTANCE: each scripts/zero-gap-*.sh called with a last option that lacks its value ends with rc 2, shown by one shared test. Owner: conductor. Roadmap: VSC-436.
 
+## VSC-492 — Stop the record scan from calling an evidence store absent when its path cannot be reached
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/zero-gap-scan-records.sh decided with os.path.lexists whether .remember/logs/zero-gap/evidence is present. That call also says no when a parent directory has mode 000 or is a dangling symlink, so the store was skipped without a word and the scan ended rc 0, while the same tree with a readable parent gave rc 1. Found and reproduced by the review of pull request 217 (N1). FIX, in the pull request that registers this item: only a path part that really does not exist counts as absent; a parent that cannot be entered, is a file or is a broken symlink is rc 2. Proof cases C6, M28 to M31; M29, M30 and M31 fail on the old scanner. ACCEPTANCE: scan-records --prove-failure exits 0 with these cases, and the change is merged after an independent review. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-493 — Report UNSTABLE when a census check differs and one of its runs did not start
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/zero-gap-determinism-registry.sh reports a check that ends 0, then 1, then 127 as NOT-RUN (rc 2), although 0 and 1 already differ and the script header says that UNSTABLE (rc 1) outranks. It is never a pass, but a real instability is reported as a check that did not run. Found by the review of pull request 217 (N3). ACCEPTANCE: a check whose real verdicts differ is UNSTABLE (rc 1) even when another run ended 125, 126 or 127, with a proof case that fails on the current script; or the header states the present order. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-494 — Count files, not distinct contents, in the KNOWN-UNREAD line of the record scan
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/zero-gap-scan-records.sh prints KNOWN-UNREAD private: N listed file(s) not read, but N is the number of distinct sha256 values met, so two copies of one listed file count as one and the line understates how many files were not read. The verdict is not affected. Found by the review of pull request 217 (N4). ACCEPTANCE: the line gives the number of files and, when it differs, the number of distinct contents, with a proof case holding two copies of one listed file. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-495 — Decide how the encrypted data volume is unlocked after a reboot of the host
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: host preparation step HP-0 was measured on 2026-12-26 with a throwaway LUKS2 file volume through udisks2, without sudo. Create, unlock with a key file, mount, SQLite in WAL mode and lock all worked, but only while the operator is logged in at the desktop. For an SSH session polkit answers auth_admin, and with no desktop login after a reboot the same is expected (INFERRED, not tested), so unlock at boot is not available this way. Three points need a decision or work. (1) A key stored on the host deviates from section 5 of ADR 0022 and needs an amendment; no disk of this host is encrypted, so such a key does not protect against theft of the machine. (2) The alternative gocryptfs with a stored key needs no polkit and passed a short trial, but it is not LUKS, so it needs an ADR 0022 amendment and a change of the host preflight, which would report it as undetermined; its behaviour at boot was not tested. (3) udisks2 mounts under /run/media/USER/LABEL, which deploycfg rejects. Also open from HP-0: a podman bind mount of the volume and the refusal to start while it is locked. ACCEPTANCE: the operator chooses one login after each reboot or the gocryptfs way, ADR 0022 is amended to match, deploycfg accepts the resulting mount path with a test, and the two open HP-0 checks have recorded results. No ADR was changed when this was registered. Owner: operator for the choice, conductor for the rest. Roadmap: VSC-436.
+
