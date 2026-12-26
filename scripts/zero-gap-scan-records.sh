@@ -20,14 +20,20 @@
 #              leak check that read nothing is never a pass. PDFs are read through pdftotext.
 #              Any source it could not read (other binary such as DOCX or video, over 64 MiB,
 #              unreadable, symlink out of the root, PDF page without text) also makes the
-#              result rc 2; only the reason and a count are printed. So a private root that
-#              holds recordings can never give rc 0. Text inside pictures of a PDF page
-#              that also has a text layer is NOT seen.
+#              result rc 2; only the reason, a count and the file's sha256 are printed.
+#              The one exception is a file whose sha256 is in docs/zero-gap/scan-records-known-unread.tsv
+#              (operator decision 2026-12-26): it is accepted as not read, and the count is
+#              printed on every run. A new or changed file is not in the list, so still rc 2.
+#              Text inside a listed file, or inside pictures of a PDF page that also has a
+#              text layer, is NOT seen.
+#              Only a-z and 0-9 count as words and a run never crosses a line end, so non-Latin text
+#              and a quote wrapped below eight words a line are NOT seen (VSC-490).
 #
 # SCOPE (derived at run time): tracked + untracked-not-ignored text files under
 #   docs/zero-gap/ , specs/010-*/ , and, when present, the untracked evidence streams
 #   .remember/logs/zero-gap/evidence/ ; minus the deliberately defective corpora under
-#   _tests/fixtures/zero-gap/ . Binary files are not text and are not read.
+#   _tests/fixtures/zero-gap/ . A record that is not UTF-8 text without NUL, is unreadable, absent or a
+#   symlink, or lies in a directory that cannot be listed, is not skipped: the result is rc 2.
 #
 # USAGE  zero-gap-scan-records.sh [--root <dir>] [--private-root <dir>] [--scope <relpath> | <relpath>]...
 #        zero-gap-scan-records.sh --prove-failure
@@ -35,7 +41,8 @@
 #        each planted case really depends on its layer; a disabled layer is printed as DISABLED and
 #        forces rc 2 so a disabled scan can never pass as clean).
 # EXIT   0 clean (non-empty population fully read, every layer ran), 1 at least one FINDING (outranks 2),
-#        2 could not determine (root not a git repo, empty population, a scope that matches no record, a private
+#        2 could not determine (root not a git repo, empty population, an empty scope or one that matches no record,
+#          a record that was not read, a known-unread list that is malformed or differs from HEAD, a private
 #          source that was not read, a layer disabled or unable to run).
 # Wired into: `workable-items-vsc gap freeze` (release gate). NOT a pre-push gate on main: the Z2 wiring written on
 # branch rescue/n7-010-umbrella was not ported (see the port note in docs/zero-gap/n7-s5-report.md).
@@ -43,18 +50,21 @@ set -uo pipefail
 export LC_ALL=C LANG=C
 
 SELF=$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")
-ROOT="" PRIVATE="" PROVE=0
+ROOT="" PRIVATE="" PROVE=0 EMPTY=0
 SCOPES=()
-while [ $# -gt 0 ]; do
+while left=$#; [ "$left" -gt 0 ]; do
     case "$1" in
         --root) ROOT="${2:-}"; shift 2 ;;
         --private-root) PRIVATE="${2:-}"; shift 2 ;;
-        --scope) SCOPES+=("${2:-}"); shift 2 ;;
+        --scope) [ -z "${2:-}" ] && [ $# -gt 1 ] && EMPTY=1; SCOPES+=("${2:-}"); shift 2 ;;
         --prove-failure) PROVE=1; shift ;;
         -*) echo "COULD-NOT-INSPECT arguments unknown-argument"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2 ;;
-        *) SCOPES+=("$1"); shift ;;   # quickstart form: positional scope paths, relative to --root
+        *) [ -n "$1" ] || EMPTY=1; SCOPES+=("$1"); shift ;;   # quickstart form: positional scope paths, relative to --root
     esac
+    # a failed shift would loop for ever
+    [ $# -lt "$left" ] || { echo "COULD-NOT-INSPECT arguments: option '$1' needs a value"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; }
 done
+if [ "$EMPTY" -eq 1 ]; then echo "COULD-NOT-INSPECT arguments: an empty scope names no record"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; fi
 
 # ---------------------------------------------------------------- the scanner (python3, stdlib only)
 read -r -d '' PYSCAN <<'PYEOF' || true
@@ -88,12 +98,15 @@ for s in scopes:
     else:
         specs.append(s)
 
+undet = []
 files = set()
 scope_files = [(s, set()) for s in scopes]   # which records each requested scope matched
 for sp in specs:
     r = git(["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", sp])
     if r.returncode != 0:
         out("COULD-NOT-INSPECT %s git-ls-files-failed" % sp); sys.exit(2)
+    if r.stderr.strip():   # git warns and still exits 0 when it cannot open a directory
+        undet.append("scope %s: git could not list every directory" % sp)
     for p in r.stdout.split(b"\0"):
         if p:
             files.add(p.decode("utf-8", "surrogateescape"))
@@ -103,9 +116,11 @@ for sp in specs:
 # untracked, git-ignored evidence streams are records too
 ev = ".remember/logs/zero-gap/evidence"
 evabs = os.path.join(root, ev)
-if os.path.isdir(evabs):
-    for dp, dn, fn in os.walk(evabs):
-        for f in fn:
+if os.path.lexists(evabs):
+    if os.path.islink(evabs) or not os.path.isdir(evabs):
+        undet.append("record %s is not a plain directory" % ev)
+    for dp, dn, fn in os.walk(evabs, onerror=lambda e: undet.append("record directory under %s cannot be listed" % ev)):
+        for f in fn + [d for d in dn if os.path.islink(os.path.join(dp, d))]:
             files.add(os.path.relpath(os.path.join(dp, f), root))
 
 texts = []
@@ -114,14 +129,17 @@ for p in sorted(files):
         continue
     ap = os.path.join(root, p)
     if os.path.islink(ap) or not os.path.isfile(ap):
-        continue
+        undet.append("record %s not read (absent, symlink or not a regular file)" % p); continue
     try:
-        b = open(ap, "rb").read()
+        with open(ap, "rb") as fh:
+            t = fh.read().decode("utf-8")
     except OSError:
-        out("COULD-NOT-INSPECT %s unreadable" % p); sys.exit(2)
-    if b"\0" in b[:8192]:
-        continue
-    texts.append((p, b.decode("utf-8", "replace")))
+        undet.append("record %s not read (unreadable)" % p); continue
+    except UnicodeDecodeError:
+        t = "\0"
+    if "\0" in t:   # binary, UTF-16 and other encodings: the patterns would not match, so never a pass
+        undet.append("record %s not read (not plain UTF-8 text)" % p); continue
+    texts.append((p, t))
 
 findings = []
 def find(layer, p, ln, detail):
@@ -179,7 +197,33 @@ if "credential" not in disabled:
                 find("credential", p, i, "shape=%s [REDACTED len=%d]" % hit)
 
 # ---- layer: private
-undet = []
+# known-unread list: reason TAB file count TAB space-separated sha256 of each file's content
+KNOWN = "docs/zero-gap/scan-records-known-unread.tsv"
+known = {}
+def load_known():
+    kp = os.path.join(root, KNOWN)
+    r = git(["show", "HEAD:./" + KNOWN])
+    try:
+        with open(kp, "rb") as fh:
+            b = fh.read()
+    except FileNotFoundError:
+        b = None
+    except OSError:
+        return "unreadable"
+    if b is None and r.returncode != 0:
+        return None   # no list: nothing is accepted
+    if r.returncode != 0 or r.stdout != b:
+        return "differs from HEAD; only a committed list counts"
+    for n, line in enumerate(b.decode("utf-8", "replace").splitlines(), 1):
+        if not line or line.startswith("#"):
+            continue
+        c = line.split("\t")
+        d = c[2].split(" ") if len(c) == 3 else []
+        if not d or not c[0].strip() or c[1] != str(len(d)) or not all(re.fullmatch("[0-9a-f]{64}", x) for x in d) \
+           or len(set(d)) != len(d) or any(x in known for x in d):
+            return "line %d is malformed (reason, count, that many distinct sha256)" % n
+        known.update((x, c[0]) for x in d)
+    return None
 read = set(p for p, _ in texts)
 for sc, got in scope_files:
     if not got & read:
@@ -197,7 +241,23 @@ else:
         shing = {}
         nfiles = 0
         skipped = {}   # reason -> count; names are not printed, they can be private themselves
-        def skip(why):
+        accepted = {}  # reason in the known-unread list -> digests met
+        bad = load_known()
+        if bad:
+            known = {}; undet.append("private: %s: %s" % (KNOWN, bad))
+        def skip(why, fp=None):   # fp: the file can be hashed, so the known-unread list may cover it
+            if fp:
+                h = hashlib.sha256()
+                try:
+                    with open(fp, "rb") as fh:
+                        for blk in iter(lambda: fh.read(1 << 20), b""):
+                            h.update(blk)
+                except OSError:
+                    why = "unreadable"
+                else:
+                    if h.hexdigest() in known:
+                        accepted.setdefault(known[h.hexdigest()], set()).add(h.hexdigest()); return
+                    out("UNLISTED private source sha256=%s (%s)" % (h.hexdigest(), why))
             skipped[why] = skipped.get(why, 0) + 1
         real = os.path.realpath(priv) + os.sep
         for dp, dn, fn in os.walk(priv, onerror=lambda e: skip("unreadable")):
@@ -212,7 +272,7 @@ else:
                     if not os.path.isfile(fp):
                         skip("not a regular file"); continue
                     if os.path.getsize(fp) > 64 * 1024 * 1024:
-                        skip("over 64 MiB"); continue  # bounded read: never slurp a multi-GB recording into memory
+                        skip("over 64 MiB", fp); continue  # bounded read: never slurp a multi-GB recording into memory
                     with open(fp, "rb") as fh:
                         b = fh.read()
                 except OSError:
@@ -224,14 +284,19 @@ else:
                         skip("pdf, pdftotext absent or timed out"); continue
                     pages = r.stdout.decode("utf-8", "replace").split("\f")[:-1]   # pdftotext ends every page with \f
                     if r.returncode != 0 or not pages or not all(words(pg) for pg in pages):
-                        skip("pdf not extractable or with a page without text")
+                        skip("pdf not extractable or with a page without text", fp)
                     b = r.stdout
                 elif b"\0" in b[:8192]:
-                    skip("binary"); continue
+                    skip("binary", fp); continue
                 nfiles += 1
                 w = words(b.decode("utf-8", "replace"))
                 for k in range(0, max(0, len(w) - SH + 1)):
                     shing[hashlib.sha1(" ".join(w[k:k+SH]).encode()).digest()[:8]] = 1
+        for why in sorted(accepted):
+            out("KNOWN-UNREAD private: %d listed file(s) not read, a leak from them would not be seen: %s" % (len(accepted[why]), why))
+        met = sum(len(x) for x in accepted.values())
+        if met < len(known):
+            out("NOTE private: %d listed file(s) not met under this private root" % (len(known) - met))
         for why in sorted(skipped):
             undet.append("private: %d private source(s) not read (%s); a leak from them would not be seen" % (skipped[why], why))
         if nfiles == 0 or not shing:
@@ -311,7 +376,8 @@ EOF
     printf 'token %s\n' "$k2" >"$T/repo/docs/zero-gap/bad-tok.md"
     assert "M3 vendor token prefix is caught" 1 "shape=token-prefix"
     rm "$T/repo/docs/zero-gap/bad-tok.md"
-    printf 'db password: Zk8%%q2Lm9x\n' >"$T/repo/specs/010-x/bad-pw.md"
+    local k3="Zk8%q2""Lm9x"
+    printf 'db password: %s\n' "$k3" >"$T/repo/specs/010-x/bad-pw.md"
     assert "M4 marker=value password is caught in specs/010-*" 1 "FINDING credential specs/010-x/bad-pw.md:1 shape=marker-value"
     printf 'password: <your-password-here>\n' >"$T/repo/specs/010-x/bad-pw.md"
     assert "C1 a placeholder password is not a finding" 0 "VERDICT HOLDS"
@@ -329,6 +395,50 @@ EOF
     printf 'x\0y\n' >"$T/priv/rec.bin"
     assert "M9 a binary private source is rc 2, never HOLDS" 2 "private: 1 private source.*binary"
     rm "$T/priv/rec.bin"
+    # the known-unread list: committed data, one sha256 per accepted file
+    local K="$T/repo/docs/zero-gap/scan-records-known-unread.tsv" d1 d2
+    commit() { git -C "$T/repo" add -- docs specs && git -C "$T/repo" -c user.email=t@localhost -c user.name=t commit -q -m x; }
+    printf 'x\0y\n' >"$T/priv/rec.bin"; truncate -s 65M "$T/priv/big.mp4"
+    d1=$(sha256sum <"$T/priv/rec.bin" | cut -c1-64); d2=$(sha256sum <"$T/priv/big.mp4" | cut -c1-64)
+    printf '# list\nplanted recording\t2\t%s %s\n' "$d1" "$d2" >"$K"
+    assert "M16 a list that is not committed accepts nothing" 2 "differs from HEAD"
+    commit
+    assert "C4 committed listed files are accepted and counted" 0 "KNOWN-UNREAD private: 2 listed"
+    printf 'z\0y\n' >"$T/priv/new.bin"
+    assert "M17 a new unread file beside listed ones is rc 2" 2 "private: 1 private source.*binary"
+    rm "$T/priv/new.bin"; printf 'w' >>"$T/priv/rec.bin"
+    assert "M18 a listed file whose content changed is rc 2" 2 "private: 1 private source.*binary"
+    printf 'x\0y\n' >"$T/priv/rec.bin"
+    echo "He said: the migrating heron negotiated seventeen quiet lanterns beside every frozen orchard gate." >"$T/repo/docs/zero-gap/bad-leak.md"
+    assert "M19 the list does not hide a leak from a readable source" 1 "FINDING private"
+    rm "$T/repo/docs/zero-gap/bad-leak.md"
+    sed -i.bak "s/$d1/$(printf '%064d' 7)/" "$K"; rm -f "$K.bak"
+    assert "M20 a tampered entry is rc 2" 2 "differs from HEAD"
+    commit
+    assert "M20b a tampered entry is rc 2 even when committed" 2 "private: 1 private source.*binary"
+    printf 'planted recording\t3\t%s %s\n' "$d1" "$d2" >"$K"; commit
+    assert "M20c a list line whose count is wrong is rc 2" 2 "line 1 is malformed"
+    git -C "$T/repo" rm -q -f "$K"; commit; rm "$T/priv/rec.bin" "$T/priv/big.mp4"
+    # the record side: what was not read is never a pass
+    printf 'token %s\n' "$k2" | iconv -f UTF-8 -t UTF-16 >"$T/repo/docs/zero-gap/wide.md"
+    assert "M21 a UTF-16 record is rc 2" 2 "record docs/zero-gap/wide.md not read"
+    rm "$T/repo/docs/zero-gap/wide.md"
+    local ev="$T/repo/.remember/logs/zero-gap/evidence"; mkdir -p "$ev/s"; echo "clean" >"$ev/s/a.txt"
+    echo ".remember/" >"$T/repo/.gitignore"
+    assert "C5 a readable evidence store is clean" 0 "VERDICT HOLDS"
+    o=$(timeout 60 bash "$SELF" --root "$T/repo" --private-root "$T/priv" --scope "" 2>&1); rc=$?
+    if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "empty scope"; then echo "  ok   M22 an empty scope is rc 2 although an evidence store is present"; else echo "  FAIL M22 rc=$rc"; fails=$((fails+1)); fi
+    o=$(timeout 10 bash "$SELF" --root 2>&1); rc=$?
+    if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "needs a value"; then echo "  ok   M23 an option without its value is rc 2, not an endless loop"; else echo "  FAIL M23 rc=$rc"; fails=$((fails+1)); fi
+    if [ "$(id -u)" -ne 0 ]; then
+        chmod 000 "$ev/s"; assert "M24 an evidence directory that cannot be listed is rc 2" 2 "record directory under"; chmod 700 "$ev/s"
+        mkdir "$T/repo/docs/zero-gap/shut"; chmod 000 "$T/repo/docs/zero-gap/shut"
+        assert "M25 a record directory git cannot open is rc 2" 2 "git could not list"; rmdir "$T/repo/docs/zero-gap/shut"
+        chmod 000 "$ev/s/a.txt"; assert "M26 an unreadable record is rc 2" 2 "not read (unreadable)"
+        echo "It broke because it was probably the cache." >"$T/repo/docs/zero-gap/bad.md"
+        assert "M27 a finding outranks an unread record (rc 1)" 1 "FINDING guessing"; rm "$T/repo/docs/zero-gap/bad.md"
+    fi
+    rm -rf "$T/repo/.remember" "$T/repo/.gitignore"
     truncate -s 65M "$T/priv/big.txt"
     assert "M10 a private source over the size limit is rc 2" 2 "private: 1 private source.*over 64 MiB"
     rm "$T/priv/big.txt"

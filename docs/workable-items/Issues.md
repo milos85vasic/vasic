@@ -4618,7 +4618,7 @@ WHAT: CLAUDE.md is 164,972 bytes at de89424d29c7, about 41 thousand tokens at 4 
 
 WHAT: the memory budget of scripts/agent-admit.sh (VSC-481) is cooperative. Known ways out: AGENT_ADMIT_MEMINFO and AGENT_ADMIT_CGROUP replace its inputs, another AGENT_SCRATCH_ROOT gives an empty ledger, and only locked slots are counted, so when agent-admit is killed with SIGKILL its bounded-run scope can keep running without being counted. Found by the round 1 review of pull request 215. Options: accept the input overrides only from the proof, count the live bounded-run-admit scopes under app.slice as well as the locked slots, or put admitted jobs in one systemd slice with its own MemoryMax (host configuration, needs an operator decision). Two smaller notes from the review of pull request 215 (M3, M4): --check takes the lock of idle slot files without the ledger lock, so a job admitted at the same moment can be told busy when a slot is free (the safe side); and while a holder started by the previous version of the script is still running, a slot can show the previous holder's mem= value for a few milliseconds. ACCEPTANCE: each way out has a proof case that fails on the current script and passes after the fix, and agent-admit.sh --prove-failure exits 0. Owner: conductor. Roadmap: VSC-436.
 
-## VSC-485 — Make the zero-gap daily job able to hold and to reopen only closed items
+## VSC-485 — Make the zero-gap daily job able to hold, reopen only closed items, and run the freeze scan without the skip flag
 
 **Status:** Queued
 **Type:** Task
@@ -4626,7 +4626,7 @@ WHAT: the memory budget of scripts/agent-admit.sh (VSC-481) is cooperative. Know
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: scripts/zero-gap-daily.sh has three faults found by the round 1 review of pull request 216 (I5). (1) It treats every docs/zero-gap/checks/*.check file as a closed item, but 7 of 33 belong to items that are not closed (CON-002, VSC-349, VSC-351, VSC-354, HLP-001, LLP-001, VSC-367), so a failure there makes the day RED and queues a reopen request for an open item. (2) It can never return HOLDS: its copy holds no gitlinks, so scan-records has no private source, and seal-checks cannot reach the constitution recorder and seals nothing. (3) Since the fix of I2, scan-records also returns 2 on the full tree, because workshop/chapters holds recordings and other binary files it cannot read; gap freeze then stops unless --skip-scan-records REASON is given. Decide how such files are declared as data without hiding a new one. ACCEPTANCE: a check of an open item queues no reopen request; one full daily run seals its checks and can return 0; both have a proof case. Do not install the timer (OQ-S5-TIMER) before this is closed. Owner: conductor. Roadmap: VSC-436.
+WHAT: scripts/zero-gap-daily.sh has faults found by the round 1 review of pull request 216 (I5), and the freeze gate had a related one. (1) The daily job treats every docs/zero-gap/checks/*.check file as a closed item, but 7 of 33 belong to items that are not closed (CON-002, VSC-349, VSC-351, VSC-354, HLP-001, LLP-001, VSC-367), so a failure there makes the day RED and queues a reopen request for an open item. (2) It can never return HOLDS: its copy holds no gitlinks, so scan-records has no private source, and seal-checks cannot reach the constitution recorder and seals nothing. (3) The freeze problem: scan-records returned 2 on the full tree because workshop/chapters holds recordings it cannot read, so gap freeze needed --skip-scan-records, which drops every leak and credential scan. Operator decision 2026-12-26: list the known unread files as data. Implemented by VSC-489; open here is that a real gap freeze and a daily run use it. ACCEPTANCE: a check of an open item queues no reopen request; one full daily run seals its checks and can return 0; both have a proof case; one gap freeze on the operator's full tree passes the record scan without --skip-scan-records, and a new unread file there still stops it with rc 2. Do not install the timer (OQ-S5-TIMER) before this is closed. Owner: conductor. Roadmap: VSC-436.
 
 ## VSC-486 — Store the --skip-chain-binding reason in the register
 
@@ -4657,4 +4657,34 @@ WHAT: validate --chain-store exits 0 when the verifier detected an alteration of
 **Assigned-To:** conductor
 
 WHAT: specs/010-zero-gap-verified-closure/tasks.md ticks T068 although its GREEN file was recorded on the lost branch and its own note says the independent review is PENDING, while T063 is held unticked for the same reason. Found by the round 1 review of pull request 216 (I8). ACCEPTANCE: either T068 is unticked with a port note, or a targeted go test pass on main and the independent review are recorded and named in its note. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-489 — Let gap freeze run its record scan although known recordings cannot be read
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: --skip-scan-records drops more than the unread files: the guessing, credential and private-text scans of the readable files are dropped too, and its reason was printed but not stored. Found by the round 2 review of pull request 216 (F3). Operator decision 2026-12-26: the known unread private files are listed as tracked data (docs/zero-gap/scan-records-known-unread.tsv: sha256 of content, count and reason, never a name), any other unread file is rc 2, the flag is for emergencies only, and its reason is stored in the freeze record. LIMIT: text inside a listed file is not checked for leaks; the scanner prints how many there are on every run. ACCEPTANCE: scan-records --prove-failure covers a listed file (accepted), a new file, a changed file and a tampered list (each rc 2); the Go test of the stored reason fails on the old code and passes; the change is merged after an independent review. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-490 — Close or state the limits of the private-text scan: non-Latin text and wrapped quotes
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the private-text layer of scripts/zero-gap-scan-records.sh compares runs of eight words within one line, and only a-z and 0-9 count as words. So private text in Cyrillic or another non-Latin script is not seen (rc 0), and neither is a quote wrapped so that no line holds eight words of it. Found by the round 2 review of pull request 216 (F4), reproduced there; workshop/chapters held no Cyrillic letters on that day. ACCEPTANCE: words are split on Unicode letters and digits and runs are taken across line ends, each with a proof case that fails on the current script, and the number of new matches on the real tree is recorded; or the operator accepts the limits and the script header states them. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-491 — Stop the remaining zero-gap scripts from looping for ever when an option lacks its value
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: in a loop that parses options with shift 2, a last option without its value makes the shift fail and the loop never ends. Fixed with a proof case in scan-records, determinism-registry, seal-checks, daily and module-page-check (F6 of the round 2 review of pull request 216). The other scripts/zero-gap-*.sh files that use shift 2 were not changed; zero-gap-coverage.sh was reported with the same fault, the rest were found by reading and are UNCONFIRMED. ACCEPTANCE: each scripts/zero-gap-*.sh called with a last option that lacks its value ends with rc 2, shown by one shared test. Owner: conductor. Roadmap: VSC-436.
 

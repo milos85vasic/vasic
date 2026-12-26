@@ -98,6 +98,9 @@ func TestScanCleanFreezesAndReceivesTheRepoRoot(t *testing.T) {
 	if _, err := os.Stat(freezeJSON(repo)); err != nil {
 		t.Fatalf("freeze.json not written: %v", err)
 	}
+	if b, _ := os.ReadFile(freezeJSON(repo)); strings.Contains(string(b), "scan_records_skipped") {
+		t.Fatalf("a freeze whose scan ran claims a skip: %s", b)
+	}
 	b, err := os.ReadFile(filepath.Join(repo, "scan.args"))
 	if err != nil {
 		t.Fatalf("the scanner was never invoked: %v", err)
@@ -118,5 +121,17 @@ func TestSkipScanNeedsAReasonAndIsPrinted(t *testing.T) {
 	}
 	if !strings.Contains(out, "SCAN-RECORDS SKIPPED") || !strings.Contains(out, "fixture without a scanner") {
 		t.Fatalf("a skipped gate must be loud and carry its reason:\n%s", out)
+	}
+	// the reason is kept in the register and in freeze.json, not only printed
+	const want = `"scan_records_skipped":"fixture without a scanner"`
+	var meta string
+	h := rawOpen(t, db)
+	defer h.Close()
+	if err := h.QueryRow(`SELECT value FROM meta WHERE key=?`, FreezeMetaPrefix+"2026-C9").Scan(&meta); err != nil || !strings.Contains(meta, want) {
+		t.Fatalf("the skip reason is not in the register (err %v): %s", err, meta)
+	}
+	b, err := os.ReadFile(freezeJSON(repo))
+	if err != nil || !strings.Contains(strings.ReplaceAll(string(b), `": "`, `":"`), want) {
+		t.Fatalf("the skip reason is not in freeze.json (err %v): %s", err, b)
 	}
 }
