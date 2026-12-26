@@ -33,11 +33,11 @@
 #
 # MEMORY BUDGET (§12.6). The -m caps of ALL running admitted jobs plus this one must stay within
 #   60% of min(MemTotal, app.slice memory.high; memory.max when high is "max").
-#   There is no switch that raises it. The slice limit counts because every admitted job runs inside
+#   The 60% is a constant, not a tunable, but its inputs can be replaced from the environment: see HONEST LIMITS.
+#   The slice limit counts because every admitted job runs inside
 #   app.slice next to the agent sessions; this is the canon formula (host_capacity.sh, hc_derive_jobs) with the
 #   tightest limit of the cgroup chain. Measured on host anton, 2026-12-26: MemTotal 30.25 GiB, memory.high
-#   21.17 GiB => budget 12.70 GiB => 3 jobs of 4G, or 4 of 3G, or 2 of 6G, or 8G + 4G. (60% of MemTotal alone
-#   would be 18.15 GiB, but it leaves the agent sessions almost nothing.)
+#   21.17 GiB => budget 12.70 GiB => 3 jobs of 4G, or 4 of 3G, or 2 of 6G, or 8G + 4G.
 #   A job larger than the whole budget is BLOCKED (rc 2) at once; one that does not fit beside the running
 #   jobs waits up to --wait and is then BLOCKED (rc 2). The sum is taken and recorded under one lock
 #   (<slots>/ledger.lock), so two simultaneous starts cannot both take the same headroom. A holder without a
@@ -80,7 +80,12 @@
 # HONEST LIMITS. Admission is cooperative: work started without this wrapper is not counted, an older copy of
 # this script neither reads nor respects the budget, there is no queue (a large job can be overtaken by small
 # ones for its whole --wait), and the
-# AGENT_ADMIT_* tunables can loosen the thresholds (they are recorded in every message). The checks are a
+# AGENT_ADMIT_* tunables can loosen the thresholds (they are recorded in every message). The memory budget is
+# cooperative too: AGENT_ADMIT_MEMINFO and AGENT_ADMIT_CGROUP replace the values it is computed from (they exist
+# for the proof's fixtures; the message shows only the resulting budget), and another
+# AGENT_SCRATCH_ROOT gives a separate set of slots with its own, empty ledger. The budget counts LOCKED slots only:
+# if agent-admit itself is SIGKILLed its lock is released while its bounded-run scope may still run, and that
+# job's memory is then no longer counted. The checks are a
 # point-in-time sample; a job admitted at low pressure can still create pressure. It complements, and
 # does not replace, bounded-run's cgroup caps.
 # Dependencies: bash >= 4.1, flock(1), coreutils, bounded-run (~/.local/bin, hostsafety).
@@ -103,7 +108,7 @@ CG_DIR="${AGENT_ADMIT_CGROUP:-/sys/fs/cgroup/user.slice/user-$(id -u).slice/user
 SLICE_MAX="${AGENT_ADMIT_SLICE_MAX_PCT:-85}"
 BR="${AGENT_ADMIT_BOUNDED_RUN-$(command -v bounded-run 2>/dev/null)}"
 
-MEM_PCT=60                      # §12.6 ceiling; a constant on purpose (§12.6 has no override)
+MEM_PCT=60                      # §12.6 ceiling; a constant on purpose (its inputs are not: HONEST LIMITS)
 LEGACY_MEM=6G                   # -m default before the budget existed; assumed for a holder that recorded none
 
 say() { printf 'agent-admit: %s\n' "$*" >&2; }

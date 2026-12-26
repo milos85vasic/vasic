@@ -4608,3 +4608,13 @@ WHAT: section 11.4.290 separates work that is implemented and wired with a verif
 
 WHAT: CLAUDE.md is 164,972 bytes at de89424d29c7, about 41 thousand tokens at 4 bytes per token (estimate), and is loaded by every session and by subagents that read project instructions. Most of it is dated history. Move that history unchanged to a linked tracked document and keep the rules, the pointers and the current state. The four carriers change together. Claim-ledger rows, cascade checks and continuation-check read these files, so their anchors move in the same change. VSC-349 (figures with no re-measure command) covers the same text and should be settled with it. ACCEPTANCE: size before and after is recorded, no rule is lost (each removed paragraph is found in the linked document), and the cascade, claim-ledger and continuation checks give no new finding. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
 
+## VSC-484 — Make the agent-admit memory budget hard to escape
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the memory budget of scripts/agent-admit.sh (VSC-481) is cooperative. Known ways out: AGENT_ADMIT_MEMINFO and AGENT_ADMIT_CGROUP replace its inputs, another AGENT_SCRATCH_ROOT gives an empty ledger, and only locked slots are counted, so when agent-admit is killed with SIGKILL its bounded-run scope can keep running without being counted. Found by the round 1 review of pull request 215. Options: accept the input overrides only from the proof, count the live bounded-run-admit scopes under app.slice as well as the locked slots, or put admitted jobs in one systemd slice with its own MemoryMax (host configuration, needs an operator decision). ACCEPTANCE: each way out has a proof case that fails on the current script and passes after the fix, and agent-admit.sh --prove-failure exits 0. Owner: conductor. Roadmap: VSC-436.
+

@@ -215,18 +215,15 @@ smaller of RAM and the `app.slice` limit. On this host (measured 2026-12-26): RA
 | 4 × 3G (`--slots 4 -m 3G`) | 12 GiB | admitted; `bounded-run` throttles each from 2.25 GiB, so only for light jobs |
 | 2 × 6G | 12 GiB | admitted, as before |
 | 8G + 4G | 12 GiB | admitted |
-| 8G + 6G | 14 GiB | the second is BLOCKED (rc 2) after `--wait` |
-| one job above 12.70 GiB | n/a | BLOCKED (rc 2) at once |
+| 8G + 6G | 14 GiB | the second is BLOCKED (rc 2) after `--wait`; a job above the whole budget is BLOCKED at once |
 
-Pre-push gate 6, `zero-gap-verify` and the content-boundary scan ask for 6G explicitly, as they had before; their real peaks
-are not measured. Gate 1 uses the 4G default (peak 0.45 GiB on a cold cache, 2026-12-26).
-`bash scripts/agent-admit.sh --check` prints what is claimed and what is free. There is no queue: small jobs can overtake a
-waiting 8G job. An older copy of the script does not respect the budget, although its running jobs are counted.
+Pre-push gate 6, `zero-gap-verify` and the content-boundary scan ask for their former 6G explicitly; gate 1 uses 4G (peak 0.45
+GiB on a cold cache). `bash scripts/agent-admit.sh --check` prints what is claimed and free. There is no queue, and the budget
+is cooperative: older copies, environment overrides, another scratch root and a SIGKILLed `agent-admit` escape it (HONEST
+LIMITS in the script). Never set those overrides to get a job admitted.
 
-**Fast drive for new runs.** `. scripts/env-fast.sh` points clones (`$AGENT_WT_ROOT`), the shared Go caches and the temp
-files of admitted jobs at `$VASIC_FAST_STORE` ([`storage-policy.md`](storage-policy.md)). Mutation runs set
-`GOCACHE="$AGENT_MUT_GOCACHE"`, so that cache can be cleared alone. It is opt-in and returns 2 without setting anything when
-the drive is missing or has less than 100 GiB free. Never source it in a run that has already started.
+**Fast drive for new runs.** `. scripts/env-fast.sh` (opt-in) points clones, Go caches and the temp files of admitted jobs at
+`$VASIC_FAST_STORE` ([`storage-policy.md`](storage-policy.md)). Usage and limits are in its header.
 
 **Defense in depth — the project guard (wired as the second `PreToolUse` hook, b44c9b0).**
 `scripts/hooks/guard-project-catalogue.sh` reads each command with a shell lexer (continuations, quoting, brace
@@ -319,8 +316,7 @@ HOST RESOURCE SAFETY (docs/AGENT_GUARDRAILS.md section D) — binding for this t
   bash "$HOME/Projects/vasic/scripts/agent-admit.sh" --tag <name> -- <cmd>
   and everything else heavy under bounded-run -m <MEM> -T <SECONDS> --. A refusal means "wait for the next
   wave": report it, do not retry in a loop.
-- The default memory cap is 4G. A job that needs more says so (-m 6G or -m 8G) and then takes more of the shared
-  budget; a cap that is too small gets the job throttled or killed.
+- The default memory cap is 4G; a job that needs more must say so (-m 6G or -m 8G) or it is throttled or killed.
 - New runs keep clones, Go caches and temp files on the fast drive: . "$HOME/Projects/vasic/scripts/env-fast.sh"
   before cloning, then clone into "$AGENT_WT_ROOT". Never source it half way through a run.
 - No for-loops that spawn parallel jobs. At most one heavy command at a time per agent.

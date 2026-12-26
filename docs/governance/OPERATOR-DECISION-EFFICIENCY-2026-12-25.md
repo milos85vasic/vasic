@@ -37,9 +37,8 @@ The limit stays at its current default until the move is done and measured.
 get to the milosvasic.ru and job seeker project finalization work! Keep fanning out subagents for maximal efficiency! Rise
 caps as much as needed!" The conductor read this as: raise the slot limit now, without waiting for the move. Host safety
 (§12.6, §12.7, §12.12) is not relaxed. Three slots at 6 GB would claim 18 GiB against a budget of 12.70 GiB (60 % of the
-21.17 GiB `app.slice` limit), so the default is now 3 slots at **4G**, and `scripts/agent-admit.sh` refuses any
-combination above the budget. The move itself is prepared as the opt-in `scripts/env-fast.sh`; its effect on disk load is not
-measured yet.
+21.17 GiB `app.slice` limit), so the default is now 3 slots at **4G**, and `scripts/agent-admit.sh` refuses more than the
+budget. The move is prepared as the opt-in `scripts/env-fast.sh`; its effect on disk load is not measured yet.
 
 ## Order of work
 
@@ -61,7 +60,7 @@ verdict reuse and to VSC-480 follows from that fact and is the conductor's seque
 
 ## Honest boundary (§11.4.6, §11.4.297(G))
 
-- PROVISIONAL, except the slot limit and memory budget, which `scripts/agent-admit.sh` enforces for work routed through it. No script or gate reads `efficiency-adoption.yaml`, and none reads the late-finding
+- PROVISIONAL, except the slot limit and memory budget, which `scripts/agent-admit.sh` applies to work routed through it. That is cooperative, not tamper-proof: its limits are listed under HONEST LIMITS in the script. No script or gate reads `efficiency-adoption.yaml`, and none reads the late-finding
   keys of `review-budget.yaml`.
 - Every `job_seeker` push still runs the full set of gates, and no verdict is reused.
 - The review dispatch routine is followed by discipline only.

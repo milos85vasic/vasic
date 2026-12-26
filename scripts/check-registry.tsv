@@ -486,8 +486,7 @@ check	project-pretooluse-catalogue-guard	scripts/hooks/guard-project-catalogue.s
 # an undeterminable state (an uncreatable scratch root; all three admission metrics unreadable).
 check	agent-scratch	scripts/agent-scratch.sh	flag	--prove-failure	AGENT_SCRATCH_ROOT=/proc/agent-scratch-nonexistent df-check
 check	agent-admit	scripts/agent-admit.sh	flag	--prove-failure	AGENT_ADMIT_PSI_FILE=/nonexistent AGENT_ADMIT_CGROUP=/nonexistent AGENT_ADMIT_TMPFS=/nonexistent --check
-# VSC-481: opt-in environment for new agent runs (clones, Go caches, temp root on the fast drive). Sourced it exports; run
-# with --check it is 0 ready / 2 blocked. The rc-2 probe names a drive directory that does not exist.
+# VSC-481: opt-in fast-drive environment for new agent runs; --check is 0 ready / 2 blocked, probed with an absent drive.
 check	env-fast	scripts/env-fast.sh	flag	--prove-failure	VASIC_FAST_STORE=/nonexistent --check
 # VSC-374 (closure wave T088, 2026-10-08): the _tests/ and upstreams/ scripts below are registered individually. _tests/ is NOT declared a
 # scanroot because that would make R5 fail on scripts another concurrent writer has not registered yet; recheck 2026-10-15 whether to declare it.

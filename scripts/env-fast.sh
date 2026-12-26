@@ -64,6 +64,7 @@ _env_fast_prove() (
 if [ "${BASH_SOURCE[0]}" != "$0" ]; then
     _env_fast
 else
+    set -u   # only when executed: a file-level set -u would change the shell that sources this file
     case "${1:-}" in
         --check) _env_fast || exit 2
                  printf '%s=%s\n' AGENT_WT_ROOT "$AGENT_WT_ROOT" GOCACHE "$GOCACHE" GOMODCACHE "$GOMODCACHE" \
