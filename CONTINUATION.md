@@ -12812,6 +12812,10 @@ ported onto `main`, except where `main` had moved on. Report with a port note: `
   is `--skip-chain-binding REASON`; the reason is printed and an empty one is refused.
 * **Not ported (main kept):** pre-push gate Z2 and the sealing of pre-push gate runs in `scripts/pre-push-gates.sh`, so T062 and T065
   are unticked (T063, T069 and T071 too, for missing or failing evidence: see their port notes in `tasks.md`); two claim-ledger rows and the carrier text for the old submodule count. They remain readable in `a7408c52`.
+* **Measured 2026-12-26 on `a9dc6501`:** `_tools/workable-items` Go tests fail in `internal/wi` with the same 40 failure lines on
+  `main` (the canonical validator now refuses evidence paths absent from the fixture registers; four submodules carry no identifier).
+  `zero-gap-evidence.sh --prove-failure` passes 34 of 37 (E20, E21, E25 fail; not yet compared with `main`). The pre-push suite was
+  not run on this branch.
 * **Open:** independent review of the stream; a full `zero-gap-daily.sh` run that includes `--run-proofs`; a fresh determinism census
   (the tracked one is from 2026-10-21 and lacks later checks); `validate --chain-store` exits 0 on a detected alteration when no
   gap item is closed; and whether to wire Z2 and sealing into the push path.
