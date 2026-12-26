@@ -34,6 +34,8 @@
 #   .remember/logs/zero-gap/evidence/ ; minus the deliberately defective corpora under
 #   _tests/fixtures/zero-gap/ . A record that is not UTF-8 text without NUL, is unreadable, absent or a
 #   symlink, or lies in a directory that cannot be listed, is not skipped: the result is rc 2.
+#   The evidence store counts as "not present" only when a part of its path really does not exist; a parent
+#   that cannot be entered, is a file, or is a broken symlink is rc 2 (VSC-492).
 #
 # USAGE  zero-gap-scan-records.sh [--root <dir>] [--private-root <dir>] [--scope <relpath> | <relpath>]...
 #        zero-gap-scan-records.sh --prove-failure
@@ -50,12 +52,12 @@ set -uo pipefail
 export LC_ALL=C LANG=C
 
 SELF=$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")
-ROOT="" PRIVATE="" PROVE=0 EMPTY=0
+ROOT="" PRIVATE="" PROVE=0 EMPTY=0 NOPATH=""
 SCOPES=()
 while left=$#; [ "$left" -gt 0 ]; do
     case "$1" in
-        --root) ROOT="${2:-}"; shift 2 ;;
-        --private-root) PRIVATE="${2:-}"; shift 2 ;;
+        --root) [ -z "${2:-}" ] && [ $# -gt 1 ] && NOPATH=$1; ROOT="${2:-}"; shift 2 ;;
+        --private-root) [ -z "${2:-}" ] && [ $# -gt 1 ] && NOPATH=$1; PRIVATE="${2:-}"; shift 2 ;;
         --scope) [ -z "${2:-}" ] && [ $# -gt 1 ] && EMPTY=1; SCOPES+=("${2:-}"); shift 2 ;;
         --prove-failure) PROVE=1; shift ;;
         -*) echo "COULD-NOT-INSPECT arguments unknown-argument"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2 ;;
@@ -65,6 +67,8 @@ while left=$#; [ "$left" -gt 0 ]; do
     [ $# -lt "$left" ] || { echo "COULD-NOT-INSPECT arguments: option '$1' needs a value"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; }
 done
 if [ "$EMPTY" -eq 1 ]; then echo "COULD-NOT-INSPECT arguments: an empty scope names no record"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; fi
+# an empty path (an unset variable) must not fall back to the default tree (VSC-496)
+if [ -n "$NOPATH" ]; then echo "COULD-NOT-INSPECT arguments: option '$NOPATH' has an empty path"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; fi
 
 # ---------------------------------------------------------------- the scanner (python3, stdlib only)
 read -r -d '' PYSCAN <<'PYEOF' || true
@@ -116,7 +120,28 @@ for sp in specs:
 # untracked, git-ignored evidence streams are records too
 ev = ".remember/logs/zero-gap/evidence"
 evabs = os.path.join(root, ev)
-if os.path.lexists(evabs):
+def ev_state():
+    """'present', 'absent' (a component really does not exist) or why that cannot be told."""
+    cur = root
+    parts = ev.split("/")
+    for i, part in enumerate(parts, 1):
+        cur = os.path.join(cur, part)
+        try:
+            os.lstat(cur)
+        except FileNotFoundError:
+            return "absent"
+        except OSError as e:
+            return "%s: %s" % ("/".join(parts[:i]), e.strerror)
+        if i < len(parts):   # a parent may be a symlink, but one that leads nowhere hides the store
+            try:
+                os.stat(cur)
+            except OSError as e:
+                return "%s: broken symlink or unreachable (%s)" % ("/".join(parts[:i]), e.strerror)
+    return "present"
+state = ev_state()
+if state not in ("present", "absent"):
+    undet.append("evidence store cannot be reached, %s" % state)
+if state == "present":
     if os.path.islink(evabs) or not os.path.isdir(evabs):
         undet.append("record %s is not a plain directory" % ev)
     for dp, dn, fn in os.walk(evabs, onerror=lambda e: undet.append("record directory under %s cannot be listed" % ev)):
@@ -430,6 +455,32 @@ EOF
     if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "empty scope"; then echo "  ok   M22 an empty scope is rc 2 although an evidence store is present"; else echo "  FAIL M22 rc=$rc"; fails=$((fails+1)); fi
     o=$(timeout 10 bash "$SELF" --root 2>&1); rc=$?
     if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "needs a value"; then echo "  ok   M23 an option without its value is rc 2, not an endless loop"; else echo "  FAIL M23 rc=$rc"; fails=$((fails+1)); fi
+    # run from a copy inside the clean corpus, so that the old fallback to the script's own tree ends rc 0 (VSC-496)
+    mkdir "$T/repo/scripts"; cp "$SELF" "$T/repo/scripts/scan.sh"
+    o=$(timeout 60 bash "$T/repo/scripts/scan.sh" --private-root "$T/priv" 2>&1); rc=$?
+    if [ "$rc" -eq 0 ]; then echo "  ok   C7 without --root the script's own tree is scanned"; else echo "  FAIL C7 rc=$rc"; fails=$((fails+1)); fi
+    o=$(timeout 60 bash "$T/repo/scripts/scan.sh" --root "" --private-root "$T/priv" 2>&1); rc=$?
+    if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "option '--root' has an empty path"; then echo "  ok   M32 an empty --root is rc 2, not a scan of the script's own tree"; else echo "  FAIL M32 rc=$rc"; fails=$((fails+1)); fi
+    o=$(timeout 60 bash "$SELF" --root "$T/repo" --private-root "" 2>&1); rc=$?
+    if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "option '--private-root' has an empty path"; then echo "  ok   M33 an empty --private-root is rc 2"; else echo "  FAIL M33 rc=$rc"; fails=$((fails+1)); fi
+    rm -r "$T/repo/scripts"
+    # the store holds a finding; when a parent of the store is broken that must not turn into a pass (VSC-492)
+    local zg="$T/repo/.remember/logs/zero-gap"
+    echo "It broke because it was probably the cache." >"$ev/s/bad.txt"
+    assert "M28 control: a finding in the evidence store is caught" 1 "FINDING guessing .remember/"
+    mv "$zg" "$T/zg-away"
+    assert "C6 a store whose parent really does not exist is absent, not an error" 0 "VERDICT HOLDS"
+    ln -s "$T/zg-away" "$zg"
+    assert "M28b a store behind a working parent symlink is still scanned" 1 "FINDING guessing .remember/"
+    rm "$zg"; ln -s "$T/no-such-target" "$zg"
+    assert "M29 a dangling symlink as parent of the store is rc 2" 2 "evidence store cannot be reached.*broken symlink"
+    rm "$zg"; echo x >"$zg"
+    assert "M30 a file in place of the parent of the store is rc 2" 2 "evidence store cannot be reached"
+    rm "$zg"; mv "$T/zg-away" "$zg"
+    if [ "$(id -u)" -ne 0 ]; then
+        chmod 000 "$zg"; assert "M31 a mode 000 parent of the store is rc 2" 2 "evidence store cannot be reached"; chmod 700 "$zg"
+    fi
+    rm "$ev/s/bad.txt"
     if [ "$(id -u)" -ne 0 ]; then
         chmod 000 "$ev/s"; assert "M24 an evidence directory that cannot be listed is rc 2" 2 "record directory under"; chmod 700 "$ev/s"
         mkdir "$T/repo/docs/zero-gap/shut"; chmod 000 "$T/repo/docs/zero-gap/shut"

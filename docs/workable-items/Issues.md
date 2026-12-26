@@ -4688,3 +4688,53 @@ WHAT: the private-text layer of scripts/zero-gap-scan-records.sh compares runs o
 
 WHAT: in a loop that parses options with shift 2, a last option without its value makes the shift fail and the loop never ends. Fixed with a proof case in scan-records, determinism-registry, seal-checks, daily and module-page-check (F6 of the round 2 review of pull request 216). The other scripts/zero-gap-*.sh files that use shift 2 were not changed; zero-gap-coverage.sh was reported with the same fault, the rest were found by reading and are UNCONFIRMED. ACCEPTANCE: each scripts/zero-gap-*.sh called with a last option that lacks its value ends with rc 2, shown by one shared test. Owner: conductor. Roadmap: VSC-436.
 
+## VSC-492 — Stop the record scan from calling an evidence store absent when its path cannot be reached
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/zero-gap-scan-records.sh decided with os.path.lexists whether .remember/logs/zero-gap/evidence is present. That call also says no when a parent directory has mode 000 or is a dangling symlink, so the store was skipped without a word and the scan ended rc 0, while the same tree with a readable parent gave rc 1. Found and reproduced by the review of pull request 217 (N1). FIX, in the pull request that registers this item: only a path part that really does not exist counts as absent; a parent that cannot be entered, is a file or is a broken symlink is rc 2. Proof cases C6, M28 to M31; M29, M30 and M31 fail on the old scanner. ACCEPTANCE: scan-records --prove-failure exits 0 with these cases, and the change is merged after an independent review. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-493 — Report UNSTABLE when a census check differs and one of its runs did not start
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/zero-gap-determinism-registry.sh reports a check that ends 0, then 1, then 127 as NOT-RUN (rc 2), although 0 and 1 already differ and the script header says that UNSTABLE (rc 1) outranks. It is never a pass, but a real instability is reported as a check that did not run. Found by the review of pull request 217 (N3). ACCEPTANCE: a check whose real verdicts differ is UNSTABLE (rc 1) even when another run ended 125, 126 or 127, with a proof case that fails on the current script; or the header states the present order. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-494 — Count files, not distinct contents, in the KNOWN-UNREAD line of the record scan
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/zero-gap-scan-records.sh prints KNOWN-UNREAD private: N listed file(s) not read, but N is the number of distinct sha256 values met, so two copies of one listed file count as one and the line understates how many files were not read. The verdict is not affected. Found by the review of pull request 217 (N4). ACCEPTANCE: the line gives the number of files and, when it differs, the number of distinct contents, with a proof case holding two copies of one listed file. Owner: conductor. Roadmap: VSC-436.
+
+## VSC-495 — Settle how the production data volume is made available after a restart
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator must choose the method by which the production data volume is made available after a restart of the production machine. The details and the decision belong in the private job_seeker repository and are not repeated here. ACCEPTANCE: the decision is recorded in the private repository, the related work there is finished, and this item then gets a reference to the merged change by number only. Owner: operator for the choice, conductor for the rest. Roadmap: VSC-436.
+
+## VSC-496 — Refuse an empty path given to an option of the record scan
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/zero-gap-scan-records.sh called with --root and an empty value, as happens when a variable is not set, scanned the repository that holds the script and could end rc 0, so a caller could take that for a pass of the intended tree. An empty --private-root fell back to the default in the same way. Found by the review of pull request 218 (F4). FIX, in the pull request that registers this item: an empty value for either option is rc 2 and names the option. Proof cases C7, M32 and M33; M32 (rc 0 where 2 is wanted) and M33 fail without the check. ACCEPTANCE: scan-records --prove-failure exits 0 with these cases, and the change is merged after an independent review. Owner: conductor. Roadmap: VSC-436.
+
