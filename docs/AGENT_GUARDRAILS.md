@@ -196,14 +196,37 @@ fails (cross-device), which pushed agents into full copies instead. The mechanis
 
 | # | Rule | Enforcement — what actually stops a violation today |
 |---|---|---|
-| D1 | **Fan-out budget:** no more than **5** concurrent subagents, and no more than **2 heavy** ones at a time. Dispatch in **waves**: the next heavy wave starts when one ends, never all at once. | **Heavy half ENFORCED** for work routed through `scripts/agent-admit.sh` (2 slots). **The 5-subagent half is ADVISORY** (documentation only): nothing counts subagents. |
+| D1 | **Fan-out budget:** no more than **5** concurrent subagents, and no more than **3 heavy** ones at a time. Dispatch in **waves**: the next heavy wave starts when one ends, never all at once. | **Heavy half ENFORCED** for work routed through `scripts/agent-admit.sh` (3 slots, plus the memory budget described below this table). **The 5-subagent half is ADVISORY** (documentation only): nothing counts subagents. |
 | D2 | **Heavy** means: pre-push gates, Playwright, `go test -race`, podman / site builds, a content-boundary full scan, `zero-gap-verify`, mutation suites (`--prove-failure` / `--run-proofs`), local model runs. | **Admitted automatically** (they call agent-admit themselves): pre-push gate 1 (`go test`), gate 6 (Playwright), `scripts/zero-gap-verify.sh` (run and `--prove-failure`), `scripts/verify-content-boundary.sh` (scan and `--prove-failure`). **NOT admitted automatically — wrap them yourself (D3/D4):** pre-push gates 0 and 2–5, `verify-check-registry.sh --run-proofs`, every other `--prove-failure` battery, `site-build` / `_tools/deploy-langs.sh`, podman builds, `go test -race` outside gate 1, model runs. |
-| D3 | Run heavy work only through **admission**: `bash scripts/agent-admit.sh --tag <name> -- <cmd>` (or `--verdict3` for a 0/1/2 gate). It takes a slot, then checks memory PSI `some avg10` < 15, Shmem < 10 % of RAM, `/tmp`, `/dev/shm`, `/run/user/<uid>` each < 25 % used, `app.slice` working set (`memory.current − inactive_file`) < 85 % of `memory.high`, and §12.12 thread headroom (< 75 % of `ulimit -u`, ≥ 512 free), then runs `<cmd>` under `bounded-run -m 6G -T 3600`. A refusal is rc 1 (rc 2 under `--verdict3`, which also maps every rc ≥ 124, e.g. a SIGKILL from the memory cap, to 2); never retry it in a loop — wait for the next wave. | **ENFORCED** for the entry points listed in D2; **ADVISORY** for anything an agent runs without the wrapper (admission is cooperative). |
+| D3 | Run heavy work only through **admission**: `bash scripts/agent-admit.sh --tag <name> -- <cmd>` (or `--verdict3` for a 0/1/2 gate). It takes a slot, checks that the `-m` caps of all running admitted jobs plus this one stay within the memory budget, then checks memory PSI `some avg10` < 15, Shmem < 10 % of RAM, `/tmp`, `/dev/shm`, `/run/user/<uid>` each < 25 % used, `app.slice` working set (`memory.current − inactive_file`) < 85 % of `memory.high`, and §12.12 thread headroom (< 75 % of `ulimit -u`, ≥ 512 free), then runs `<cmd>` under `bounded-run -m 4G -T 3600`. A job over the memory budget is BLOCKED with rc 2. Any other refusal is rc 1 (rc 2 under `--verdict3`, which also maps every rc ≥ 124, e.g. a SIGKILL from the memory cap, to 2); never retry it in a loop — wait for the next wave. | **ENFORCED** for the entry points listed in D2; **ADVISORY** for anything an agent runs without the wrapper (admission is cooperative). |
 | D4 | Any other heavy command runs under **`bounded-run -m <MEM> -T <SECONDS> --`** with explicit caps (minimums: `go test -race` 4G, builds/archives 6G). Never bare. | **ADVISORY** (nothing refuses a bare command). |
 | D5 | **Scratch on disk, never tmpfs:** `S=$(bash scripts/agent-scratch.sh new <label>)` and write under `"$S"`. Never write a repo copy, a clone, a worktree, a bundle, an archive or an extracted tree to `/tmp`, `/dev/shm` or `/run/user/*` — including the harness scratchpad under `/tmp/claude-*`. | **ENFORCED** by the project guard (wired b44c9b0) for every shape its tmpfs rule parses; **ADVISORY** for the shapes in its Known limits. Structurally: a disk `TMPDIR` (operator step 1, applied) moves the harness scratchpad and `mktemp` off RAM. |
 | D6 | **Backups are hardlinks on the same filesystem, of `.git`:** `cp -al <repo>/.git "$S/<repo>.git.mirror"` (§9.1 step 1, zero data blocks). `bash scripts/agent-scratch.sh df-check` proves the scratch root and the repo share one filesystem and mount and that `link()` works (it writes nothing in the repo). **A hardlink is the SAME inode, so it does NOT survive an in-place write**: a file modified in place (an editor saving in place, `>>` appends, `truncate`) changes the "backup" too. That does not contradict §9.1/§9.3: git writes objects, packs, refs, the index and config as NEW files renamed into place, so the mirror keeps the pre-operation state (only append-only reflogs grow). Do not use `cp -al` as a backup of a WORKING TREE you are about to edit; copy those files to `"$S"` on disk instead (still never to tmpfs). Never `cp -a` a whole repository or gitdir. | `df-check` **verifies** the precondition; using hardlinks is **ADVISORY**. |
 | D7 | **Never clone or copy a repository** to get a second working copy; use `git worktree add "$S/wt" <ref>` on disk, and remove it when done. | **ENFORCED into tmpfs** (the wired guard refuses clone / worktree / cp / rsync into tmpfs); a clone to disk is never refused, so the rest of D7 is **ADVISORY**. |
 | D8 | Clean up: remove your scratch dir when finished; `bash scripts/agent-scratch.sh gc --older-than 3d` removes only dirs the helper created and that have been idle that long. `du` shows usage. | **ADVISORY** (nothing runs `gc` on a schedule). |
+
+**Memory budget of admitted jobs (§12.6).** The `-m` caps of all running admitted jobs together may not exceed 60 % of the
+smaller of RAM and the `app.slice` limit. On this host (measured 2026-12-26): RAM 30.25 GiB, `app.slice` `memory.high`
+21.17 GiB, so the budget is **12.70 GiB**.
+
+| Running together | Claimed | Result |
+|---|---|---|
+| 3 × 4G (the default) | 12 GiB | admitted; a fourth 4G job would make 16 GiB and is not |
+| 4 × 3G (`--slots 4 -m 3G`) | 12 GiB | admitted; `bounded-run` throttles each from 2.25 GiB, so only for light jobs |
+| 2 × 6G | 12 GiB | admitted, as before |
+| 8G + 4G | 12 GiB | admitted |
+| 8G + 6G | 14 GiB | the second is BLOCKED (rc 2) after `--wait` |
+| one job above 12.70 GiB | n/a | BLOCKED (rc 2) at once |
+
+Pre-push gate 6, `zero-gap-verify` and the content-boundary scan ask for 6G explicitly, as they had before; their real peaks
+are not measured. Gate 1 uses the 4G default (peak 0.45 GiB on a cold cache, 2026-12-26).
+`bash scripts/agent-admit.sh --check` prints what is claimed and what is free. There is no queue: small jobs can overtake a
+waiting 8G job. An older copy of the script does not respect the budget, although its running jobs are counted.
+
+**Fast drive for new runs.** `. scripts/env-fast.sh` points clones (`$AGENT_WT_ROOT`), the shared Go caches and the temp
+files of admitted jobs at `$VASIC_FAST_STORE` ([`storage-policy.md`](storage-policy.md)). Mutation runs set
+`GOCACHE="$AGENT_MUT_GOCACHE"`, so that cache can be cleared alone. It is opt-in and returns 2 without setting anything when
+the drive is missing or has less than 100 GiB free. Never source it in a run that has already started.
 
 **Defense in depth — the project guard (wired as the second `PreToolUse` hook, b44c9b0).**
 `scripts/hooks/guard-project-catalogue.sh` reads each command with a shell lexer (continuations, quoting, brace
@@ -296,6 +319,10 @@ HOST RESOURCE SAFETY (docs/AGENT_GUARDRAILS.md section D) — binding for this t
   bash "$HOME/Projects/vasic/scripts/agent-admit.sh" --tag <name> -- <cmd>
   and everything else heavy under bounded-run -m <MEM> -T <SECONDS> --. A refusal means "wait for the next
   wave": report it, do not retry in a loop.
+- The default memory cap is 4G. A job that needs more says so (-m 6G or -m 8G) and then takes more of the shared
+  budget; a cap that is too small gets the job throttled or killed.
+- New runs keep clones, Go caches and temp files on the fast drive: . "$HOME/Projects/vasic/scripts/env-fast.sh"
+  before cloning, then clone into "$AGENT_WT_ROOT". Never source it half way through a run.
 - No for-loops that spawn parallel jobs. At most one heavy command at a time per agent.
 - Remove your scratch dir when done.
 ```

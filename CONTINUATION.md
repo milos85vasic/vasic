@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T11:46:01Z
-    Synced-Commit: d8d5ff8f22ca
+    Last-Updated: 2026-12-26T13:13:09Z
+    Synced-Commit: 30bdbd327b4f
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-26 (heavy slots 3 and a memory budget; branch `task/admission-slots-3-2026-12-26`; VSC-481)
+
+`scripts/agent-admit.sh`: default 3 slots at 4G (was 2 at 6G), and the `-m` caps of all admitted jobs together may not exceed 60 % of min(RAM, `app.slice` limit), 12.70 GiB on this host; over budget is BLOCKED, rc 2. 6G and 8G jobs still run by asking with `-m`. New opt-in `scripts/env-fast.sh` puts new clones, Go caches and the temp root on the fast drive. The operator's checkout uses this only after it pulls the merge. Open in VSC-481: disk load before/after, and a live trial of three heavy jobs. No gitlink moved. PR opened, not merged.
 
 ## UPDATE 2026-12-26 (current state, after PR #212; branch `task/umbrella-docs-freshness-2026-12-25`; VSC-436)
 

@@ -4580,13 +4580,13 @@ WHAT: the gate runner is serial, keeps no per-gate time and compares the gates i
 
 ## VSC-481 — Move agent work trees and Go caches to the NVMe, then raise heavy admission slots from 2 to 3
 
-**Status:** Queued
+**Status:** In progress
 **Type:** Task
 **Severity:** medium
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: active work trees and Go caches sit on the rotating disk, which was 92 to 111 percent busy when sampled, while the NVMe was 1 to 14 percent busy. Operator decision 2026-12-25: move first, then use 3 slots. Archives stay on the large disk. Do not move anything under a running job, and keep free space on the NVMe under watch because it also holds the system. Only after the move is measured, change the default of --slots in scripts/agent-admit.sh, its header and the text in docs/AGENT_GUARDRAILS.md. ACCEPTANCE: disk load before and after the move is recorded, then three heavy jobs run together with memory pressure inside the limits of agent-admit.sh, and its --prove-failure exits 0. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+WHAT: active work trees and Go caches sit on the rotating disk, which was 92 to 111 percent busy when sampled, while the NVMe was 1 to 14 percent busy. Operator decision 2026-12-25: move first, then use 3 slots. Operator instruction 2026-12-26 changed the order: raise the limit now, host safety unchanged. DONE IN THE PULL REQUEST of branch task/admission-slots-3-2026-12-26: scripts/agent-admit.sh defaults to 3 slots at 4G and refuses (BLOCKED, rc 2) when the -m caps of all admitted jobs would exceed 60 percent of the smaller of RAM and the app.slice limit, 12.70 GiB on this host; scripts/env-fast.sh is an opt-in environment that puts new clones, Go caches and temp files on the fast drive. OPEN: use it for new runs and record disk load before and after; run three heavy jobs together and record memory pressure; switch the mutation and release-candidate scripts after the current release candidate. Archives stay on the large disk. Do not move anything under a running job, and keep 100 GiB free on the fast drive because it also holds the container storage. ACCEPTANCE: disk load before and after the move is recorded, then three heavy jobs run together with memory pressure inside the limits of agent-admit.sh, and its --prove-failure exits 0. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
 
 ## VSC-482 — Use PROVISIONAL-DONE and VERIFIED-DONE labels in the trackers (section 11.4.290)
 

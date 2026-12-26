@@ -182,7 +182,7 @@ zgv_verify() {
     # pre-check or a bounded-run timeout is rc 2 — never a pass, never a refusal of closure.
     [ -f "$ZGV_ADMIT" ] || { zgv_say "admission controller missing: $ZGV_ADMIT"; return 2; }
     if ! bash "$ZGV_ADMIT" --is-admitted; then
-        bash "$ZGV_ADMIT" --verdict3 --tag zero-gap-verify -- bash "$ZGV_HERE/zero-gap-verify.sh" "${zgv_argv[@]}"
+        bash "$ZGV_ADMIT" --verdict3 --tag zero-gap-verify -m "${AGENT_ADMIT_MEM:-6G}" -- bash "$ZGV_HERE/zero-gap-verify.sh" "${zgv_argv[@]}"
         return $?
     fi
 

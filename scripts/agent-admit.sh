@@ -5,7 +5,8 @@
 # three browsers, go test, podman builds, full content-boundary scans) while writing multi-GB copies into
 # RAM-backed /tmp. app.slice hit its MemoryHigh, the kernel went into a direct-reclaim storm (sys CPU
 # 1108%, load 430, PSI memory full 53-92%) and the box stalled; nothing bounded HOW MANY heavy jobs ran.
-# This wrapper is that bound: a slot semaphore plus three pressure pre-checks, then the command runs
+# This wrapper is that bound: a slot semaphore, a memory budget over all admitted jobs and five pressure
+# pre-checks, then the command runs
 # under `bounded-run` (its own cgroup scope with a memory cap, a wall clock and an on-disk TMPDIR).
 #
 # USAGE
@@ -14,19 +15,35 @@
 #   agent-admit.sh --is-admitted    rc 0 when THIS process already runs inside an admitted run
 #   agent-admit.sh --prove-failure  §1.1 paired proof (controls + mutations + wiring)
 #
-#   --slots N     heavy slots (default 2): lock files <scratch>/slots/slot-0..N-1. agent-admit itself
+#   --slots N     heavy slots (default 3): lock files <scratch>/slots/slot-0..N-1. agent-admit itself
 #                 holds the lock for the WHOLE run and stays alive as CMD's parent; CMD runs with the lock fd
 #                 CLOSED, so a child that outlives CMD (or escapes into another scope) cannot keep a slot.
-#                 The slot file records pid=<holder> and boot=<boot_id> for the nesting check.
+#                 The slot file records pid=<holder> and boot=<boot_id> for the nesting check, and mem=<bytes>
+#                 for the memory budget below. The slot count alone never admits a job the budget forbids.
 #   --wait SECS   how long to wait for a free slot (default $AGENT_ADMIT_WAIT or 300); then refused
 #   --tag T       label for the scope name and messages: the WHOLE string must match ^[A-Za-z0-9_.-]{1,40}$
-#   -m / -T       bounded-run MemoryMax and wall clock (default $AGENT_ADMIT_MEM or 6G, $AGENT_ADMIT_TIMEOUT
-#                 or 3600)
+#   -m / -T       bounded-run MemoryMax and wall clock (default $AGENT_ADMIT_MEM or 4G, $AGENT_ADMIT_TIMEOUT
+#                 or 3600). MEM is bytes or an integer with K, M, G or T (1024-based); anything else is rc 2.
+#                 A job that needs more (release candidate, browsers, archives) asks for it: -m 6G or -m 8G.
 #   --verdict3    for three-valued callers (0 holds / 1 finding / 2 cannot determine): a refusal, an
 #                 undeterminable pre-check, and ANY rc >= 124 (124 bounded-run timeout, 125 bounded-run error,
 #                 126 not executable, 127 not found, 128+N death by signal N — 137 is SIGKILL, e.g. the -m
 #                 memory cap) all become rc 2: NEVER a pass and never mistakable for a finding. CMD's 0/1/2 and
 #                 other rcs below 124 pass through.
+#
+# MEMORY BUDGET (§12.6). The -m caps of ALL running admitted jobs plus this one must stay within
+#   60% of min(MemTotal, app.slice memory.high; memory.max when high is "max").
+#   There is no switch that raises it. The slice limit counts because every admitted job runs inside
+#   app.slice next to the agent sessions; this is the canon formula (host_capacity.sh, hc_derive_jobs) with the
+#   tightest limit of the cgroup chain. Measured on host anton, 2026-12-26: MemTotal 30.25 GiB, memory.high
+#   21.17 GiB => budget 12.70 GiB => 3 jobs of 4G, or 4 of 3G, or 2 of 6G, or 8G + 4G. (60% of MemTotal alone
+#   would be 18.15 GiB, but it leaves the agent sessions almost nothing.)
+#   A job larger than the whole budget is BLOCKED (rc 2) at once; one that does not fit beside the running
+#   jobs waits up to --wait and is then BLOCKED (rc 2). The sum is taken and recorded under one lock
+#   (<slots>/ledger.lock), so two simultaneous starts cannot both take the same headroom. A holder without a
+#   mem= record (an agent-admit from before 2026-12-26) counts with the memory.max of its scope, or with 6G,
+#   the default of that time, when the scope cannot be read.
+#   Light jobs: `--slots 4 -m 3G`. bounded-run throttles at 75% of -m, so 3G throttles from 2.25 GiB.
 #
 # PRE-CHECKS (after a slot is held; any one failing refuses):
 #   memory PSI    /proc/pressure/memory  `some avg10` < $AGENT_ADMIT_PSI_MAX (15)
@@ -60,7 +77,9 @@
 # currently locked, its recorded boot id is this boot, and its recorded holder pid is an ANCESTOR of the
 # caller. A forged env var naming another job's (locked) slot is therefore not trusted.
 #
-# HONEST LIMITS. Admission is cooperative: work started without this wrapper is not counted, and the
+# HONEST LIMITS. Admission is cooperative: work started without this wrapper is not counted, an older copy of
+# this script neither reads nor respects the budget, there is no queue (a large job can be overtaken by small
+# ones for its whole --wait), and the
 # AGENT_ADMIT_* tunables can loosen the thresholds (they are recorded in every message). The checks are a
 # point-in-time sample; a job admitted at low pressure can still create pressure. It complements, and
 # does not replace, bounded-run's cgroup caps.
@@ -83,6 +102,9 @@ BOOT_ID_FILE="${AGENT_ADMIT_BOOT_ID_FILE:-/proc/sys/kernel/random/boot_id}"
 CG_DIR="${AGENT_ADMIT_CGROUP:-/sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/app.slice}"
 SLICE_MAX="${AGENT_ADMIT_SLICE_MAX_PCT:-85}"
 BR="${AGENT_ADMIT_BOUNDED_RUN-$(command -v bounded-run 2>/dev/null)}"
+
+MEM_PCT=60                      # §12.6 ceiling; a constant on purpose (§12.6 has no override)
+LEGACY_MEM=6G                   # -m default before the budget existed; assumed for a holder that recorded none
 
 say() { printf 'agent-admit: %s\n' "$*" >&2; }
 
@@ -155,16 +177,20 @@ check_threads() {
 }
 
 read_num() { local v; v=$(cat -- "$1" 2>/dev/null) || return 1; printf '%s' "$v"; }
-check_slice() {
-    local cur high lim inact work wpct rpct
-    cur=$(read_num "$CG_DIR/memory.current") && high=$(read_num "$CG_DIR/memory.high") \
-        || { say "CANNOT DETERMINE: cannot read memory.current/memory.high under $CG_DIR"; return 2; }
-    lim=$high
+slice_limit() { # the finite memory limit of app.slice in bytes (memory.high, else memory.max); rc 2 when there is none
+    local lim
+    lim=$(read_num "$CG_DIR/memory.high") || { say "CANNOT DETERMINE: cannot read memory.high under $CG_DIR"; return 2; }
     if [ "$lim" = max ]; then
         lim=$(read_num "$CG_DIR/memory.max") || { say "CANNOT DETERMINE: memory.high is max and memory.max unreadable ($CG_DIR)"; return 2; }
     fi
-    case "$cur$lim" in *[!0-9]*) say "CANNOT DETERMINE: no finite memory limit on $CG_DIR (high=$high); set AGENT_ADMIT_CGROUP to a limited slice"; return 2 ;; esac
-    [ "$lim" -gt 0 ] || { say "CANNOT DETERMINE: zero memory limit on $CG_DIR"; return 2; }
+    case "$lim" in ''|0|*[!0-9]*) say "CANNOT DETERMINE: no finite memory limit on $CG_DIR (limit='$lim'); set AGENT_ADMIT_CGROUP to a limited slice"; return 2 ;; esac
+    printf '%s' "$lim"
+}
+check_slice() {
+    local cur lim inact work wpct rpct
+    lim=$(slice_limit) || return 2
+    cur=$(read_num "$CG_DIR/memory.current") || cur=''
+    case "$cur" in ''|*[!0-9]*) say "CANNOT DETERMINE: cannot read memory.current under $CG_DIR"; return 2 ;; esac
     inact=$(sed -n 's/^inactive_file //p' "$CG_DIR/memory.stat" 2>/dev/null)
     case "$inact" in ''|*[!0-9]*) say "CANNOT DETERMINE: inactive_file unreadable in $CG_DIR/memory.stat"; return 2 ;; esac
     work=$(( cur > inact ? cur - inact : 0 ))
@@ -183,6 +209,48 @@ prechecks() {
         if [ "$rc" -eq 1 ]; then worst=1; elif [ "$rc" -eq 2 ] && [ "$worst" -eq 0 ]; then worst=2; fi
     done
     return "$worst"
+}
+
+# ---- memory budget (§12.6): the sum of the -m caps of all admitted jobs ---------------------------------
+mem_bytes() { # systemd-style size -> bytes; rc 1 for anything that is not a positive integer size
+    local n u
+    [[ "$1" =~ ^([0-9]{1,15})$ || "$1" =~ ^([0-9]{1,6})([KMGT])$ ]] || return 1
+    n=$((10#${BASH_REMATCH[1]})); u=${BASH_REMATCH[2]:-}
+    case "$u" in K) n=$((n << 10)) ;; M) n=$((n << 20)) ;; G) n=$((n << 30)) ;; T) n=$((n << 40)) ;; esac
+    [ "$n" -gt 0 ] || return 1
+    printf '%s' "$n"
+}
+mem_budget() { # bytes that all admitted jobs together may claim
+    local tot lim
+    tot=$(sed -n 's/^MemTotal: *\([0-9]*\) kB$/\1/p' "$MEMINFO" 2>/dev/null)
+    case "$tot" in ''|0|*[!0-9]*) say "CANNOT DETERMINE: MemTotal unreadable in $MEMINFO"; return 2 ;; esac
+    lim=$(slice_limit) || return 2
+    [ $((tot * 1024)) -lt "$lim" ] && lim=$((tot * 1024))
+    printf '%s' $((lim / 100 * MEM_PCT))
+}
+held_mem() { # $1 = own slot file ('' = none): bytes claimed by every other LOCKED slot, whatever its number
+    local f fd m tag pid sum=0
+    for f in "$SLOTS_DIR"/slot-[0-9]*; do
+        [ -e "$f" ] && [ "$f" != "$1" ] || continue
+        [ -r "$f" ] || chmod 600 -- "$f" 2>/dev/null
+        { exec {fd}<"$f"; } 2>/dev/null || { say "CANNOT DETERMINE: cannot open $f to read its memory claim"; return 2; }
+        if flock -n "$fd"; then exec {fd}<&-; continue; fi   # not locked: a finished job
+        exec {fd}<&-
+        m=$(sed -n 's/^mem=//p' "$f" 2>/dev/null)
+        if ! mem_bytes "$m" >/dev/null; then
+            tag=$(sed -n 's/^tag=//p' "$f" 2>/dev/null); pid=$(sed -n 's/^pid=//p' "$f" 2>/dev/null)
+            m=$(read_num "$CG_DIR/bounded-run-admit-$tag-$pid.scope/memory.max")
+            mem_bytes "$m" >/dev/null || m=$LEGACY_MEM
+        fi
+        sum=$((sum + $(mem_bytes "$m")))
+    done
+    printf '%s' "$sum"
+}
+gib() { awk -v b="$1" 'BEGIN{printf "%.2f GiB", b / 1073741824}'; }
+show_budget() { # --check only
+    local b h
+    b=$(mem_budget) && h=$(held_mem '') || return 2
+    echo "metric admitted_mem=$(gib "$h") budget=$(gib "$b") free=$(gib $((b - h))) (${MEM_PCT}% of min(MemTotal, app.slice limit))"
 }
 
 # ---- nesting: is THIS process inside an admitted run? (the slot must be real AND locked) ---------------
@@ -216,7 +284,7 @@ refuse() { # $1 = 1 refused | 2 undet; maps under --verdict3
 }
 
 admit_and_run() {
-    local slots=2 tag=job wait="${AGENT_ADMIT_WAIT:-300}" mem="${AGENT_ADMIT_MEM:-6G}" tmo="${AGENT_ADMIT_TIMEOUT:-3600}"
+    local slots=3 tag=job wait="${AGENT_ADMIT_WAIT:-300}" mem="${AGENT_ADMIT_MEM:-4G}" tmo="${AGENT_ADMIT_TIMEOUT:-3600}"
     VERDICT3=0
     while [ "$#" -gt 0 ]; do
         case "$1" in
@@ -243,8 +311,19 @@ admit_and_run() {
 
     mkdir -p -- "$SLOTS_DIR" 2>/dev/null && chmod 700 -- "$SCRATCH" "$SLOTS_DIR" 2>/dev/null \
         || { say "CANNOT DETERMINE: cannot create slot dir $SLOTS_DIR"; refuse 2; }
-    local deadline=$(( $(date +%s) + wait )) i fd='' slot=''
+    local want budget held
+    want=$(mem_bytes "$mem") || { say "bad -m '$mem' (bytes, or an integer with K, M, G or T)"; refuse 2; }
+    budget=$(mem_budget) || refuse 2
+    if [ "$want" -gt "$budget" ]; then
+        say "BLOCKED: metric=admitted_mem — -m $mem ($(gib "$want")) is more than the whole budget $(gib "$budget") (§12.6: ${MEM_PCT}% of the memory limit); it can never be admitted on this host"
+        refuse 2
+    fi
+    local deadline=$(( $(date +%s) + wait )) i fd='' slot='' lfd
+    exec {lfd}>>"$SLOTS_DIR/ledger.lock" || { say "CANNOT DETERMINE: cannot open $SLOTS_DIR/ledger.lock"; refuse 2; }
     while :; do
+        # Slot pick, budget sum and holder record are one step under the ledger lock (held for milliseconds).
+        flock -w 5 "$lfd" || { say "CANNOT DETERMINE: $SLOTS_DIR/ledger.lock stayed locked for 5s"; refuse 2; }
+        slot=''; held=''
         for ((i = 0; i < slots; i++)); do
             # Slot files are ephemeral state: after a reboot no lock is held and every file is free again.
             # A stale file left unwritable (e.g. mode 000) is repaired once; only a second failure is rc 2.
@@ -252,19 +331,30 @@ admit_and_run() {
                 chmod 600 -- "$SLOTS_DIR/slot-$i" 2>/dev/null
                 exec {fd}>>"$SLOTS_DIR/slot-$i" || { say "CANNOT DETERMINE: cannot open $SLOTS_DIR/slot-$i"; refuse 2; }
             fi
-            if flock -n "$fd"; then slot="$SLOTS_DIR/slot-$i"; break 2; fi
+            if flock -n "$fd"; then slot="$SLOTS_DIR/slot-$i"; break; fi
             exec {fd}>&-
         done
+        if [ -n "$slot" ]; then
+            held=$(held_mem "$slot") || refuse 2
+            [ $((held + want)) -le "$budget" ] && break
+            slot=''; exec {fd}>&-   # a slot is free but the memory is not: give the slot back and wait
+        fi
+        flock -u "$lfd"
         if [ "$(date +%s)" -ge "$deadline" ]; then
+            if [ -n "$held" ]; then
+                say "BLOCKED: metric=admitted_mem — running jobs claim $(gib "$held"), -m $mem would exceed the budget $(gib "$budget") (waited ${wait}s, tag=$tag); run it in a later wave or with a smaller -m"
+                refuse 2
+            fi
             say "REFUSED: metric=slots — all $slots heavy slot(s) busy for ${wait}s (tag=$tag); run it in a later wave"
             refuse 1
         fi
         sleep 2
     done
     chmod 600 -- "$slot" 2>/dev/null || true
-    # holder record for the nesting check (the lock is on the fd; this rewrite does not drop it)
-    printf 'pid=%s\nboot=%s\ntag=%s\nstarted=%s\n' "$$" "$(boot_id)" "$tag" "$(date -Is)" >"$slot" 2>/dev/null \
+    # holder record for the nesting check and the budget (the lock is on the fd; this rewrite does not drop it)
+    printf 'pid=%s\nboot=%s\ntag=%s\nstarted=%s\nmem=%s\n' "$$" "$(boot_id)" "$tag" "$(date -Is)" "$want" >"$slot" 2>/dev/null \
         || { flock -u "$fd"; exec {fd}>&-; say "CANNOT DETERMINE: cannot record the holder in $slot"; refuse 2; }
+    exec {lfd}>&-   # releases the ledger lock
 
     local prc
     prechecks >&2; prc=$?
@@ -278,7 +368,7 @@ admit_and_run() {
         refuse 2
     fi
     export AGENT_ADMITTED_SLOT="$slot" AGENT_ADMITTED_TAG="$tag"
-    say "ADMITTED tag=$tag slot=$slot -> bounded-run -m $mem -T $tmo"
+    say "ADMITTED tag=$tag slot=$slot mem=$(gib "$want") admitted_total=$(gib $((held + want))) budget=$(gib "$budget") -> bounded-run -m $mem -T $tmo"
     local -a argv=("$BR" -q -m "$mem" -T "$tmo" -n "admit-${tag}-$$" -- "$@")
     # agent-admit stays alive as the lock holder and CMD's parent; CMD gets the lock fd CLOSED
     local rc
@@ -307,8 +397,10 @@ prove() {
     # A fixture world: fake PSI, a fake cgroup dir, a fake bounded-run that records its argv and runs CMD.
     mkdir -p "$T/cg" "$T/scr"
     psi() { printf 'some avg10=%s avg60=0.00 avg300=0.00 total=1\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1\n' "$1" >"$T/psi"; }
-    cg() { printf '%s\n' "$1" >"$T/cg/memory.current"; printf '%s\n' "$2" >"$T/cg/memory.high"; printf '%s\n' "${3:-max}" >"$T/cg/memory.max"
-           printf 'anon 1\ninactive_file %s\n' "${4:-0}" >"$T/cg/memory.stat"; }
+    # cg CURRENT HIGH MAX INACTIVE in units where 10000 is the real app.slice limit of host anton (21.17 GiB)
+    cgu() { case "$1" in max) echo max ;; *) echo $(($1 * 2273511)) ;; esac; }
+    cg() { cgu "$1" >"$T/cg/memory.current"; cgu "$2" >"$T/cg/memory.high"; cgu "${3:-max}" >"$T/cg/memory.max"
+           printf 'anon 1\ninactive_file %s\n' "$(cgu "${4:-0}")" >"$T/cg/memory.stat"; }
     printf '#!/usr/bin/env bash\necho "$*" >>"%s/br.argv"\nwhile [ "$1" != -- ]; do shift; done; shift\nexec "$@"\n' "$T" >"$T/fake-br"
     chmod +x "$T/fake-br"
     # OV_* override one fixture input for a single case (the fixture defaults are set here, so a plain
@@ -323,7 +415,7 @@ prove() {
     psi 0.50; cg 1000 10000 max 0
     # A1 healthy host: CMD runs under bounded-run with the default caps, its rc is returned
     rm -f "$T/br.argv"; A --tag a1 -- bash -c 'exit 7' 2>/dev/null; rc=$?
-    [ "$rc" -eq 7 ] && grep -q -- '-m 6G -T 3600 -n admit-a1-' "$T/br.argv" && ok "A1 admitted: CMD rc 7 returned, run under bounded-run -m 6G -T 3600" || bad "A1 rc=$rc argv=$(cat "$T/br.argv" 2>/dev/null)"
+    [ "$rc" -eq 7 ] && grep -q -- '-m 4G -T 3600 -n admit-a1-' "$T/br.argv" && ok "A1 admitted: CMD rc 7 returned, run under bounded-run -m 4G -T 3600" || bad "A1 rc=$rc argv=$(cat "$T/br.argv" 2>/dev/null)"
     # A2 PSI over threshold => rc 1, message names the metric, CMD not run
     psi 22.00; rm -f "$T/ran"; out=$(A -- touch "$T/ran" 2>&1); rc=$?
     [ "$rc" -eq 1 ] && [ ! -e "$T/ran" ] && printf '%s' "$out" | grep -q 'memory PSI some avg10=22.00' && ok "A2 PSI 22 refused rc 1, metric named, CMD not run" || bad "A2 rc=$rc out=$out"
@@ -421,6 +513,55 @@ prove() {
     OV_NPROC=unlimited AGENT_ADMIT_THREADS_MAX_FILE="$T/absent-threads-max" A -- true 2>/dev/null; rc=$?
     printf '1000000\n' >"$T/threads-max"; OV_NPROC=unlimited AGENT_ADMIT_THREADS_MAX_FILE="$T/threads-max" A -- true 2>/dev/null; local rc21=$?
     [ "$rc" -eq 2 ] && [ "$rc21" -eq 0 ] && ok "A21 unlimited nproc + unreadable threads-max => rc 2; readable => admitted" || bad "A21 rc=$rc/$rc21"
+    # A22-A30: the slot default and the memory budget. Fixture budget: 60% of 21.17 GiB = 12.70 GiB.
+    hold() { # $1 name, rest: agent-admit options -> a background job that runs until $T/go-$1 exists
+        local n=$1; shift; rm -f "$T/up-$n" "$T/go-$n"
+        A "$@" --tag "$n" -- bash -c "touch '$T/up-$n'; for ((k = 0; k < 600; k++)); do [ -e '$T/go-$n' ] && exit 0; sleep 0.1; done" 2>/dev/null &
+        HP=$!; local k=0; while [ ! -e "$T/up-$n" ] && [ "$k" -lt 50 ] && kill -0 "$HP" 2>/dev/null; do sleep 0.1; k=$((k + 1)); done; }
+    drop() { local n; for n in "$@"; do touch "$T/go-$n"; done; wait; }
+    ran() { [ -e "$T/ran" ] && echo ran || echo not-run; }
+    # A22 with no options, three jobs run together and a fourth is refused for want of a slot
+    hold d1; hold d2; rm -f "$T/ran"; A --tag d3 -- touch "$T/ran" 2>/dev/null; rc=$?; local r22; r22=$(ran)
+    hold d3; out=$(A --tag d4 -- true 2>&1); local rc22=$?; drop d1 d2 d3
+    [ "$rc" -eq 0 ] && [ "$r22" = ran ] && [ "$rc22" -eq 1 ] && printf '%s' "$out" | grep -q 'metric=slots.*all 3 heavy' \
+        && ok "A22 defaults: a third 4G job is admitted beside two, a fourth is refused (metric=slots)" || bad "A22 rc=$rc/$r22/$rc22 out=$out"
+    # A23 a free slot is not enough: beside an 8G job, 6G is BLOCKED rc 2 and never runs; 4G fits (12 of 12.70)
+    hold big -m 8G; rm -f "$T/ran"; out=$(A --slots 4 -m 6G -- touch "$T/ran" 2>&1); rc=$?; local r23; r23=$(ran)
+    A --slots 4 -m 4G -- true 2>/dev/null; local rc23=$?; drop big
+    [ "$rc" -eq 2 ] && [ "$r23" = not-run ] && printf '%s' "$out" | grep -q 'BLOCKED: metric=admitted_mem' && [ "$rc23" -eq 0 ] \
+        && ok "A23 8G + 6G is BLOCKED rc 2 (CMD not run), 8G + 4G is admitted" || bad "A23 rc=$rc/$r23/$rc23 out=$out"
+    # A24 more than the whole budget is BLOCKED at once, without using up --wait
+    local t24=$SECONDS; rm -f "$T/ran"; out=$(A --wait 60 -m 13G -- touch "$T/ran" 2>&1); rc=$?
+    [ "$rc" -eq 2 ] && [ "$(ran)" = not-run ] && [ $((SECONDS - t24)) -lt 20 ] && printf '%s' "$out" | grep -q 'can never be admitted' \
+        && ok "A24 -m 13G over the 12.70 GiB budget is BLOCKED rc 2 without waiting" || bad "A24 rc=$rc $(ran) out=$out"
+    # A25 a holder without mem= (older agent-admit) counts 6G, or the memory.max of its scope when readable
+    legacy() { # $1 -m of the new job -> its rc while an old-style holder has slot-0
+        ( exec {f}>>"$T/scr/slots/slot-0"; flock -n "$f" || exit 9; printf 'pid=4242\nboot=x\ntag=old\n' >"$T/scr/slots/slot-0"
+          A --slots 4 -m "$1" -- true 2>/dev/null {f}>&-; echo $? ); }
+    local l1 l2 l3; l1=$(legacy 6G); l2=$(legacy 7G)
+    mkdir -p "$T/cg/bounded-run-admit-old-4242.scope"; echo 8589934592 >"$T/cg/bounded-run-admit-old-4242.scope/memory.max"
+    l3=$(legacy 6G); rm -r "$T/cg/bounded-run-admit-old-4242.scope"
+    [ "$l1/$l2/$l3" = 0/2/2 ] && ok "A25 a holder without a mem record counts 6G, or its scope's real 8G" || bad "A25 $l1/$l2/$l3"
+    # A26 sizes that cannot be summed are rc 2, never treated as zero
+    local v26=0 m26; for m26 in 0 0G 50% infinity 1.5G 4g -1 ''; do A -m "$m26" -- true 2>/dev/null; [ $? -eq 2 ] || v26=$((v26 + 1)); done
+    A -m 4294967296 -- true 2>/dev/null || v26=$((v26 + 1)); A -m 4096M -- true 2>/dev/null || v26=$((v26 + 1))
+    [ "$v26" -eq 0 ] && ok "A26 unusable -m values are rc 2; plain bytes and 4096M are accepted" || bad "A26 $v26 cases wrong"
+    # A27 RAM smaller than the slice limit binds: 8 GiB host => 4.80 GiB budget
+    meminfo 8388608 1000; A -m 4G -- true 2>/dev/null; rc=$?; A -m 5G -- true 2>/dev/null; local rc27=$?; meminfo 31717516 122260
+    [ "$rc" -eq 0 ] && [ "$rc27" -eq 2 ] && ok "A27 on an 8 GiB host 4G is admitted and 5G is BLOCKED" || bad "A27 rc=$rc/$rc27"
+    # A28 four 8G jobs started at the same moment: exactly one runs
+    rm -f "$T"/race-*; local k28; for k28 in 1 2 3 4; do A --slots 4 -m 8G -- bash -c "touch '$T/race-$k28'; sleep 5" 2>/dev/null & done; wait
+    k28=$(find "$T" -maxdepth 1 -name 'race-*' | wc -l)
+    [ "$k28" -eq 1 ] && ok "A28 of four simultaneous 8G starts exactly one runs" || bad "A28 $k28 ran"
+    # A29 a blocked job waits and is admitted when the memory is released
+    hold w1 -m 8G; ( sleep 3; touch "$T/go-w1" ) & A --wait 30 -m 8G -- true 2>/dev/null; rc=$?; drop w1
+    [ "$rc" -eq 0 ] && ok "A29 a blocked 8G job is admitted once the running 8G job ends" || bad "A29 rc=$rc"
+    # A30 the sum is made only under the ledger lock: while another process keeps it, the result is rc 2
+    ledger_busy() { ( exec {f}>>"$T/scr/slots/ledger.lock"; flock "$f"; A -- true 2>/dev/null {f}>&-; echo $? ); }
+    rc=$(ledger_busy); [ "$rc" = 2 ] && ok "A30 ledger lock kept by another process: rc 2, no unsummed admission" || bad "A30 rc=$rc"
+    # A31 --check reports the budget and what is claimed
+    hold c1 -m 8G; out=$(A --check 2>&1); rc=$?; drop c1
+    [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q 'admitted_mem=8.00 GiB budget=12.70 GiB free=4.70 GiB' && ok "A31 --check prints 8.00 of 12.70 GiB claimed" || bad "A31 rc=$rc out=$out"
     # W1-W3 wiring: each heavy entry point turns an admission refusal into rc 2 (never a pass, never a finding)
     psi 40
     local E=(AGENT_SCRATCH_ROOT="$T/scr" AGENT_ADMIT_PSI_FILE="$T/psi" AGENT_ADMIT_CGROUP="$T/cg" AGENT_ADMIT_TMPFS="$T/absent-mount" AGENT_ADMIT_MEMINFO="$T/meminfo" AGENT_ADMIT_NPROC_LIMIT=10000 AGENT_ADMIT_THREADS_LIVE=100 AGENT_ADMIT_BOUNDED_RUN="$T/fake-br" AGENT_ADMIT_WAIT=0)
@@ -507,15 +648,39 @@ sys.exit(3) if o not in s else open(sys.argv[4],"w").write(s.replace(o,n,1))' "$
         printf 'pid=%s\nboot=\ntag=x\n' "$BASHPID" >"$T/scr/slots/slot-0"
         AGENT_SCRATCH_ROOT="$T/scr" AGENT_ADMITTED_SLOT="$T/scr/slots/slot-0" AGENT_ADMIT_BOOT_ID_FILE="$T/absent-bootid" bash "$T/m11.sh" --is-admitted {f11}>&-; echo $? ) )
     [ "$rc11" = 0 ] && ok "M11 a mutant comparing two empty boot ids trusts the forged record (A20 would FAIL)" || bad "M11 is-admitted=$rc11"
+    # M12 budget comparison neutered => A23's 8G + 6G runs
+    mut m12 '[ $((held + want)) -le "$budget" ] && break' 'break'
+    hold big -m 8G; SCRIPT="$T/m12.sh" A --slots 4 -m 6G -- true 2>/dev/null; rc=$?; drop big
+    [ "$rc" -eq 0 ] && ok "M12 a mutant without the budget comparison admits 8G + 6G (A23 would FAIL)" || bad "M12 rc=$rc"
+    # M13 default slots back to 2 => A22's third job is refused
+    mut m13 'local slots=3 tag=job' 'local slots=2 tag=job'
+    hold d1; hold d2; SCRIPT="$T/m13.sh" A -- true 2>/dev/null; rc=$?; drop d1 d2
+    [ "$rc" -eq 1 ] && ok "M13 a mutant with 2 default slots refuses the third job (A22 would FAIL)" || bad "M13 rc=$rc"
+    # M14 holders without a record ignored => A25's 6G + 7G is admitted
+    mut m14 'mem_bytes "$m" >/dev/null || m=$LEGACY_MEM' 'mem_bytes "$m" >/dev/null || continue'
+    rc=$(SCRIPT="$T/m14.sh" legacy 7G)
+    [ "$rc" = 0 ] && ok "M14 a mutant that ignores holders without a mem record admits 6G + 7G (A25 would FAIL)" || bad "M14 rc=$rc"
+    # M15 MemTotal ignored => A27's 8 GiB host admits 5G
+    mut m15 '[ $((tot * 1024)) -lt "$lim" ] && lim=$((tot * 1024))' ':'
+    meminfo 8388608 1000; SCRIPT="$T/m15.sh" A -m 5G -- true 2>/dev/null; rc=$?; meminfo 31717516 122260
+    [ "$rc" -eq 0 ] && ok "M15 a mutant that ignores MemTotal admits 5G on an 8 GiB host (A27 would FAIL)" || bad "M15 rc=$rc"
+    # M16 ledger lock not taken => A30 is admitted while another process is summing
+    mut m16 'flock -w 5 "$lfd" ||' 'true ||'
+    rc=$(SCRIPT="$T/m16.sh" ledger_busy)
+    [ "$rc" = 0 ] && ok "M16 a mutant that skips the ledger lock admits during another sum (A30 would FAIL)" || bad "M16 rc=$rc"
+    # M17 ceiling loosened to 100% => A24's 13G is admitted
+    mut m17 'MEM_PCT=60 ' 'MEM_PCT=100 '
+    SCRIPT="$T/m17.sh" A -m 13G -- true 2>/dev/null; rc=$?
+    [ "$rc" -eq 0 ] && ok "M17 a mutant with a 100% ceiling admits 13G (A24 would FAIL)" || bad "M17 rc=$rc"
     echo "agent-admit --prove-failure: $pass passed, $fail failed"
     [ "$fail" -eq 0 ]
 }
 
 case "${1:-}" in
     --prove-failure) prove; exit $? ;;
-    --check) prechecks; exit $? ;;
+    --check) prechecks; rc=$?; show_budget || { [ "$rc" -eq 1 ] || rc=2; }; exit "$rc" ;;
     --is-admitted) is_admitted; exit $? ;;
-    -h|--help) sed -n '2,52p' "$SELF"; exit 0 ;;
+    -h|--help) sed -n '2,/^# NESTING/{/^# NESTING/d;p}' "$SELF"; exit 0 ;;
     '') say "usage: $0 [--slots N] [--tag T] [--wait S] [--verdict3] [-m MEM] [-T S] -- CMD... | --check | --is-admitted | --prove-failure"; exit 2 ;;
     *) admit_and_run "$@" ;;
 esac
