@@ -1922,7 +1922,8 @@ func fileDigest(path string) (string, error) {
 // `gap freeze`: rc 0 passes, rc 1 is a finding (freeze refused), anything else
 // — including an absent or unrunnable scanner — is "could not determine". A
 // gate that is absent is never a pass; the only way past it is an explicit
-// --skip-scan-records REASON, which is printed.
+// --skip-scan-records REASON (emergencies only), which is printed and stored in
+// the freeze record (register meta and freeze.json).
 func scanRecordsGate(root, script string, skipSet bool, skipReason string, stdout, stderr io.Writer) int {
 	if skipSet {
 		fmt.Fprintf(stdout, "SCAN-RECORDS SKIPPED by operator flag: %s\n", strings.TrimSpace(skipReason))
@@ -1971,7 +1972,7 @@ func gapFreeze(args []string, stdout, stderr io.Writer) int {
 	entries := fs.Int64("entry-count", -1, "evidence chain entry count to record")
 	asOf := fs.String("as-of", "", "ISO date recorded as frozen_at (default: today)")
 	scanScript := fs.String("scan-records", "", "record scanner run as a release gate (default: <repo>/scripts/zero-gap-scan-records.sh)")
-	skipScan := fs.String("skip-scan-records", "", "REASON: skip the record-scan release gate (printed loudly; never silent)")
+	skipScan := fs.String("skip-scan-records", "", "REASON: skip the record-scan release gate (emergencies only; printed loudly and stored in the freeze record)")
 	if err := fs.Parse(args); err != nil {
 		return rcUndet
 	}
@@ -2068,6 +2069,9 @@ func gapFreeze(args []string, stdout, stderr io.Writer) int {
 		return rcFind
 	}
 	rec := existing
+	if rec != nil && skipScanSet {
+		fmt.Fprintf(stdout, "NOTE: cycle %s was already frozen; its record is unchanged, so this skip reason is not stored\n", *cycle)
+	}
 	if rec == nil {
 		reg, err := RegisterDigest(e.db, *cycle)
 		if err != nil {
@@ -2075,7 +2079,8 @@ func gapFreeze(args []string, stdout, stderr io.Writer) int {
 			return rcUndet
 		}
 		rec = &FreezeRecord{Cycle: *cycle, FrozenAt: e.opts.AsOf, ItemCount: len(members), Members: members,
-			MembersSHA256: membersDigest(members), RegisterSHA256: reg}
+			MembersSHA256: membersDigest(members), RegisterSHA256: reg,
+			ScanRecordsSkipped: strings.TrimSpace(*skipScan)}
 		if *chainHead != "" {
 			rec.ChainHead = chainHead
 		}
