@@ -26,6 +26,8 @@
 #              printed on every run. A new or changed file is not in the list, so still rc 2.
 #              Text inside a listed file, or inside pictures of a PDF page that also has a
 #              text layer, is NOT seen.
+#              Only a-z and 0-9 count as words and a run never crosses a line end, so non-Latin text
+#              and a quote wrapped below eight words a line are NOT seen (VSC-490).
 #
 # SCOPE (derived at run time): tracked + untracked-not-ignored text files under
 #   docs/zero-gap/ , specs/010-*/ , and, when present, the untracked evidence streams
