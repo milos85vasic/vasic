@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T21:10:46Z
-    Synced-Commit: f42ba4fd2872
+    Last-Updated: 2026-12-26T21:22:18Z
+    Synced-Commit: 5660f4ca6f24
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-26 (constitution pin bump 3b38c3722ac9 -> bbb73a91ed88; branch `task/constitution-pin-bbb73a91`; VSC-436)
+
+Standing-authorization fast-forward, 0 divergent / 28 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` UNCHANGED: blob `b25ac3320334`, 13,615 lines, 287 anchors, 2,476,445 bytes, sha256 `95cadbe6f0bb` on both sides; the highest anchor is still 11.4.305, so no new rule. The range (66 files) is context-efficiency tooling: `progressive/core.md` is now generated and has a size gate (`cm_context_footprint_budget`), a census gate lists every script that reads a carrier (`cm_carrier_script_classes`), and `submodules/constitution/scripts/context/operator_trims.sh` can trim an operator's own configuration (not run). All four canonical carriers are still declared `full` in `config/carrier_forms.tsv`; check that file before every bump. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved. PR opened, not merged. Re-derive, do not quote.
 
 ## UPDATE 2026-12-26 (milosvasic.ru pin bump 1ffa88f61afd -> 74ac246aa0d5; branch `task/site-pin-74ac246a`; VSC-436)
 
