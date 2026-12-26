@@ -76,6 +76,9 @@ class Area:
     cover_closing_i18n: str
     cover_closing: str
     path: Path
+    #: Jobs shown on the expertise web page only.  The CV PDF has a page budget;
+    #: the web page does not.
+    page_experience: list[str] = field(default_factory=list)
 
     @property
     def slug(self) -> str:
@@ -212,6 +215,7 @@ def load_areas(root: Path | None = None) -> list[Area]:
                 cover_closing_i18n=str(cover.get("closing_i18n") or ""),
                 cover_closing=str(cover.get("closing") or ""),
                 path=path,
+                page_experience=[str(s) for s in (raw.get("page_experience") or [])],
             )
         )
     areas.sort(key=lambda a: (a.order, a.id))
@@ -406,6 +410,7 @@ def validate(profile: Profile, areas: list[Area]) -> list[str]:
             ("emphasis", area.emphasis),
             ("projects", area.projects),
             ("experience", area.experience),
+            ("page_experience", area.page_experience),
             ("cover_letter.project_ids", area.cover_project_ids),
         ):
             for reference in values:

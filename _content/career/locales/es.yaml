@@ -112,12 +112,12 @@ strings:
   "edu.bsc.location": "Belgrado, Serbia"
   "edu.msc.degree": "M.Sc. en Tecnologías de la Información Contemporáneas"
   "edu.msc.location": "Belgrado, Serbia"
-  exp.bosch.b1: Trabajé en Vehículos Conectados SDK, comunicándome con el bus OBD2 a través de Bluetooth en tiempo real
+  exp.bosch.b1: Trabajé en el Connected Vehicles SDK, comunicándome con el bus OBD2 a través de Bluetooth en tiempo real
   "exp.bosch.b2": "Implementé análisis de datos, almacenamiento en búfer y persistencia de alto rendimiento para la telemetría vehicular continua"
   "exp.bosch.b3": "Lancé un SDK adoptado por integraciones con socios del sector automotriz"
   "exp.bosch.location": "Belgrado, Serbia"
   exp.bosch.role: Desarrollador Android SDK
-  exp.bosch.summary: Vehículos Conectados SDK — comunicación en tiempo real Bluetooth con el bus OBD2, procesamiento y persistencia de datos de alto rendimiento.
+  exp.bosch.summary: Connected Vehicles SDK — comunicación en tiempo real Bluetooth con el bus OBD2, procesamiento y persistencia de datos de alto rendimiento.
   exp.deploy.b1: Dirigí el equipo de Android
   exp.deploy.location: Belgrado, Serbia
   exp.deploy.role: Líder del Equipo Android
