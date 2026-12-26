@@ -55,7 +55,7 @@ export LC_ALL=C LANG=C
 
 HERE=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 ROOT="" STATE="" MODE=full NOPROG=1800 PROVE=0
-while [ $# -gt 0 ]; do
+while left=$#; [ "$left" -gt 0 ]; do
     case "$1" in
         --now) shift ;;
         --cheap) MODE=cheap; shift ;;
@@ -65,6 +65,7 @@ while [ $# -gt 0 ]; do
         --prove-failure) PROVE=1; shift ;;
         *) echo "zero-gap-daily: unknown argument '$1'" >&2; exit 2 ;;
     esac
+    [ $# -lt "$left" ] || { echo "zero-gap-daily: option '$1' needs a value" >&2; exit 2; }   # a failed shift would loop for ever
 done
 
 say() { printf 'zero-gap-daily: %s\n' "$*" >&2; }
@@ -453,6 +454,8 @@ EOF
     steps "ok\ttrue\n"
     o=$(runit ZG_EVIDENCE="$T/nonexistent"); rc=$?
     chk "M6 no evidence adapter => rc 2 (unsealed steps are never a pass)" "$([ "$rc" -eq 2 ]; echo $?)"
+    o=$(timeout 10 bash "$SELF" --state-dir 2>&1); rc=$?
+    chk "M10 an option without its value is rc 2, not an endless loop" "$([ "$rc" -eq 2 ] && echo "$o" | grep -q 'needs a value'; echo $?)"
     # M7 state dir not ignored
     o=$(env ZG_EVIDENCE="$STUB" ZG_DAILY_STEPS_FILE="$T/steps.tsv" bash "$SELF" --now --root "$R" --state-dir "$R/trackable" 2>&1); rc=$?
     chk "M7 a state dir that is not git-ignored is refused (rc 2)" "$([ "$rc" -eq 2 ] && echo "$o" | grep -q 'not git-ignored'; echo $?)"

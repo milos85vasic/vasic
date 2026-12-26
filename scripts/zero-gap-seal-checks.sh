@@ -27,7 +27,7 @@ HERE=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
 SELF="$HERE/$(basename -- "${BASH_SOURCE[0]}")"
 MODE="" TMO=120 ONLY=()
-while [ $# -gt 0 ]; do
+while left=$#; [ "$left" -gt 0 ]; do
     case "$1" in
         run|--regenerate|--check-sync|--prove-failure) MODE=$1; shift ;;
         --only) ONLY+=("${2:-}"); shift 2 ;;
@@ -35,6 +35,7 @@ while [ $# -gt 0 ]; do
         --root) ROOT=${2:-}; shift 2 ;;
         *) echo "zero-gap-seal-checks: unknown argument '$1'" >&2; exit 2 ;;
     esac
+    [ $# -lt "$left" ] || { echo "zero-gap-seal-checks: option '$1' needs a value" >&2; exit 2; }   # a failed shift would loop for ever
 done
 STORE=${ZG_STORE_DIR:-$ROOT/.remember/logs/zero-gap/evidence}
 FPA=$ROOT/.remember/logs/zero-gap/fp
@@ -130,6 +131,8 @@ EOF
     rm -f "$T/r/scripts/zero-gap-evidence.sh"
     bash "$S" --root "$T/r" run --only alpha >/dev/null 2>&1; rc=$?
     if [ "$rc" -eq 2 ]; then echo "  ok   M4 no adapter => rc 2 (nothing is run unsealed)"; else echo "  FAIL M4 rc=$rc"; fails=$((fails+1)); fi
+    timeout 10 bash "$S" run --only >"$T/o" 2>&1; rc=$?
+    if [ "$rc" -eq 2 ] && grep -q 'needs a value' "$T/o"; then echo "  ok   M7 an option without its value is rc 2, not an endless loop"; else echo "  FAIL M7 rc=$rc"; fails=$((fails+1)); fi
     if [ "$fails" -gt 0 ]; then echo "prove-failure: $fails case(s) failed"; return 1; fi
     echo "prove-failure: all cases passed"; return 0
 }

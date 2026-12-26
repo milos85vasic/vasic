@@ -14,7 +14,8 @@
 #   STABLE     every run finished and all N exit statuses are equal
 #   UNSTABLE   every run finished and the exit statuses differ        -> exit 1
 #   TIMEOUT    at least one run exceeded --timeout; not a verdict     -> counts as NOT-RUN
-#   NOT-RUN    deliberately not executed bare (heavy or side-effecting); the reason is printed. The
+#   NOT-RUN    `timeout`/the shell could not run it (exit 125, 126 or 127: no verdict of the check), or
+#              deliberately not executed bare (heavy or side-effecting); the reason is printed. The
 #              denylist is DATA below, each entry with its reason; a denylisted check is still owed a
 #              bespoke determinism run and is listed in the output, never silently dropped.
 # EXIT 0 every registered check ran N times and is STABLE; 1 at least one UNSTABLE (outranks 2);
@@ -31,7 +32,7 @@ export LC_ALL=C LANG=C
 HERE=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 ROOT="" RUNS=5 TMO=60 OUT="" PROVE=0 REG_REL=scripts/check-registry.tsv
 ONLY=()
-while [ $# -gt 0 ]; do
+while left=$#; [ "$left" -gt 0 ]; do
     case "$1" in
         --root) ROOT=${2:-}; shift 2 ;;
         --runs) RUNS=${2:-}; shift 2 ;;
@@ -42,6 +43,7 @@ while [ $# -gt 0 ]; do
         --prove-failure) PROVE=1; shift ;;
         *) echo "zero-gap-determinism-registry: unknown argument '$1'" >&2; exit 2 ;;
     esac
+    [ $# -lt "$left" ] || { echo "zero-gap-determinism-registry: option '$1' needs a value" >&2; exit 2; }   # a failed shift would loop for ever
 done
 
 # check-id<TAB>reason : not run bare. DATA in docs/zero-gap/check-denylist.tsv (shared with scripts/zero-gap-seal-checks.sh).
@@ -57,9 +59,12 @@ registry_checks() { # reg-file -> "id<TAB>entry" lines
 }
 
 run_census() { # $1 root(copy) $2 out dir
-    local root=$1 out=$2 reg="$1/$REG_REL" id entry reason i rcs hashes rc nrun state tmo_hit
-    mkdir -p "$out"
+    local root=$1 out=$2 reg="$1/$REG_REL" id entry reason i rcs hashes rc nrun state tmo_hit norun
     [ -f "$reg" ] || { echo "zero-gap-determinism-registry: registry $reg absent"; return 2; }
+    for id in "${ONLY[@]}"; do   # every --only id must exist: one good id may not hide a mistyped one
+        registry_checks "$reg" | cut -f1 | grep -qxF -- "$id" || { echo "--only '$id' is not a registered check"; echo "VERDICT UNDETERMINED (rc 2)"; return 2; }
+    done
+    mkdir -p "$out"
     local tsv="$out/determinism-registry.tsv" uns="$out/unstable-checks.tsv"
     printf '# determinism census (T064): id\tstate\truns\tverdicts\tdistinct_outputs\tnote\n' >"$tsv"
     printf '# UNSTABLE checks (T064): excluded from evidence until fixed; cycle-2 intake. id\tverdicts\tentry\n' >"$uns"
@@ -78,14 +83,19 @@ run_census() { # $1 root(copy) $2 out dir
         if [ ! -f "$root/$entry" ]; then
             printf '%s\tNOT-RUN\t0\t-\t-\tentry point %s absent in the copy\n' "$id" "$entry" >>"$tsv"; n_notrun=$((n_notrun+1)); continue
         fi
-        rcs=() hashes=() tmo_hit=0
+        rcs=() hashes=() tmo_hit=0 norun=0
         for i in $(seq 1 "$RUNS"); do
             ( cd "$root" && timeout -k 5 "$TMO" nice bash "$entry" >"$out/.run.txt" 2>&1 ); rc=$?
             if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then tmo_hit=1; break; fi
+            case "$rc" in 125|126|127) norun=$rc; break ;; esac
             rcs+=("$rc"); hashes+=("$(normalise <"$out/.run.txt" | sha256sum | cut -c1-12)")
         done
         if [ "$tmo_hit" -eq 1 ]; then
             printf '%s\tTIMEOUT\t%s\t%s\t-\trun %s exceeded %ss; no verdict (not run to completion)\n' "$id" "${#rcs[@]}" "${rcs[*]:-}" "$((${#rcs[@]}+1))" "$TMO" >>"$tsv"
+            n_notrun=$((n_notrun+1)); continue
+        fi
+        if [ "$norun" -ne 0 ]; then
+            printf '%s\tNOT-RUN\t%s\t%s\t-\texit %s: the check could not be run, no verdict\n' "$id" "${#rcs[@]}" "${rcs[*]:-}" "$norun" >>"$tsv"
             n_notrun=$((n_notrun+1)); continue
         fi
         nrun=${#rcs[@]}
@@ -165,6 +175,17 @@ EOF
     local n bad=""
     for n in 0 1 abc 08 ""; do o=$(cd "$T" && "${base[@]}" --runs "$n" --root "$R" --only stable --out "$T/o7" 2>&1); rc=$?; [ "$rc" -eq 2 ] || bad="$bad '$n'=rc$rc"; done
     if [ -z "$bad" ]; then echo "  ok   M7 --runs 0, 1, abc, 08 and empty are all rc 2"; else echo "  FAIL M7$bad"; fails=$((fails+1)); fi
+    bad=""
+    for n in 0 abc 5x -3 ""; do o=$(cd "$T" && "${base[@]}" --timeout "$n" --root "$R" --only stable --out "$T/o8" 2>&1); rc=$?; [ "$rc" -eq 2 ] || bad="$bad '$n'=rc$rc"; done
+    if [ -z "$bad" ]; then echo "  ok   M8 --timeout 0, abc, 5x, -3 and empty are all rc 2"; else echo "  FAIL M8$bad"; fails=$((fails+1)); fi
+    o=$(cd "$T" && "${base[@]}" --root "$R" --only stable --only no-such-check --out "$T/o9" 2>&1); rc=$?
+    if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "'no-such-check'"; then echo "  ok   M9 one good --only id does not hide an unknown one (rc 2, named)"; else echo "  FAIL M9 rc=$rc"; fails=$((fails+1)); fi
+    printf '#!/usr/bin/env bash\nno-such-tool-zgdr\n' >"$R/scripts/broken.sh"
+    printf 'check\tbroken\tscripts/broken.sh\tflag\t--prove-failure\tx\n' >>"$R/scripts/check-registry.tsv"
+    o=$(cd "$T" && "${base[@]}" --root "$R" --only broken --out "$T/o10" 2>&1); rc=$?
+    if [ "$rc" -eq 2 ] && grep -q 'broken.NOT-RUN.*exit 127' "$T/o10/determinism-registry.tsv"; then echo "  ok   M10 a check that ends with 127 every time is NOT-RUN, never STABLE (rc 2)"; else echo "  FAIL M10 rc=$rc"; fails=$((fails+1)); fi
+    o=$(timeout 10 "${base[@]}" --root 2>&1); rc=$?
+    if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "needs a value"; then echo "  ok   M11 an option without its value is rc 2, not an endless loop"; else echo "  FAIL M11 rc=$rc"; fails=$((fails+1)); fi
     # a partial census may not land on the tracked file
     o=$(cd "$T" && "${base[@]}" --root "$R" --only stable 2>&1); rc=$?
     if [ "$rc" -eq 2 ] && [ ! -e "$R/docs/zero-gap/determinism-registry.tsv" ]; then echo "  ok   M6 --only without --out is refused, nothing written (rc 2)"; else echo "  FAIL M6 rc=$rc"; fails=$((fails+1)); fi
@@ -177,6 +198,7 @@ EOF
 
 if [ "$PROVE" -eq 1 ]; then prove_failure; exit $?; fi
 if ! [[ "$RUNS" =~ ^[1-9][0-9]*$ ]] || [ "$RUNS" -lt 2 ]; then echo "--runs '$RUNS': need an integer of 2 or more; one run compares nothing"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; fi
+if ! [[ "$TMO" =~ ^[1-9][0-9]*$ ]]; then echo "--timeout '$TMO': need a whole number of seconds, 1 or more"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; fi
 [ -n "$ROOT" ] || ROOT=$(cd "$HERE/.." && pwd)
 [ -d "$ROOT" ] || { echo "zero-gap-determinism-registry: root absent"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; }
 ROOT=$(cd "$ROOT" && pwd)

@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T16:51:51Z
+    Last-Updated: 2026-12-26T17:35:12Z
     Synced-Commit: 30bdbd327b4f
     Authority-Root: submodules/constitution
 
@@ -535,9 +535,13 @@ deviation is not an override** and must never be written up as one.
 
 ## §3 Active work
 
+## UPDATE 2026-12-26 (follow-up of PR #216; branch `task/vsc436-scan-records-known-unreadable`; VSC-489, VSC-485)
+
+PR #216 is merged as `b413a2b3bfc5` (the operator accepted the checks that were not run). `zero-gap-scan-records.sh` accepts an unread private file only when its sha256 is in the committed `docs/zero-gap/scan-records-known-unread.tsv`; a new or changed one is still rc 2. With the operator's `workshop/chapters` as private root it now ends with rc 0, so `gap freeze` no longer needs `--skip-scan-records`, which stays for emergencies and is stored in the freeze record. Also fixed: census arguments, unread records, options without a value. Open: VSC-485 (daily job; do not install the timer), VSC-490, VSC-491. No gitlink moved.
+
 ## UPDATE 2026-12-26 (spec 010 stream S5 port; branch `task/port-n7-010-spec`; VSC-436)
 
-PR #216 opened, not merged; round 1 review was NO-GO. I1 to I4 (four ways a check could pass without checking) are fixed, each with a proof case; I5 to I8 are VSC-485 to VSC-488. `zero-gap-scan-records.sh` now returns 2 on a tree with `workshop/chapters`, because recordings there cannot be read, so `gap freeze` needs `--skip-scan-records REASON` until VSC-485 is settled. Not run: the full pre-push suite and `verify-content-boundary.sh`. Do not install the daily timer before VSC-485. Keep `rescue/n7-010-umbrella`. No gitlink moved.
+PR #216 opened, not merged; round 1 review was NO-GO. I1 to I4 (four ways a check could pass without checking) are fixed, each with a proof case; I5 to I8 are VSC-485 to VSC-488. `zero-gap-scan-records.sh` now returns 2 on a tree with `workshop/chapters`, because recordings there cannot be read, so `gap freeze` needed `--skip-scan-records REASON` (superseded by the entry above). Not run: the full pre-push suite and `verify-content-boundary.sh`. Do not install the daily timer before VSC-485. Keep `rescue/n7-010-umbrella`. No gitlink moved.
 
 ## UPDATE 2026-12-26 (heavy slots 3 and a memory budget; branch `task/admission-slots-3-2026-12-26`; VSC-481)
 

@@ -1738,6 +1738,8 @@ type FreezeRecord struct {
 	MembersSHA256       string   `json:"members_sha256"`
 	RegisterSHA256      string   `json:"register_sha256"`
 	SweepManifestSHA256 *string  `json:"sweep_manifest_sha256"`
+	// the --skip-scan-records REASON; absent when the record scan ran and passed
+	ScanRecordsSkipped string `json:"scan_records_skipped,omitempty"`
 }
 
 // FreezeMetaPrefix is the meta-table key prefix of a cycle freeze.

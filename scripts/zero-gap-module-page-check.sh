@@ -23,7 +23,7 @@ set -uo pipefail
 export LC_ALL=C LANG=C
 HERE=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 ROOT="" LIMIT=120 KEEP="" PROVE=0
-while [ $# -gt 0 ]; do
+while left=$#; [ "$left" -gt 0 ]; do
     case "$1" in
         --root) ROOT=${2:-}; shift 2 ;;
         --limit) LIMIT=${2:-}; shift 2 ;;
@@ -31,6 +31,7 @@ while [ $# -gt 0 ]; do
         --prove-failure) PROVE=1; shift ;;
         *) echo "zero-gap-module-page-check: unknown argument '$1'" >&2; exit 2 ;;
     esac
+    [ $# -lt "$left" ] || { echo "zero-gap-module-page-check: option '$1' needs a value" >&2; exit 2; }   # a failed shift would loop for ever
 done
 
 check_page() { # page-file root elapsed-ms -> prints findings, returns 0/1/2
@@ -113,6 +114,8 @@ EOP
     sed 's/^### Open (1)//' "$good" >"$T/nosub.md"; asrt "M5 an item outside Open/Classified/Closed is caught" 1 "$T/nosub.md" 100
     : >"$T/empty.md"; asrt "M6 an empty page is rc 2" 2 "$T/empty.md" 100
     rm -f "$T/docs/workable-items/sub-projects.tsv"; asrt "M7 an absent roster is rc 2" 2 "$good" 100
+    timeout 10 bash "${BASH_SOURCE[0]}" --root >"$T/o" 2>&1; rc=$?
+    if [ "$rc" -eq 2 ] && grep -q 'needs a value' "$T/o"; then echo "  ok   M8 an option without its value is rc 2, not an endless loop"; else echo "  FAIL M8 rc=$rc"; fails=$((fails+1)); fi
     if [ "$fails" -gt 0 ]; then echo "prove-failure: $fails case(s) failed"; return 1; fi
     echo "prove-failure: all cases passed"; return 0
 }
