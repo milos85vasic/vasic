@@ -258,6 +258,7 @@ experience:
       - i18n: exp.gelato.b1
         text: Developed mobile applications in React Native
   - id: exp.enreach
+    company_i18n: exp.enreach.company
     company: Enreach (formerly Summa)
     role_i18n: exp.enreach.role
     role: Lead Android Developer

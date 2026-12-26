@@ -123,6 +123,7 @@ strings:
   exp.deploy.role: Androidチームリーダー
   exp.deploy.summary: Androidチームを統括。
   exp.enreach.b1: 欧州のクラウドテレフォニーおよびユニファイドコミュニケーションソフトウェアグループであるEnreachにてAndroid開発を統括
+  exp.enreach.company: Enreach（旧 Summa）
   exp.enreach.location: ベオグラード、セルビア
   exp.enreach.role: リード Android デベロッパー
   exp.enreach.summary: 欧州のクラウドテレフォニーおよびユニファイドコミュニケーション ソフトウェア グループである Enreach において、Android 開発を主導。

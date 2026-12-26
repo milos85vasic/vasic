@@ -129,6 +129,7 @@ strings:
   exp.deploy.role: Руководитель Android-команды
   exp.deploy.summary: Руководил Android-командой
   exp.enreach.b1: Руководил Android-разработкой в Enreach — европейской группе компаний, специализирующейся на облачной телефонии и унифицированных коммуникациях
+  exp.enreach.company: Enreach (ранее Summa)
   exp.enreach.location: Белград, Сербия
   exp.enreach.role: Ведущий Android-разработчик
   exp.enreach.summary: Руководил Android-разработкой в Enreach, европейской группе компаний по облачной телефонии и унифицированным коммуникациям.
@@ -166,7 +167,7 @@ strings:
   exp.tntech.location: Нови-Сад, Сербия
   exp.tntech.role: Руководитель мобильной разработки (контракт, неполный рабочий день)
   exp.tntech.summary: Работа для Globex Data (Канада и Швейцария) над продуктами Sekur — SekurMessenger, SekurMail, SekurSuite — и платформой BusRide.
-  exp.youngculture.b1: Разработал Android-клиент Swisscom TV (03–11/2013), о котором руководитель проекта отзывался как об незаменимом члене команды
+  exp.youngculture.b1: Разработал Android-клиент Swisscom TV (03–11/2013); руководитель проекта назвал его незаменимым членом команды
   exp.youngculture.b2: 'Feller KNX и zeptrion (12/2013–06/2014, совместно с Sophisticode AG): перенёс оба iOS-приложения на Android, в срок'
   exp.youngculture.b3: Также участвовал в разработке первого мобильного Android-приложения для мобильных систем ЭЭГ (mBrainTrain Smarting, 2013)
   exp.youngculture.location: Белград, Сербия (для youngculture AG, Цюрих)
