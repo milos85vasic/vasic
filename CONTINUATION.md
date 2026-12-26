@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-25T13:18:16Z
-    Synced-Commit: e994f8a192dc
+    Last-Updated: 2026-12-25T21:56:45Z
+    Synced-Commit: de89424d29c7
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,16 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-25 (operator efficiency decisions; branch `task/umbrella-efficiency-adoption-2026-12-25`; VSC-436)
+
+Operator: affected-only gates for documentation-only `job_seeker` pushes after the 0.0.9 tag; verdict reuse for the identical commit; NVMe move first, then the higher admission slot limit. Record `docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md`, data `docs/governance/efficiency-adoption.yaml`, follow-ups VSC-478 to VSC-483. In use now, by discipline only: the review dispatch routine in `docs/AGENT_GUARDRAILS.md`, and late `important` findings as follow-ups only for the test safety net (§11.4.276(J.1)). Nothing is ENFORCED and no gate behaviour changed. No gitlink moved. PR opened, not merged.
+
+## UPDATE 2026-12-25 (constitution pin bump 9a682835c604 -> 3b38c3722ac9; branch `task/constitution-pin-3b38c372`; VSC-436)
+
+Standing-authorization fast-forward, 0 divergent / 20 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` UNCHANGED: blob `b25ac3320334`, 13,615 lines, 287 anchors, 2,476,445 bytes, sha256 `95cadbe6f0bb` on both sides; no new or changed anchor. The range (100 files) is context-efficiency tooling: a generated 5 KB topic index (`progressive/index.md`), one excerpt per anchor (`progressive/cards.json`), the gate `cm_context_layers`, and `submodules/constitution/scripts/context/consumer_mode.sh`, a read-only check that `update.sh`, `setup.sh` and `post_update_hook.sh` now run on consumers. Nothing loads the layers by itself, and all four canonical carriers are still declared `full`.
+
+Applied here, in lockstep in the four carriers: the pin figures; the `> Base agent rules:` path without backticks, because the new check otherwise reports this repository as not inheriting and advises running `setup.sh`; and a pointer to the topic index. The gitlink and its `helix-deps.yaml` ref moved together (C9), and VSC-436 carries a pin note. No other gitlink moved. PR opened, not merged. Re-derive, do not quote.
 
 ## UPDATE 2026-12-25 (constitution pin bump ea6ee462338d -> 9a682835c604; branch `task/constitution-pin-9a682835`; VSC-436)
 
