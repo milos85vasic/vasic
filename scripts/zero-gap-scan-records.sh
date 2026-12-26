@@ -17,7 +17,12 @@
 #              source (default <root>/workshop/chapters) appearing in a scoped record.
 #              Only path:line and a 12-hex shingle digest are printed, never the text.
 #              With no private source present the layer is COULD-NOT-DETERMINE (rc 2): a
-#              leak check that read nothing is never a pass.
+#              leak check that read nothing is never a pass. PDFs are read through pdftotext.
+#              Any source it could not read (other binary such as DOCX or video, over 64 MiB,
+#              unreadable, symlink out of the root, PDF page without text) also makes the
+#              result rc 2; only the reason and a count are printed. So a private root that
+#              holds recordings can never give rc 0. Text inside pictures of a PDF page
+#              that also has a text layer is NOT seen.
 #
 # SCOPE (derived at run time): tracked + untracked-not-ignored text files under
 #   docs/zero-gap/ , specs/010-*/ , and, when present, the untracked evidence streams
@@ -30,7 +35,8 @@
 #        each planted case really depends on its layer; a disabled layer is printed as DISABLED and
 #        forces rc 2 so a disabled scan can never pass as clean).
 # EXIT   0 clean (non-empty population fully read, every layer ran), 1 at least one FINDING (outranks 2),
-#        2 could not determine (root not a git repo, empty population, a layer disabled or unable to run).
+#        2 could not determine (root not a git repo, empty population, a scope that matches no record, a private
+#          source that was not read, a layer disabled or unable to run).
 # Wired into: `workable-items-vsc gap freeze` (release gate). NOT a pre-push gate on main: the Z2 wiring written on
 # branch rescue/n7-010-umbrella was not ported (see the port note in docs/zero-gap/n7-s5-report.md).
 set -uo pipefail
@@ -83,6 +89,7 @@ for s in scopes:
         specs.append(s)
 
 files = set()
+scope_files = [(s, set()) for s in scopes]   # which records each requested scope matched
 for sp in specs:
     r = git(["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", sp])
     if r.returncode != 0:
@@ -90,6 +97,9 @@ for sp in specs:
     for p in r.stdout.split(b"\0"):
         if p:
             files.add(p.decode("utf-8", "surrogateescape"))
+            for sc, got in scope_files:
+                if sc == sp or (sc.endswith("*") and sp.startswith(sc[:-1])):
+                    got.add(p.decode("utf-8", "surrogateescape"))
 # untracked, git-ignored evidence streams are records too
 ev = ".remember/logs/zero-gap/evidence"
 evabs = os.path.join(root, ev)
@@ -170,6 +180,10 @@ if "credential" not in disabled:
 
 # ---- layer: private
 undet = []
+read = set(p for p, _ in texts)
+for sc, got in scope_files:
+    if not got & read:
+        undet.append("scope %s matches no readable record (mistyped?)" % sc)
 def words(s):
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).split()
 SH = 8
@@ -182,24 +196,44 @@ else:
     else:
         shing = {}
         nfiles = 0
-        for dp, dn, fn in os.walk(priv):
+        skipped = {}   # reason -> count; names are not printed, they can be private themselves
+        def skip(why):
+            skipped[why] = skipped.get(why, 0) + 1
+        real = os.path.realpath(priv) + os.sep
+        for dp, dn, fn in os.walk(priv, onerror=lambda e: skip("unreadable")):
             dn.sort()
-            for f in sorted(fn):
+            for f in sorted(fn + [d for d in dn if os.path.islink(os.path.join(dp, d))]):
                 fp = os.path.join(dp, f)
-                try:
-                    if os.path.islink(fp) or os.path.getsize(fp) > 64 * 1024 * 1024:
-                        continue  # bounded read: never slurp a multi-GB recording into memory
-                    with open(fp, "rb") as fh:
-                        head = fh.read(8192)
-                        if b"\0" in head:
-                            continue
-                        b = head + fh.read()
-                except OSError:
+                if os.path.islink(fp):   # not followed; a target inside the root is read on its own
+                    if not (os.path.realpath(fp) + os.sep).startswith(real) or not os.path.exists(fp):
+                        skip("symlink leaving the root or broken")
                     continue
+                try:
+                    if not os.path.isfile(fp):
+                        skip("not a regular file"); continue
+                    if os.path.getsize(fp) > 64 * 1024 * 1024:
+                        skip("over 64 MiB"); continue  # bounded read: never slurp a multi-GB recording into memory
+                    with open(fp, "rb") as fh:
+                        b = fh.read()
+                except OSError:
+                    skip("unreadable"); continue
+                if b[:1024].find(b"%PDF-") >= 0:
+                    try:
+                        r = subprocess.run(["pdftotext", "-q", "-enc", "UTF-8", fp, "-"], capture_output=True, timeout=120)
+                    except (OSError, subprocess.TimeoutExpired):
+                        skip("pdf, pdftotext absent or timed out"); continue
+                    pages = r.stdout.decode("utf-8", "replace").split("\f")[:-1]   # pdftotext ends every page with \f
+                    if r.returncode != 0 or not pages or not all(words(pg) for pg in pages):
+                        skip("pdf not extractable or with a page without text")
+                    b = r.stdout
+                elif b"\0" in b[:8192]:
+                    skip("binary"); continue
                 nfiles += 1
                 w = words(b.decode("utf-8", "replace"))
                 for k in range(0, max(0, len(w) - SH + 1)):
                     shing[hashlib.sha1(" ".join(w[k:k+SH]).encode()).digest()[:8]] = 1
+        for why in sorted(skipped):
+            undet.append("private: %d private source(s) not read (%s); a leak from them would not be seen" % (skipped[why], why))
         if nfiles == 0 or not shing:
             undet.append("private: private source directory holds no readable text; the leak layer read nothing")
         else:
@@ -254,6 +288,7 @@ The gate failed because the fixture was missing.
 The cause: UNCONFIRMED: probably the cache, not yet measured because the log rotated.
 Rule text: never write "probably" in a causal statement because it is a guess.
 EOF
+    echo "A clean spec note." >"$T/repo/specs/010-x/control.md"   # every default scope must match a record
     assert() { # name expected-rc must-contain
         local name=$1 want=$2 needle=$3
         o=$(run_scan "$T/repo" "$T/priv" 2>&1); rc=$?
@@ -290,6 +325,50 @@ EOF
     # no private source present => rc 2
     o=$(run_scan "$T/repo" "$T/nonexistent" 2>&1); rc=$?
     if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "no private source"; then echo "  ok   M6 absent private source is rc 2 (a leak check that read nothing is not a pass)"; else echo "  FAIL M6 rc=$rc"; fails=$((fails+1)); fi
+    # a private source that is present but not read is never a pass
+    printf 'x\0y\n' >"$T/priv/rec.bin"
+    assert "M9 a binary private source is rc 2, never HOLDS" 2 "private: 1 private source.*binary"
+    rm "$T/priv/rec.bin"
+    truncate -s 65M "$T/priv/big.txt"
+    assert "M10 a private source over the size limit is rc 2" 2 "private: 1 private source.*over 64 MiB"
+    rm "$T/priv/big.txt"
+    ln -s "$T/repo/docs/zero-gap/control.md" "$T/priv/link.txt"
+    assert "M11 a symlink leaving the private root is rc 2" 2 "private: 1 private source.*symlink"
+    rm "$T/priv/link.txt"
+    if [ "$(id -u)" -ne 0 ]; then
+        echo "secret words" >"$T/priv/locked.txt"; chmod 000 "$T/priv/locked.txt"
+        assert "M12 an unreadable private file is rc 2" 2 "private: 1 private source.*unreadable"
+        rm -f "$T/priv/locked.txt"; mkdir -m 000 "$T/priv/shut"
+        assert "M12b an unreadable private directory is rc 2" 2 "private: 1 private source.*unreadable"
+        rmdir "$T/priv/shut"
+    else echo "  SKIP M12 running as root: mode 000 does not stop reads"; undet=1; fi
+    # PDF sources are read through pdftotext
+    mkpdf() { # $1 file, $2 text (empty = a page with no text layer)
+        python3 -I - "$1" "$2" <<'PY'
+import sys
+st=("BT /F1 9 Tf 20 100 Td (%s) Tj ET" % sys.argv[2]).encode() if sys.argv[2] else b"0 0 m 9 9 l S"
+objs=[b"<</Type/Catalog/Pages 2 0 R>>",b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+ b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 600 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>",
+ b"<</Length %d>>stream\n%s\nendstream"%(len(st),st),b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"]
+b=b"%PDF-1.4\n%\0\xff\n"; off=[]   # NUL: binary, as real PDFs are
+for i,o in enumerate(objs,1): off.append(len(b)); b+=b"%d 0 obj%s endobj\n"%(i,o)
+x=len(b); b+=b"xref\n0 6\n0000000000 65535 f \n"+b"".join(b"%010d 00000 n \n"%o for o in off)
+open(sys.argv[1],"wb").write(b+b"trailer<</Size 6/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF\n"%x)
+PY
+    }
+    if command -v pdftotext >/dev/null 2>&1; then
+        mkpdf "$T/priv/notes.pdf" "nine velvet compasses argued softly under the copper staircase until dawn"
+        assert "C3 a readable PDF private source does not block a clean corpus" 0 "VERDICT HOLDS"
+        echo "Noted: nine velvet compasses argued softly under the copper staircase until dawn." >"$T/repo/docs/zero-gap/bad-pdf.md"
+        assert "M13 text quoted from a private PDF is caught" 1 "FINDING private docs/zero-gap/bad-pdf.md:1"
+        rm "$T/repo/docs/zero-gap/bad-pdf.md"
+        mkpdf "$T/priv/notes.pdf" ""
+        assert "M14 a PDF page with no text layer is rc 2" 2 "private: 1 private source.*pdf"
+        rm "$T/priv/notes.pdf"
+    else echo "  SKIP C3/M13/M14 pdftotext missing"; undet=1; fi
+    # a mistyped scope next to a good one
+    o=$(run_scan "$T/repo" "$T/priv" docs/zero-gap specs/010-TYPO 2>&1); rc=$?
+    if [ "$rc" -eq 2 ] && printf '%s\n' "$o" | grep -q "COULD-NOT-INSPECT scope specs/010-TYPO"; then echo "  ok   M15 a scope that matches no record is rc 2 even beside a good scope"; else echo "  FAIL M15 rc=$rc"; fails=$((fails+1)); fi
     # fixture corpus directory is excluded from the scan population
     mkdir -p "$T/repo/_tests/fixtures/zero-gap/x"
     echo "It broke because it was probably the cache." >"$T/repo/_tests/fixtures/zero-gap/x/planted.md"
@@ -301,6 +380,7 @@ EOF
     o=$(run_scan "$T/priv" "$T/priv" 2>&1); rc=$?
     if [ "$rc" -eq 2 ]; then echo "  ok   M8 non-repo root is rc 2"; else echo "  FAIL M8 rc=$rc"; fails=$((fails+1)); fi
     if [ "$fails" -gt 0 ]; then echo "prove-failure: $fails case(s) failed"; return 1; fi
+    if [ "$undet" -ne 0 ]; then echo "prove-failure: some cases could not run (see SKIP)"; return 2; fi
     echo "prove-failure: all cases passed"; return 0
 }
 

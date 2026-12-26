@@ -226,11 +226,24 @@ func defaultChainVerify(root, store string) (int, string) {
 // runs the chain verifier over it. A returned rc of 0 means the binder is usable;
 // 1 means the verifier DETECTED an alteration, 2 that nothing could be determined
 // (absent store, unrunnable verifier, anchor not yet committed). msg explains.
+// A relative store is relative to the working directory.
 func ResolveChainBinder(root, store string) (b *ChainBinder, rc int, msg string) {
+	root, err := filepath.Abs(root)
+	if err != nil {
+		return nil, 2, "evidence chain: " + err.Error()
+	}
 	if store == "" {
 		store = filepath.Join(root, DefaultChainStoreRel)
 	}
-	b, err := LoadChainBinder(store)
+	// The verifier runs with root as its directory and this process does not, so
+	// the store is made one absolute, symlink-free path before BOTH uses.
+	if store, err = filepath.Abs(store); err != nil {
+		return nil, 2, "evidence chain: " + err.Error()
+	}
+	if real, rerr := filepath.EvalSymlinks(store); rerr == nil {
+		store = real // an absent store keeps its name; LoadChainBinder reports it
+	}
+	b, err = LoadChainBinder(store)
 	if err != nil {
 		return nil, 2, "evidence chain: " + err.Error()
 	}

@@ -18,6 +18,7 @@ threshold-principles	requires a revision range
 hostdeps	may install host packages
 agent-scratch	operates on the host scratch filesystem
 agent-admit	reads host pressure counters (not a property of the tree)
+env-fast	reads the state of this host's fast drive (not a property of the tree)
 zero-gap-verify	requires an --item argument and a sealing store
 zero-gap-evidence-chain	verifies the live chain store and fetches the witness remote
 umbrella-mutants	builds and mutates the Go generator (minutes per run)

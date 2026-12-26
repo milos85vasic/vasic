@@ -168,3 +168,40 @@ func TestT068RecordDigestExcludesOneTrailingNewline(t *testing.T) {
 	}
 	_ = fmt.Sprint
 }
+
+// A relative store must name ONE directory for the verifier and the reader. The
+// stub verifier accepts only a store holding "good.mark": the forged store under
+// the working directory lacks it, the one of the same name under root has it.
+func TestT068RelativeStoreIsVerifiedWhereItIsRead(t *testing.T) {
+	base := t.TempDir()
+	root, cwd := filepath.Join(base, "root"), filepath.Join(base, "cwd")
+	write := func(p, s string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(s), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(filepath.Join(root, "scripts", "zero-gap-evidence-chain.sh"),
+		"[ -f \"$2/good.mark\" ] && { echo 'VERDICT HOLDS'; exit 0; }\necho 'VERDICT VIOLATED'; exit 1\n")
+	row := `{"seq":1,"artifact_path":"sha256:00","author_session_id":"s"}` + "\n"
+	write(filepath.Join(root, "st", "chain.jsonl"), row)
+	write(filepath.Join(root, "st", "good.mark"), "")
+	write(filepath.Join(root, DefaultChainStoreRel, "chain.jsonl"), row)
+	write(filepath.Join(root, DefaultChainStoreRel, "good.mark"), "")
+	write(filepath.Join(cwd, "st", "chain.jsonl"), row)
+
+	t.Chdir(cwd)
+	if _, rc, msg := ResolveChainBinder(root, "st"); rc != 1 {
+		t.Fatalf("the store read from the working directory was not the one verified: rc %d %s", rc, msg)
+	}
+	if _, rc, msg := ResolveChainBinder(root, filepath.Join("..", "root", "st")); rc != 0 {
+		t.Fatalf("a good store given relative to the working directory: rc %d %s", rc, msg)
+	}
+	// a relative root with the default store
+	if _, rc, msg := ResolveChainBinder(filepath.Join("..", "root"), ""); rc != 0 {
+		t.Fatalf("the default store under a relative root: rc %d %s", rc, msg)
+	}
+}

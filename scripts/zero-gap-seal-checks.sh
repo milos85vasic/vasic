@@ -19,7 +19,7 @@
 # USAGE  zero-gap-seal-checks.sh run [--only ID]... [--timeout SEC] [--root DIR]
 #        zero-gap-seal-checks.sh --regenerate | --check-sync | --prove-failure
 # EXIT   run: 0 every selected check recorded outcome 0; 1 some outcome 1 (outranks 2); 2 some record could not be
-#        sealed or a check could not run. --check-sync: 0 in sync, 1 drift, 2 cannot determine.
+#        sealed, a check could not run, or an --only id has no sealing line. --check-sync: 0 in sync, 1 drift, 2 cannot determine.
 # Writes: the evidence store only (untracked, .remember/logs/zero-gap/evidence).
 set -uo pipefail
 export LC_ALL=C LANG=C
@@ -44,8 +44,9 @@ wanted() { # id -> 0 when selected
     [ "${#ONLY[@]}" -eq 0 ] && return 0
     case " ${ONLY[*]} " in *" $1 "*) return 0 ;; *) return 1 ;; esac
 }
-WORST=0
+WORST=0 SEALED=" "
 note_rc() { # id rc
+    SEALED="$SEALED$1 "
     case "$2" in 0) ;; 1) WORST=1 ;; *) [ "$WORST" -eq 1 ] || WORST=2 ;; esac
     printf 'SEALED %s outcome-rc=%s\n' "$1" "$2"
 }
@@ -118,6 +119,11 @@ EOF
     rm -f "$T/r/sealed.log"
     bash "$S" --root "$T/r" run --only alpha >/dev/null 2>&1; rc=$?
     if [ "$rc" -eq 0 ] && [ "$(wc -l <"$T/r/sealed.log")" -eq 1 ]; then echo "  ok   C2 --only seals exactly the named check (rc 0)"; else echo "  FAIL C2 rc=$rc"; fails=$((fails+1)); fi
+    rm -f "$T/r/sealed.log"
+    bash "$S" --root "$T/r" run --only no-such-check >"$T/o" 2>&1; rc=$?
+    if [ "$rc" -eq 2 ] && [ ! -e "$T/r/sealed.log" ] && grep -q 'no-such-check' "$T/o"; then echo "  ok   M5 --only with an unknown id seals nothing and is rc 2, naming the id"; else echo "  FAIL M5 rc=$rc: $(cat "$T/o")"; fails=$((fails+1)); fi
+    bash "$S" --root "$T/r" run --only alpha --only gamma >"$T/o" 2>&1; rc=$?
+    if [ "$rc" -eq 2 ] && grep -q 'gamma' "$T/o"; then echo "  ok   M6 one good id does not hide a second id with no sealing line (denylisted), rc 2"; else echo "  FAIL M6 rc=$rc: $(cat "$T/o")"; fails=$((fails+1)); fi
     printf 'check\tdelta\tscripts/delta.sh\tflag\tx\ty\n' >>"$T/r/scripts/check-registry.tsv"
     bash "$S" --root "$T/r" --check-sync >"$T/o" 2>&1; rc=$?
     if [ "$rc" -eq 1 ] && grep -q 'delta' "$T/o"; then echo "  ok   M3 a newly registered check is drift until regenerated"; else echo "  FAIL M3 rc=$rc"; fails=$((fails+1)); fi
@@ -197,5 +203,10 @@ wanted zero-gap-class-credentials-public-tree && { cd "$ROOT" && bash "$ROOT/scr
 wanted evidence-stability && { cd "$ROOT" && bash "$ROOT/scripts/zero-gap-evidence.sh" record --store "$STORE" --streams "$STORE/streams" --fp-dir "$FPA" --item-id SWEEP --check-id evidence-stability --population-kind process --verdict-role author --independence-tier instance --evidence-class runtime --verdict-exit --session "$SESSION" -- timeout -k 5 "$TMO" nice bash scripts/verify-evidence-stability.sh; note_rc evidence-stability $?; }
 wanted zero-gap-scan-records && { cd "$ROOT" && bash "$ROOT/scripts/zero-gap-evidence.sh" record --store "$STORE" --streams "$STORE/streams" --fp-dir "$FPA" --item-id SWEEP --check-id zero-gap-scan-records --population-kind process --verdict-role author --independence-tier instance --evidence-class runtime --verdict-exit --session "$SESSION" -- timeout -k 5 "$TMO" nice bash scripts/zero-gap-scan-records.sh; note_rc zero-gap-scan-records $?; }
 # <<< GENERATED seal table
+# every --only id must have reached a sealing line, and a run that sealed nothing is not a pass (note_rc keeps 1 above 2)
+for id in "${ONLY[@]}"; do
+    case "$SEALED" in *" $id "*) ;; *) echo "COULD-NOT-DETERMINE --only '$id' has no sealing line (unknown or denylisted id)"; [ "$WORST" -eq 1 ] || WORST=2 ;; esac
+done
+[ "$SEALED" != " " ] || { echo "COULD-NOT-DETERMINE no check was sealed"; WORST=2; }
 printf 'RUN-DONE worst=%s\n' "$WORST"
 exit "$WORST"

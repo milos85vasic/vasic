@@ -160,6 +160,11 @@ EOF
     # empty selection => rc 2
     o=$(cd "$T" && "${base[@]}" --root "$R" --only nothing --out "$T/o5" 2>&1); rc=$?
     if [ "$rc" -eq 2 ]; then echo "  ok   M4 an empty selection is rc 2"; else echo "  FAIL M4 rc=$rc"; fails=$((fails+1)); fi
+    # fewer than 2 runs compare nothing; a non-integer is not a run count
+    printf 'check\tstable\tscripts/stable.sh\tflag\t--prove-failure\tx\n' >"$R/scripts/check-registry.tsv"   # selectable, so only --runs can cause the rc 2
+    local n bad=""
+    for n in 0 1 abc 08 ""; do o=$(cd "$T" && "${base[@]}" --runs "$n" --root "$R" --only stable --out "$T/o7" 2>&1); rc=$?; [ "$rc" -eq 2 ] || bad="$bad '$n'=rc$rc"; done
+    if [ -z "$bad" ]; then echo "  ok   M7 --runs 0, 1, abc, 08 and empty are all rc 2"; else echo "  FAIL M7$bad"; fails=$((fails+1)); fi
     # a partial census may not land on the tracked file
     o=$(cd "$T" && "${base[@]}" --root "$R" --only stable 2>&1); rc=$?
     if [ "$rc" -eq 2 ] && [ ! -e "$R/docs/zero-gap/determinism-registry.tsv" ]; then echo "  ok   M6 --only without --out is refused, nothing written (rc 2)"; else echo "  FAIL M6 rc=$rc"; fails=$((fails+1)); fi
@@ -171,6 +176,7 @@ EOF
 }
 
 if [ "$PROVE" -eq 1 ]; then prove_failure; exit $?; fi
+if ! [[ "$RUNS" =~ ^[1-9][0-9]*$ ]] || [ "$RUNS" -lt 2 ]; then echo "--runs '$RUNS': need an integer of 2 or more; one run compares nothing"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; fi
 [ -n "$ROOT" ] || ROOT=$(cd "$HERE/.." && pwd)
 [ -d "$ROOT" ] || { echo "zero-gap-determinism-registry: root absent"; echo "VERDICT UNDETERMINED (rc 2)"; exit 2; }
 ROOT=$(cd "$ROOT" && pwd)
