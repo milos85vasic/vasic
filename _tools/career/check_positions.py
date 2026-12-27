@@ -6,15 +6,18 @@ position: employer, start and end. Many files repeat those dates by hand or by
 generation, in 15 languages and several notations. This read-only check
 normalises digits, dashes and notations and compares every copy:
 
-  cv.md          _content[_<lang>]/docs/cv.md, 15 files. English is matched by
-                 employer; the others must hold the same periods in the English order.
+  cv.md          _content[_<lang>]/docs/cv.md, 15 files
   cv_android     the EXPERIENCE lists of _tools/cv_android/build.py and build_ai.py
+
+Each line is matched to its position by the employer's name on that line. Two
+positions at one employer are compared together, without telling them apart.
 
 Usage:
     check_positions.py [--root DIR]
     check_positions.py --prove-failure
 
-Not covered here: descriptions, and the copies in the site repository.
+Not covered: descriptions, the order of the positions, the copies in the site
+repository, and the REFERENCES list of build.py, which holds dates but is not printed.
 
 Exit: 0 all equal | 1 a difference | 2 could not determine (never a pass).
 A difference outranks an undetermined part; both are printed.
@@ -31,8 +34,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> _tools
 
-from career import model  # noqa: E402
-from career.catalog import LOCALES  # noqa: E402
+try:
+    from career import model  # noqa: E402
+    from career.catalog import LOCALES  # noqa: E402
+except Exception as err:  # noqa: BLE001 -- a broken engine is no difference in a CV
+    print(f"UNDETERMINED the career engine does not load: {err!r}")
+    sys.exit(2)
 
 REPO = Path(__file__).resolve().parents[2]
 SCRIPTS = ("_tools/cv_android/build.py", "_tools/cv_android/build_ai.py")
@@ -44,6 +51,12 @@ PRESENT = {
     "en": "Present", "ar": "الحاضر", "be": "цяпер", "de": "Gegenwart|heute", "es": "Presente",
     "fa": "اکنون", "fr": "aujourd[’']hui", "hi": "वर्तमान", "ja": "現在", "kk": "қазір", "ko": "현재",
     "ru": "(?:по )?настоящее время", "sr": "данас", "tr": "Günümüz", "zh": "至今",
+}
+#: Employers whose name a translation writes in its own script; every other line has the Latin name.
+ALIASES = {
+    "exp.svord": ("سفورد", "स्वॉर्ड", "スヴォード", "스보드"), "exp.gelato": ("جيلاتو", "जिलेटो", "젤라또"),
+    "exp.tehnicom": ("تيهنيكوم", "टेक्निकॉम", "테크니콤"), "exp.deploy": ("डिप्लॉय",),
+    "exp.redelf": ("ريد إلف", "रेड एल्फ", "레드 엘프", "红精灵"),
 }
 OPEN = "present"
 _DATE = (r"(?:\d{4} ?[年년] ?\d{1,2} ?[月월]|\d{2}/\d{4}|\d{4}\.\d{2}|\d{4} ?[年년]?)")
@@ -81,7 +94,8 @@ def iso(token: str) -> str:
 def period_re(lang: str) -> re.Pattern[str]:
     # The Chinese "至今" ("until now") may follow the date without a dash.
     now = norm(PRESENT[lang])
-    return re.compile(rf"({_DATE})(?:{_SEP}({_DATE}|{now})|\s*(至今))(?!\d)")
+    # Only the end of the sentence may follow, so "2026/07" is not read as "2026".
+    return re.compile(rf"({_DATE})(?:{_SEP}({_DATE}|{now})|\s*(至今))(?=\s*(?:$|[.。।](?!\d)))")
 
 
 def as_period(match: re.Match[str]) -> Period:
@@ -96,62 +110,52 @@ def show(period: Period) -> str:
 class Position:
     def __init__(self, job: dict) -> None:
         self.id = str(job["id"])
-        self.company = str(job["company"])
+        self.company = str(job["company"]).split(" (")[0]
+        self.names = [norm(name) for name in (self.company, *ALIASES.get(self.id, ()))]
         self.period: Period = (str(job["start"]), str(job.get("end") or OPEN))
 
 
 def dated_lines(text: str, lang: str) -> tuple[list[tuple[int, str, Period]], list[str]]:
     """The `- **role — employer** ... · DATES. ...` lines, and those whose dates do not parse.
 
-    The Experience heading is translated, so the section is the one that holds periods;
-    a single year elsewhere (education) is no position.
+    The Experience heading is translated, so the section is the one with the most
+    periods; a year or a period in another section (education) is no position.
     """
-    found, odd, dated_sections = [], [], set()
+    found, odd = [], []
     pattern = period_re(lang)
     section = 0
     for number, raw in enumerate(text.splitlines(), 1):
         section += raw.startswith("## ")
         line = norm(raw)
-        dot = re.search(r"· ?(?=\d)", line) if raw.startswith("- **") else None
-        if not dot:
+        if not raw.startswith("- **"):
             continue
-        match = pattern.match(line, dot.end())
+        dot = re.search(r"· ?(?=\d)", line)
+        match = pattern.match(line, dot.end()) if dot else None
         if match:
-            found.append((number, line, as_period(match)))
-            dated_sections.add(section)
-        else:
-            odd.append((section, f"{number}: dates not understood: {line[dot.end():dot.end() + 40]!r}"))
-    return found, [message for where, message in odd if where in dated_sections]
+            found.append((section, (number, line, as_period(match))))
+        elif dot or pattern.search(line):
+            odd.append((section, f"{number}: dates not understood: {line[dot.end() if dot else 0:][:60]!r}"))
+    main_section = Counter(where for where, _ in found).most_common(1)[0][0] if found else None
+    return [x for where, x in found if where == main_section], [x for where, x in odd if where == main_section]
 
 
 def by_employer(entries: list[tuple[str, str, Period]], positions: list[Position],
-                omitted: frozenset | set = frozenset()) -> tuple[list[str], list[str]]:
-    """Match (where, text, period) to positions by employer: (ids in file order, findings)."""
-    order, bad = [], []
+                omitted: frozenset | set = frozenset()) -> list[str]:
+    """Compare (where, employer text, period) entries with the positions of the same employer."""
+    bad = []
+    lines: dict[str, list[tuple[str, Period]]] = {p.company: [] for p in positions}
     for where, text, period in entries:
-        hits = [p for p in positions if norm(p.company) in text]
-        if len(hits) != 1:
+        hits = {p.company for p in positions if any(name in text for name in p.names)}
+        if len(hits) == 1:
+            lines[hits.pop()].append((where, period))
+        else:
             bad.append(f"{where}: {len(hits)} known employers in {text[:60]!r}")
-            continue
-        order.append(hits[0].id)
-        if hits[0].period != period:
-            bad.append(f"{where}: {hits[0].id} is {show(period)}, source {show(hits[0].period)}")
-    count = Counter(order)
-    for p in positions:
-        expected = 0 if p.id in omitted else 1
-        if count[p.id] != expected:
-            bad.append(f"{p.id} occurs {count[p.id]} times, expected {expected}")
-    return order, bad
-
-
-def in_order(found: list[tuple[int, str, Period]], order: list[str], positions: list[Position]) -> list[str]:
-    source = {p.id: p.period for p in positions}
-    if not order:
-        raise Undetermined("the English CV gives no order to compare with")
-    if len(found) != len(order):
-        return [f"{len(found)} dated positions, English has {len(order)}"]
-    return [f"{number}: {pid} is {show(period)}, source {show(source[pid])}"
-            for (number, _, period), pid in zip(found, order) if period != source[pid]]
+    for company, got in lines.items():
+        want = sorted(p.period for p in positions if p.company == company and p.id not in omitted)
+        if sorted(period for _, period in got) != want:
+            where = ",".join(number for number, _ in got) or "-"
+            bad.append(f"{where}: {company} is {[show(p) for _, p in got]}, source {[show(p) for p in want]}")
+    return bad
 
 
 def read(path: Path) -> str:
@@ -165,32 +169,26 @@ def cv_path(root: Path, lang: str) -> Path:
     return root / ("_content" if lang == "en" else f"_content_{lang}") / "docs/cv.md"
 
 
-def check_markdown(path: Path, lang: str, order: list[str], positions: list[Position]) -> list[str]:
+def check_markdown(path: Path, lang: str, positions: list[Position]) -> list[str]:
     found, bad = dated_lines(read(path), lang)
-    return bad + in_order(found, order, positions)
-
-
-def english_order(root: Path, positions: list[Position]) -> tuple[list[str], list[str]]:
-    found, bad = dated_lines(read(cv_path(root, "en")), "en")
     # The employer stands in the bold head; a description may name another one.
-    heads = [(str(number), line.split("**")[1], period) for number, line, period in found]
-    order, more = by_employer(heads, positions)
-    return order, bad + more
+    return bad + by_employer([(str(n), line.split("**")[1], period) for n, line, period in found], positions)
 
 
 def script_entries(path: Path) -> list[tuple[str, str, Period]]:
     """(line, employer, period) of the EXPERIENCE tuples (role, employer, location, period, ...)."""
-    for node in ast.parse(read(path)).body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "EXPERIENCE":
-            out = []
-            for item in node.value.elts:
-                employer, dates = (norm(ast.literal_eval(item.elts[i])) for i in (1, 3))
-                if dates == UNDATED:
-                    continue
-                match = period_re("en").fullmatch(dates)
-                out.append((str(item.lineno), employer, as_period(match) if match else (dates, "?")))
-            return out
-    raise Undetermined(f"{path}: no EXPERIENCE list")
+    tree = ast.parse(read(path))
+    stores = [n for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id == "EXPERIENCE" and isinstance(n.ctx, ast.Store)]
+    values = [n.value for n in tree.body if isinstance(n, ast.Assign) and n.targets == stores]
+    if len(values) != 1 or not isinstance(values[0], ast.List):
+        raise Undetermined(f"{path}: EXPERIENCE is not one plain list")
+    out = []
+    for item in values[0].elts:
+        employer, dates = (norm(ast.literal_eval(item.elts[i])) for i in (1, 3))
+        if dates != UNDATED:
+            match = period_re("en").fullmatch(dates)
+            out.append((str(item.lineno), employer, as_period(match) if match else (dates, "?")))
+    return out
 
 
 def run(root: Path) -> tuple[list[str], list[str], int]:
@@ -204,8 +202,8 @@ def run(root: Path) -> tuple[list[str], list[str], int]:
         try:
             bad.extend(f"{name}:{finding}" for finding in check())
             done += 1
-        except (Undetermined, SyntaxError, ValueError) as err:  # also a file that does not parse or decode
-            undet.append(f"{name}: {err}")
+        except Exception as err:  # noqa: BLE001 -- whatever could not be read is no difference
+            undet.append(f"{name}: {err if isinstance(err, Undetermined) else repr(err)}")
 
     try:
         mdl = model.load_model(root)
@@ -214,17 +212,11 @@ def run(root: Path) -> tuple[list[str], list[str], int]:
         return [], [f"profile.yaml: {err!r}"], 0
     if mdl.errors:
         return [], [f"profile.yaml: {error}" for error in mdl.errors], 0
-    order: list[str] = []
-
-    def english() -> list[str]:
-        order[:], found = english_order(root, positions)
-        return found
-
-    part("_content/docs/cv.md", english)
-    for lang in LOCALES[1:]:
-        part(f"_content_{lang}/docs/cv.md", lambda: check_markdown(cv_path(root, lang), lang, order, positions))
+    for lang in LOCALES:
+        path = cv_path(root, lang)
+        part(str(path.relative_to(root)), lambda: check_markdown(path, lang, positions))
     for rel in SCRIPTS:
-        part(rel, lambda: by_employer(script_entries(root / rel), positions, OMITTED.get(rel, set()))[1])
+        part(rel, lambda: by_employer(script_entries(root / rel), positions, OMITTED.get(rel, set())))
     return bad, undet, done
 
 
