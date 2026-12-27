@@ -6,11 +6,20 @@
 # Canon: submodules/constitution/Constitution.md §11.4.276 (H.1), (H.2), (H.4), (H.5), (J.1); read the block, do not trust this file.
 #
 # Enforcement words: ENFORCED — nothing here. PROVISIONAL — every value (PILOT values, tuned on the (H.8) log).
-# The only script that reads this file is scripts/pre-review-checklist.sh (slice_line_limit); no gate enforces the rest.
+# The only script that reads this file is scripts/pre-review-checklist.sh (slice_line_limit,
+# slice_line_limit_exempt, delta_scanned_binaries); no gate enforces the rest.
 decision_id: "operator-2026-12-19-review-protocol-v2 (id UNCONFIRMED; answers to AskUserQuestion)"
 review_round_cap: 3                 # (H.5) default 3, never above 5; critical-surface items follow (H.9)/(H.5)
 reviewer_mutant_cap: 15             # (H.2) round-1 reviewer-authored mutants, at most this many
 slice_line_limit: 400               # (H.1) split a slice of more than this many changed lines before round 1
+# (H.1) exemption, operator decision 2026-12-27 (docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md, VSC-559; same key as
+# job_seeker, JSK-130): a range whose EVERY changed path has this prefix and one of these extensions or names is not counted; one other path and every
+# line counts. Read by scripts/pre-review-checklist.sh from BASE, never from the pull request's own HEAD.
+slice_line_limit_exempt:
+  - path_prefix: evidence/
+    extensions: [txt, md, json, png, jpg, log, results, sha256, yaml, yml]
+    filenames: [SHA256SUMS]         # optional: exact names of data files that have no extension
+    decision: "operator-2026-12-27-evidence-slices-exempt (answer to an interactive question)"
 # (H.4)/(J.1): only a NEW finding first recorded in round 2 or later, severity `important`, that concerns ONLY the test
 # safety net (layer `test-instrumentation`: a surviving mutant, a missing guard, a weak assertion of a guard whose protected
 # behaviour was already proven), with no shipped behaviour and off every (H.9) surface, may become a tracked follow-up.

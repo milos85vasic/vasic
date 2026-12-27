@@ -1717,6 +1717,10 @@ the default `docs/workable_items.db` (usage header, `docs/governance/review-budg
 limit is stated beside the key in `review-budget.yaml` and shown by proof case "VSC-459" (a home path inside `X'hex'` is not
 seen, rc 0, documented limit); the key is umbrella-only and optional, other repositories get the default.
 
+VSC-559 (2026-12-28, proof 83 cases): the `slice` rule honours `slice_line_limit_exempt` (operator decision 2026-12-27, record
+`docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md`). An evidence-only range is not counted and prints a NOTE;
+one other changed path and every line counts. The key is read from BASE. `PRC_DISABLE=exempt` switches the exemption off.
+
 PR body convention (VSC-462, convention only, not enforced): a PR authored from a working tree whose submodule gitlinks
 are locally modified (for example a stale `submodules/containers` override in the primary tree, visible as ` M <path>` in
 `git status`) states that fact in its body and says it is not part of the PR; the pre-review checklist does not report it.

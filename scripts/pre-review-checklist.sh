@@ -30,6 +30,12 @@
 #                  each changed BINARY file weighs max(1, ceil(bytes/1024)) lines (its larger side, KiB); over the limit
 #                  is a finding carrying split advice (H.1). A delta-scanned DB weighs only the changed lines of its
 #                  `sqlite3 .dump` diff (base vs head), not its size.
+#                  EXEMPT (operator decision 2026-12-27, docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md; VSC-559):
+#                  an EVIDENCE-ONLY range, where EVERY changed path is a regular file (not a symlink or gitlink) under a path_prefix
+#                  of `slice_line_limit_exempt` with one of that entry's extensions (or exact `filenames`, such as SHA256SUMS). Any other changed path
+#                  ends the exemption for the whole range: every line counts, evidence lines too. The key is DATA in docs/governance/review-budget.yaml,
+#                  read from BASE, never from the PR's own HEAD; no key means no exemption. A used exemption is printed (NOTE).
+#                  Only `slice` is relaxed: every other rule still reads the evidence.
 #        trailers key is case-sensitive: a lowercase `co-authored-by:` is NOT a trailer here and is a finding (VSC-453).
 #        revision  value must be a positive integer (VSC-449).
 # LIMITS delta-scanned DBs: a username stored in a BLOB column appears as X'hex' in the dump, so the delta scan cannot see it
@@ -45,6 +51,7 @@
 # PRC_SQLITE3=cmd overrides the sqlite3 binary; PRC_PROVE_TARGET=script makes --prove-failure exercise another copy
 #   of the script (used to show the battery RED against the old script).
 # PRC_DISABLE=rule[,rule]  switches rules off; exists only so --prove-failure can show each rule is what catches its case.
+#   `exempt` switches the evidence-only exemption off (stricter, never looser).
 set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); ROOT=$(cd "$HERE/.." && pwd); LIMIT=""; RANGE=""; PROVE=0
 while [ $# -gt 0 ]; do
@@ -129,6 +136,26 @@ if [ "$PROVE" = 1 ]; then
   mk v452 'printf "%s\n$HM/\$%s-x/ $HM/%%%s/y\n" "$GOODDOC" alice alice > "$R/docs/v.md"' "$MSG"
   mk v452ok 'printf "%s\n$HM/\$USER/x $HM/\${USER}/y $HM/%%s/z $HM/\$(whoami)/w\n" "$GOODDOC" > "$R/docs/v.md"' "$MSG"
   mk v453 'printf "%s" "$GOODDOC" > "$R/docs/v.md"' $'subj\n\nRoadmap-Item: VSC-1\nco-authored-by: A <a@example.invalid>'
+  # --- VSC-559 slice_line_limit_exempt fixtures (operator decision 2026-12-27): exbase declares the key, main does not ---
+  G switch -q -c exbase main; mkdir -p "$R/docs/governance" "$R/evidence"; echo old > "$R/evidence/old.txt"
+  printf '# path_prefix: docs/\nslice_line_limit: 50\nslice_line_limit_exempt:\n  # - path_prefix: docs/\n  #   extensions: [txt]\n  - path_prefix: evidence/\n    extensions: [txt, md, json]\n    filenames: [SHA256SUMS]\n    decision: "x"\nother:\n  - path_prefix: docs/\n    extensions: [txt]\n' > "$R/docs/governance/review-budget.yaml"
+  G add -A; G commit -q -m exbase; EXB=$(G rev-parse HEAD); cp "$R/docs/governance/review-budget.yaml" "$W/exkey.yaml"
+  mkx() { G switch -q -c "$1" "$2"; mkdir -p "$R/evidence/x" "$R/docs/governance"; eval "$3"; G add -A; G commit -q -m "$MSG"; } # DANGER-OK: eval runs only fixed fixture-writer literals defined in this --prove-failure block, never external input
+  mkx ev exbase 'seq 1 90 > "$R/evidence/x/a.txt"'
+  mkx evmix exbase 'seq 1 90 > "$R/evidence/x/a.txt"; seq 1 60 > "$R/docs/y.txt"'
+  mkx evmix300 exbase 'seq 1 90 > "$R/evidence/x/a.txt"; seq 1 30 > "$R/docs/y.txt"'
+  mkx evcode exbase 'seq 1 90 > "$R/evidence/x/run.sh"'
+  mkx evlook exbase 'mkdir -p "$R/evidenceX" "$R/docs/evidence"; seq 1 90 > "$R/evidenceX/a.txt"; seq 1 90 > "$R/docs/evidence/a.txt"'
+  mkx evdocs exbase 'seq 1 90 > "$R/docs/y.txt"'
+  mkx evlink exbase 'seq 1 90 > "$R/evidence/x/a.txt"; ln -s ../../docs/x.txt "$R/evidence/x/l.txt"'
+  mkx evname exbase 'seq 1 90 > "$R/evidence/x/SHA256SUMS"'
+  mkx evname2 exbase 'seq 1 90 > "$R/evidence/x/run-SHA256SUMS"'
+  mkx evname3 exbase 'seq 1 90 > "$R/evidence/x/txt"'
+  mkx evhome exbase 'seq 1 90 > "$R/evidence/x/a.txt"; echo "$HM/$(printf %s frank)/x" >> "$R/evidence/x/a.txt"'
+  mkx evnokey main 'seq 1 90 > "$R/evidence/x/a.txt"'
+  mkx addkey main 'cp "$W/exkey.yaml" "$R/docs/governance/review-budget.yaml"; seq 1 90 > "$R/evidence/x/a.txt"'
+  mkx addwide main 'printf "slice_line_limit_exempt:\n  - path_prefix: docs/\n    extensions: [txt, yaml]\n" > "$R/docs/governance/review-budget.yaml"; seq 1 90 > "$R/docs/y.txt"'
+  G switch -q main
   P=0; F=0; N=0
   chk() { # name want-rc cmd...
     local n="$1" want="$2"; shift 2; local o rc; o=$("$@" 2>&1); rc=$?; N=$((N+1))
@@ -188,11 +215,29 @@ if [ "$PROVE" = 1 ]; then
   chk "VSC-452 control: \$NAME, \${NAME}, %s, \$(cmd) forms are clean" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..v452ok"
   chk "VSC-453: lowercase co-authored-by is not a trailer (finding)" 0 has trailers v453
   chk "VSC-451: -h prints no code lines" 1 bash -c 'bash "$1" -h | grep -qE "^(set -u|HERE=)"' _ "$SELF"
+  ex() { bash "$SELF" --root "$R" --limit 50 "$1..$2"; } # VSC-559: evidence-only exemption
+  exf() { local o; o=$(ex "$1" "$2" 2>&1); case "$o" in *"FINDING slice $3 "*) return 0 ;; *) echo "$o" >&2; return 1 ;; esac; }
+  chk "VSC-559 ev: evidence-only range of 90 lines is clean at limit 50" 0 ex "$EXB" ev
+  chk "VSC-559 ev: ...and the exemption is printed, never silent" 0 bash -c 'bash "$1" --root "$2" --limit 50 "$3..ev" | grep -qF "NOTE slice: evidence-only range exempt by operator decision 2026-12-27: 1 file(s)"' _ "$SELF" "$R" "$EXB"
+  chk "VSC-559 ev: with the exemption switched off the same range is a finding" 1 env PRC_DISABLE=exempt bash "$SELF" --root "$R" --limit 50 "$EXB..ev"
+  chk "VSC-559 evmix: evidence plus a long document is a finding (rc 1)" 1 ex "$EXB" evmix
+  chk "VSC-559 evmix300: evidence plus a document UNDER the limit counts ALL 120 lines" 0 exf "$EXB" evmix300 120
+  chk "VSC-559 evcode: a script under evidence/ is not exempt" 0 exf "$EXB" evcode 90
+  chk "VSC-559 evlook: evidenceX/ and docs/evidence/ are not the prefix" 0 exf "$EXB" evlook 180
+  chk "VSC-559 evdocs: a commented entry or one under another key exempts nothing" 0 exf "$EXB" evdocs 90
+  chk "VSC-559 evlink: a symlink under evidence/ ends the exemption" 0 exf "$EXB" evlink 91
+  chk "VSC-559 evname: a declared filename without extension (SHA256SUMS) is exempt" 0 ex "$EXB" evname
+  chk "VSC-559 evname2: a name that only ends like it is not" 0 exf "$EXB" evname2 90
+  chk "VSC-559 evname3: a file without extension NAMED like an extension is not" 0 exf "$EXB" evname3 90
+  chk "VSC-559 evhome: the username rule still reads exempt evidence" 1 ex "$EXB" evhome
+  chk "VSC-559 evnokey: no key at BASE means no exemption" 0 exf "$BASE" evnokey 90
+  chk "VSC-559 addkey: a range that adds the key itself gets no exemption" 1 ex "$BASE" addkey
+  chk "VSC-559 addwide: a key covering its own file, only in HEAD, is not read" 1 ex "$BASE" addwide
   chk "rc2: unresolvable range" 2 bash "$SELF" --root "$R" --limit 50 "nonexistent1..nonexistent2"
   chk "rc2: root is not a repository" 2 bash "$SELF" --root "$W" --limit 50 "$BASE..good"
   chk "rc2: no slice limit declared anywhere" 2 bash "$SELF" --root "$R" "$BASE..good"
   chk "rc2: no range given" 2 bash "$SELF" --root "$R" --limit 50
-  echo "MUTATION PROOF: $N cases, $P passed, $F failed (M-* are the 5 rule mutations, each shown caught and shown rule-specific; F1-F7 and VSC-457/449/450/452/453/451 add a bad case and a control per fix)"
+  echo "MUTATION PROOF: $N cases, $P passed, $F failed (M-* are the 5 rule mutations, each shown caught and shown rule-specific; F1-F7 and VSC-457/449/450/452/453/451 add a bad case and a control per fix; VSC-559 covers the evidence-only exemption)"
   [ "$F" = 0 ] && exit 0 || exit 1
 fi
 
@@ -222,6 +267,19 @@ dlist() { local k; k=$(g show "$1:docs/governance/review-budget.yaml" 2>/dev/nul
 DELTAS=$(dlist "$BASE"); DH=$(dlist "$HEAD")
 [ "$(printf '%s\n' $DELTAS | sort)" = "$(printf '%s\n' $DH | sort)" ] \
   || echo "NOTE delta_scanned_binaries changed in $RANGE (base: $DELTAS; head: $DH): the BASE list is used, new entries are weighed as ordinary binaries"
+# slice_line_limit_exempt (VSC-559): `prefix<TAB>extensions|filenames<TAB>a,b` rows of the BASE copy; comments stripped;
+# an entry without a prefix above its lists, or without a list, exempts nothing.
+EXEMPT=$(g show "$BASE:docs/governance/review-budget.yaml" 2>/dev/null | awk '
+  { sub(/(^|[ \t])#.*/,"") }
+  /^slice_line_limit_exempt:/ { on=1; next }
+  /^[^ \t-]/ { on=0 }
+  on && /^[ \t]*-/ { p="" }
+  on && /path_prefix:/ { p=$0; sub(/.*path_prefix:/,"",p); gsub(/["\047 \t]/,"",p) }
+  on && /(extensions|filenames):[ \t]*\[.*\]/ { k=($0 ~ /extensions:/) ? "extensions" : "filenames"; e=$0; sub(/.*\[/,"",e); sub(/\].*/,"",e); gsub(/["\047 \t]/,"",e); if (p!="" && e!="") print p "\t" k "\t" e }')
+isexempt() { local pre kind list b="${1##*/}" t; while IFS=$'\t' read -r pre kind list; do [ -n "$pre" ] || continue
+    case "$1" in "$pre"*) ;; *) continue ;; esac
+    if [ "$kind" = filenames ]; then t="$b"; else case "$b" in *.*) t="${b##*.}" ;; *) continue ;; esac; fi
+    case ",$list," in *",$t,"*) return 0 ;; esac; done <<<"$EXEMPT"; return 1; }
 isdelta() { local d; for d in $DELTAS; do [ "$d" = "$1" ] && return 0; done; return 1; }
 declare -A DCNT DADD; TD=""
 dbdump() { # ref path out: sqlite3 .dump of the blob, empty when absent at that ref
@@ -309,8 +367,16 @@ if on username; then
 fi
 
 if on slice; then
-  n=0
-  while IFS=$'\t' read -r -d '' a d path; do
+  n=0; NEX=0 # NEX: exempt files; back to 0 as soon as one changed path is not exempt evidence
+  if on exempt && [ -n "$EXEMPT" ]; then
+    while IFS= read -r -d '' meta && IFS= read -r -d '' path; do # raw records ":oldmode newmode ... status" NUL path NUL
+      read -r om nm _ <<<"${meta#:}"
+      case "$om $nm" in *120000*|*160000*) NEX=0; break ;; esac
+      isexempt "$path" || { NEX=0; break; }; NEX=$((NEX+1))
+    done < <(g diff -z --raw --no-renames "$BASE" "$HEAD")
+    [ "$NEX" = 0 ] || echo "NOTE slice: evidence-only range exempt by operator decision 2026-12-27: $NEX file(s)"
+  fi
+  [ "$NEX" -gt 0 ] || while IFS=$'\t' read -r -d '' a d path; do
     if [ "$a" = "-" ] && isdelta "$path"; then dbdelta "$path"; n=$((n+${DCNT[$path]}))
     elif [ "$a" = "-" ]; then # binary: weight = max(1, ceil(KiB)) of the larger side
       sz=0; for r in "$BASE" "$HEAD"; do x=$(g cat-file -s "$r:$path" 2>/dev/null || echo 0); [ "$x" -gt "$sz" ] && sz=$x; done
