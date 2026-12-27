@@ -143,6 +143,10 @@ strings:
   exp.harness.location: "Београд, Србија"
   exp.harness.role: SDK програмер, главни софтверски инжењер
   exp.harness.summary: "Водећи програмер породице SDK-ова за Feature Flag дивизију компаније, фокусиран на све главне мобилне платформе и шире. Међу клијентима и партнерима били су AWS, Google и разне банке."
+  exp.increment.b1: "Развио Android апликацију Yuno у језику Kotlin"
+  exp.increment.location: "Београд, Србија"
+  exp.increment.role: "Инжењер софтвера (по уговору)"
+  exp.increment.summary: "Апликација Yuno — Android, Kotlin."
   exp.leica.b1: "Изградио комуникацију у реалном времену са хардвером 3D скенера преко Bluetooth-а и Wi-Fi-ја"
   exp.leica.b2: "Пројектовао токове обраде и синхронизације података на самом уређају за велике количине података облака тачака"
   exp.leica.b3: "Реализовао партнерску интеграцију са компанијом Autodesk у Android и iOS клијентима"

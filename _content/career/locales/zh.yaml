@@ -137,6 +137,10 @@ strings:
   exp.harness.location: 塞尔维亚，贝尔格莱德
   exp.harness.role: SDK 开发工程师，资深软件工程师
   exp.harness.summary: 公司 Feature Flag 业务线 SDK 系列的首席开发者，重点覆盖各大主流移动平台及其他平台。客户与合作伙伴包括 AWS、Google 及多家银行。
+  exp.increment.b1: 使用 Kotlin 开发了 Yuno Android 应用
+  exp.increment.location: 塞尔维亚，贝尔格莱德
+  exp.increment.role: 软件工程师（合同制）
+  exp.increment.summary: Yuno 应用——Android、Kotlin。
   exp.leica.b1: 通过蓝牙和 Wi-Fi 实现了与 3D 扫描硬件的实时设备通信
   exp.leica.b2: 为大规模点云数据设计了设备端数据处理与同步管线
   exp.leica.b3: 为 Android 与 iOS 客户端交付了 Autodesk 合作伙伴集成

@@ -41,6 +41,7 @@ Ich entwerfe Flotten, keine Monolithen – große Produktanwendungen, die auf Du
 - **Daten:** PostgreSQL, SQLite, SQLCipher (Verschlüsselung im Ruhezustand), Redis, Neo4j, ClickHouse, Objektspeicher (MinIO/S3/GCS/Azure).
 - **Frontend / plattformübergreifend:** TypeScript/React (Tailwind, Redux Toolkit, i18next), Angular, Electron, React Native, Kotlin Multiplatform, Android/Android TV (Kotlin), iOS (Swift), Tauri/Rust.
 - **Infrastruktur / DevOps:** Docker & Compose, Kubernetes + Helm, Prometheus + Grafana, OpenTelemetry, QEMU/Libvirt/Parallels; CI/CD via GitHub Actions, Gradle, Make.
+- **Software Engineer (befristet, Teilzeit) — Increment Loop** (incrementloop.com), Belgrad, Serbien · 09/2023 – Gegenwart. Die Yuno-Anwendung. *Technologien: Android, Kotlin.*
 - **QA / Qualitätssicherung:** „Anti-Bluff"-QA mit evidenzbasierten Prüfpunkten (HelixQA), Challenge-Harnesses mit Mutations-Gates, `go test -race`, visuelle Regressionstests, ADB-Gerätetests, SonarQube, Sicherheits-Scans (semgrep/gosec/trivy/snyk/gitleaks/nancy).
 - **Engineering-Governance:** Constitution als Submodul; Vererbungs- und Propagations-Gates; Dokumentations- und Coverage-Disziplin über eine Flotte von 140+ Repositories.
 

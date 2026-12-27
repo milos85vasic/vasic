@@ -151,6 +151,10 @@ strings:
   exp.harness.role: SDK әзірлеушісі, бас бағдарламалық инженер (Staff Software Engineer)
   exp.harness.summary: 'Компанияның Feature Flag бөліміне арналған SDK отбасының жетекші әзірлеушісі — барлық негізгі мобильді
     платформаларға және одан тыс бағытталған. Клиенттер мен әріптестер: AWS, Google және әртүрлі банктер.'
+  exp.increment.b1: Yuno Android қолданбасын Kotlin тілінде жасап шықтым.
+  exp.increment.location: Белград, Сербия
+  exp.increment.role: Бағдарламалық жасақтама инженері (келісімшарт бойынша)
+  exp.increment.summary: Yuno қолданбасы — Android, Kotlin.
   exp.leica.b1: Bluetooth және Wi-Fi арқылы 3D сканерлеу аппаратурасымен нақты уақыттағы байланыс жасадым.
   exp.leica.b2: Үлкен point-cloud көлемдері үшін құрылғыдағы деректерді өңдеу және синхрондау конвейерлерін жобаладым.
   exp.leica.b3: Android және iOS клиенттерінде Autodesk әріптестік интеграциясын жеткіздім.

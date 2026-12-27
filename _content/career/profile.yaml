@@ -216,6 +216,24 @@ experience:
         text: Customised the Android 15 (AOSP) operating system, from the system image and build configuration to privileged system apps and services
       - i18n: exp.svord.b2
         text: Integrated VPN and security features, device provisioning and over-the-air system updates delivered with HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)
+  - id: exp.increment
+    company: Increment Loop
+    url: https://incrementloop.com
+    role_i18n: exp.increment.role
+    role: Software Engineer (contract)
+    location_i18n: exp.increment.location
+    location: Belgrade, Serbia
+    start: "2023-09"
+    end: ""
+    current: true
+    kind: part-time
+    areas: [android, mobile]
+    tech: [Android, Kotlin]
+    summary_i18n: exp.increment.summary
+    summary: The Yuno application — Android, Kotlin.
+    bullets:
+      - i18n: exp.increment.b1
+        text: Engineered the Yuno Android application in Kotlin
   - id: exp.harness
     company: Harness
     url: https://harness.io

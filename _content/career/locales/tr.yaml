@@ -140,6 +140,10 @@ strings:
   exp.harness.location: Belgrad, Sırbistan
   exp.harness.role: SDK Geliştirici, Staff Yazılım Mühendisi
   exp.harness.summary: Şirketin Feature Flag birimine ait SDK ailesinin baş geliştiricisiydim; tüm büyük mobil platformlara ve diğer ortamlara odaklanarak çalıştım. Müşteri ve iş ortakları arasında AWS, Google ve çeşitli bankalar
+  exp.increment.b1: Yuno Android uygulamasını Kotlin ile geliştirdim
+  exp.increment.location: Belgrad, Sırbistan
+  exp.increment.role: Yazılım Mühendisi (sözleşmeli)
+  exp.increment.summary: Yuno uygulaması — Android, Kotlin.
     yer aldı.
   exp.leica.b1: 3D tarama donanımıyla Bluetooth ve Wi-Fi üzerinden gerçek zamanlı cihaz iletişimi geliştirdim
   exp.leica.b2: Büyük nokta bulutu verileri için cihaz üzerinde veri işleme ve eşitleme pipeline'ları tasarladım

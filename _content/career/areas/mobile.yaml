@@ -40,6 +40,7 @@ projects:
   - proj.visionengine
 experience:
   - exp.svord
+  - exp.increment
   - exp.harness
   - exp.gelato
   - exp.enreach

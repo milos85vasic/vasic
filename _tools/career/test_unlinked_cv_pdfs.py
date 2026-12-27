@@ -43,9 +43,10 @@ CAN_BUILD = all(map(shutil.which, ("pandoc", "weasyprint", "pdftoppm", "pdftotex
 
 class Text(unittest.TestCase):
     def test_every_dated_employer_is_required(self):
-        self.assertEqual(len(FACTS), 11)
+        self.assertEqual(len(FACTS), 12)
         self.assertIn(("Bosch", "04/2016 - 01/2018"), FACTS)
         self.assertIn(("Svord Industries", "2025 - Present"), FACTS)
+        self.assertIn(("Increment Loop", "09/2023 - Present"), FACTS)
 
     def test_old_text_fails_and_current_text_passes(self):
         bad = chk.text_violations(OLD_TEXT, FACTS)

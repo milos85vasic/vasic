@@ -39,7 +39,6 @@ UNLINKED = "assets/pdf/Milos_Vasic_CV_EN.pdf"
 REMOVED = "assets/pdf/Milos_Vasic_CV_FULL.pdf"
 # Statements of the January 2025 documents that the current CV contradicts.
 OBSOLETE = (
-    "Increment Loop",
     "from 03/2020 until 12/2024",
     "from 02/2016 until 02/2020",
     "from 01/2010 until 01/2016",

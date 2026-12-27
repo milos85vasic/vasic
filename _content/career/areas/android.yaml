@@ -44,6 +44,7 @@ projects:
   - proj.helixconstitution
 experience:
   - exp.svord
+  - exp.increment
   - exp.harness
   - exp.enreach
   - exp.tntech

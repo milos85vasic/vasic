@@ -143,6 +143,10 @@ strings:
   exp.harness.location: Бялград, Сербія
   exp.harness.role: Распрацоўшчык SDK, галоўны інжынер-праграміст
   exp.harness.summary: Вядучы распрацоўшчык сямейства SDK для падраздзялення Feature Flag, арыентаванага на ўсе асноўныя мабільныя платформы і не толькі. Сярод кліентаў і партнёраў — AWS, Google і розныя банкі.
+  exp.increment.b1: Распрацаваў Android-праграму Yuno на Kotlin
+  exp.increment.location: Бялград, Сербія
+  exp.increment.role: Інжынер-праграміст (кантракт)
+  exp.increment.summary: Праграма Yuno — Android, Kotlin.
   exp.leica.b1: Рэалізаваў сувязь у рэжыме рэальнага часу з 3D-сканерамі праз Bluetooth і Wi-Fi
   exp.leica.b2: Спраектаваў апрацоўку даных на прыладзе і канвееры сінхранізацыі для вялікіх аб’ёмаў хмар кропак
   exp.leica.b3: Выканаў інтэграцыю з партнёрам Autodesk у кліентах для Android і iOS

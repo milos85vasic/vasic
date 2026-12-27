@@ -104,6 +104,8 @@ EXPERIENCE = [
       "VPN and security integration, device provisioning and over-the-air system updates delivered with "
       "HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)."],
      "AOSP 15, Android platform, Kotlin, Java, Go, VPN, OTA, ADB"),
+    ("Software Engineer (contract)", "Increment Loop", "Belgrade, Serbia", "09/2023 - Present",
+     "", ["Engineering the Yuno Android application in Kotlin."], "Android, Kotlin"),
     ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 07/2022",
      "",
      ["Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond; customers and "
