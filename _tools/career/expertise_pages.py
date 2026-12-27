@@ -866,6 +866,8 @@ def generate() -> dict[str, str]:
         raise RuntimeError(f"model errors: {m.errors}")
 
     areas = sorted(m.areas, key=lambda a: a.order)
+    for a in areas:  # ``m`` is loaded above for this run only
+        a.experience = [*a.experience, *a.page_experience]
     docs: dict[str, dict] = {}
     cover_docs: dict[str, dict] = {}
     for a in areas:

@@ -38,6 +38,7 @@ projects:
   - proj.visionengine
   - proj.helixconstitution
 experience:
+  - exp.svord
   - exp.leica
   - exp.bosch
   - exp.harness

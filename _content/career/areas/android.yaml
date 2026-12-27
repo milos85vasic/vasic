@@ -52,6 +52,10 @@ experience:
   - exp.deploy
   - exp.youngculture
   - exp.tehnicom
+# Web page only: with this job the engine's CV PDF passes the 3-page budget in
+# fewer languages (measured 2026-12-27: fa, hi and zh grow to 4 pages).
+page_experience:
+  - exp.redelf
 cover_letter:
   angle: "Android engineering from the SDK boundary to the shipping app"
   opening_i18n: cl.open.android
