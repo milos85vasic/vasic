@@ -17,14 +17,10 @@
 //   BLK2    localized product meta / OG / Twitter / JSON-LD descriptions
 //   HEAD    creative section headings translated on non-EN product pages
 //   LINUX   "Linux" stays Latin in localized content (no transliteration)
-//   PDF     sr cover-letter uses the correct term (Пропратно писмо, not Пријава)
+//   PAGE    sr cover letter uses the correct term (Пропратно писмо, not Пријава)
 // =============================================================================
 
 const { test, expect } = require('@playwright/test');
-const { execFileSync } = require('child_process');
-const os = require('os');
-const path = require('path');
-const fs = require('fs');
 
 const VASIC = (process.env.VASIC_BASE || 'https://digital.vasic.dev').replace(/\/$/, '');
 const MILOS = (process.env.MILOS_BASE || 'https://milosvasic.ru').replace(/\/$/, '');
@@ -47,19 +43,6 @@ async function getText(request, url) {
   const res = await request.get(url);
   expect(res.status(), `${url} must be 200`).toBe(200);
   return res.text();
-}
-
-async function pdfText(request, url) {
-  const res = await request.get(url);
-  expect(res.status(), `${url} must be 200`).toBe(200);
-  const buf = await res.body();
-  const tmp = path.join(os.tmpdir(), `v171-${Date.now()}-${Math.random().toString(36).slice(2)}.pdf`);
-  fs.writeFileSync(tmp, buf);
-  try {
-    return execFileSync('pdftotext', [tmp, '-'], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
-  } finally {
-    fs.unlinkSync(tmp);
-  }
 }
 
 // =============================================================================
@@ -149,11 +132,11 @@ test.describe('LINUX latinized in localized content', () => {
 });
 
 // =============================================================================
-// PDF — sr cover-letter uses the correct term (Пропратно писмо, not Пријава)
+// PAGE — sr cover letter uses the correct term (Пропратно писмо, not Пријава)
 // =============================================================================
-test.describe('PDF sr cover-letter term', () => {
-  test('milos sr Cover Letter PDF says "Пропратно писмо" (not "Пријава")', async ({ request }) => {
-    const txt = await pdfText(request, `${MILOS}/downloads/Milos_Vasic_Cover_Letter_SR.pdf`);
+test.describe('sr cover-letter term', () => {
+  test('milos sr cover letter page says "Пропратно писмо" (not "Пријава")', async ({ request }) => {
+    const txt = await getText(request, `${MILOS}/cover-letter/sr/`);
     expect(txt.includes('Пропратно писмо'), 'sr cover letter must use "Пропратно писмо"').toBe(true);
     expect(/\bПријава\b/.test(txt), 'sr cover letter must NOT use "Пријава" (=job application)').toBe(false);
   });

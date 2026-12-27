@@ -29,8 +29,8 @@
           "label": "履歴書をダウンロード"
         },
         {
-          "dl": "cl",
           "variant": "secondary",
+          "href": "/cover-letter/ja/",
           "i18n": "hero.cl",
           "label": "カバーレター"
         },

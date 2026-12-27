@@ -29,10 +29,10 @@
           "label": "Преузми ЦВ"
         },
         {
-          "dl": "cl",
           "variant": "secondary",
+          "href": "/cover-letter/sr/",
           "i18n": "hero.cl",
-          "label": "Писмо за пријаву"
+          "label": "Пропратно писмо"
         },
         {
           "dl": "portfolio",

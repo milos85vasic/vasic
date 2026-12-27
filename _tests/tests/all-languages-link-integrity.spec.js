@@ -50,7 +50,7 @@ const SITES = [
     key: 'milosvasic.ru',
     canonical: 'https://milosvasic.ru',
     base: MV_BASE,
-    pdfs: ['Milos_Vasic_CV', 'Milos_Vasic_Cover_Letter', 'Portfolio'],
+    pdfs: ['Milos_Vasic_CV', 'Portfolio'],
   },
 ];
 
