@@ -519,3 +519,4 @@ check	zero-gap-daily	scripts/zero-gap-daily.sh	flag	--prove-failure	--root /none
 check	zero-gap-determinism-registry	scripts/zero-gap-determinism-registry.sh	flag	--prove-failure	--root /nonexistent
 check	zero-gap-module-page-check	scripts/zero-gap-module-page-check.sh	flag	--prove-failure	--root /nonexistent
 check	zero-gap-seal-checks	scripts/zero-gap-seal-checks.sh	flag	--prove-failure	--root /nonexistent
+check	cv-positions	scripts/verify-cv-positions.sh	flag	--prove-failure	--root /nonexistent
