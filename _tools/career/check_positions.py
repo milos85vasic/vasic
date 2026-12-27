@@ -189,7 +189,7 @@ def check_markdown(path: Path, lang: str, positions: list[Position]) -> list[str
     text = read(path)
     found, bad = dated_lines(text, lang)
     # A dated line of a known employer outside the Experience section is a stray copy.
-    numbers = {number for number, _, _ in found}
+    numbers = {number for number, _, _ in found} | {int(message.split(":")[0]) for message in bad}
     for number, raw in enumerate(text.splitlines(), 1):
         line = norm(raw)
         if number not in numbers and raw.startswith("- **") and re.search(rf"{_DATE}{_SEP}", line) \
@@ -226,7 +226,7 @@ def check_readme(text: str, positions: list[Position]) -> list[str]:
         if match:
             entries.append((str(number), match[1].split(" - ")[0], (iso(match[2]), iso(match[3]) if match[3] else OPEN)))
         rest = line[match.end():] if match else line
-        if line.startswith("- ") and re.search(r"\d\d/\d{4}", rest) and any(n in line for p in positions for n in p.names):
+        if line.startswith("- ") and re.search(r"(?<!\d)(?:19|20)\d\d(?!\d)", rest) and any(n in line for p in positions for n in p.names):
             bad.append(f"{number}: dates not understood: {rest[:60]!r}")
     return bad + by_employer(entries, positions)
 
@@ -239,9 +239,10 @@ def check_page(path: Path, jobs: list[dict]) -> list[str]:
     bad = [f"page only {x}" for x in got if x not in want] + [f"source only {x}" for x in want if x not in got]
     if got != want and not bad:
         bad.append("the jobs stand in another order or occur twice")
-    years = re.findall(r'<[^>]*class="mv-area-timeline__year"[^>]*>(.*?)<', page)
-    want_years = [re.findall(r"\d{4}", job["period"])[0] for job in jobs]
-    return bad + ([f"timeline {years}, source {want_years}"] if years != want_years else [])
+    events = re.findall(
+        r'<span class="mv-area-timeline__event">(.*?)</span>\s*<span class="mv-area-timeline__year">(.*?)</span>', page)
+    want_events = [(f"{job['company']} — {job['role']}", re.findall(r"\d{4}", job["period"])[0]) for job in jobs]
+    return bad + ([f"timeline {events}, source {want_events}"] if events != want_events else [])
 
 
 def pdf_text(path: Path) -> str:
@@ -256,10 +257,11 @@ def pdf_text(path: Path) -> str:
 
 
 def script_text(path: Path) -> str:
-    """The strings of a CV script, without REFERENCES, which is not printed."""
+    """The strings of a CV script, without docstrings and REFERENCES, which are not printed."""
     tree = ast.parse(read(path))
     unused = {id(n) for top in tree.body if isinstance(top, ast.Assign)
               and getattr(top.targets[0], "id", "") == "REFERENCES" for n in ast.walk(top)}
+    unused |= {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Expr)}
     return "\n".join(n.value for n in ast.walk(tree)
                      if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in unused)
 
@@ -269,7 +271,7 @@ def check_pdf(path: Path, source_text: str) -> list[str]:
 
     A right-to-left line extracts as `end - start`, so a period counts as an unordered pair.
     """
-    date = re.compile(rf"(?<![\d/])(?<!\d\.)(?=(?:\d\d/)?(?:19|20)\d\d){_DATE}(?![\d/])")
+    date = re.compile(rf"(?<!\d)(?=(?:\d\d/)?(?:19|20)\d\d){_DATE}(?!\d)")
     closed = re.compile(rf"({date.pattern}){_SEP}({date.pattern})")
     pdf, source = pdf_text(path), norm(source_text)
     counts = [Counter(iso(token) for token in date.findall(text)) for text in (pdf, source)]
@@ -317,12 +319,12 @@ def run(root: Path, site: Path | None) -> tuple[list[str], list[str], int]:
             rel = f"expertise/{area.id}/" + ("" if lang == "en" else f"{lang}/") + "index.html"
             part(f"site {rel}", lambda: check_page(
                 site / rel, resolve.resolve(mdl, area.id, lang, root=root)["experience"]))
-    since = f"\n{mdl.profile.raw['identity']['since']}"  # the template of the public CVs prints it once more
-    for lang in LOCALES:
-        rel = f"downloads/Milos_Vasic_CV_{lang.upper()}.pdf"
-        part(f"site {rel}", lambda: check_pdf(site / rel, read(cv_path(root, lang)) + since))
-    rel = "assets/pdf/Milos_Vasic_CV_EN.pdf"
-    part(f"site {rel}", lambda: check_pdf(site / rel, read(cv_path(root, "en")) + since))
+    pdfs = {f"downloads/Milos_Vasic_CV_{lang.upper()}.pdf": lang for lang in LOCALES}
+    pdfs["assets/pdf/Milos_Vasic_CV_EN.pdf"] = "en"
+    for rel, lang in pdfs.items():
+        # The template of the public CVs prints the "since" year once more.
+        part(f"site {rel}", lambda: check_pdf(
+            site / rel, f"{read(cv_path(root, lang))}\n{mdl.profile.raw['identity']['since']}"))
     for rel, script in SCRIPT_PDFS.items():
         part(f"site {rel}", lambda: check_pdf(site / rel, script_text(root / script)))
     return bad, undet, done
