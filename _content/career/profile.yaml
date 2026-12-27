@@ -224,7 +224,7 @@ experience:
     location_i18n: exp.harness.location
     location: Belgrade, Serbia
     start: "2021-05"
-    end: "2024-12"
+    end: "2022-07"
     current: false
     kind: full-time
     areas: [android, mobile, flutter, react-native, go, android-tv]

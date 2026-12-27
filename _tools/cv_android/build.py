@@ -104,7 +104,7 @@ EXPERIENCE = [
       "VPN and security integration, device provisioning and over-the-air system updates delivered with "
       "HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)."],
      "AOSP 15, Android platform, Kotlin, Java, Go, VPN, OTA, ADB"),
-    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 12/2024",
+    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 07/2022",
      "",
      ["Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond; customers and "
       "partners included AWS, Google and banks.",

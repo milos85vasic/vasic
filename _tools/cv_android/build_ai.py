@@ -57,7 +57,7 @@ EXPERIENCE = [
      "Design and build of the Helix family of LLM, agent, memory and QA platforms and the shared constitution that "
      "governs 140+ repositories (see Selected AI projects).",
      "Go, Gin, PostgreSQL, Redis, MCP, llama.cpp, Kotlin, TypeScript"),
-    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 12/2024",
+    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 07/2022",
      "Lead developer of the Feature Flag SDK family across Android, iOS, Flutter, React Native and server runtimes "
      "(customers and partners included AWS, Google and banks); shared evaluation engine, release engineering over "
      "seven languages and four package ecosystems.",
