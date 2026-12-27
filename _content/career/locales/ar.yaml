@@ -139,7 +139,7 @@ strings:
   exp.harness.summary: "مطوّر رئيسي لعائلة حزم SDK الخاصة بقسم Feature Flag في الشركة، مع التركيز على جميع منصات الجوال الرئيسية وما وراءها. ضمّ عملاء الشركة وشركاؤها AWS وGoogle وعدداً من البنوك."
   exp.increment.b1: "طوّر تطبيق Yuno لنظام Android بلغة Kotlin."
   exp.increment.location: "بلغراد، صربيا"
-  exp.increment.role: "مهندس برمجيات (متعاقد)"
+  exp.increment.role: "مهندس برمجيات (عقد، دوام جزئي)"
   exp.increment.summary: "تطبيق Yuno — Android وKotlin."
   exp.leica.b1: "بنى آلية تواصل في الوقت الفعلي مع عتاد المسح ثلاثي الأبعاد عبر Bluetooth وWi-Fi."
   exp.leica.b2: "صمّم خطوط معالجة البيانات على الجهاز ومزامنتها للحمولات الكبيرة من سحب النقاط (point clouds)."

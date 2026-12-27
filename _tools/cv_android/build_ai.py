@@ -53,7 +53,7 @@ EXPERIENCE = [
      "Android 15 (AOSP) base operating-system project: full OS customisation, system apps and services, VPN and "
      "security integration, provisioning and OTA delivery with HelixOTA (A/B images, AVB, staged rollouts).",
      "AOSP 15, Kotlin, Java, Go"),
-    ("Software Engineer (contract)", "Increment Loop", "Belgrade, Serbia", "09/2023 - Present",
+    ("Software Engineer (contract, part-time)", "Increment Loop", "Belgrade, Serbia", "09/2023 - Present",
      "Engineering the Yuno Android application in Kotlin.", "Android, Kotlin"),
     ("Founder, AI platforms", "Vasic Digital and HelixDevelopment", "Belgrade, Serbia", "Open source",
      "Design and build of the Helix family of LLM, agent, memory and QA platforms and the shared constitution that "
