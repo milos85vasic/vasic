@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-27T09:43:36Z
-    Synced-Commit: 91b2d60fc597
+    Last-Updated: 2026-12-27T09:52:37Z
+    Synced-Commit: 7e3613ec5e2f
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-27 (current CV at the two unlinked CV URLs of milosvasic.ru; branch `task/replace-old-cv-pdfs`; VSC-436)
+
+`/assets/pdf/Milos_Vasic_CV_EN.pdf` and `/assets/pdf/Milos_Vasic_CV_FULL.pdf` were printed from the site README in January 2025; no page links to them and they still served the old chronology. Operator decision 2026-12-27: replace both with the current CV at the same URLs. The two old files differed only in their contact block (FULL added a Russian phone number, Telegram, TenChat, VK, GitFlic and Gitee), so there is no longer CV to rebuild and both become byte copies of `downloads/Milos_Vasic_CV_EN.pdf`. `_tools/pdf/build-pdfs.sh en` now makes these copies on every run and `_tools/deploy-langs.sh` stages them. Check: `python3 _tools/career/check_unlinked_cv_pdfs.py --base-url https://milosvasic.ru` (exit 1 until the site's 2.1.3 is deployed); test: `_tools/career/test_unlinked_cv_pdfs.py`. Same branch: the Hindi CV and locale write "Android-Toolkit" instead of a transliteration. The files are in the site pull request for 2.1.3, which must not merge before the tag and the GitHub release exist (site `docs/RELEASING.md`). After both merges: bump the `milosvasic.ru` pin.
 
 ## UPDATE 2026-12-27 (milosvasic.ru pin bump 74ac246aa0d5 -> 89e25e07575d; branch `task/pin-milosvasic-ru-2.1.2`; VSC-436)
 

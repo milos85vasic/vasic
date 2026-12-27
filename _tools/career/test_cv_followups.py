@@ -63,6 +63,12 @@ class BrandNamesStayLatin(unittest.TestCase):
             for form in forms:
                 self.assertFalse(form in text, (lang, form))
 
+    def test_hindi_keeps_the_android_toolkit_name(self):
+        strings = load_locale("hi", REPO).strings
+        text = _cv("hi") + "\n".join(strings.values())
+        self.assertNotRegex(text, "एंड्रॉ[इय]ड-टूलकिट")
+        self.assertIn("Android-Toolkit", strings["exp.redelf.b1"])
+
     def test_spanish_keeps_the_bosch_product_name(self):
         strings = load_locale("es", REPO).strings
         for text in (strings["exp.bosch.b1"], strings["exp.bosch.summary"], _cv_entry("es", "Bosch")):

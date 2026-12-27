@@ -742,7 +742,7 @@ for a in "$@"; do case "$a" in --dry-run|-n) DRY_RUN=1 ;; esac; done
 #   gen         index.html, <lang>/index.html, products/[<lang>/]*.html,
 #               portfolio/[<lang>/]index.html, sitemap.xml, robots.txt
 #   build.sh    assets/od/**                       (sync_assets)
-#   build-pdfs  downloads/**
+#   build-pdfs  downloads/**, assets/pdf/Milos_Vasic_CV_{EN,FULL}.pdf
 #
 # `_site/**` USED to be listed here for milosvasic.ru and is NOT any more.
 # Operator decision #13 (2026-09-07) untracked it: `milosvasic.ru/.gitignore:70`
@@ -798,7 +798,8 @@ deploy_pathspecs() {
   local site="$1" l p
   local cands=(index.html sitemap.xml robots.txt products portfolio assets/od downloads
                expertise assets/og _data/ui.json _layouts/default.html
-               expertise_localized.json)
+               expertise_localized.json
+               assets/pdf/Milos_Vasic_CV_EN.pdf assets/pdf/Milos_Vasic_CV_FULL.pdf)
   if [ "${DEPLOY_INCLUDE_ADMIN:-0}" = "1" ]; then
     cands+=(admin assets/js/vault.js assets/js/vault-console.js _layouts/admin_console.html)
   fi
