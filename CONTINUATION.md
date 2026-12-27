@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-27T16:45:02Z
+    Last-Updated: 2026-12-27T16:49:28Z
     Synced-Commit: 533b8b4bf46f
     Authority-Root: submodules/constitution
 
@@ -535,9 +535,9 @@ deviation is not an override** and must never be written up as one.
 
 ## §3 Active work
 
-## UPDATE 2026-12-27 (milosvasic.ru pin bump 89e25e07575d -> 02d42fbb29f3; branch `task/pin-milosvasic-ru-2.1.3`; VSC-436)
+## UPDATE 2026-12-27 (milosvasic.ru pin bump 89e25e07575d -> 2824c2a94688; branch `task/pin-milosvasic-ru-2.1.3`; VSC-436)
 
-Bump of the `milosvasic.ru` gitlink to the merge commit of site PR #31 (release v2.1.3), ff-only, 0 divergent / 3 ahead. Tag `v2.1.3` is `3ced8c45d0ee`; the merge has the same tree. The source is umbrella PR #224, merged as `533b8b4bf46f`. Read on 2026-12-27: `main` and the tag are equal on GitHub `milosvasic.ru`, GitHub `milosvasic.net.v2` and GitFlic; Pages run 52139383603 succeeded; all 690 live sitemap pages answer 200 and show `v2.1.3`; `check_unlinked_cv_pdfs.py --base-url https://milosvasic.ru` exits 0 (EN is the current CV, FULL answers 404). The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved. The site's post-release docs PR is separate and is not in this pin. Re-derive, do not quote.
+Bump of the `milosvasic.ru` gitlink to site `main`, ff-only, 0 divergent / 5 ahead: site PR #31 (release v2.1.3, merge `02d42fbb29f3`) and PR #32 (post-release docs). Tag `v2.1.3` is `3ced8c45d0ee`; the pin is past the tag. The source is umbrella PR #224, merged as `533b8b4bf46f`. Read on 2026-12-27: `main` and the tag are equal on GitHub `milosvasic.ru`, GitHub `milosvasic.net.v2` and GitFlic; Pages run 52140018816 for the pinned commit succeeded; all 690 live sitemap pages answer 200 and show `v2.1.3`; `check_unlinked_cv_pdfs.py --base-url https://milosvasic.ru` exits 0 (EN is the current CV, FULL answers 404). The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved. Re-derive, do not quote.
 
 ## UPDATE 2026-12-27 (the two old CV URLs of milosvasic.ru: EN current, FULL removed; branch `task/replace-old-cv-pdfs`; VSC-436)
 
