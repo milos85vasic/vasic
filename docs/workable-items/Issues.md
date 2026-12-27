@@ -3639,7 +3639,7 @@ Owned gitlink not bumped. Observation: HelixDevelopment/LLMProvider and vasic-di
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
 
-The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report.
+The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository).
 
 ## VSC-362 — Decision record 2026-09-09: three findings from #12 not yet decided (row repair)
 
@@ -5203,16 +5203,6 @@ WHAT: _content_ko/docs/cv.md writes some periods as 2021.05 and others with the 
 
 WHAT: scripts/verify-upstream-sync.sh ended with 2 (cannot determine) in every audit clone, which is never a pass. It needs a checkout with all submodules initialised. Label defects of the script are VSC-465. PROVE: git submodule update --init --recursive && bash scripts/verify-upstream-sync.sh exits 0; the output is stored under docs/qa. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-001, MG-064 (audit kept outside the repository). Roadmap: VSC-436.
 
-## VSC-542 — Constitution pin is behind upstream main again: fast-forward bbb73a91ed88 to the current head
-
-**Status:** Queued
-**Type:** Task
-**Severity:** medium
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: upstream main was 5f94a90ce657 on 2026-12-27. The standing authorisation covers a fast-forward only, with the diff stat, the corpus figures from both sides, and the gitlink and helix-deps.yaml ref in one change. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). Roadmap: VSC-436.
-
 ## VSC-543 — Run the constitution latest check and the governance cascade in a recursive checkout
 
 **Status:** Queued
@@ -5380,5 +5370,15 @@ WHAT: the workshop is frozen since 2026-12-01, so six groups of requirements are
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: 77 of the 95 gaps had no item. Gaps with work left are registered as VSC-527 to VSC-557 or, for the product, in the private job_seeker tracker (not merged yet). No own item, with the reason: MG-013 accepted by operator decision; MG-016, MG-020, MG-022, MG-024, MG-071, MG-085 and MG-086 passed the later light checks (MV-046, MV-040, MV-042, MV-044, PR-011, PR-026, PR-027); MG-074 is under VSC-526; MG-088 is under VSC-489; MG-089 lists past one-off orders. PR-043 (the hosted decision model answers) can only be shown inside a session. PROVE: a script finds each MG id of the audit in the title or description of an item of one of the two trackers. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-019, MG-077 (audit kept outside the repository). Roadmap: VSC-436.
+WHAT: 77 of the 95 gaps had no item. Gaps with work left are registered in the range VSC-527 to VSC-559 (VSC-542 is not used: its subject is CON-002) or, for the product, in the private job_seeker tracker (not merged yet). No own item, with the reason: MG-013 accepted by operator decision; MG-016, MG-020, MG-022, MG-024, MG-071, MG-085 and MG-086 passed the later light checks (MV-046, MV-040, MV-042, MV-044, PR-011, PR-026, PR-027); MG-074 is under VSC-526; MG-088 is under VSC-489; MG-089 lists past one-off orders that need no action, except two: D-074 is VSC-559, and D-100 (TestF011Security timeout) is JSK-204, prepared for the job_seeker tracker. PR-043 (the hosted decision model answers) can only be shown inside a session. PROVE: a script finds each MG id of the audit in the title or description of an item of one of the two trackers. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-019, MG-077 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-559 — SpecKit implementation runs through /speckit-superspec-execute: confirm the rule, record it and show that it is followed
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the rule asks for all SpecKit implementation work to go through that command with the superpowers skills. The command is installed and specs/010 repeats the rule, but the audit did not find the operator's words in the retained transcripts, and no check shows which work followed it. PROVE: a tracked governance document states the rule with the operator's confirmation, and each tasks.md with implementation work after that date names the execute run or a recorded exception. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MG-089 (D-074) (audit kept outside the repository). Roadmap: VSC-436.
 
