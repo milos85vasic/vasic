@@ -104,6 +104,12 @@ def reverse_periods(text: str) -> str:
     return re.sub(r"(\d\d/\d{4})( – )(\d\d/\d{4})", r"\3\2\1", text)
 
 
+def swap_ends(text: str) -> str:
+    """Two closed periods trade their ends, so every date still occurs as often as before."""
+    first, second = list(re.finditer(r"(?<= – )\d\d/\d{4}", text))[:2]
+    return text[:first.start()] + second[0] + text[first.end():second.start()] + first[0] + text[second.end():]
+
+
 def any_date(text: str) -> str:
     """Change the first date of a position, or of a page."""
     return re.sub(r"(?:(?<=· )|(?<=from )|(?<=\n)(?=\d\d/))(?:\d\d/)?\d{4}|(?<= — )[^<]*?(?:19|20)\d\d", bump, text, count=1)
@@ -139,11 +145,23 @@ CASES = [
     ("M21 two employers trade places on a page", SITE + "expertise/mobile/fr/index.html", swap_employers, 1,
      "mobile/fr/index.html"),
     ("M22 a job closes, its PDF is old", "_content_de/docs/cv.md",
-     lambda t: re.sub(r"(· 20\d\d – )Gegenwart", r"\g<1>06/2031", t), 1, "CV_DE.pdf:missing 2031-06"),
+     lambda t: re.sub(r"(· (?:\d\d/)?\d{4} – )(?:Gegenwart|heute)", r"\g<1>06/2031", t, count=1), 1, "CV_DE.pdf:missing 2031-06"),
     ("M23 start of a current job in a PDF", SITE + "downloads/Milos_Vasic_CV_DE.pdf", wrong_start_of_present, 1,
      "CV_DE.pdf:unexpected"),
     ("M31 a wrong start in a PDF is another job's date", SITE + "downloads/Milos_Vasic_CV_FR.pdf",
-     lambda t: t.replace("· 04/2020 – auj", "· 02/2020 – auj"), 1, "CV_FR.pdf:unexpected 2020-02"),
+     lambda t: re.sub(r"· \d\d/\d{4}(?= – auj)", re.search(r"· \d\d/\d{4}(?= – \d)", t)[0], t, count=1), 1,
+     "CV_FR.pdf:unexpected"),
+    ("M34 two jobs trade end dates in a PDF", SITE + "downloads/Milos_Vasic_CV_ES.pdf", swap_ends, 1, "CV_ES.pdf:unexpected"),
+    ("M35 a wrong year in the timeline", SITE + "expertise/go/ja/index.html",
+     lambda t: re.sub(r'timeline__year">\d{4}', bump, t, count=1), 1, "go/ja/index.html:timeline"),
+    ("M36 a job occurs twice on a page", SITE + "expertise/go/index.html",
+     lambda t: re.sub(r'(<li class="mv-area-exp">.*?</header>)', r"\1\1", t, count=1, flags=re.S), 1, "occur twice"),
+    ("M37 a README line with bare years", SITE + "README.md", lambda t: t + "- Bosch - Town, from 2010 to 2016, Role\n", 1,
+     "README.md:"),
+    ("M38 a stray copy in Russian", "_content_ru/docs/cv.md",
+     lambda t: t + "\n- **X — Bosch** (01/2015 – 02/2016)\n", 1, "outside the position list"),
+    ("C3 a date in REFERENCES, which is not printed", cp.SCRIPTS[0],
+     lambda t: re.sub(r'(?s)(REFERENCES = \[.*?\d\d/)\d{4}', bump, t, count=1), 0, "191 parts"),
     ("M24 a PDF is absent", SITE + "downloads/Milos_Vasic_CV_FR.pdf", None, 2, "CV_FR.pdf"),
     ("M25 an unknown employer", "_content/docs/cv.md", lambda t: t.replace("— Bosch**", "— Acme**"), 1, "0 known employers"),
     ("M26 a stray copy after the list", "_content/docs/cv.md",
@@ -193,7 +211,7 @@ def main() -> int:
                 path.unlink()
             else:
                 path.write_text(after, encoding="utf-8")
-            judge(name, rc, text, root, *([] if rel.startswith(SITE) or ".pdf" in text else ["--umbrella-only"]))
+            judge(name, rc, text, root, *([] if rel.startswith(SITE) or ".pdf" in text or "191" in text else ["--umbrella-only"]))
             path.write_text(before, encoding="utf-8")
         # Every site copy gets a wrong date at the same time, and each one has to be named.
         before = {path: path.read_text(encoding="utf-8") for path in site.rglob("*") if path.is_file()}
@@ -208,6 +226,11 @@ def main() -> int:
             path.write_text(text, encoding="utf-8")
         os.environ["PATH"] = str(root)
         judge("M29 pdftotext is not installed", 2, "pdftotext is not installed", root)
+        profile = root / "_content/career/profile.yaml"
+        text = profile.read_text(encoding="utf-8")
+        profile.write_text(re.sub(r"\n  since:.*", "", text), encoding="utf-8")
+        judge("M39 the profile has no since year", 2, "since", root)
+        profile.write_text(text, encoding="utf-8")
         site.rename(root / "moved")
         judge("M33 the default site is absent", 2, "README.md", root)
         judge("M30 the site is absent", 2, "README.md", root, "--site", str(root / "none"))
