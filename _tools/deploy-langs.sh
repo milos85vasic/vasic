@@ -742,7 +742,7 @@ for a in "$@"; do case "$a" in --dry-run|-n) DRY_RUN=1 ;; esac; done
 #   gen         index.html, <lang>/index.html, products/[<lang>/]*.html,
 #               portfolio/[<lang>/]index.html, sitemap.xml, robots.txt
 #   build.sh    assets/od/**                       (sync_assets)
-#   build-pdfs  downloads/**, assets/pdf/Milos_Vasic_CV_{EN,FULL}.pdf
+#   build-pdfs  downloads/**, assets/pdf/Milos_Vasic_CV_EN.pdf
 #
 # `_site/**` USED to be listed here for milosvasic.ru and is NOT any more.
 # Operator decision #13 (2026-09-07) untracked it: `milosvasic.ru/.gitignore:70`
@@ -799,7 +799,7 @@ deploy_pathspecs() {
   local cands=(index.html sitemap.xml robots.txt products portfolio assets/od downloads
                expertise assets/og _data/ui.json _layouts/default.html
                expertise_localized.json
-               assets/pdf/Milos_Vasic_CV_EN.pdf assets/pdf/Milos_Vasic_CV_FULL.pdf)
+               assets/pdf/Milos_Vasic_CV_EN.pdf)
   if [ "${DEPLOY_INCLUDE_ADMIN:-0}" = "1" ]; then
     cands+=(admin assets/js/vault.js assets/js/vault-console.js _layouts/admin_console.html)
   fi
@@ -1161,10 +1161,26 @@ if [ "$PROVE_DEPLOY_SCOPE" = "1" ]; then
     *) ds_ok "P11 localized-json-owned" "expertise_localized.json is deploy-owned (no abort)" ;; esac
   case "$( deploy_pathspecs() { pre_fix_pathspecs "$@"; }; DEPLOY_INCLUDE_ADMIN=0 deploy_unrelated_dirty s11 )" in *expertise_localized.json*) DS_MUTS=$((DS_MUTS+1)); ds_ok "M16 json-mutant-caught" "the pre-fix whitelist reports it unrelated: P11 discriminates" ;;
     *) ds_bad "M16 json-mutant-caught" "pre-fix whitelist did not report it" ;; esac
+
+  # P12 — the unlinked CV copy that build-pdfs.sh writes is deploy-owned. P13 — the
+  # removed FULL CV is not: if it comes back, pre-flight aborts instead of publishing it.
+  DS_CV=assets/pdf/Milos_Vasic_CV_EN.pdf; DS_CV_FULL=assets/pdf/Milos_Vasic_CV_FULL.pdf
+  ds_mkrepo s12
+  mkdir -p "$ROOT/s12/assets/pdf"; echo a > "$ROOT/s12/$DS_CV"; echo a > "$ROOT/s12/$DS_CV_FULL"
+  got="$(deploy_unrelated_dirty s12)"
+  case "$got" in *"$DS_CV"*) ds_bad "P12 unlinked-cv-owned" "$DS_CV reported unrelated: a real run would abort (exit 3)" ;;
+    *) ds_ok "P12 unlinked-cv-owned" "$DS_CV is deploy-owned (no abort)" ;; esac
+  case "$got" in *"$DS_CV_FULL"*) ds_ok "P13 removed-cv-refused" "a new $DS_CV_FULL is reported unrelated" ;;
+    *) ds_bad "P13 removed-cv-refused" "$DS_CV_FULL is deploy-owned: a deploy would publish the removed file" ;; esac
+  case "$( deploy_pathspecs() { pre_fix_pathspecs "$@"; }; deploy_unrelated_dirty s12 )" in *"$DS_CV"*) DS_MUTS=$((DS_MUTS+1)); ds_ok "M17 cv-mutant-caught" "a whitelist without the path reports it unrelated: P12 discriminates" ;;
+    *) ds_bad "M17 cv-mutant-caught" "whitelist without the path did not report it" ;; esac
+  ds_mutate deploy_pathspecs mut18_pathspecs "s|expertise_localized.json|& $DS_CV_FULL|"
+  case "$( deploy_pathspecs() { mut18_pathspecs "$@"; }; deploy_unrelated_dirty s12 )" in *"$DS_CV_FULL"*) ds_bad "M18 full-mutant-caught" "a whitelist with FULL still reported it: P13 proves nothing" ;;
+    *) DS_MUTS=$((DS_MUTS+1)); ds_ok "M18 full-mutant-caught" "a whitelist with FULL accepts it: P13 discriminates" ;; esac
   echo "----------------------------------------------------------------------"
   if [ "$DS_FAIL" -gt 0 ]; then echo "❌ deploy-scope §1.1 PROOF: FAIL — ${DS_FAIL} of $((DS_PASS+DS_FAIL)) assertion(s) did not hold."; exit 1; fi
-  if [ "$DS_MUT" -eq 0 ] || [ "$DS_MUT8" -eq 0 ] || [ "$DS_MUTS" -lt 6 ]; then echo "◍ deploy-scope §1.1 PROOF: COULD NOT DETERMINE — mutant not shown to fail (new-mutants caught: ${DS_MUTS}/6)."; exit 2; fi
-  echo "✅ deploy-scope §1.1 MUTATION PROOF: PASS — ${DS_PASS} assertions incl. mutants M7, M8, M11-M16."
+  if [ "$DS_MUT" -eq 0 ] || [ "$DS_MUT8" -eq 0 ] || [ "$DS_MUTS" -lt 8 ]; then echo "◍ deploy-scope §1.1 PROOF: COULD NOT DETERMINE — mutant not shown to fail (new-mutants caught: ${DS_MUTS}/8)."; exit 2; fi
+  echo "✅ deploy-scope §1.1 MUTATION PROOF: PASS — ${DS_PASS} assertions incl. mutants M7, M8, M11-M18."
   exit 0
 fi
 
@@ -1594,8 +1610,19 @@ classify_live_result() {
   printf 'fail|assertion|the live suite ran and asserted at least one real defect on production (broken link or shipped-state regression)\n'
 }
 
+# merge_cv_verdict <suite verdict> <rc of check_unlinked_cv_pdfs.py> — echo the worse
+# of the two as "<state>|<kind>|<reason>": fail, then unverified, then pass. An rc
+# other than 0 or 1 (2 = undetermined, 127 = no python3) is never a pass.
+merge_cv_verdict() {
+  case "$2:${1%%|*}" in
+    0:*|*:fail|[!1]*:unverified) printf '%s\n' "$1" ;;
+    1:*) printf 'fail|assertion|the old CV URLs are wrong on production: see the FAIL lines of check_unlinked_cv_pdfs.py above\n' ;;
+    *)   printf 'unverified|cvcheck|the check of the old CV URLs reached no verdict (rc=%s)\n' "$2" ;;
+  esac
+}
+
 LIVE_STATE="pass"        # pass | fail | unverified | skipped
-LIVE_KIND="ok"           # ok | assertion | toolchain | network | inconclusive | skip
+LIVE_KIND="ok"           # ok | assertion | toolchain | network | inconclusive | cvcheck | skip
 LIVE_REASON=""
 if [ "${SKIP_LIVE_VALIDATE:-0}" = "1" ]; then
   LIVE_STATE="skipped"; LIVE_KIND="skip"
@@ -1644,6 +1671,10 @@ else
       ) 2>&1 | tee ${LIVE_LOG:+"$LIVE_LOG"}
       LIVE_RC="${PIPESTATUS[0]}"
       LIVE_VERDICT="$(classify_live_result "$LIVE_RC" "$LIVE_LOG" "$LIVE_JSON")"
+      # The two old CV URLs, which no page links to and the crawl therefore never
+      # visits: EN serves the current CV, FULL answers 404.
+      python3 "$ROOT/_tools/career/check_unlinked_cv_pdfs.py" --base-url "https://$MV_DOMAIN" 2>&1 | sed 's/^/[deploy-langs] old CV URLs: /'
+      LIVE_VERDICT="$(merge_cv_verdict "$LIVE_VERDICT" "${PIPESTATUS[0]}")"
       LIVE_STATE="${LIVE_VERDICT%%|*}"
       LIVE_KIND="${LIVE_VERDICT#*|}"; LIVE_KIND="${LIVE_KIND%%|*}"
       LIVE_REASON="${LIVE_VERDICT##*|}"
@@ -1669,7 +1700,8 @@ case "$LIVE_STATE" in
   pass)
     echo "[deploy-langs] LIVE validation: PASS — the suite RAN and every assertion held:"
     echo "[deploy-langs]   0 broken links across all languages on both sites, and the v1.6.1 /"
-    echo "[deploy-langs]   v1.7.0 / v1.7.1 shipped-state regressions are all still clean." ;;
+    echo "[deploy-langs]   v1.7.0 / v1.7.1 shipped-state regressions are all still clean."
+    echo "[deploy-langs]   The old CV URLs are right: EN is the current CV, FULL is gone." ;;
   fail)
     echo "[deploy-langs] LIVE validation: FAIL — the suite RAN, reached production, and found a"
     echo "[deploy-langs]   real defect there (broken link and/or shipped-state regression)."
@@ -1691,6 +1723,9 @@ case "$LIVE_STATE" in
         echo "[deploy-langs]     curl -sSI https://$VD_DOMAIN/ https://$MV_DOMAIN/"
         echo "[deploy-langs]   then re-run validation alone (no deploy needed):"
         echo "[deploy-langs]     (cd _tests && npx playwright test --config=playwright.live.config.js)" ;;
+      cvcheck)
+        echo "[deploy-langs]   Re-run this check alone (no deploy needed):"
+        echo "[deploy-langs]     python3 _tools/career/check_unlinked_cv_pdfs.py --base-url https://$MV_DOMAIN" ;;
       inconclusive)
         echo "[deploy-langs]   The validator aborted before recording a verdict. Read its output"
         echo "[deploy-langs]   above, then re-run validation alone (no deploy needed):"

@@ -60,8 +60,8 @@
 #   milosvasic.ru/downloads/Milos_Vasic_CV_EN.pdf
 #   milosvasic.ru/downloads/Milos_Vasic_Cover_Letter_EN.pdf
 #   milosvasic.ru/downloads/Portfolio_EN.pdf
-#   milosvasic.ru/assets/pdf/Milos_Vasic_CV_{EN,FULL}.pdf  (English build only:
-#     copies of the CV above for two old URLs, see UNLINKED_CV_DIR)
+#   milosvasic.ru/assets/pdf/Milos_Vasic_CV_EN.pdf  (English build only:
+#     a copy of the CV above for an old URL, see UNLINKED_CV_DIR)
 #
 # Dependencies: pandoc, weasyprint, pdftoppm, python3, base64.
 #
@@ -396,12 +396,10 @@ PHOTO="$ROOT/milosvasic.ru/assets/images/milosvasic.png"
 # Output dir is overridable (OUT_DIR_OVERRIDE) so verification builds can target a
 # scratch dir WITHOUT touching the committed site downloads/. Unset in deploy runs.
 OUT_DIR="${OUT_DIR_OVERRIDE:-$ROOT/milosvasic.ru/downloads}"
-# Two CV PDFs from January 2025 are still published at assets/pdf/ although no
-# page links to them. They kept the old chronology long after every other CV was
-# corrected, so the English build copies the current CV over both (operator
-# decision 2026-12-27). FULL differed from EN only in its contact block, so it has
-# no longer variant to build. A scratch build (OUT_DIR_OVERRIDE) copies nothing
-# unless UNLINKED_CV_DIR_OVERRIDE names a directory.
+# No page links to assets/pdf/Milos_Vasic_CV_EN.pdf, but the URL is old and must
+# serve the current CV, so the English build copies it there. Do not write
+# Milos_Vasic_CV_FULL.pdf: it was removed (operator decisions 2026-12-27). A scratch
+# build (OUT_DIR_OVERRIDE) copies nothing unless UNLINKED_CV_DIR_OVERRIDE is set.
 # Check: _tools/career/check_unlinked_cv_pdfs.py
 UNLINKED_CV_DIR="${UNLINKED_CV_DIR_OVERRIDE:-}"
 [ -n "$UNLINKED_CV_DIR${OUT_DIR_OVERRIDE:-}" ] || UNLINKED_CV_DIR="$ROOT/milosvasic.ru/assets/pdf"
@@ -863,10 +861,8 @@ echo "  source docs: $DOCS_DIR$([ "$DOCS_FALLBACK" = "yes" ] && echo '  (EN fall
 build "cv"           "Milos_Vasic_CV_${LANG_UP}"           "var(--od-accent-700)"
 if [ "$LANG_CODE" = "en" ] && [ -n "$UNLINKED_CV_DIR" ]; then
   mkdir -p "$UNLINKED_CV_DIR"
-  for name in Milos_Vasic_CV_EN.pdf Milos_Vasic_CV_FULL.pdf; do
-    cp -f "$OUT_DIR/Milos_Vasic_CV_EN.pdf" "$UNLINKED_CV_DIR/$name"
-    echo "  -> $UNLINKED_CV_DIR/$name (copy of Milos_Vasic_CV_EN.pdf)"
-  done
+  cp -f "$OUT_DIR/Milos_Vasic_CV_EN.pdf" "$UNLINKED_CV_DIR/"
+  echo "  -> $UNLINKED_CV_DIR/Milos_Vasic_CV_EN.pdf (copy of Milos_Vasic_CV_EN.pdf)"
 fi
 build "cover-letter" "Milos_Vasic_Cover_Letter_${LANG_UP}" "var(--od-accent-700)"
 # Portfolio = the unified accent (accent-800), shared by vasic.digital & milosvasic.ru.

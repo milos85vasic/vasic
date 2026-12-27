@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""The two unlinked CV PDFs: the checker, and the build step that keeps them current.
+"""The two old CV URLs: the checker, the build step for EN, the deploy verdict.
 
 Run:  python3 -m unittest discover -s _tools/career -p 'test_unlinked_cv_pdfs.py'
 
-RED on 2026-12-27: check_unlinked_cv_pdfs.py --base-url https://milosvasic.ru
-exited 1 for both files, which still carried the January 2025 chronology.
+RED on 2026-12-27: the checker exited 1 for both files on https://milosvasic.ru
+and for FULL on the site branch.
 """
 from __future__ import annotations
 
 import contextlib
+import functools
+import http.server
 import io
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -33,6 +37,7 @@ Bosch - Belgrade, Serbia (full-time), from 01/2010 until 01/2016, Android SDK De
 TN-TECH - Novi Sad, Serbia (part-time), from 03/2017
 Increment Loop - Belgrade, Serbia (part-time), from 09/2023
 """
+DEPLOY = (chk.REPO / "_tools/deploy-langs.sh").read_text(encoding="utf-8")
 CAN_BUILD = all(map(shutil.which, ("pandoc", "weasyprint", "pdftoppm", "pdftotext")))
 
 
@@ -58,6 +63,23 @@ class Text(unittest.TestCase):
             chk.required_facts("## Experience\n\nnothing\n")
 
 
+class DeployVerdict(unittest.TestCase):
+    def test_worse_result_wins(self):
+        body = re.search(r"^merge_cv_verdict\(\) \{\n.*?^\}$", DEPLOY, re.M | re.S)
+        self.assertIsNotNone(body, "merge_cv_verdict is missing from deploy-langs.sh")
+        states = {"pass": ("pass", "fail", "unverified", "unverified"), "fail": ("fail",) * 4,
+                  "unverified": ("unverified", "fail", "unverified", "unverified")}
+        for suite, expected in states.items():
+            for rc, state in zip((0, 1, 2, 127), expected):
+                out = subprocess.run(["bash", "-c", f"{body[0]}\nmerge_cv_verdict '{suite}|k|r' {rc}"],
+                                     check=True, capture_output=True, text=True).stdout
+                self.assertEqual(out.split("|")[0], state, (suite, rc))
+
+    def test_deploy_checks_the_live_site_before_it_reports(self):
+        self.assertRegex(DEPLOY, r'(?s)LIVE_VERDICT="\$\(classify_live_result.*check_unlinked_cv_pdfs\.py" --base-url '
+                                 r'"https://\$MV_DOMAIN".*LIVE_VERDICT="\$\(merge_cv_verdict.*LIVE_STATE="\$\{LIVE_VERDICT')
+
+
 @unittest.skipUnless(CAN_BUILD, "pandoc, weasyprint and poppler are needed")
 class Build(unittest.TestCase):
     """The real build script, writing to a scratch site."""
@@ -79,14 +101,15 @@ class Build(unittest.TestCase):
             check=True, capture_output=True, text=True,
         ).stdout
 
-    def run_check(self) -> tuple[int, str]:
+    def run_check(self, *where: str) -> tuple[int, str]:
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            rc = chk.main(["--site-dir", str(self.site)])
+            rc = chk.main(list(where or ("--site-dir", str(self.site))))
         return rc, out.getvalue()
 
-    def test_english_build_refreshes_both_files(self):
-        self.assertEqual(self.copied.count("(copy of Milos_Vasic_CV_EN.pdf)"), 2)
+    def test_english_build_refreshes_en_and_never_writes_full(self):
+        self.assertEqual(self.copied.count("(copy of Milos_Vasic_CV_EN.pdf)"), 1)
+        self.assertEqual([p.name for p in (self.site / "assets/pdf").iterdir()], ["Milos_Vasic_CV_EN.pdf"])
         rc, out = self.run_check()
         self.assertEqual(rc, 0, out)
 
@@ -98,16 +121,32 @@ class Build(unittest.TestCase):
             self.assertFalse(Path(tmp, "unlinked").exists())
 
     def test_damage_is_reported(self):
-        full = self.site / chk.UNLINKED[1]
-        good = full.read_bytes()
-        self.addCleanup(full.write_bytes, good)
+        unlinked = self.site / chk.UNLINKED
+        good = unlinked.read_bytes()
+        self.addCleanup(unlinked.write_bytes, good)
         for data, message in ((b"<html>", "not a PDF"), (good + b"\n", "differs from")):
-            full.write_bytes(data)
+            unlinked.write_bytes(data)
             rc, out = self.run_check()
             self.assertEqual(rc, 1)
             self.assertIn(message, out)
-        full.unlink()
+        unlinked.unlink()
         self.assertIn("not found", self.run_check()[1])
+
+    def test_full_reappearing_is_reported(self):
+        """In the tree and over HTTP, where the removed file has to answer 404."""
+        full = self.site / chk.REMOVED
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(self.site))
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            self.addCleanup(full.unlink, missing_ok=True)
+            served = ("--base-url", f"http://127.0.0.1:{server.server_address[1]}")
+            self.assertEqual(self.run_check(*served)[0], 0)
+            shutil.copy(self.site / chk.CURRENT, full)
+            for where in ((), served):
+                rc, out = self.run_check(*where)
+                self.assertEqual((rc, out.count("FAIL")), (1, 1), out)
+                self.assertIn(f"FAIL {chk.REMOVED}: exists", out)
+            server.shutdown()
 
     def test_missing_current_cv_is_undetermined(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()):

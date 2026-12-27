@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""check_unlinked_cv_pdfs.py -- the two CV PDFs nothing links to must stay current.
+"""check_unlinked_cv_pdfs.py -- the two old CV URLs that no page links to.
 
-    /assets/pdf/Milos_Vasic_CV_EN.pdf
-    /assets/pdf/Milos_Vasic_CV_FULL.pdf
+    /assets/pdf/Milos_Vasic_CV_EN.pdf      serves the current English CV
+    /assets/pdf/Milos_Vasic_CV_FULL.pdf    removed, must not exist
 
-They were printed from the site README in January 2025, are linked from no page,
-and kept serving the old chronology ("Increment Loop", Bosch 01/2010 - 01/2016,
-Leica 02/2016 - 02/2020) after every other CV had moved on. Operator decision
-2026-12-27: both URLs serve the current English CV. _tools/pdf/build-pdfs.sh
-copies it there on every English build.
+Both were printed from the site README in January 2025 and kept serving the old
+chronology after every other CV had moved on. Operator decisions 2026-12-27: EN
+serves the current CV (_tools/pdf/build-pdfs.sh en copies it there); FULL, which
+listed more contact details, is removed.
 
-For each file: it is a PDF, its text holds every employer and date range of the
-EXPERIENCE section of _content/docs/cv.md, it holds none of the old statements,
-and it is byte-identical to downloads/Milos_Vasic_CV_EN.pdf of the same site.
+EN has to be a PDF, hold every employer and date range of the Experience section
+of _content/docs/cv.md and none of the old statements, and be byte-identical to
+downloads/Milos_Vasic_CV_EN.pdf of the same site. FULL has to be absent, or
+answer 404 or 410. _tools/deploy-langs.sh runs this after every deploy.
 
 Usage:
     check_unlinked_cv_pdfs.py --site-dir milosvasic.ru          (or its _site)
@@ -23,6 +23,7 @@ Exit: 0 all held | 1 a violation | 2 could not determine (never a pass).
 from __future__ import annotations
 
 import argparse
+import http.client
 import re
 import shutil
 import subprocess
@@ -34,7 +35,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 CURRENT = "downloads/Milos_Vasic_CV_EN.pdf"
-UNLINKED = ("assets/pdf/Milos_Vasic_CV_EN.pdf", "assets/pdf/Milos_Vasic_CV_FULL.pdf")
+UNLINKED = "assets/pdf/Milos_Vasic_CV_EN.pdf"
+REMOVED = "assets/pdf/Milos_Vasic_CV_FULL.pdf"
 # Statements of the January 2025 documents that the current CV contradicts.
 OBSOLETE = (
     "Increment Loop",
@@ -104,7 +106,7 @@ def read(source: str, rel: str, remote: bool) -> bytes | None:
         if err.code in (404, 410):
             return None
         raise Undetermined(f"{rel}: HTTP {err.code}") from None
-    except OSError as err:
+    except (OSError, http.client.HTTPException) as err:
         raise Undetermined(f"{rel}: {err}") from None
 
 
@@ -113,21 +115,22 @@ def check(source: str, remote: bool, facts: list[tuple[str, str]]) -> list[str]:
     if current is None:
         raise Undetermined(f"{CURRENT} not found under {source}")
     bad = []
-    for rel in UNLINKED:
-        data = read(source, rel, remote)
-        if data is None:
-            bad.append(f"{rel}: not found (the URL must keep working)")
-        elif not data.startswith(b"%PDF"):
-            bad.append(f"{rel}: not a PDF")
-        else:
-            bad += [f"{rel}: {v}" for v in text_violations(pdf_text(data), facts)]
-            if data != current:
-                bad.append(f"{rel}: differs from {CURRENT}")
+    data = read(source, UNLINKED, remote)
+    if data is None:
+        bad.append(f"{UNLINKED}: not found (the URL must keep working)")
+    elif not data.startswith(b"%PDF"):
+        bad.append(f"{UNLINKED}: not a PDF")
+    else:
+        bad += [f"{UNLINKED}: {v}" for v in text_violations(pdf_text(data), facts)]
+        if data != current:
+            bad.append(f"{UNLINKED}: differs from {CURRENT}")
+    if read(source, REMOVED, remote) is not None:
+        bad.append(f"{REMOVED}: exists (removed by operator decision 2026-12-27)")
     return bad
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Check that the two unlinked CV PDFs are current.")
+    ap = argparse.ArgumentParser(description="Check the two old, unlinked CV URLs.")
     where = ap.add_mutually_exclusive_group(required=True)
     where.add_argument("--site-dir")
     where.add_argument("--base-url")
@@ -141,7 +144,8 @@ def main(argv: list[str] | None = None) -> int:
     for line in bad:
         print(f"FAIL {line}")
     if not bad:
-        print(f"PASS {len(UNLINKED)} files, {len(facts)} dated employers each, identical to {CURRENT}")
+        print(f"PASS {UNLINKED}: {len(facts)} dated employers, identical to {CURRENT}")
+        print(f"PASS {REMOVED}: absent")
     return 1 if bad else 0
 
 
