@@ -25,7 +25,7 @@ byte-identical across all four; only this opening section differs.
 
 Nothing is copied here. This file is a pointer; the authority is the submodule.
 
-Full text of each carrier, for when upstream makes the root carriers thin (VSC-499, option c, a plain path and NOT an import, so no context is loaded): `submodules/constitution/carriers/full/CLAUDE.full.md`, `AGENTS.full.md`, `QWEN.full.md` and `GEMINI.full.md`. The `> Base agent rules:` line above is kept unchanged because `consumer_mode.sh check` accepts only that form.
+Full text of each carrier, for when upstream makes the root carriers thin (VSC-499, option c, a plain path and NOT an import, so no context is loaded): `submodules/constitution/carriers/full/CLAUDE.full.md`, `AGENTS.full.md`, `QWEN.full.md` and `GEMINI.full.md`. The `> Base agent rules:` line above is kept unchanged because `consumer_mode.sh check` rejects a text pointer aimed at the full files.
 
 | What | Canonical path in this repository |
 |---|---|
