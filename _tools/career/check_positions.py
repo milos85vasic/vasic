@@ -8,16 +8,23 @@ normalises digits, dashes and notations and compares every copy:
 
   cv.md          _content[_<lang>]/docs/cv.md, 15 files
   cv_android     the EXPERIENCE lists of _tools/cv_android/build.py and build_ai.py
+  site sources   README.md and downloads/src/cv*.md
+  site pages     expertise/<area>[/<lang>]/index.html, against the career engine
+  site PDFs      the public CV PDFs, against the file they are built from
 
 Each line is matched to its position by the employer's name on that line. Two
 positions at one employer are compared together, without telling them apart.
+Of a PDF the dates, how often each occurs and which two form a period are compared,
+not the employer next to them: its text is extracted in another order.
+
+Not covered: descriptions; the order of the positions; the REFERENCES list of
+build.py, which holds dates but is not printed; README.pdf, which is not published.
 
 Usage:
-    check_positions.py [--root DIR]
+    check_positions.py [--root DIR] [--site DIR] [--umbrella-only]
     check_positions.py --prove-failure
 
-Not covered: descriptions, the order of the positions, the copies in the site
-repository, and the REFERENCES list of build.py, which holds dates but is not printed.
+--site defaults to <root>/milosvasic.ru.
 
 Exit: 0 all equal | 1 a difference | 2 could not determine (never a pass).
 A difference outranks an undetermined part; both are printed.
@@ -26,7 +33,10 @@ from __future__ import annotations
 
 import argparse
 import ast
+import html
 import re
+import shutil
+import subprocess
 import sys
 import unicodedata
 from collections import Counter
@@ -35,7 +45,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> _tools
 
 try:
-    from career import model  # noqa: E402
+    from career import model, resolve  # noqa: E402
     from career.catalog import LOCALES  # noqa: E402
 except Exception as err:  # noqa: BLE001 -- a broken engine is no difference in a CV
     print(f"UNDETERMINED the career engine does not load: {err!r}")
@@ -43,6 +53,12 @@ except Exception as err:  # noqa: BLE001 -- a broken engine is no difference in 
 
 REPO = Path(__file__).resolve().parents[2]
 SCRIPTS = ("_tools/cv_android/build.py", "_tools/cv_android/build_ai.py")
+#: downloads/src copies and the language each is written in ("sr-latn": Serbian, Latin script).
+SRC_COPIES = {"cv.md": "en", "cv_original.md": "en", "cv.sr.md": "sr-latn",
+              "cv_translated.md": "sr-latn", "cv.ru.md": "ru"}
+#: PDFs of the two standalone scripts, and the unlinked copy of the English CV.
+SCRIPT_PDFS = {"downloads/Milos_Vasic_CV_Android_Mobile_FullStack_EN.pdf": SCRIPTS[0],
+               "downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf": SCRIPTS[1]}
 #: Decided differences: positions a standalone CV leaves out, and the word its undated entry has for dates.
 OMITTED = {SCRIPTS[1]: {"exp.redelf"}}
 UNDATED = "Open source"
@@ -50,7 +66,7 @@ UNDATED = "Open source"
 PRESENT = {
     "en": "Present", "ar": "الحاضر", "be": "цяпер", "de": "Gegenwart|heute", "es": "Presente",
     "fa": "اکنون", "fr": "aujourd[’']hui", "hi": "वर्तमान", "ja": "現在", "kk": "қазір", "ko": "현재",
-    "ru": "(?:по )?настоящее время", "sr": "данас", "tr": "Günümüz", "zh": "至今",
+    "ru": "(?:по )?настоящее время", "sr": "данас", "sr-latn": "danas", "tr": "Günümüz", "zh": "至今",
 }
 #: Employers whose name a translation writes in its own script; every other line has the Latin name.
 ALIASES = {
@@ -133,7 +149,7 @@ def dated_lines(text: str, lang: str) -> tuple[list[tuple[int, str, Period]], li
         match = pattern.match(line, dot.end()) if dot else None
         if match:
             found.append((section, (number, line, as_period(match))))
-        elif dot or pattern.search(line):
+        elif dot or re.search(rf"{_DATE}{_SEP}", line):
             odd.append((section, f"{number}: dates not understood: {line[dot.end() if dot else 0:][:60]!r}"))
     main_section = Counter(where for where, _ in found).most_common(1)[0][0] if found else None
     return [x for where, x in found if where == main_section], [x for where, x in odd if where == main_section]
@@ -170,7 +186,15 @@ def cv_path(root: Path, lang: str) -> Path:
 
 
 def check_markdown(path: Path, lang: str, positions: list[Position]) -> list[str]:
-    found, bad = dated_lines(read(path), lang)
+    text = read(path)
+    found, bad = dated_lines(text, lang)
+    # A dated line of a known employer outside the Experience section is a stray copy.
+    numbers = {number for number, _, _ in found}
+    for number, raw in enumerate(text.splitlines(), 1):
+        line = norm(raw)
+        if number not in numbers and raw.startswith("- **") and re.search(rf"{_DATE}{_SEP}", line) \
+                and any(name in line.split("**")[1] for p in positions for name in p.names):
+            bad.append(f"{number}: dates of an employer outside the position list: {line[:60]!r}")
     # The employer stands in the bold head; a description may name another one.
     return bad + by_employer([(str(n), line.split("**")[1], period) for n, line, period in found], positions)
 
@@ -180,7 +204,9 @@ def script_entries(path: Path) -> list[tuple[str, str, Period]]:
     tree = ast.parse(read(path))
     stores = [n for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id == "EXPERIENCE" and isinstance(n.ctx, ast.Store)]
     values = [n.value for n in tree.body if isinstance(n, ast.Assign) and n.targets == stores]
-    if len(values) != 1 or not isinstance(values[0], ast.List):
+    changed = [n for n in ast.walk(tree) if isinstance(n, (ast.Attribute, ast.Subscript))
+               and isinstance(n.value, ast.Name) and n.value.id == "EXPERIENCE"]
+    if changed or len(values) != 1 or not isinstance(values[0], ast.List):
         raise Undetermined(f"{path}: EXPERIENCE is not one plain list")
     out = []
     for item in values[0].elts:
@@ -191,7 +217,70 @@ def script_entries(path: Path) -> list[tuple[str, str, Period]]:
     return out
 
 
-def run(root: Path) -> tuple[list[str], list[str], int]:
+def check_readme(text: str, positions: list[Position]) -> list[str]:
+    """The `- Employer - place, from MM/YYYY[ until MM/YYYY], role` lines."""
+    entries, bad = [], []
+    for number, line in enumerate(text.splitlines(), 1):
+        line = norm(line)
+        match = re.match(rf"- (.*?), from ({_DATE})(?: until ({_DATE}))?,", line)
+        if match:
+            entries.append((str(number), match[1].split(" - ")[0], (iso(match[2]), iso(match[3]) if match[3] else OPEN)))
+        rest = line[match.end():] if match else line
+        if line.startswith("- ") and re.search(r"\d\d/\d{4}", rest) and any(n in line for p in positions for n in p.names):
+            bad.append(f"{number}: dates not understood: {rest[:60]!r}")
+    return bad + by_employer(entries, positions)
+
+
+def check_page(path: Path, jobs: list[dict]) -> list[str]:
+    """Employer, role and period of every job, and the timeline's start years, as the engine writes them."""
+    page = html.unescape(read(path))
+    want = [(job["company"], f"{job['role']} — {job['period']}") for job in jobs]
+    got = re.findall(r'<h3 class="mv-area-exp__company">(.*?)</h3>\s*<p class="mv-area-exp__role">(.*?)</p>', page)
+    bad = [f"page only {x}" for x in got if x not in want] + [f"source only {x}" for x in want if x not in got]
+    if got != want and not bad:
+        bad.append("the jobs stand in another order or occur twice")
+    years = re.findall(r'<[^>]*class="mv-area-timeline__year"[^>]*>(.*?)<', page)
+    want_years = [re.findall(r"\d{4}", job["period"])[0] for job in jobs]
+    return bad + ([f"timeline {years}, source {want_years}"] if years != want_years else [])
+
+
+def pdf_text(path: Path) -> str:
+    if not shutil.which("pdftotext"):
+        raise Undetermined("pdftotext is not installed")
+    if not path.is_file():
+        raise Undetermined(f"{path}: no such file")
+    run = subprocess.run(["pdftotext", "-q", str(path), "-"], capture_output=True, timeout=60)
+    if run.returncode != 0:
+        raise Undetermined(f"{path}: pdftotext exits {run.returncode}")
+    return norm(run.stdout.decode("utf-8", "replace"))
+
+
+def script_text(path: Path) -> str:
+    """The strings of a CV script, without REFERENCES, which is not printed."""
+    tree = ast.parse(read(path))
+    unused = {id(n) for top in tree.body if isinstance(top, ast.Assign)
+              and getattr(top.targets[0], "id", "") == "REFERENCES" for n in ast.walk(top)}
+    return "\n".join(n.value for n in ast.walk(tree)
+                     if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in unused)
+
+
+def check_pdf(path: Path, source_text: str) -> list[str]:
+    """The PDF holds every date of its source as often as the source, in the same periods.
+
+    A right-to-left line extracts as `end - start`, so a period counts as an unordered pair.
+    """
+    date = re.compile(rf"(?<![\d/])(?<!\d\.)(?=(?:\d\d/)?(?:19|20)\d\d){_DATE}(?![\d/])")
+    closed = re.compile(rf"({date.pattern}){_SEP}({date.pattern})")
+    pdf, source = pdf_text(path), norm(source_text)
+    counts = [Counter(iso(token) for token in date.findall(text)) for text in (pdf, source)]
+    pairs = [{tuple(sorted((iso(a), iso(b)))) for a, b in closed.findall(text)} for text in (pdf, source)]
+    return [f"{word} {day} ({n}x)" for word, diff in (("missing", counts[1] - counts[0]), ("unexpected", counts[0] - counts[1]))
+            for day, n in sorted(diff.items())] \
+        + [f"missing {show(p)}" for p in sorted(pairs[1] - pairs[0])] \
+        + [f"unexpected {show(p)}" for p in sorted(pairs[0] - pairs[1])]
+
+
+def run(root: Path, site: Path | None) -> tuple[list[str], list[str], int]:
     """(findings, undetermined parts, number of parts checked)."""
     bad: list[str] = []
     undet: list[str] = []
@@ -203,7 +292,7 @@ def run(root: Path) -> tuple[list[str], list[str], int]:
             bad.extend(f"{name}:{finding}" for finding in check())
             done += 1
         except Exception as err:  # noqa: BLE001 -- whatever could not be read is no difference
-            undet.append(f"{name}: {err if isinstance(err, Undetermined) else repr(err)}")
+            undet.append(f"{name}: {err if isinstance(err, Undetermined) else repr(err)[:200]}")
 
     try:
         mdl = model.load_model(root)
@@ -217,23 +306,46 @@ def run(root: Path) -> tuple[list[str], list[str], int]:
         part(str(path.relative_to(root)), lambda: check_markdown(path, lang, positions))
     for rel in SCRIPTS:
         part(rel, lambda: by_employer(script_entries(root / rel), positions, OMITTED.get(rel, set())))
+    if site is None:
+        return bad, undet, done
+    part("site README.md", lambda: check_readme(read(site / "README.md"), positions))
+    for name, lang in SRC_COPIES.items():
+        part(f"site downloads/src/{name}", lambda: check_markdown(site / "downloads/src" / name, lang, positions))
+    for area in mdl.areas:
+        area.experience = [*area.experience, *area.page_experience]  # as expertise_pages.generate()
+        for lang in LOCALES:
+            rel = f"expertise/{area.id}/" + ("" if lang == "en" else f"{lang}/") + "index.html"
+            part(f"site {rel}", lambda: check_page(
+                site / rel, resolve.resolve(mdl, area.id, lang, root=root)["experience"]))
+    since = f"\n{mdl.profile.raw['identity']['since']}"  # the template of the public CVs prints it once more
+    for lang in LOCALES:
+        rel = f"downloads/Milos_Vasic_CV_{lang.upper()}.pdf"
+        part(f"site {rel}", lambda: check_pdf(site / rel, read(cv_path(root, lang)) + since))
+    rel = "assets/pdf/Milos_Vasic_CV_EN.pdf"
+    part(f"site {rel}", lambda: check_pdf(site / rel, read(cv_path(root, "en")) + since))
+    for rel, script in SCRIPT_PDFS.items():
+        part(f"site {rel}", lambda: check_pdf(site / rel, script_text(root / script)))
     return bad, undet, done
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Compare every copy of a position's dates with profile.yaml.")
     ap.add_argument("--root", type=Path, default=REPO)
+    ap.add_argument("--site", type=Path)
+    ap.add_argument("--umbrella-only", action="store_true", help="skip the site repository")
     ap.add_argument("--prove-failure", action="store_true")
     args = ap.parse_args(argv)
     if args.prove_failure:
         from career import prove_check_positions
         return prove_check_positions.main()
-    bad, undet, done = run(args.root)
+    site = None if args.umbrella_only else args.site or args.root / "milosvasic.ru"
+    bad, undet, done = run(args.root, site)
     for line in bad:
         print(f"FAIL {line}")
     for line in undet:
         print(f"UNDETERMINED {line}")
-    print(f"check_positions: {done} parts checked, {len(bad)} differences, {len(undet)} undetermined")
+    print(f"check_positions: {done} parts checked, {len(bad)} differences, {len(undet)} undetermined"
+          + (" (site not checked: --umbrella-only)" if site is None else ""))
     return 1 if bad else 2 if undet else 0
 
 

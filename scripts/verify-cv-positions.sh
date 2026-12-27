@@ -2,17 +2,19 @@
 # verify-cv-positions.sh -- every copy of a position's dates equals _content/career/profile.yaml (VSC-537).
 # Entry point for the check registry; the check itself is _tools/career/check_positions.py (its header has the details).
 #
-# USAGE  verify-cv-positions.sh [--root DIR] [--prove-failure]
+# USAGE  verify-cv-positions.sh [--root DIR] [--site DIR] [--umbrella-only] [--prove-failure]
+#        --site is the milosvasic.ru checkout (default: <root>/milosvasic.ru); --umbrella-only leaves it out.
 # EXIT   0 all copies equal the source | 1 a copy differs | 2 could not determine (never a pass)
 # SAFETY read-only; --prove-failure works on copies in its own temporary directory.
 set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); ROOT=$(cd "$HERE/.." && pwd); ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --root) [ -n "${2:-}" ] || { echo "verify-cv-positions: --root needs a directory" >&2; exit 2; }
-            ARGS+=(--root "$2"); shift 2 ;;
+    --root|--site) [ -n "${2:-}" ] || { echo "verify-cv-positions: $1 needs a directory" >&2; exit 2; }
+            ARGS+=("$1" "$2"); shift 2 ;;
+    --umbrella-only) ARGS+=("$1"); shift ;;
     --prove-failure) ARGS=(--prove-failure); shift ;;
-    -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
     *) echo "verify-cv-positions: unknown argument: $1" >&2; exit 2 ;;
   esac
 done
