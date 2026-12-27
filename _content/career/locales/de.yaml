@@ -41,6 +41,15 @@ identical_ok:
   comp.frontend.item1:
     reason: "technology and protocol names only; nothing to translate"
     en_sha: "2993ab3641267f70"
+  exp.enreach.role:
+    reason: "English job title in common use in German IT; kept in the wording of the English record"
+    en_sha: "fb474dbbe8f15725"
+  exp.gelato.role:
+    reason: "English job title in common use in German IT; kept in the wording of the English record"
+    en_sha: "bb5e6237adbf9bd4"
+  exp.harness.role:
+    reason: "English job title in common use in German IT; kept in the wording of the English record"
+    en_sha: "88b1ac46861fce24"
   exp.leica.role:
     reason: "Software Engineer is the established German job title and matches exp.increment.role and exp.tntech.role"
     en_sha: "6a50d1018d769001"
