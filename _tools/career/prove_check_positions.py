@@ -1,28 +1,74 @@
 """Paired mutation proof of check_positions.py (canon 1.1): each fault must flip the verdict.
 
 It changes copies of the real files in a temporary directory, one fault at a time.
+The site is built there from the same source, and `pdftotext` is a stand-in that prints
+the file; only a normal run says anything about the real site and its PDFs.
 """
 from __future__ import annotations
 
 import contextlib
 import io
+import os
 import re
 import shutil
 import sys
 import tempfile
+from html import escape
 from pathlib import Path
 
 from career import check_positions as cp
+from career import model, resolve
 from career.catalog import LOCALES
 
 
-def build(root: Path) -> None:
-    """A sandbox umbrella."""
+def month(value: str) -> str:
+    return "/".join(reversed(value.split("-")))
+
+
+def written(period: cp.Period, now: str = "Present") -> str:
+    return f"{month(period[0])} - {now if period[1] == cp.OPEN else month(period[1])}"
+
+
+def build(root: Path) -> Path:
+    """A sandbox umbrella with a site that agrees with it."""
     shutil.copytree(cp.REPO / "_content/career", root / "_content/career")
     for path in [cp.cv_path(cp.REPO, lang) for lang in LOCALES] + [cp.REPO / rel for rel in cp.SCRIPTS]:
         target = root / path.relative_to(cp.REPO)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(path, target)
+    site = root / "milosvasic.ru"
+    mdl = model.load_model(root)
+    listed = [cp.Position(job) for job in mdl.profile.raw["experience"]]
+
+    def put(rel: str, text: str) -> None:
+        (site / rel).parent.mkdir(parents=True, exist_ok=True)
+        (site / rel).write_text(text, encoding="utf-8")
+
+    put("README.md", "".join(
+        f"- {p.company} - Town, from {month(p.period[0])}"
+        + ("" if p.period[1] == cp.OPEN else f" until {month(p.period[1])}") + ", Role\n" for p in listed))
+    words = {"en": "Present", "sr-latn": "danas", "ru": "настоящее время"}
+    for name, lang in cp.SRC_COPIES.items():
+        put(f"downloads/src/{name}", "## Jobs\n" + "".join(
+            f"- **Role — {p.company}**, Town · {written(p.period, words[lang])}. Text.\n" for p in listed))
+    for area in mdl.areas:
+        area.experience = [*area.experience, *area.page_experience]
+        for lang in LOCALES:
+            jobs = resolve.resolve(mdl, area.id, lang, root=root)["experience"]
+            put(f"expertise/{area.id}/" + ("" if lang == "en" else f"{lang}/") + "index.html", "".join(
+                f'<p class="mv-area-exp__role">{escape(j["role"])} — {escape(j["period"])}</p>\n' for j in jobs))
+    for lang in LOCALES:
+        put(f"downloads/Milos_Vasic_CV_{lang.upper()}.pdf", cp.read(cp.cv_path(root, lang)))
+    put("assets/pdf/Milos_Vasic_CV_EN.pdf", cp.read(cp.cv_path(root, "en")))
+    for pdf, script in cp.SCRIPT_PDFS.items():
+        put(pdf, cp.read(root / script))
+    return site
+
+
+def bump(match: re.Match[str]) -> str:
+    """The same text with another last digit, in the same script (Persian stays Persian)."""
+    last = match[0][-1]
+    return match[0][:-1] + chr(ord(last) + (1 if cp.norm(last) != "9" else -1))
 
 
 def bump(match: re.Match[str]) -> str:
@@ -55,7 +101,17 @@ def wrong_end(text: str) -> str:
     return re.sub(r"\d\d/\d{4} [-–] \d\d/\d{4}", bump, text, count=1)
 
 
-# (name, file, change or None to delete it, exit code, text of the report)
+def wrong_start_of_present(text: str) -> str:
+    return re.sub(r"· \d\d/\d{4}(?= – Gegenwart)", bump, text)
+
+
+def reverse_periods(text: str) -> str:
+    """What pdftotext makes of a right-to-left line: `end – start`."""
+    return re.sub(r"(\d\d/\d{4})( – )(\d\d/\d{4})", r"\3\2\1", text)
+
+
+# (name, file, change or None to delete it, exit code, text of the report); the site is read when the file is in it
+SITE = "milosvasic.ru/"
 CASES = [
     ("M1 Persian digits, wrong year", "_content_fa/docs/cv.md", wrong_year, 1, "_content_fa/docs/cv.md:"),
     ("M2 Japanese notation, wrong year", "_content_ja/docs/cv.md", wrong_year, 1, "_content_ja/docs/cv.md:"),
@@ -79,17 +135,26 @@ CASES = [
     ("M17 a line occurs twice", "_content_es/docs/cv.md", lambda t: re.sub(r"(- \*\*.*Bosch.*\n)", r"\1\1", t), 1, "Bosch is"),
     ("M18 text after the end date", "_content_kk/docs/cv.md", lambda t: re.sub(r"(/2023)\. ", r"\1 – 2024. ", t), 1,
      "dates not understood"),
+    ("M19 site README", SITE + "README.md", lambda t: re.sub(r"until \d\d/\d{4}", bump, t, count=1), 1, "site README.md:"),
+    ("M20 site source copy", SITE + "downloads/src/cv.ru.md", wrong_year, 1, "downloads/src/cv.ru.md:"),
+    ("M21 one expertise page", SITE + "expertise/go/index.html",
+     lambda t: re.sub(r"— [^<]*?\d{4}", bump, t, count=1), 1, "expertise/go/index.html"),
+    ("M22 end date in a public PDF", SITE + "downloads/Milos_Vasic_CV_DE.pdf", wrong_end, 1, "CV_DE.pdf:missing"),
+    ("M23 start of a current job in a PDF", SITE + "downloads/Milos_Vasic_CV_DE.pdf", wrong_start_of_present, 1,
+     "CV_DE.pdf:missing start"),
+    ("M24 a PDF is absent", SITE + "downloads/Milos_Vasic_CV_FR.pdf", None, 2, "CV_FR.pdf"),
+    ("C1 right-to-left PDF text is accepted", SITE + "downloads/Milos_Vasic_CV_AR.pdf", reverse_periods, 0, ""),
 ]
 
 
 def main() -> int:
     failed = caught = 0
 
-    def judge(name: str, rc_want: int, text_want: str, root: Path) -> None:
+    def judge(name: str, rc_want: int, text_want: str, root: Path, *more: str) -> None:
         nonlocal failed, caught
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            rc = cp.main(["--root", str(root)])  # the real exit code
+            rc = cp.main(["--root", str(root), *more])  # the real exit code
         good = rc == rc_want and text_want in out.getvalue()
         failed += not good
         caught += good and name.startswith("M")
@@ -98,8 +163,13 @@ def main() -> int:
             print(out.getvalue()[:600])
 
     with tempfile.TemporaryDirectory(prefix="check-positions-") as tmp:
-        root = Path(tmp)
+        root, stub = Path(tmp) / "umbrella", Path(tmp) / "bin"
         build(root)
+        stub.mkdir()
+        (stub / "pdftotext").write_text('#!/bin/sh\nexec cat "$2"\n')
+        (stub / "pdftotext").chmod(0o755)
+        path_before = os.environ["PATH"]
+        os.environ["PATH"] = f"{stub}:{path_before}"
         judge("C0 nothing changed", 0, "", root)
         for name, rel, change, rc, text in CASES:
             path = root / rel
@@ -113,8 +183,12 @@ def main() -> int:
                 path.unlink()
             else:
                 path.write_text(after, encoding="utf-8")
-            judge(name, rc, text, root)
+            judge(name, rc, text, root, *([] if rel.startswith(SITE) else ["--umbrella-only"]))
             path.write_text(before, encoding="utf-8")
+        os.environ["PATH"] = str(root)
+        judge("M25 pdftotext is not installed", 2, "pdftotext is not installed", root)
+        judge("M26 the site is absent", 2, "README.md", root, "--site", str(root / "none"))
+        os.environ["PATH"] = path_before
     print(f"prove_check_positions: {caught} mutations caught, {failed} failed")
     return 1 if failed else 0
 
