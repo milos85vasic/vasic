@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-26T21:54:40Z
-    Synced-Commit: 2a817327c4eb
+    Last-Updated: 2026-12-27T09:43:36Z
+    Synced-Commit: 91b2d60fc597
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-27 (milosvasic.ru pin bump 74ac246aa0d5 -> 89e25e07575d; branch `task/pin-milosvasic-ru-2.1.2`; VSC-436)
+
+Bump of the `milosvasic.ru` gitlink to site `main`, ff-only, 0 divergent / 4 ahead: site PR #29 (release v2.1.2, merge `6bbdc8cf5625`) and PR #30 (post-release docs). Tag `v2.1.2` is `11b8f77084ba`; the pin is past the tag. The source is umbrella PR #222, merged as `91b2d60fc597`. Read on 2026-12-27: `main` and the tag are equal on GitHub `milosvasic.ru`, GitHub `milosvasic.net.v2` and GitFlic, the Pages run for the pinned commit succeeded, and all 690 live sitemap pages answer 200 and show `v2.1.2`. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved. Still open: the independent per-language review (§11.4.256) of the ar, be, es, hi, kk and ko text. Re-derive, do not quote.
 
 ## UPDATE 2026-12-26 (career text follow-ups for milosvasic.ru 2.1.2; branch `task/career-followups-2.1.2`; VSC-436)
 
