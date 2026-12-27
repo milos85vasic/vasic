@@ -9,7 +9,8 @@ set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); ROOT=$(cd "$HERE/.." && pwd); ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --root) ARGS+=(--root "${2:-}"); shift; [ $# -gt 0 ] && shift ;;
+    --root) [ -n "${2:-}" ] || { echo "verify-cv-positions: --root needs a directory" >&2; exit 2; }
+            ARGS+=(--root "$2"); shift 2 ;;
     --prove-failure) ARGS=(--prove-failure); shift ;;
     -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
     *) echo "verify-cv-positions: unknown argument: $1" >&2; exit 2 ;;

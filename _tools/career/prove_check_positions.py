@@ -4,6 +4,8 @@ It changes copies of the real files in a temporary directory, one fault at a tim
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import re
 import shutil
 import sys
@@ -37,11 +39,9 @@ def wrong_year(text: str, nth: int = 2) -> str:
     return "\n".join(lines)
 
 
-def swap_periods(text: str) -> str:
-    """Give two neighbouring closed positions each other's dates."""
-    spans = list(re.finditer(r"\d\d/\d{4} – \d\d/\d{4}", text))[:2]
-    (a, b) = spans
-    return text[:a.start()] + b[0] + text[a.end():b.start()] + a[0] + text[b.end():]
+def swap_employers(text: str) -> str:
+    """Two employers trade lines and the dates stay where they were."""
+    return text.replace("Harness", "\0").replace("Leica Geosystems", "Harness").replace("\0", "Leica Geosystems")
 
 
 def drop_position(text: str) -> str:
@@ -50,9 +50,9 @@ def drop_position(text: str) -> str:
     return "\n".join(lines)
 
 
-def first_period(text: str) -> str:
-    """Change the start of the first MM/YYYY period."""
-    return re.sub(r"\d\d/\d{4}", bump, text, count=1)
+def wrong_end(text: str) -> str:
+    """Change the end of the first closed MM/YYYY period."""
+    return re.sub(r"\d\d/\d{4} [-–] \d\d/\d{4}", bump, text, count=1)
 
 
 # (name, file, change or None to delete it, exit code, text of the report)
@@ -61,16 +61,24 @@ CASES = [
     ("M2 Japanese notation, wrong year", "_content_ja/docs/cv.md", wrong_year, 1, "_content_ja/docs/cv.md:"),
     ("M3 Korean notation, wrong year", "_content_ko/docs/cv.md", wrong_year, 1, "_content_ko/docs/cv.md:"),
     ("M4 English, wrong year", "_content/docs/cv.md", wrong_year, 1, "_content/docs/cv.md:"),
-    ("M5 two positions swap dates", "_content_ru/docs/cv.md", swap_periods, 1, "_content_ru/docs/cv.md:"),
-    ("M6 a position is missing", "_content_tr/docs/cv.md", drop_position, 1, "English has"),
+    ("M5 two employers trade lines", "_content_ru/docs/cv.md", swap_employers, 1, "Harness is"),
+    ("M6 a position is missing", "_content_tr/docs/cv.md", drop_position, 1, "is []"),
     ("M7 unknown word for present", "_content_sr/docs/cv.md", lambda t: t.replace("данас", "сутра"), 1,
      "dates not understood"),
-    ("M8 date in the Android CV script", cp.SCRIPTS[0], first_period, 1, "cv_android/build.py:"),
+    ("M8 end date in the Android CV script", cp.SCRIPTS[0], wrong_end, 1, "cv_android/build.py:"),
     ("M9 the source itself changes", "_content/career/profile.yaml",
      lambda t: re.sub(r'(start: "\d{3})\d(-\d\d")', r"\g<1>0\2", t, count=1), 1, "source "),
     ("M10 a CV source is absent", "_content_de/docs/cv.md", None, 2, "_content_de/docs/cv.md"),
-    ("M11 no English CV, no guess", "_content/docs/cv.md", None, 2, "no order to compare"),
+    ("M11 end date in the AI CV script", cp.SCRIPTS[1], wrong_end, 1, "build_ai.py:"),
     ("M12 a CV script does not parse", cp.SCRIPTS[1], lambda t: "(" + t, 2, "build_ai.py"),
+    ("M13 a CV script has another structure", cp.SCRIPTS[1], lambda t: t.replace("EXPERIENCE = [", "EXPERIENCE = [(1,),"), 2,
+     "build_ai.py"),
+    ("M14 a second EXPERIENCE list", cp.SCRIPTS[0], lambda t: t + "\nEXPERIENCE += []\n", 2, "one plain list"),
+    ("M15 end date in a translation", "_content_de/docs/cv.md", wrong_end, 1, "_content_de/docs/cv.md:"),
+    ("M16 end date in English", "_content/docs/cv.md", wrong_end, 1, "_content/docs/cv.md:"),
+    ("M17 a line occurs twice", "_content_es/docs/cv.md", lambda t: re.sub(r"(- \*\*.*Bosch.*\n)", r"\1\1", t), 1, "Bosch is"),
+    ("M18 text after the end date", "_content_kk/docs/cv.md", lambda t: re.sub(r"(/2023)\. ", r"\1 – 2024. ", t), 1,
+     "dates not understood"),
 ]
 
 
@@ -79,14 +87,15 @@ def main() -> int:
 
     def judge(name: str, rc_want: int, text_want: str, root: Path) -> None:
         nonlocal failed, caught
-        bad, undet, _ = cp.run(root)
-        rc = 1 if bad else 2 if undet else 0
-        good = rc == rc_want and text_want in "\n".join(bad + undet)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = cp.main(["--root", str(root)])  # the real exit code
+        good = rc == rc_want and text_want in out.getvalue()
         failed += not good
         caught += good and name.startswith("M")
         print(f"{'PASS' if good else 'FAIL'} {name}: rc {rc}, expected {rc_want}")
         if not good:
-            print("\n".join(f"     {line}" for line in (bad + undet)[:4]))
+            print(out.getvalue()[:600])
 
     with tempfile.TemporaryDirectory(prefix="check-positions-") as tmp:
         root = Path(tmp)
