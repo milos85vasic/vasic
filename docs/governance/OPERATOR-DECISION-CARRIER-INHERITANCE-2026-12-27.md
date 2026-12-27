@@ -3,6 +3,7 @@
 | Field | Value |
 |---|---|
 | Date | 2026-12-27 |
+| **Revision** | 1 |
 | Decision source | Operator, interactive answers of 2026-12-27 |
 | Anchors | §11.4.35, §11.4.157, §11.4.6 |
 | Item | VSC-499 (Roadmap: VSC-436) |
