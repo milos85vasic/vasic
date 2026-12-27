@@ -14,15 +14,17 @@ normalises digits, dashes and notations and compares every copy:
 
 Each line is matched to its position by the employer's name on that line. Two
 positions at one employer are compared together, without telling them apart.
-Of a PDF only the dates are compared, not which employer they stand next to: its
-text is extracted in another order, and it is built from a file checked here.
+Of a PDF the dates, how often each occurs and which two form a period are compared,
+not the employer next to them: its text is extracted in another order.
+
+Not covered: descriptions; the order of the positions; the REFERENCES list of
+build.py, which holds dates but is not printed; README.pdf, which is not published.
 
 Usage:
     check_positions.py [--root DIR] [--site DIR] [--umbrella-only]
     check_positions.py --prove-failure
 
-Not covered: descriptions, the order of the positions, and the REFERENCES list of
-build.py, which holds dates but is not printed. --site defaults to <root>/milosvasic.ru.
+--site defaults to <root>/milosvasic.ru.
 
 Exit: 0 all equal | 1 a difference | 2 could not determine (never a pass).
 A difference outranks an undetermined part; both are printed.
@@ -190,7 +192,7 @@ def check_markdown(path: Path, lang: str, positions: list[Position]) -> list[str
     numbers = {number for number, _, _ in found}
     for number, raw in enumerate(text.splitlines(), 1):
         line = norm(raw)
-        if number not in numbers and raw.startswith("- **") and period_re(lang).search(line) \
+        if number not in numbers and raw.startswith("- **") and re.search(rf"{_DATE}{_SEP}", line) \
                 and any(name in line.split("**")[1] for p in positions for name in p.names):
             bad.append(f"{number}: dates of an employer outside the position list: {line[:60]!r}")
     # The employer stands in the bold head; a description may name another one.
@@ -215,30 +217,31 @@ def script_entries(path: Path) -> list[tuple[str, str, Period]]:
     return out
 
 
-def readme_entries(text: str) -> list[tuple[str, str, Period]]:
+def check_readme(text: str, positions: list[Position]) -> list[str]:
     """The `- Employer - place, from MM/YYYY[ until MM/YYYY], role` lines."""
-    out = []
+    entries, bad = [], []
     for number, line in enumerate(text.splitlines(), 1):
-        match = re.match(rf"- (.*?), from ({_DATE})(?: until ({_DATE}))?,", norm(line))
+        line = norm(line)
+        match = re.match(rf"- (.*?), from ({_DATE})(?: until ({_DATE}))?,", line)
         if match:
-            out.append((str(number), match[1].split(" - ")[0], (iso(match[2]), iso(match[3]) if match[3] else OPEN)))
-    return out
+            entries.append((str(number), match[1].split(" - ")[0], (iso(match[2]), iso(match[3]) if match[3] else OPEN)))
+        rest = line[match.end():] if match else line
+        if line.startswith("- ") and re.search(r"\d\d/\d{4}", rest) and any(n in line for p in positions for n in p.names):
+            bad.append(f"{number}: dates not understood: {rest[:60]!r}")
+    return bad + by_employer(entries, positions)
 
 
-def check_pages(root: Path, site: Path, mdl: model.Model) -> list[str]:
-    bad = []
-    for area in mdl.areas:
-        area.experience = [*area.experience, *area.page_experience]  # as expertise_pages.generate()
-        for lang in LOCALES:
-            rel = f"expertise/{area.id}/" + ("" if lang == "en" else f"{lang}/") + "index.html"
-            want = [job["period"] for job in resolve.resolve(mdl, area.id, lang, root=root)["experience"]]
-            roles = re.findall(r'<p class="mv-area-exp__role">(.*?)</p>', read(site / rel))
-            got = [html.unescape(role).rsplit(" — ", 1)[-1] for role in roles]
-            if got != want:
-                extra = [p for p in got if p not in want]
-                missing = [p for p in want if p not in got]
-                bad.append(f"{rel}: periods differ: page only {extra}, source only {missing}")
-    return bad
+def check_page(path: Path, jobs: list[dict]) -> list[str]:
+    """Employer, role and period of every job, and the timeline's start years, as the engine writes them."""
+    page = html.unescape(read(path))
+    want = [(job["company"], f"{job['role']} — {job['period']}") for job in jobs]
+    got = re.findall(r'<h3 class="mv-area-exp__company">(.*?)</h3>\s*<p class="mv-area-exp__role">(.*?)</p>', page)
+    bad = [f"page only {x}" for x in got if x not in want] + [f"source only {x}" for x in want if x not in got]
+    if got != want and not bad:
+        bad.append("the jobs stand in another order or occur twice")
+    years = re.findall(r'<[^>]*class="mv-area-timeline__year"[^>]*>(.*?)<', page)
+    want_years = [re.findall(r"\d{4}", job["period"])[0] for job in jobs]
+    return bad + ([f"timeline {years}, source {want_years}"] if years != want_years else [])
 
 
 def pdf_text(path: Path) -> str:
@@ -252,22 +255,29 @@ def pdf_text(path: Path) -> str:
     return norm(run.stdout.decode("utf-8", "replace"))
 
 
-def check_pdf(path: Path, source_text: str, positions: list[Position]) -> list[str]:
-    """Closed periods of the PDF equal those of its source; every open start is present.
+def script_text(path: Path) -> str:
+    """The strings of a CV script, without REFERENCES, which is not printed."""
+    tree = ast.parse(read(path))
+    unused = {id(n) for top in tree.body if isinstance(top, ast.Assign)
+              and getattr(top.targets[0], "id", "") == "REFERENCES" for n in ast.walk(top)}
+    return "\n".join(n.value for n in ast.walk(tree)
+                     if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in unused)
+
+
+def check_pdf(path: Path, source_text: str) -> list[str]:
+    """The PDF holds every date of its source as often as the source, in the same periods.
 
     A right-to-left line extracts as `end - start`, so a period counts as an unordered pair.
     """
-    closed = re.compile(rf"(?<![\d/])({_DATE}){_SEP}({_DATE})(?![\d/])")
-
-    def pairs(text: str) -> set[Period]:
-        return {tuple(sorted((iso(a), iso(b)))) for a, b in closed.findall(text) if len(iso(a)) == len(iso(b)) == 7}
-
-    text = pdf_text(path)
-    got, want = pairs(text), pairs(norm(source_text))
-    bad = [f"missing {show(p)}" for p in sorted(want - got)] + [f"unexpected {show(p)}" for p in sorted(got - want)]
-    dates = {iso(token) for token in re.findall(rf"(?<![\d/]){_DATE}", text)}
-    return bad + [f"missing start {p.period[0]} of {p.id}"
-                  for p in positions if p.period[1] == OPEN and p.period[0] not in dates]
+    date = re.compile(rf"(?<![\d/])(?<!\d\.)(?=(?:\d\d/)?(?:19|20)\d\d){_DATE}(?![\d/])")
+    closed = re.compile(rf"({date.pattern}){_SEP}({date.pattern})")
+    pdf, source = pdf_text(path), norm(source_text)
+    counts = [Counter(iso(token) for token in date.findall(text)) for text in (pdf, source)]
+    pairs = [{tuple(sorted((iso(a), iso(b)))) for a, b in closed.findall(text)} for text in (pdf, source)]
+    return [f"{word} {day} ({n}x)" for word, diff in (("missing", counts[1] - counts[0]), ("unexpected", counts[0] - counts[1]))
+            for day, n in sorted(diff.items())] \
+        + [f"missing {show(p)}" for p in sorted(pairs[1] - pairs[0])] \
+        + [f"unexpected {show(p)}" for p in sorted(pairs[0] - pairs[1])]
 
 
 def run(root: Path, site: Path | None) -> tuple[list[str], list[str], int]:
@@ -298,16 +308,23 @@ def run(root: Path, site: Path | None) -> tuple[list[str], list[str], int]:
         part(rel, lambda: by_employer(script_entries(root / rel), positions, OMITTED.get(rel, set())))
     if site is None:
         return bad, undet, done
-    part("site README.md", lambda: by_employer(readme_entries(read(site / "README.md")), positions))
+    part("site README.md", lambda: check_readme(read(site / "README.md"), positions))
     for name, lang in SRC_COPIES.items():
         part(f"site downloads/src/{name}", lambda: check_markdown(site / "downloads/src" / name, lang, positions))
-    part("site pages", lambda: check_pages(root, site, mdl))
-    pdfs = {f"downloads/Milos_Vasic_CV_{lang.upper()}.pdf": cv_path(root, lang) for lang in LOCALES}
-    pdfs["assets/pdf/Milos_Vasic_CV_EN.pdf"] = cv_path(root, "en")
-    pdfs.update({pdf: root / script for pdf, script in SCRIPT_PDFS.items()})
-    for rel, source in pdfs.items():
-        listed = [p for p in positions if p.id not in OMITTED.get(SCRIPT_PDFS.get(rel, ""), ())]
-        part(f"site {rel}", lambda: check_pdf(site / rel, read(source), listed))
+    for area in mdl.areas:
+        area.experience = [*area.experience, *area.page_experience]  # as expertise_pages.generate()
+        for lang in LOCALES:
+            rel = f"expertise/{area.id}/" + ("" if lang == "en" else f"{lang}/") + "index.html"
+            part(f"site {rel}", lambda: check_page(
+                site / rel, resolve.resolve(mdl, area.id, lang, root=root)["experience"]))
+    since = f"\n{mdl.profile.raw['identity']['since']}"  # the template of the public CVs prints it once more
+    for lang in LOCALES:
+        rel = f"downloads/Milos_Vasic_CV_{lang.upper()}.pdf"
+        part(f"site {rel}", lambda: check_pdf(site / rel, read(cv_path(root, lang)) + since))
+    rel = "assets/pdf/Milos_Vasic_CV_EN.pdf"
+    part(f"site {rel}", lambda: check_pdf(site / rel, read(cv_path(root, "en")) + since))
+    for rel, script in SCRIPT_PDFS.items():
+        part(f"site {rel}", lambda: check_pdf(site / rel, script_text(root / script)))
     return bad, undet, done
 
 

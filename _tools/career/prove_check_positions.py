@@ -13,11 +13,10 @@ import re
 import shutil
 import sys
 import tempfile
-from html import escape
 from pathlib import Path
 
 from career import check_positions as cp
-from career import model, resolve
+from career import expertise_pages, model, resolve
 from career.catalog import LOCALES
 
 
@@ -54,21 +53,16 @@ def build(root: Path) -> Path:
     for area in mdl.areas:
         area.experience = [*area.experience, *area.page_experience]
         for lang in LOCALES:
-            jobs = resolve.resolve(mdl, area.id, lang, root=root)["experience"]
-            put(f"expertise/{area.id}/" + ("" if lang == "en" else f"{lang}/") + "index.html", "".join(
-                f'<p class="mv-area-exp__role">{escape(j["role"])} — {escape(j["period"])}</p>\n' for j in jobs))
+            doc = resolve.resolve(mdl, area.id, lang, root=root)
+            put(f"expertise/{area.id}/" + ("" if lang == "en" else f"{lang}/") + "index.html",
+                expertise_pages.render_experience(doc) + expertise_pages.render_timeline(doc))
+    since = f"\n{mdl.profile.raw['identity']['since']}"
     for lang in LOCALES:
-        put(f"downloads/Milos_Vasic_CV_{lang.upper()}.pdf", cp.read(cp.cv_path(root, lang)))
-    put("assets/pdf/Milos_Vasic_CV_EN.pdf", cp.read(cp.cv_path(root, "en")))
+        put(f"downloads/Milos_Vasic_CV_{lang.upper()}.pdf", cp.read(cp.cv_path(root, lang)) + since)
+    put("assets/pdf/Milos_Vasic_CV_EN.pdf", cp.read(cp.cv_path(root, "en")) + since)
     for pdf, script in cp.SCRIPT_PDFS.items():
-        put(pdf, cp.read(root / script))
+        put(pdf, cp.script_text(root / script))
     return site
-
-
-def bump(match: re.Match[str]) -> str:
-    """The same text with another last digit, in the same script (Persian stays Persian)."""
-    last = match[0][-1]
-    return match[0][:-1] + chr(ord(last) + (1 if cp.norm(last) != "9" else -1))
 
 
 def bump(match: re.Match[str]) -> str:
@@ -110,6 +104,11 @@ def reverse_periods(text: str) -> str:
     return re.sub(r"(\d\d/\d{4})( – )(\d\d/\d{4})", r"\3\2\1", text)
 
 
+def any_date(text: str) -> str:
+    """Change the first date of a position, or of a page."""
+    return re.sub(r"(?:(?<=· )|(?<=from )|(?<=\n)(?=\d\d/))(?:\d\d/)?\d{4}|(?<= — )[^<]*?(?:19|20)\d\d", bump, text, count=1)
+
+
 # (name, file, change or None to delete it, exit code, text of the report); the site is read when the file is in it
 SITE = "milosvasic.ru/"
 CASES = [
@@ -123,7 +122,7 @@ CASES = [
      "dates not understood"),
     ("M8 end date in the Android CV script", cp.SCRIPTS[0], wrong_end, 1, "cv_android/build.py:"),
     ("M9 the source itself changes", "_content/career/profile.yaml",
-     lambda t: re.sub(r'(start: "\d{3})\d(-\d\d")', r"\g<1>0\2", t, count=1), 1, "source "),
+     lambda t: re.sub(r'start: "\d{4}(?=-)', bump, t, count=1), 1, "source "),
     ("M10 a CV source is absent", "_content_de/docs/cv.md", None, 2, "_content_de/docs/cv.md"),
     ("M11 end date in the AI CV script", cp.SCRIPTS[1], wrong_end, 1, "build_ai.py:"),
     ("M12 a CV script does not parse", cp.SCRIPTS[1], lambda t: "(" + t, 2, "build_ai.py"),
@@ -137,11 +136,14 @@ CASES = [
      "dates not understood"),
     ("M19 site README", SITE + "README.md", lambda t: re.sub(r"until \d\d/\d{4}", bump, t, count=1), 1, "site README.md:"),
     ("M20 site source copy", SITE + "downloads/src/cv.ru.md", wrong_year, 1, "downloads/src/cv.ru.md:"),
-    ("M21 one expertise page", SITE + "expertise/go/index.html",
-     lambda t: re.sub(r"— [^<]*?\d{4}", bump, t, count=1), 1, "expertise/go/index.html"),
-    ("M22 end date in a public PDF", SITE + "downloads/Milos_Vasic_CV_DE.pdf", wrong_end, 1, "CV_DE.pdf:missing"),
+    ("M21 two employers trade places on a page", SITE + "expertise/mobile/fr/index.html", swap_employers, 1,
+     "mobile/fr/index.html"),
+    ("M22 a job closes, its PDF is old", "_content_de/docs/cv.md",
+     lambda t: re.sub(r"(· 20\d\d – )Gegenwart", r"\g<1>06/2031", t), 1, "CV_DE.pdf:missing 2031-06"),
     ("M23 start of a current job in a PDF", SITE + "downloads/Milos_Vasic_CV_DE.pdf", wrong_start_of_present, 1,
-     "CV_DE.pdf:missing start"),
+     "CV_DE.pdf:unexpected"),
+    ("M31 a wrong start in a PDF is another job's date", SITE + "downloads/Milos_Vasic_CV_FR.pdf",
+     lambda t: t.replace("· 04/2020 – auj", "· 02/2020 – auj"), 1, "CV_FR.pdf:unexpected 2020-02"),
     ("M24 a PDF is absent", SITE + "downloads/Milos_Vasic_CV_FR.pdf", None, 2, "CV_FR.pdf"),
     ("M25 an unknown employer", "_content/docs/cv.md", lambda t: t.replace("— Bosch**", "— Acme**"), 1, "0 known employers"),
     ("M26 a stray copy after the list", "_content/docs/cv.md",
@@ -172,7 +174,7 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="check-positions-") as tmp:
         root, stub = Path(tmp) / "umbrella", Path(tmp) / "bin"
-        build(root)
+        site = build(root)
         stub.mkdir()
         (stub / "pdftotext").write_text('#!/bin/sh\nexec cat "$2"\n')
         (stub / "pdftotext").chmod(0o755)
@@ -191,10 +193,23 @@ def main() -> int:
                 path.unlink()
             else:
                 path.write_text(after, encoding="utf-8")
-            judge(name, rc, text, root, *([] if rel.startswith(SITE) else ["--umbrella-only"]))
+            judge(name, rc, text, root, *([] if rel.startswith(SITE) or ".pdf" in text else ["--umbrella-only"]))
             path.write_text(before, encoding="utf-8")
+        # Every site copy gets a wrong date at the same time, and each one has to be named.
+        before = {path: path.read_text(encoding="utf-8") for path in site.rglob("*") if path.is_file()}
+        for path, text in before.items():
+            path.write_text(any_date(text), encoding="utf-8")
+        bad = "\n".join(cp.run(root, site)[0])
+        silent = [path.name for path in before if f"site {path.relative_to(site)}:" not in bad]
+        failed += bool(silent)
+        caught += not silent
+        print(f"{'FAIL' if silent else 'PASS'} M32 a wrong date in each of {len(before)} site copies; silent: {silent}")
+        for path, text in before.items():
+            path.write_text(text, encoding="utf-8")
         os.environ["PATH"] = str(root)
         judge("M29 pdftotext is not installed", 2, "pdftotext is not installed", root)
+        site.rename(root / "moved")
+        judge("M33 the default site is absent", 2, "README.md", root)
         judge("M30 the site is absent", 2, "README.md", root, "--site", str(root / "none"))
         os.environ["PATH"] = path_before
     print(f"prove_check_positions: {caught} mutations caught, {failed} failed")
