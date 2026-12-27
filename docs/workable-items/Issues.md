@@ -5040,3 +5040,13 @@ WHAT: the umbrella pin of submodules/containers differs from the remote head and
 
 WHAT: the Android and AI CVs exist in English only as requested and nothing records it. ACCEPTANCE: one line in the site CONTINUATION.md and grep -n English only finds it. Audit row MG-015. Roadmap: VSC-436.
 
+## VSC-526 — continuation-check.sh reports DRIFT for entry points inside submodules that are not checked out
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: in a clone without submodules, scripts/continuation-check.sh exits 1 with 36 DRIFT and 3 UNDET rows (37 DRIFT on main 533b8b4b; the extra one was a commit that did not update CONTINUATION.md). Measured 2026-12-27: every one of the 36 is a C5 row for a script path inside a submodule that is not initialised. C5 reports DRIFT when the first path segment exists, and an uninitialised submodule leaves an empty directory there. The state in a full checkout was not measured. ACCEPTANCE: C5 reports UNDET, naming the submodule, when the path lies in an uninitialised gitlink; a missing script in an initialised submodule is still DRIFT; a paired proof covers both; the result of a full-checkout run is recorded and any real drift is fixed. Roadmap: VSC-436.
+
