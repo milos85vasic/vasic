@@ -5193,3 +5193,192 @@ WHAT: in the cv.md sources of ar, de, es, hi, ja, ko, ru, tr and zh the bold rol
 
 WHAT: _content_ko/docs/cv.md writes some periods as 2021.05 and others with the Korean words for year and month. Reproduced on main eae56731. PROVE: only one of the two forms is left in _content_ko/docs/cv.md (grep for each), the Korean CV PDF is rebuilt, and the choice is confirmed by the language review of VSC-510. OWNER: agent. SOURCE: requirements audit of 2026-12-27, new-gaps list of the status report (audit kept outside the repository). Roadmap: VSC-436.
 
+## VSC-541 — Prove that every merged change is on every declared upstream, recursively
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/verify-upstream-sync.sh ended with 2 (cannot determine) in every audit clone, which is never a pass. It needs a checkout with all submodules initialised. Label defects of the script are VSC-465. PROVE: git submodule update --init --recursive && bash scripts/verify-upstream-sync.sh exits 0; the output is stored under docs/qa. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-001, MG-064 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-542 — Constitution pin is behind upstream main again: fast-forward bbb73a91ed88 to the current head
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: upstream main was 5f94a90ce657 on 2026-12-27. The standing authorisation covers a fast-forward only, with the diff stat, the corpus figures from both sides, and the gitlink and helix-deps.yaml ref in one change. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-543 — Run the constitution latest check and the governance cascade in a recursive checkout
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the audit checked the pin only. Whether the nested modules are current and the cascade holds was not run. PROVE: bash submodules/constitution/scripts/sync/verify_constitution_latest.sh --root . and bash scripts/verify-governance-cascade.sh both exit 0 in a recursive checkout. Upstream-owned nested pins stay under VSC-448. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-003, MG-065 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-544 — Triage the umbrella backlog: every open item is closed with evidence or blocked with a reason
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: 294 items were open and not blocked when the audit ran. Many are old SpecKit task mirrors that may already be done. PROVE: select count(*) from items where status in ('Queued','In progress','Reopened','Ready for testing','In testing') returns 0 on docs/workable_items.db. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-010, MG-070 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-545 — Remove the leftover job_seeker worktree directories from the working checkout
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: 126 directories matching *-wt-* sit beside the submodules of the working checkout. Each must be checked for unmerged or uncommitted work first; nothing is deleted without that check. Moving active trees is VSC-481. PROVE: ls -d *-wt-* in the checkout root finds nothing, and the list of what was checked, kept or removed is recorded. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-016, MG-075 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-546 — Show that the working checkout and all submodules are clean and that no work is lost
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: not measured: the audit was not allowed to run git in the working checkout. The owner of that tree must run it. PROVE: git submodule foreach --recursive 'git status --porcelain' prints no change, and git fsck reports no missing object; the output is recorded. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-018, MG-076 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-547 — Run the start and stop scripts with --runner live on this host and on the Mac
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the scripts, their documentation and a verifier exist, but no live start and stop was run in the audit. PROVE: bash scripts/verify-runner-flag.sh exits 0 on both machines, and start.sh --runner=podman, a health request and stop.sh are recorded. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-020, MG-078 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-548 — Check that a forced runner still works after a reboot of the Mac
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: The Mac must be rebooted, then the start and stop scripts run once. WHY: Agents must never reboot a machine (host-safety rule). UNBLOCK: - [1] the operator reboots the Mac and says so, then an agent runs and records the check
+- [2] the operator records that the check is not needed WHO: operator
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** operator
+
+WHAT: a reboot is an operator act and was never tested. PROVE: after the reboot, start.sh --runner=podman, a health request and stop.sh succeed; the output is recorded. OWNER: operator. SOURCE: requirements audit of 2026-12-27, PR-021, MG-078 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-549 — Align SPDX lines with the licences of containers, RAG and design-toolkit, or record the exceptions
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: whether source headers contradict the licence of these modules was not checked in the audit, nor whether design-toolkit still depends on colorparsley. PROVE: git grep 'SPDX-License-Identifier' in each module names only its own licence or a recorded exception, and colorparsley is absent from design-toolkit/package-lock.json or recorded. Fixes land in the modules and return as pin bumps. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-023, MG-080 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-550 — Keep a machine-readable agent registry with terminal states, and quote evidence in progress reports
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the standing orders to respawn dead agents, report honestly and offer blockers as choices cannot be proven: spawn and message counts do not show that no agent was lost or that a report was true. PROVE: spawned ids minus ids with a terminal state is empty for a session, each status report names the evidence bundle it rests on, and every Operator-blocked item was put to the operator. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-024, MG-081, MG-082, MG-083 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-551 — Constitution proof-of-concept import: file manifest, or accept it as closed
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: Choose: (a) accept the import as closed by the sign-off of 2026-10-29, or (b) have an agent build the manifest. WHY: The scope of the import is known only from past sessions; whether the sign-off covered it is an operator statement. UNBLOCK: - [1] accept as closed by the 2026-10-29 sign-off
+- [2] an agent builds the manifest WHO: operator
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** operator
+
+WHAT: no manifest shows that every file of that import was analysed and incorporated. PROVE: a manifest of the import equals the file list of the source, or a dated operator acceptance is recorded. OWNER: operator. SOURCE: requirements audit of 2026-12-27, PR-025, MG-084 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-552 — Umbrella pre-push gates: reuse a green verdict for the identical commit
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the efficiency decision of 2026-12-25 was due after the 0.0.9 tag, which exists since 2026-12-27. The job_seeker half is VSC-479; the umbrella gates have no reuse. The key and safety conditions listed in VSC-479 apply. PROVE: bash scripts/pre-push-gates.sh run twice on one commit reports reuse on the second run, and a changed input forces a full run, with a mutation proof. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-028, MG-087 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-553 — Scan the full history of every public repository for secrets with a history scanner
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: no full-history scan has been run and no scanner is installed. The result must be reported redacted, and any finding goes to the private records, never into this tracker. PROVE: gitleaks detect --redact --log-opts=--all (or an equal tool) exits 0 in each public repository, with the tool version and the repository list recorded. OWNER: agent. SOURCE: requirements audit of 2026-12-27, JS-019, MG-067 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-554 — Switch off squash and rebase merges in jobseeker_firebase_config and job_seeker_public
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: Change two merge settings on two GitHub repositories. WHY: It is a provider setting, so an agent needs a go-ahead; the command is ready. UNBLOCK: - [1] the operator approves and an agent runs gh api -X PATCH and reads the setting back
+- [2] the operator changes the settings
+- [3] the operator records an exception WHO: operator
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** operator
+
+WHAT: merge commits are the only allowed landing form. Both repositories still allow squash and rebase; re-read live when this item was written. PROVE: gh api repos/vasic-digital/<name> --jq '[.allow_squash_merge,.allow_rebase_merge]' prints [false,false] for both. OWNER: operator. SOURCE: requirements audit of 2026-12-27, PR-040 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-555 — Check registry fails on main: two declared reasons were not re-verified after their files changed
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/verify-check-registry.sh exits 1 with FACT DRIFT on _tools/pdf/build-pdfs.sh and _tools/deploy-langs.sh. Reproduced on main eae56731. PROVE: each declared reason is read against the present file, corrected if it is no longer true, the new digest is recorded, and scripts/verify-check-registry.sh exits 0. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-046 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-556 — Close VSC-500 and VSC-506 with committed evidence
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: site v2.1.3 is released and the audit found both acceptance conditions met in its light checks, but the items are still open and their evidence is only outside the repository. PROVE: both items are in Fixed.md with an evidence path that resolves inside this repository; re-run the acceptance commands of each item first. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-047, MV-002, MV-021 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-557 — Workshop: lift the freeze, then run its final acceptance
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: No work on the workshop is allowed while it is frozen. WHY: The freeze is an operator decision (2026-12-01) that agents may not lift. UNBLOCK: - [1] the operator lifts the freeze
+- [2] the operator keeps it and this item stays blocked WHO: operator
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** operator
+
+WHAT: the workshop is frozen since 2026-12-01, so six groups of requirements are unproven: running instance and acceptance; books, search and vision; answering and latency; accounts and roles; storage and releases; specs, privacy gates and documents. PROVE: the acceptance run of the workshop itself passes and records a verdict for each of the six groups. OWNER: operator. SOURCE: requirements audit of 2026-12-27, PR-030 to PR-035, MG-090, MG-091, MG-092, MG-093, MG-094, MG-095 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-558 — Every audit gap is named by a tracker item (umbrella and job_seeker)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: 77 of the 95 gaps had no item. Gaps with work left are registered as VSC-527 to VSC-557 or, for the product, in the private job_seeker tracker (not merged yet). No own item, with the reason: MG-013 accepted by operator decision; MG-016, MG-020, MG-022, MG-024, MG-071, MG-085 and MG-086 passed the later light checks (MV-046, MV-040, MV-042, MV-044, PR-011, PR-026, PR-027); MG-074 is under VSC-526; MG-088 is under VSC-489; MG-089 lists past one-off orders. PR-043 (the hosted decision model answers) can only be shown inside a session. PROVE: a script finds each MG id of the audit in the title or description of an item of one of the two trackers. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-019, MG-077 (audit kept outside the repository). Roadmap: VSC-436.
+
