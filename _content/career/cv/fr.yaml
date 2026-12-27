@@ -1,0 +1,35 @@
+schema: career.cv.v1
+lang: fr
+line: '- **{role} — {company}**{url}, {place} · {dates}. {text} *{tech_label}: {tech}.*'
+month: '{mm}/{y}'
+year: '{y}'
+range: '{start} – {end}'
+present: aujourd’hui
+tech_label: 'Technologies '
+tech_sep: ', '
+positions:
+  exp.svord:
+    tech: AOSP 15, plateforme Android, Kotlin, Java, Go, SELinux, VPN, OTA, ADB
+    text: 'Projet de système d’exploitation de base Android 15 (AOSP) : personnalisation complète du système d’exploitation, de l’image système et de la configuration de build jusqu’aux applications et services système privilégiés. Intégration de VPN et de sécurité, provisionnement des appareils et mises à jour système OTA livrées avec HelixOTA (images update_engine A/B, AVB / dm-verity, déploiements progressifs).'
+  exp.increment:
+    text: L’application Yuno.
+  exp.harness:
+    text: Développeur principal de la famille Feature Flag SDK pour toutes les principales plateformes mobiles et au-delà ; les clients et partenaires comptaient AWS, Google et des banques. A livré des SDK dotés d’un moteur d’évaluation partagé et d’API idiomatiques propres à chaque plateforme ; responsable de l’ingénierie des versions sur sept langages et quatre écosystèmes de paquets.
+  exp.gelato:
+    text: Développement mobile avec React Native.
+  exp.enreach:
+    text: A dirigé le développement Android chez Enreach, le groupe européen de logiciels de téléphonie cloud et de communications unifiées.
+  exp.tntech:
+    text: 'Clients de messagerie sécurisée, de courrier et de suite (Sekur : SekurMessenger, SekurMail, SekurSuite) pour Globex Data (Canada, Suisse) et le client mobile de la plateforme BusRide.'
+  exp.leica:
+    text: 'Applications Android et iOS pour scanners laser 3D Leica : communication matérielle en temps réel via Bluetooth et Wi-Fi, traitement et synchronisation des données ; partenaire : Autodesk. Ajout de la prise en charge des smartphones à l’application tablette existante ; correction des défauts et optimisation de la base de code.'
+  exp.bosch:
+    text: 'SDK Connected Vehicles : communication en temps réel Bluetooth avec le bus OBD2 et traitement et persistance de données haute performance.'
+  exp.deploy:
+    text: A dirigé l’équipe Android.
+  exp.youngculture:
+    text: 'Client Android de Swisscom TV (03-11/2013), décrit par le chef de projet comme un membre d’équipe irremplaçable. Feller KNX et zeptrion (12/2013-06/2014, avec Sophisticode AG) : a porté les deux applications iOS vers Android, dans les délais. A également contribué à la première application mobile Android pour systèmes EEG mobiles (mBrainTrain Smarting, 2013).'
+  exp.tehnicom:
+    text: 'Développeur principal sur des projets clients clés en Serbie et au Royaume-Uni : applications Android pour des médias serbes et des projets web.'
+  exp.redelf:
+    text: Outils open source pour Android et le mobile (Android-Toolkit et autres).
