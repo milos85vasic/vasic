@@ -79,6 +79,9 @@ class Area:
     #: Jobs shown on the expertise web page only.  The CV PDF has a page budget;
     #: the web page does not.
     page_experience: list[str] = field(default_factory=list)
+    #: Smaller type and side margins in the CV PDF, for an area whose job list
+    #: does not fit the page budget otherwise.
+    compact: bool = False
 
     @property
     def slug(self) -> str:
@@ -216,6 +219,7 @@ def load_areas(root: Path | None = None) -> list[Area]:
                 cover_closing=str(cover.get("closing") or ""),
                 path=path,
                 page_experience=[str(s) for s in (raw.get("page_experience") or [])],
+                compact=raw.get("compact") is True,
             )
         )
     areas.sort(key=lambda a: (a.order, a.id))

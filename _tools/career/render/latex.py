@@ -164,6 +164,15 @@ def _accent(doc: dict[str, Any]) -> str:
     return hexpart
 
 
+# Two long job lists (android, mobile) need more text per page than the class
+# default; the published Android CV (_tools/cv_android) uses the same margins.
+_COMPACT = (r"\geometry{left=17mm,right=17mm,top=11mm,bottom=12mm}"
+            r"\AtBeginDocument{\linespread{0.91}\small\setlength{\parskip}{1pt}"
+            # \small restores article.cls's wide lists; repeat the class's own geometry.
+            r"\expandafter\def\csname @listi\endcsname{\leftmargin=4.0mm \topsep=0.5pt \itemsep=0.2pt "
+            r"\parsep=0pt \partopsep=0pt \labelsep=2.0mm \labelwidth=2.0mm}}")
+
+
 def _preamble(doc: dict[str, Any], *, cover: bool) -> str:
     ident = doc["identity"]
     meta = doc.get("meta", {})
@@ -187,8 +196,10 @@ def _preamble(doc: dict[str, Any], *, cover: bool) -> str:
         rf"\milosdockeywords{{{tex_text(', '.join(doc['ats']['keywords']))}}}",
         rf"\milosdocauthor{{{tex_text(ident['name'])}}}",
         rf"\milospdflang{{{doc['lang']}}}",
-        r"\begin{document}",
     ]
+    if doc["area"].get("compact") and not cover:
+        lines.append(_COMPACT)
+    lines.append(r"\begin{document}")
     return "\n".join(lines)
 
 

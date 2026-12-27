@@ -398,6 +398,7 @@ def resolve(
             "id": area.id,
             "order": area.order,
             "accent": area.accent,
+            **({"compact": True} if area.compact else {}),
             "icon": area.icon,
             "title": area_title,
             "tagline": bundle.t(area.tagline_i18n, area.tagline),
