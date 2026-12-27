@@ -106,6 +106,8 @@ EXPERIENCE = [
      "AOSP 15, Android platform, Kotlin, Java, Go, VPN, OTA, ADB"),
     ("Software Engineer (contract, part-time)", "Increment Loop", "Belgrade, Serbia", "09/2023 - Present",
      "", ["Engineering the Yuno Android application in Kotlin."], "Android, Kotlin"),
+    ("Mobile Developer (React Native)", "Gelato", "Oslo, Norway (remote)", "07/2022 - 07/2023",
+     "", ["Mobile development in React Native."], "React Native, TypeScript"),
     ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 07/2022",
      "",
      ["Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond; customers and "
@@ -113,8 +115,6 @@ EXPERIENCE = [
       "Shipped SDKs with a shared evaluation engine and idiomatic per-platform APIs; owned release engineering "
       "across seven languages and four package ecosystems."],
      "Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby"),
-    ("Mobile Developer (React Native)", "Gelato", "Oslo, Norway (remote)", "07/2022 - 07/2023",
-     "", ["Mobile development in React Native."], "React Native, TypeScript"),
     ("Lead Android Developer", "Enreach (formerly Summa)", "Belgrade, Serbia", "02/2020 - 05/2021",
      "", ["Led Android development at Enreach, the European cloud-telephony and unified-communications "
           "software group."],
