@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""check_positions.py -- every copy of a position's dates equals profile.yaml (VSC-537, slice S1).
+
+The `experience:` list of _content/career/profile.yaml is the source of every
+position: employer, start and end. Many files repeat those dates by hand or by
+generation, in 15 languages and several notations. This read-only check
+normalises digits, dashes and notations and compares every copy:
+
+  cv.md          _content[_<lang>]/docs/cv.md, 15 files
+  cv_android     the EXPERIENCE lists of _tools/cv_android/build.py and build_ai.py
+
+Each line is matched to its position by the employer's name on that line. Two
+positions at one employer are compared together, without telling them apart.
+
+Usage:
+    check_positions.py [--root DIR]
+    check_positions.py --prove-failure
+
+Not covered: descriptions, the order of the positions, the copies in the site
+repository, and the REFERENCES list of build.py, which holds dates but is not printed.
+
+Exit: 0 all equal | 1 a difference | 2 could not determine (never a pass).
+A difference outranks an undetermined part; both are printed.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import re
+import sys
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> _tools
+
+try:
+    from career import model  # noqa: E402
+    from career.catalog import LOCALES  # noqa: E402
+except Exception as err:  # noqa: BLE001 -- a broken engine is no difference in a CV
+    print(f"UNDETERMINED the career engine does not load: {err!r}")
+    sys.exit(2)
+
+REPO = Path(__file__).resolve().parents[2]
+SCRIPTS = ("_tools/cv_android/build.py", "_tools/cv_android/build_ai.py")
+#: Decided differences: positions a standalone CV leaves out, and the word its undated entry has for dates.
+OMITTED = {SCRIPTS[1]: {"exp.redelf"}}
+UNDATED = "Open source"
+#: The accepted words for "until now"; any other word is reported, not guessed.
+PRESENT = {
+    "en": "Present", "ar": "الحاضر", "be": "цяпер", "de": "Gegenwart|heute", "es": "Presente",
+    "fa": "اکنون", "fr": "aujourd[’']hui", "hi": "वर्तमान", "ja": "現在", "kk": "қазір", "ko": "현재",
+    "ru": "(?:по )?настоящее время", "sr": "данас", "tr": "Günümüz", "zh": "至今",
+}
+#: Employers whose name a translation writes in its own script; every other line has the Latin name.
+ALIASES = {
+    "exp.svord": ("سفورد", "स्वॉर्ड", "スヴォード", "스보드"), "exp.gelato": ("جيلاتو", "जिलेटो", "젤라또"),
+    "exp.tehnicom": ("تيهنيكوم", "टेक्निकॉम", "테크니콤"), "exp.deploy": ("डिप्लॉय",),
+    "exp.redelf": ("ريد إلف", "रेड एल्फ", "레드 엘프", "红精灵"),
+}
+OPEN = "present"
+_DATE = (r"(?:\d{4} ?[年년] ?\d{1,2} ?[月월]|\d{2}/\d{4}|\d{4}\.\d{2}|\d{4} ?[年년]?)")
+_SEP = r"\s*[-~〜]\s*"
+Period = tuple[str, str]
+
+
+class Undetermined(Exception):
+    """A part could not be checked; never a pass and never a finding."""
+
+
+def norm(text: str) -> str:
+    """ASCII digits, one dash, single spaces, no bidi or zero-width-joiner controls."""
+    out = []
+    for char in text:
+        if unicodedata.category(char) == "Nd":
+            char = str(unicodedata.decimal(char))
+        elif char in "‐‑‒–—―":
+            char = "-"
+        elif unicodedata.category(char) == "Cf":
+            continue
+        out.append(char)
+    return re.sub(r"\s+", " ", "".join(out))
+
+
+def iso(token: str) -> str:
+    """One written date as YYYY-MM or YYYY."""
+    parts = re.findall(r"\d+", token)
+    if len(parts) == 1:
+        return parts[0]
+    year, month = parts if len(parts[0]) == 4 else reversed(parts)
+    return f"{year}-{int(month):02d}"
+
+
+def period_re(lang: str) -> re.Pattern[str]:
+    # The Chinese "至今" ("until now") may follow the date without a dash.
+    now = norm(PRESENT[lang])
+    # Only the end of the sentence may follow, so "2026/07" is not read as "2026".
+    return re.compile(rf"({_DATE})(?:{_SEP}({_DATE}|{now})|\s*(至今))(?=\s*(?:$|[.。।](?!\d)))")
+
+
+def as_period(match: re.Match[str]) -> Period:
+    end = match[2] or match[3]
+    return iso(match[1]), iso(end) if end[0].isdigit() else OPEN
+
+
+def show(period: Period) -> str:
+    return f"{period[0]}..{period[1]}"
+
+
+class Position:
+    def __init__(self, job: dict) -> None:
+        self.id = str(job["id"])
+        self.company = str(job["company"]).split(" (")[0]
+        self.names = [norm(name) for name in (self.company, *ALIASES.get(self.id, ()))]
+        self.period: Period = (str(job["start"]), str(job.get("end") or OPEN))
+
+
+def dated_lines(text: str, lang: str) -> tuple[list[tuple[int, str, Period]], list[str]]:
+    """The `- **role — employer** ... · DATES. ...` lines, and those whose dates do not parse.
+
+    The Experience heading is translated, so the section is the one with the most
+    periods; a year or a period in another section (education) is no position.
+    """
+    found, odd = [], []
+    pattern = period_re(lang)
+    section = 0
+    for number, raw in enumerate(text.splitlines(), 1):
+        section += raw.startswith("## ")
+        line = norm(raw)
+        if not raw.startswith("- **"):
+            continue
+        dot = re.search(r"· ?(?=\d)", line)
+        match = pattern.match(line, dot.end()) if dot else None
+        if match:
+            found.append((section, (number, line, as_period(match))))
+        elif dot or pattern.search(line):
+            odd.append((section, f"{number}: dates not understood: {line[dot.end() if dot else 0:][:60]!r}"))
+    main_section = Counter(where for where, _ in found).most_common(1)[0][0] if found else None
+    return [x for where, x in found if where == main_section], [x for where, x in odd if where == main_section]
+
+
+def by_employer(entries: list[tuple[str, str, Period]], positions: list[Position],
+                omitted: frozenset | set = frozenset()) -> list[str]:
+    """Compare (where, employer text, period) entries with the positions of the same employer."""
+    bad = []
+    lines: dict[str, list[tuple[str, Period]]] = {p.company: [] for p in positions}
+    for where, text, period in entries:
+        hits = {p.company for p in positions if any(name in text for name in p.names)}
+        if len(hits) == 1:
+            lines[hits.pop()].append((where, period))
+        else:
+            bad.append(f"{where}: {len(hits)} known employers in {text[:60]!r}")
+    for company, got in lines.items():
+        want = sorted(p.period for p in positions if p.company == company and p.id not in omitted)
+        if sorted(period for _, period in got) != want:
+            where = ",".join(number for number, _ in got) or "-"
+            bad.append(f"{where}: {company} is {[show(p) for _, p in got]}, source {[show(p) for p in want]}")
+    return bad
+
+
+def read(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8")
+    except OSError as err:
+        raise Undetermined(f"{path}: {err.strerror}") from None
+
+
+def cv_path(root: Path, lang: str) -> Path:
+    return root / ("_content" if lang == "en" else f"_content_{lang}") / "docs/cv.md"
+
+
+def check_markdown(path: Path, lang: str, positions: list[Position]) -> list[str]:
+    found, bad = dated_lines(read(path), lang)
+    # The employer stands in the bold head; a description may name another one.
+    return bad + by_employer([(str(n), line.split("**")[1], period) for n, line, period in found], positions)
+
+
+def script_entries(path: Path) -> list[tuple[str, str, Period]]:
+    """(line, employer, period) of the EXPERIENCE tuples (role, employer, location, period, ...)."""
+    tree = ast.parse(read(path))
+    stores = [n for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id == "EXPERIENCE" and isinstance(n.ctx, ast.Store)]
+    values = [n.value for n in tree.body if isinstance(n, ast.Assign) and n.targets == stores]
+    if len(values) != 1 or not isinstance(values[0], ast.List):
+        raise Undetermined(f"{path}: EXPERIENCE is not one plain list")
+    out = []
+    for item in values[0].elts:
+        employer, dates = (norm(ast.literal_eval(item.elts[i])) for i in (1, 3))
+        if dates != UNDATED:
+            match = period_re("en").fullmatch(dates)
+            out.append((str(item.lineno), employer, as_period(match) if match else (dates, "?")))
+    return out
+
+
+def run(root: Path) -> tuple[list[str], list[str], int]:
+    """(findings, undetermined parts, number of parts checked)."""
+    bad: list[str] = []
+    undet: list[str] = []
+    done = 0
+
+    def part(name: str, check) -> None:
+        nonlocal done
+        try:
+            bad.extend(f"{name}:{finding}" for finding in check())
+            done += 1
+        except Exception as err:  # noqa: BLE001 -- whatever could not be read is no difference
+            undet.append(f"{name}: {err if isinstance(err, Undetermined) else repr(err)}")
+
+    try:
+        mdl = model.load_model(root)
+        positions = [Position(job) for job in mdl.profile.raw["experience"]]
+    except Exception as err:  # noqa: BLE001 -- no source, so nothing can be compared
+        return [], [f"profile.yaml: {err!r}"], 0
+    if mdl.errors:
+        return [], [f"profile.yaml: {error}" for error in mdl.errors], 0
+    for lang in LOCALES:
+        path = cv_path(root, lang)
+        part(str(path.relative_to(root)), lambda: check_markdown(path, lang, positions))
+    for rel in SCRIPTS:
+        part(rel, lambda: by_employer(script_entries(root / rel), positions, OMITTED.get(rel, set())))
+    return bad, undet, done
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Compare every copy of a position's dates with profile.yaml.")
+    ap.add_argument("--root", type=Path, default=REPO)
+    ap.add_argument("--prove-failure", action="store_true")
+    args = ap.parse_args(argv)
+    if args.prove_failure:
+        from career import prove_check_positions
+        return prove_check_positions.main()
+    bad, undet, done = run(args.root)
+    for line in bad:
+        print(f"FAIL {line}")
+    for line in undet:
+        print(f"UNDETERMINED {line}")
+    print(f"check_positions: {done} parts checked, {len(bad)} differences, {len(undet)} undetermined")
+    return 1 if bad else 2 if undet else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
