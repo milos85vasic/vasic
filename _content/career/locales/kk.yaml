@@ -17,6 +17,9 @@ date:
   month_year: '{month} {year}'
   range: '{start} – {end}'
 identical_ok:
+  exp.svord.b2:
+    reason: "KNOWN GAP v2.1.4: Kazakh text lacked a verb; English fallback until a native-speaker review"
+    en_sha: "34beaa810aa4b387"
   area.android-aosp.title:
     reason: "area name is a canonical product or technology name, kept verbatim"
     en_sha: "e8bb477f057587da"
@@ -160,7 +163,7 @@ strings:
   exp.redelf.role: Негізін қалаушы, өзін-өзі жұмыспен қамтыған
   exp.redelf.summary: Ашық бастапқы кодты Android және мобильді құралдар (Android-Toolkit және басқалары).
   exp.svord.b1: Android 15 (AOSP) операциялық жүйесін жүйелік образ мен құрастыру конфигурациясынан бастап артықшылықты жүйелік қосымшалар мен қызметтерге дейін бейімдеді
-  exp.svord.b2: HelixOTA арқылы жеткізілетін кіріктірілген VPN және қауіпсіздік мүмкіндіктері, құрылғыны баптау және әуе арқылы жүйелік жаңартулар (A/B update_engine бейнелері, AVB / dm-verity, кезең-кезеңімен тарату)
+  exp.svord.b2: Integrated VPN and security features, device provisioning and over-the-air system updates delivered with HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)
   exp.svord.location: Қазақстан, қашықтан
   exp.svord.role: Android AOSP инженері (келісімшарт бойынша)
   exp.svord.summary: Android 15 (AOSP) негізгі операциялық жүйе жобасы – жүйелік образ мен құрастыру конфигурациясынан бастап артықшылықты жүйелік қосымшалар мен қызметтерге дейінгі операциялық жүйені толық бейімдеу.
