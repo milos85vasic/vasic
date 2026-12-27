@@ -4772,3 +4772,261 @@ OPERATOR DECISION 2026-12-27: option (c). The '> Base agent rules:' line stays u
 
 Record: docs/governance/OPERATOR-DECISION-CARRIER-INHERITANCE-2026-12-27.md.
 
+## VSC-500 — Release v2.1.3 of milosvasic.ru is not shipped: old CV URLs still serve the full CV and the old chronology
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the live site still answers 200 for the full-form CV PDF and the old English CV text carries the old Harness and Increment Loop lines; site PR #31 and umbrella PRs #224 and #226 are open and no v2.1.3 tag exists. ACCEPTANCE: merge in the RELEASING.md order, annotated tag on every host, GitHub release page answers 200, the live CV URLs serve the current CV, check_unlinked_cv_pdfs.py exits 0 against the live site. Audit rows MG-001, MG-002 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-501 — Hindi spelling of Android is mixed on the site and in the Hindi CV (two spellings in use)
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator-approved Hindi spelling is the one with the long vowel sign; a count over the site main branch and the umbrella tree still finds the other spelling many times and a live Hindi expertise page mixes both. ACCEPTANCE: git grep for the wrong spelling returns nothing outside CHANGELOG.md in milosvasic.ru and the umbrella, the Hindi CV PDF contains none, the live Hindi Android page shows zero. Audit row MG-003. Roadmap: VSC-436.
+
+## VSC-502 — Kazakh Svord bullet on three expertise pages and the Kazakh CV still uses the English fallback
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the second Svord bullet on the android-aosp, android and mobile Kazakh pages begins with an English-derived HelixOTA phrase; the fix sits in open umbrella PR #226. ACCEPTANCE: after merge and regeneration the three live pages and the KK CV carry the corrected bullet; curl count of the old phrase is 0 on all three. Audit row MG-005. Roadmap: VSC-436.
+
+## VSC-503 — Add CV text, unlinked CV PDF copies and Hindi spelling checks to the release checklist docs/RELEASING.md
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: docs/RELEASING.md step 4 has no mention of check_unlinked_cv_pdfs.py, pdftotext of the served CVs or the Hindi spelling grep, which is how v2.1.1 and v2.1.2 shipped content gaps. ACCEPTANCE: the three commands appear in step 4 and grep -cE finds at least three matches. Audit row MG-009. Roadmap: VSC-436.
+
+## VSC-504 — Run the full live website test set against milosvasic.ru after v2.1.3 and keep the JSON reports
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: 690 of 690 URLs answering 200 is liveness only; no Playwright live specs, accessibility, three-viewport layout, rendered head tag, feed or dead-link run is recorded for the released version. ACCEPTANCE: playwright.live.config.js and scripts/verify-live-site.py are run after the v2.1.3 deploy and their reports are committed under docs/qa. Audit row MG-004. Depends on the v2.1.3 release item. Roadmap: VSC-436.
+
+## VSC-505 — Site sitemap generator lists 404.html, a page marked noindex
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the generated sitemap.xml contains the 404 page, which carries a noindex robots meta; a sitemap entry for a noindex page is contradictory. ACCEPTANCE: the generator excludes 404.html (and any page carrying noindex), a unit test fails when it is listed, and the live sitemap has no 404 URL. Roadmap: VSC-436.
+
+## VSC-506 — Site sitemap lastmod is stale: 509 of 690 URLs say 2026-08-10 although pages changed on 2026-12-25 and 12-26
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the live sitemap newest lastmod is 2026-11-23 while page content changed later; lastmod is not derived from the page change date. ACCEPTANCE: the generator derives lastmod from the content change date and a check fails on a page changed after its lastmod; after release the newest live lastmod is on or after the release date. Audit row MG-007. Roadmap: VSC-436.
+
+## VSC-507 — README.pdf of the site is an unpublished 2025 export with the old CV chronology
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: README.pdf (not linked or served) carries the 2025 chronology that the current CV no longer states. ACCEPTANCE: regenerate from the current README.md or remove it with the operator decision recorded; pdftotext shows no superseded chronology. Audit row MG-008. Roadmap: VSC-436.
+
+## VSC-508 — Phrase 'Connected Vehicles SDK' is still translated in the ar, hi, ko, ja, tr and zh pages and CVs
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the product name Connected Vehicles SDK must stay in English per the glossary but six locales translate it. ACCEPTANCE: add it to the do-not-translate glossary, regenerate the six locales, grep for the translated forms returns nothing, independent translation review per canon 11.4.256 recorded. Roadmap: VSC-436.
+
+## VSC-509 — Spanish text carries the wording '(formerly Summa)' that the English source does not state in that form
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the es site and CV text renders the former employer name with wording that differs from the approved English line. ACCEPTANCE: the es text matches the approved English meaning, regenerated, reviewed per canon 11.4.256. Roadmap: VSC-436.
+
+## VSC-510 — Record native review (canon 11.4.256) of the ar, be, es, hi, kk and ko site and CV text, including the Increment Loop CV line in 14 languages and the Latin Serbian text composed by an agent
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: native review of ar, be, es, hi, kk, ko and the agent-composed Increment Loop and Latin Serbian lines WHY: an agent cannot supply native-reader judgement; canon 11.4.256 requires an independent native-quality reviewer and none is assigned UNBLOCK: - [1] the operator names a native reviewer per language (cost: reviewer time, per-language delay)
+- [2] the operator accepts agent-only review for named languages with the risk recorded (cost: unreviewed wording stays public) WHO: operator
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: native review of the six locales is pending and the site CONTINUATION.md does not say so; the Increment Loop line in 14 CV languages and the Latin Serbian text were composed by an agent and are not native-reviewed. Existing PASS files are self-written and zero U+FFFD does not show quality. ACCEPTANCE: a dated pending-review line per language in the site CONTINUATION.md, one tracked sub-record per language, and each reviewer verdict recorded with the reviewer handle when received. Audit rows MG-006, MG-054 for the console. Reviewers are operator-supplied. Roadmap: VSC-436.
+
+## VSC-511 — CV and cover letters fine-tuning after the operator manual QA: positions, dates (from-to) and descriptions must stay editable per skill profile
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: standing operator requirement: after the full manual QA of all CVs and cover letters for every skill profile, position names, from-to dates and descriptions must be changeable on request and regenerated in all languages in one pass from profile.yaml. ACCEPTANCE: a documented single-source edit path (profile.yaml plus translations), a regeneration command, and a verification that every language and every profile output reflects one change. Opened as a standing item; closes only on operator word. Roadmap: VSC-436.
+
+## VSC-512 — Regenerate docs/workable-items/Fixed_Summary.md and Issues_Summary.md (Fixed_Summary shows 396 items, the database has 403)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: Fixed_Summary.md is stale against docs/workable_items.db; regeneration touches many lines and is done in its own pull request so the slice of the registering change stays under 400 lines. ACCEPTANCE: sync db-to-md and export per PROCEDURE.md, diff reports the DB and Markdown in sync, counts match report --by-status. Roadmap: VSC-436.
+
+## VSC-513 — Correct the description of umbrella PR #225: it says the pointer accepts only one form, which is false
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: PR #225 body states the check accepts only that form; consumer_mode.sh check accepts an @ import of either full file, as recorded in the VSC-499 decision. A PR body is edited by the operator or reviewer, not by a commit. ACCEPTANCE: the PR body is corrected (gh pr edit) and a comment records the correction. Roadmap: VSC-436.
+
+## VSC-514 — Ask GitHub Support to remove the dangling pull-request ref refs/pull/218/head of milos85vasic/vasic
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: send the GitHub Support request for refs/pull/218/head WHY: only the repository owner can contact GitHub Support; the draft was written without host detail UNBLOCK: - [1] the operator sends the drafted request (cost: owner time, GitHub response delay)
+- [2] the operator declines and accepts the public ref (cost: the commit text stays reachable) WHO: operator
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: PR #218 was closed unmerged; the read-only ref still serves a commit with text that should not be public and the owner cannot delete it. A draft request without host detail exists outside the repository. ACCEPTANCE: the operator sends the request, git ls-remote on the ref returns empty after GitHub acts, and the outcome is recorded. Audit row MG-073. Roadmap: VSC-436.
+
+## VSC-515 — Apply workable-item issue mirroring on all hosts (issue sync is dry-run)
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: apply issue mirroring on all hosts WHY: writing issues needs a token per host; github.com and gitverse.ru are not proven writable and no approved token is held UNBLOCK: - [1] the operator supplies tokens for all hosts and apply runs per proven host (cost: token handling, visible issues)
+- [2] apply only on the four proven hosts and keep the other two dry-run (cost: incomplete mirror) WHO: operator
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator decided to apply mirroring on all hosts; mode is still dry-run, only 2 issues exist in the umbrella tracker against 729 items. Proven hosts are recorded in the constitution config for four hosts; github.com and gitverse.ru are not proven. ACCEPTANCE: a per-host plan is re-run, apply runs per proven host with read-back, unproven hosts are reported UNCONFIRMED and never written, bash scripts/verify-issues-sync.sh output is stored under docs/qa/issue_sync. Needs an operator token for the hosts that lack one. Audit row MG-069. Roadmap: VSC-436.
+
+## VSC-516 — Record the GitHub Pages limit on security response headers for milosvasic.ru and decide meta tags
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: choose how to treat missing security response headers on milosvasic.ru WHY: GitHub Pages cannot set HTTP headers (structural hosting limit); only meta tags are possible and the choice is a policy call UNBLOCK: - [1] accept as a hosting limit and record it (cost: no CSP or HSTS on the site)
+- [2] add meta CSP and referrer policy (cost: partial protection, risk of breaking inline scripts, needs a live test) WHO: operator
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: HSTS, CSP, X-Frame-Options and Referrer-Policy cannot be set as HTTP headers on GitHub Pages; only meta tags for CSP and referrer policy are possible. ACCEPTANCE: the operator records accept-as-hosting-limit or adds the meta tags; the decision is recorded under docs/governance. Audit row MG-023. Roadmap: VSC-436.
+
+## VSC-517 — containers: unit names are not capped at 255 bytes
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the containers submodule accepts a generated unit name longer than the 255-byte file name limit. ACCEPTANCE: a test with a 256-byte name fails first, the name is capped or refused, test passes. Fix lands in submodules/containers and returns as a pin bump. Roadmap: VSC-436.
+
+## VSC-518 — containers: an @ character is accepted in .mount unit names
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: .mount unit names containing @ are not refused although the template instance form changes their meaning. ACCEPTANCE: a failing test, the name is refused, test passes in submodules/containers. Roadmap: VSC-436.
+
+## VSC-519 — containers: Unicode noncharacters such as U+FFFF pass the path and name checks
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the validation rejects invalid UTF-8 but lets noncharacters through. ACCEPTANCE: a failing test with U+FFFF and U+FDD0, refused after the fix, in submodules/containers. Roadmap: VSC-436.
+
+## VSC-520 — containers: CHANGELOG sentence about non-UTF-8 paths (change #26) is wrong
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the CHANGELOG sentence for change #26 describes non-UTF-8 path handling incorrectly. ACCEPTANCE: the sentence is corrected to match the code and a test, in submodules/containers. Roadmap: VSC-436.
+
+## VSC-521 — Run the umbrella full rules sweep, content-boundary and claim-ledger gates twice and fix or record every red before a release
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the full sweep, bash scripts/verify-content-boundary.sh and bash scripts/verify-claim-ledger.sh were not run in the audit. ACCEPTANCE: two runs compared, each red fixed or recorded with its class. Audit row MG-066. Roadmap: VSC-436.
+
+## VSC-522 — Make the hardcoded-path gate green and install the umbrella pre-push hook
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/audit-hardcoded-paths.sh still has residual occurrences outside the evidence exemption and a fresh clone has no pre-push hook installed. ACCEPTANCE: the gate exits 0 (fix or submodule bump, no re-baselining) and pre-push-gates.sh --install is run on the working checkout. Audit row MG-068. Roadmap: VSC-436.
+
+## VSC-523 — Record independent review verdicts as PR comments and stop direct commits to main, or declare pin syncs exempt
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: since 2026-11-24 the umbrella main carries direct non-merge commits and several merged PRs have no recorded review verdict. ACCEPTANCE: each merged PR has a verdict comment; direct commits are zero or an exemption for pin syncs is declared in docs/governance/pr-delivery.yaml by operator decision. Audit row MG-072. Roadmap: VSC-436.
+
+## VSC-524 — Containers submodule: run its tests and decide the pin bump (umbrella pin is behind the remote)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the umbrella pin of submodules/containers differs from the remote head and its test suite was not run in the audit. ACCEPTANCE: go test ./... output stored, bump or hold recorded by operator decision. Audit row MG-079. Roadmap: VSC-436.
+
