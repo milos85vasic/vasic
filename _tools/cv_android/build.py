@@ -251,7 +251,8 @@ def render() -> str:
 
     o.append(t("Written references on request: Leica Geosystems, Tehnicom Solutions, youngculture AG, Sophisticode AG, "
       "mBrainTrain.") + r"\par")
-    o.append(r"\clearpage")
+    # No page break here: Education continues onto page 3, and the screenshot
+    # heights below are set so the whole CV stays inside the 3-page budget.
     o.append(section("Android portfolio: apps published on Google Play"))
     for name, note, desc, role, play, shots in PORTFOLIO:
         pid = play.split("id=")[1]
@@ -263,9 +264,9 @@ def render() -> str:
     strip = lambda ids, h: r"\noindent\hfill" + r"\hspace{2mm}".join(
         rf"\includegraphics[height={h}mm,alt={{App screenshot from Google Play}}]{{{(HERE / 'screens' / (s + '.jpg')).as_posix()}}}"
         for s in ids) + r"\hfill\null\par"
-    o.append(r"\vspace{4pt}" + strip(["knx1", "knx2", "zep1", "zep2", "sc1", "sc2"], 48))
+    o.append(r"\vspace{4pt}" + strip(["knx1", "knx2", "zep1", "zep2", "sc1", "sc2"], 40))
     o.append(r"{\scriptsize\color{milosmuted}Feller KNX (2), Feller zeptrion (2), Swisscom blue TV (2)}\par\vspace{3pt}")
-    o.append(strip(["wx1", "wx2", "globus1", "exl1", "exl2", "nov1"], 53))
+    o.append(strip(["wx1", "wx2", "globus1", "exl1", "exl2", "nov1"], 44))
     o.append(r"{\scriptsize\color{milosmuted}" + t(
         "Weather Alarm (2), Globus, Ex Libris (2), Vecernje Novosti. All images are from the public Google Play "
         "listings and may show newer releases than the version I worked on.") + r"\par}")
