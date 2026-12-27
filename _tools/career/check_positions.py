@@ -147,7 +147,7 @@ def dated_lines(text: str, lang: str) -> tuple[list[tuple[int, str, Period]], li
         match = pattern.match(line, dot.end()) if dot else None
         if match:
             found.append((section, (number, line, as_period(match))))
-        elif dot or pattern.search(line):
+        elif dot or re.search(rf"{_DATE}{_SEP}", line):
             odd.append((section, f"{number}: dates not understood: {line[dot.end() if dot else 0:][:60]!r}"))
     main_section = Counter(where for where, _ in found).most_common(1)[0][0] if found else None
     return [x for where, x in found if where == main_section], [x for where, x in odd if where == main_section]
@@ -184,7 +184,15 @@ def cv_path(root: Path, lang: str) -> Path:
 
 
 def check_markdown(path: Path, lang: str, positions: list[Position]) -> list[str]:
-    found, bad = dated_lines(read(path), lang)
+    text = read(path)
+    found, bad = dated_lines(text, lang)
+    # A dated line of a known employer outside the Experience section is a stray copy.
+    numbers = {number for number, _, _ in found}
+    for number, raw in enumerate(text.splitlines(), 1):
+        line = norm(raw)
+        if number not in numbers and raw.startswith("- **") and period_re(lang).search(line) \
+                and any(name in line.split("**")[1] for p in positions for name in p.names):
+            bad.append(f"{number}: dates of an employer outside the position list: {line[:60]!r}")
     # The employer stands in the bold head; a description may name another one.
     return bad + by_employer([(str(n), line.split("**")[1], period) for n, line, period in found], positions)
 
@@ -194,7 +202,9 @@ def script_entries(path: Path) -> list[tuple[str, str, Period]]:
     tree = ast.parse(read(path))
     stores = [n for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id == "EXPERIENCE" and isinstance(n.ctx, ast.Store)]
     values = [n.value for n in tree.body if isinstance(n, ast.Assign) and n.targets == stores]
-    if len(values) != 1 or not isinstance(values[0], ast.List):
+    changed = [n for n in ast.walk(tree) if isinstance(n, (ast.Attribute, ast.Subscript))
+               and isinstance(n.value, ast.Name) and n.value.id == "EXPERIENCE"]
+    if changed or len(values) != 1 or not isinstance(values[0], ast.List):
         raise Undetermined(f"{path}: EXPERIENCE is not one plain list")
     out = []
     for item in values[0].elts:
@@ -272,7 +282,7 @@ def run(root: Path, site: Path | None) -> tuple[list[str], list[str], int]:
             bad.extend(f"{name}:{finding}" for finding in check())
             done += 1
         except Exception as err:  # noqa: BLE001 -- whatever could not be read is no difference
-            undet.append(f"{name}: {err if isinstance(err, Undetermined) else repr(err)}")
+            undet.append(f"{name}: {err if isinstance(err, Undetermined) else repr(err)[:200]}")
 
     try:
         mdl = model.load_model(root)

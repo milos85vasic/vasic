@@ -133,7 +133,7 @@ CASES = [
     ("M15 end date in a translation", "_content_de/docs/cv.md", wrong_end, 1, "_content_de/docs/cv.md:"),
     ("M16 end date in English", "_content/docs/cv.md", wrong_end, 1, "_content/docs/cv.md:"),
     ("M17 a line occurs twice", "_content_es/docs/cv.md", lambda t: re.sub(r"(- \*\*.*Bosch.*\n)", r"\1\1", t), 1, "Bosch is"),
-    ("M18 text after the end date", "_content_kk/docs/cv.md", lambda t: re.sub(r"(/2023)\. ", r"\1 – 2024. ", t), 1,
+    ("M18 text after the end date", "_content_kk/docs/cv.md", lambda t: re.sub(r"(– \d\d/\d{4})\. ", r"\1 – 2030. ", t, count=1), 1,
      "dates not understood"),
     ("M19 site README", SITE + "README.md", lambda t: re.sub(r"until \d\d/\d{4}", bump, t, count=1), 1, "site README.md:"),
     ("M20 site source copy", SITE + "downloads/src/cv.ru.md", wrong_year, 1, "downloads/src/cv.ru.md:"),
@@ -143,6 +143,14 @@ CASES = [
     ("M23 start of a current job in a PDF", SITE + "downloads/Milos_Vasic_CV_DE.pdf", wrong_start_of_present, 1,
      "CV_DE.pdf:missing start"),
     ("M24 a PDF is absent", SITE + "downloads/Milos_Vasic_CV_FR.pdf", None, 2, "CV_FR.pdf"),
+    ("M25 an unknown employer", "_content/docs/cv.md", lambda t: t.replace("— Bosch**", "— Acme**"), 1, "0 known employers"),
+    ("M26 a stray copy after the list", "_content/docs/cv.md",
+     lambda t: t + "\n- **Developer — Bosch**, Town · 01/2015 – 02/2016. Text.\n", 1, "outside the position list"),
+    ("M27 a stray copy with dates in brackets", "_content_sr/docs/cv.md",
+     lambda t: re.sub(r"(\n- \*\*.*Bosch)", r"\n- **X — Bosch** (01/2015 – 02/2016)\1", t, count=1), 1, "dates not understood"),
+    ("M28 the list of a CV script is changed later", cp.SCRIPTS[0], lambda t: t + "\nEXPERIENCE.append(())\n", 2, "one plain list"),
+    ("C2 a period in the education section", "_content_de/docs/cv.md",
+     lambda t: t + "\n- **M.Sc. — University**, Town · 2004 – 2008.\n", 0, ""),
     ("C1 right-to-left PDF text is accepted", SITE + "downloads/Milos_Vasic_CV_AR.pdf", reverse_periods, 0, ""),
 ]
 
@@ -186,8 +194,8 @@ def main() -> int:
             judge(name, rc, text, root, *([] if rel.startswith(SITE) else ["--umbrella-only"]))
             path.write_text(before, encoding="utf-8")
         os.environ["PATH"] = str(root)
-        judge("M25 pdftotext is not installed", 2, "pdftotext is not installed", root)
-        judge("M26 the site is absent", 2, "README.md", root, "--site", str(root / "none"))
+        judge("M29 pdftotext is not installed", 2, "pdftotext is not installed", root)
+        judge("M30 the site is absent", 2, "README.md", root, "--site", str(root / "none"))
         os.environ["PATH"] = path_before
     print(f"prove_check_positions: {caught} mutations caught, {failed} failed")
     return 1 if failed else 0
