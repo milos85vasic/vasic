@@ -5050,3 +5050,146 @@ WHAT: the Android and AI CVs exist in English only as requested and nothing reco
 
 WHAT: in a clone without submodules, scripts/continuation-check.sh exits 1 with 36 DRIFT and 3 UNDET rows (37 DRIFT on main 533b8b4b; the extra one was a commit that did not update CONTINUATION.md). Measured 2026-12-27: every one of the 36 is a C5 row for a script path inside a submodule that is not initialised. C5 reports DRIFT when the first path segment exists, and an uninitialised submodule leaves an empty directory there. The state in a full checkout was not measured. ACCEPTANCE: C5 reports UNDET, naming the submodule, when the path lies in an uninitialised gitlink; a missing script in an initialised submodule is still DRIFT; a paired proof covers both; the result of a full-checkout run is recorded and any real drift is fixed. Roadmap: VSC-436.
 
+## VSC-527 — CV: the Harness position must read 05/2021 - 07/2022 in the source and in every published CV
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator decided the end month on 2026-12-27; profile.yaml on main still ends the position at 2024-12 and the served English CV was built from it. PROVE: _content/career/profile.yaml has exp.harness start 2021-05 and end 2022-07, and pdftotext of all published CV PDFs (language CVs and the two specialised ones) shows 05/2021 - 07/2022 and never 12/2024 on the Harness line. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-012, MG-010 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-528 — CV: the Increment Loop position (09/2023 - Present) is missing, and the live CV check on main still bans its name
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator decided on 2026-12-27 that the position is listed. profile.yaml and the English CV on main do not hold it, and _tools/career/check_unlinked_cv_pdfs.py lists Increment Loop as forbidden text, so the check would fail a correct release. PROVE: git grep finds the position in profile.yaml with start 2023-09 and no end, every published CV PDF shows it, and check_unlinked_cv_pdfs.py with its unit tests passes on a CV that names it and still refuses the old chronology. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-013 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-529 — Site: remove the public cover letter PDFs in all 15 languages
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: operator decision 2026-12-27. The files downloads/Milos_Vasic_Cover_Letter_<LANG>.pdf are still served (EN and DE answered 200 when this item was written). PROVE: curl -s -o /dev/null -w '%{http_code}' https://milosvasic.ru/downloads/Milos_Vasic_Cover_Letter_<LANG>.pdf gives 404 for each language, and no page links to them. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-015, MG-012 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-530 — Site: delete the five legacy downloads/src/cover-letter*.md files
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: operator decision 2026-12-27. The files are still tracked on the site main branch. PROVE: git -C milosvasic.ru ls-files | grep -c '^downloads/src/cover-letter' prints 0 on main. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-016 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-531 — Site: publish an Android and Mobile cover letter in all 15 languages
+
+**Status:** Queued
+**Type:** Feature
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: operator decision 2026-12-27. Only the generic AI Engineer letter exists; /cover-letter/ answers 404. The translations are owed and need an independent language review (canon 11.4.256). PROVE: https://milosvasic.ru/cover-letter/ and /cover-letter/<lang>/ for the 14 other languages answer 200, with the review record committed. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-017, MG-014 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-532 — CV: run a named resume parser over both specialised CV PDFs and keep its output
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the requirement that the CVs pass applicant-tracking filters has no evidence. Text extraction works, which is not a parser verdict. No parser has been chosen. PROVE: a tracked JSON report of a named parser recovers the name, the e-mail and every employer with its dates from each PDF. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-024, MG-011 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-533 — CV: prove that the CV PDFs build reproducibly
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: two builds were never compared. Heavy run, needs an admission slot. PROVE: scripts/build-cv-pdfs.sh --out A --langs en, then the same with --out B; the sha256 lists of both directories are equal and are recorded under docs/qa. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-037, MG-017 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-534 — CV: track the provenance of the CV inputs (archive manifest and screenshot sources)
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the archive under assets/milosvasic.ru/static/archive is untracked and absent from a clone, and no file says which inputs were used or where a screenshot came from. PROVE: docs/cv/archive-manifest.sha256 and docs/cv/screenshot-provenance.tsv are tracked, the manifest marks each file used or not used, and sha256sum -c passes where the archive is present. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-038, MG-018 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-535 — CV: a technical reviewer reads both specialised CVs and the outcome is recorded
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: A person with technical knowledge must read both CVs and give a verdict. WHY: An agent cannot stand in for a human reviewer; nobody has been named. UNBLOCK: - [1] the operator reads both CVs and sends the outcome (cost: operator time)
+- [2] the operator names a developer who does (cost: finding a person, response delay)
+- [3] the operator records that no technical review is needed (cost: technical errors in the CVs may stay unseen) WHO: operator
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** operator
+
+WHAT: human judgement is required and none is recorded. PROVE: a dated reviewer checklist with the outcome is committed. OWNER: operator. SOURCE: requirements audit of 2026-12-27, MV-039, MG-019 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-536 — Draft the static-site amendment to canon 11.4.298 as a constitution pull request, not merged
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: canon 11.4.298 asks for a run on target hardware, which has no defined meaning for a static website. No pull request on this exists. The operator reads it before any merge. PROVE: gh pr list -R HelixDevelopment/HelixConstitution --state all, searched for 11.4.298 and static site, finds the draft. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-041, MG-021 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-537 — CV: one source for positions, dates and descriptions, with a deterministic checker (slices S1 to S6)
+
+**Status:** Queued
+**Type:** Feature
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: 23 hand-typed files hold copies of the dates and _tools/career/check_positions.py does not exist. S1 is a read-only checker with mutation proofs; S2 generates the Experience section of every cv.md from the source without changing its text; the later slices do the same for the other outputs. This is the tooling that VSC-511 needs. PROVE: python3 _tools/career/check_positions.py --prove-failure and then python3 _tools/career/check_positions.py both exit 0, and the script is in scripts/check-registry.tsv. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-047, and MV-049 for the manual QA under VSC-511 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-538 — Career locale de does not validate: three role texts equal the English master
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: exp.enreach.role, exp.gelato.role and exp.harness.role in _content/career/locales/de.yaml are identical to English and are not listed under identical_ok. Reproduced on main eae56731. PROVE: python3 _tools/career/career.py locales prints OK for every locale; it prints 3 problem(s) for de today. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-048 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-539 — CV: 19 entries in nine languages run the employer into the location without a separator
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: in the cv.md sources of ar, de, es, hi, ja, ko, ru, tr and zh the bold role and employer text is followed directly by the place name. VSC-469 names two of the ja lines only; close both together. Reproduced on main eae56731. PROVE: grep -nP '^- \*\*[^*]+\*\*(?=\p{L})' _content/docs/cv.md _content_*/docs/cv.md finds nothing, and the CV PDFs of the changed languages are rebuilt. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-051 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-540 — CV ko: two date notations are mixed in the Experience section
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: _content_ko/docs/cv.md writes some periods as 2021.05 and others with the Korean words for year and month. Reproduced on main eae56731. PROVE: only one of the two forms is left in _content_ko/docs/cv.md (grep for each), the Korean CV PDF is rebuilt, and the choice is confirmed by the language review of VSC-510. OWNER: agent. SOURCE: requirements audit of 2026-12-27, new-gaps list of the status report (audit kept outside the repository). Roadmap: VSC-436.
+
