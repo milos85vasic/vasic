@@ -12,14 +12,17 @@ positions:
     tech: AOSP 15, plataforma Android, Kotlin, Java, Go, SELinux, VPN, OTA, ADB
     text: 'Proyecto de sistema operativo base Android 15 (AOSP): personalización completa del SO, desde la imagen del sistema y la configuración de compilación hasta aplicaciones y servicios de sistema privilegiados. Integración de VPN y seguridad, aprovisionamiento de dispositivos y actualizaciones del sistema over-the-air entregadas con HelixOTA (imágenes update_engine A/B, AVB / dm-verity, despliegues escalonados).'
     range: '{start} - {end}'
+    replaces: {tech: 2b6dd844}
   exp.increment:
     text: La aplicación Yuno.
   exp.gelato:
     role: Desarrollador móvil (React Native)
     text: Desarrollo móvil en React Native.
+    replaces: {role: 5afc4574}
   exp.harness:
     role: SDK Desarrollador, Ingeniero de Software Staff
     text: Desarrollador principal de la familia Feature Flag SDK para todas las principales plataformas móviles y más allá; clientes y socios incluyeron AWS, Google y bancos. Entregó SDKs con un motor de evaluación compartido e APIs idiomáticas por plataforma; dirigió la ingeniería de lanzamientos en siete lenguajes y cuatro ecosistemas de paquetes.
+    replaces: {role: 4c53f377}
   exp.enreach:
     text: Lideré el desarrollo de Android en Enreach, el grupo europeo de software de telefonía en la nube y comunicaciones unificadas.
   exp.tntech:
@@ -29,9 +32,11 @@ positions:
   exp.bosch:
     role: Android SDK Desarrollador
     text: 'Connected Vehicles SDK: comunicación Bluetooth en tiempo real con el bus OBD2 y procesamiento y persistencia de datos de alto rendimiento.'
+    replaces: {role: 9ceea71a}
   exp.deploy:
     role: Líder de equipo Android
     text: Lideré el equipo de Android.
+    replaces: {role: 5124e047}
   exp.youngculture:
     text: 'Cliente Android Swisscom TV (03-11/2013), descrito por el responsable del proyecto como un miembro insustituible del equipo. Feller KNX y zeptrion (12/2013-06/2014, con Sophisticode AG): porté ambas aplicaciones de iOS a Android, cumpliendo los plazos. También contribuí a la primera aplicación móvil Android para sistemas EEG móviles (mBrainTrain Smarting, 2013).'
     line: '- **{role} — {company}**{url}{place} · {dates}. {text} *{tech_label}: {tech}.*'

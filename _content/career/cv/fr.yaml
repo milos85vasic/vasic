@@ -11,6 +11,7 @@ positions:
   exp.svord:
     tech: AOSP 15, plateforme Android, Kotlin, Java, Go, SELinux, VPN, OTA, ADB
     text: 'Projet de système d’exploitation de base Android 15 (AOSP) : personnalisation complète du système d’exploitation, de l’image système et de la configuration de build jusqu’aux applications et services système privilégiés. Intégration de VPN et de sécurité, provisionnement des appareils et mises à jour système OTA livrées avec HelixOTA (images update_engine A/B, AVB / dm-verity, déploiements progressifs).'
+    replaces: {tech: 2b6dd844}
   exp.increment:
     text: L’application Yuno.
   exp.gelato:
