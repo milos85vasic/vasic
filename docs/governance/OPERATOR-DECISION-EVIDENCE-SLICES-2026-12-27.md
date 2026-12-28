@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Revision | 1 |
+| Revision | 2 |
 | Recorded | 2026-12-28 |
 | Decision date | 2026-12-27 (answer to an interactive question; identifier UNCONFIRMED) |
 | Instrument | `scripts/pre-review-checklist.sh` (registered as `pre-review-checklist`, proof `--prove-failure`) |
@@ -34,7 +34,8 @@ A used exemption prints `NOTE slice: evidence-only range exempt by operator deci
 
 ## Limits
 
-The key is read line by line, not with a full YAML parser: each list stays on one line, and anything else exempts nothing.
+The key is read line by line, not with a full YAML parser: each list stays on one line, and a list in any other form
+exempts nothing. A line inside a multi-line text value that looks like `extensions: [js]` is read as a list, so the data must not hold one.
 The checker judges path, mode and the first two bytes, not content: it does not show that a file under `evidence/` is genuine evidence. The review
 still reads it. This tree has no root `evidence/` directory today; the key is declared so that both repositories
 follow one rule.

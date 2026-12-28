@@ -1,0 +1,13 @@
+{"run": "ar-letter-v215-1", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
+{"run": "ar-letter-v215-2", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
+{"run": "ar-letter-v215-3", "verdict": "FAIL", "accuracy": 3, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": ["Incorrect company name translation (Svord rendered as Svink)"]}
+{"run": "de-loop-final-1", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
+{"run": "de-loop-final-2", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
+{"run": "de-loop-final-3", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
+{"run": "de-loop-new-0", "verdict": "FAIL", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": true, "issues": ["Untranslated English term 'Software Engineer'"]}
+{"run": "de-loop-new-1", "verdict": "FAIL", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": true, "issues": ["Untranslated English term 'Software Engineer'"]}
+{"run": "de-loop-new-2", "verdict": "FAIL", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": true, "issues": ["English term \"Software Engineer\" left untranslated"]}
+{"run": "de-loop-new-3", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
+{"run": "de-loop-v215-1", "verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "untranslated_leftovers": false, "issues": []}
+{"run": "de-loop-v215-2", "verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "untranslated_leftovers": false, "issues": ["\"Vertrag\" used as adjective is slightly unnatural"]}
+{"run": "de-loop-v215-3", "verdict": "FAIL", "accuracy": 5, "fluency": 4, "completeness": 5, "untranslated_leftovers": true, "issues": ["Job title 'Software Engineer' left untranslated"]}
