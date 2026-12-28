@@ -4772,26 +4772,6 @@ OPERATOR DECISION 2026-12-27: option (c). The '> Base agent rules:' line stays u
 
 Record: docs/governance/OPERATOR-DECISION-CARRIER-INHERITANCE-2026-12-27.md.
 
-## VSC-500 — Release v2.1.3 of milosvasic.ru is not shipped: old CV URLs still serve the full CV and the old chronology
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** high
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: the live site still answers 200 for the full-form CV PDF and the old English CV text carries the old Harness and Increment Loop lines; site PR #31 and umbrella PRs #224 and #226 are open and no v2.1.3 tag exists. ACCEPTANCE: merge in the RELEASING.md order, annotated tag on every host, GitHub release page answers 200, the live CV URLs serve the current CV, check_unlinked_cv_pdfs.py exits 0 against the live site. Audit rows MG-001, MG-002 (audit kept outside the repository). Roadmap: VSC-436.
-
-## VSC-501 — Hindi spelling of Android is mixed on the site and in the Hindi CV (two spellings in use)
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** medium
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: the operator-approved Hindi spelling is the one with the long vowel sign; a count over the site main branch and the umbrella tree still finds the other spelling many times and a live Hindi expertise page mixes both. ACCEPTANCE: git grep for the wrong spelling returns nothing outside CHANGELOG.md in milosvasic.ru and the umbrella, the Hindi CV PDF contains none, the live Hindi Android page shows zero. Audit row MG-003. Roadmap: VSC-436.
-
 ## VSC-502 — Kazakh Svord bullet on three expertise pages and the Kazakh CV still uses the English fallback
 
 **Status:** Queued
@@ -4800,7 +4780,7 @@ WHAT: the operator-approved Hindi spelling is the one with the long vowel sign; 
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: the second Svord bullet on the android-aosp, android and mobile Kazakh pages begins with an English-derived HelixOTA phrase; the fix sits in open umbrella PR #226. ACCEPTANCE: after merge and regeneration the three live pages and the KK CV carry the corrected bullet; curl count of the old phrase is 0 on all three. Audit row MG-005. Roadmap: VSC-436.
+WHAT: the second Svord bullet on the android-aosp, android and mobile Kazakh pages begins with an English-derived HelixOTA phrase; the fix sits in open umbrella PR #226. ACCEPTANCE: after merge and regeneration the three live pages and the KK CV carry the corrected bullet; curl count of the old phrase is 0 on all three. Audit row MG-005. Roadmap: VSC-436. UPDATE 2026-12-28: since site v2.1.4 the three Kazakh pages show the English text as a declared fallback (old mixed phrase: 0 on all three); the Kazakh CV has its own Kazakh sentence. Left: a Kazakh translation by a native speaker (VSC-510).
 
 ## VSC-503 — Add CV text, unlinked CV PDF copies and Hindi spelling checks to the release checklist docs/RELEASING.md
 
@@ -4882,7 +4862,7 @@ WHAT: the English profile source says Enreach (formerly Summa); the es site and 
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: native review of the six locales is pending and the site CONTINUATION.md does not say so; the Increment Loop CV line in 14 languages was composed by an agent, and the Latin Serbian text was reported as agent-composed (not re-verified here). Existing PASS files are self-written and zero U+FFFD does not show quality. ACCEPTANCE: a dated pending-review line per language in the site CONTINUATION.md, one tracked sub-record per language, each reviewer verdict recorded with the reviewer handle when received. Audit rows MG-006, MG-054. Reviewers are operator-supplied. Roadmap: VSC-436.
+WHAT: native review of the six locales is pending and the site CONTINUATION.md does not say so; the Increment Loop CV line in 14 languages was composed by an agent, and the Latin Serbian text was reported as agent-composed (not re-verified here). Existing PASS files are self-written and zero U+FFFD does not show quality. ACCEPTANCE: a dated pending-review line per language in the site CONTINUATION.md, one tracked sub-record per language, each reviewer verdict recorded with the reviewer handle when received. Audit rows MG-006, MG-054. Reviewers are operator-supplied. Roadmap: VSC-436. UPDATE 2026-12-28: also owed are the 14 translated cover letters of site v2.1.5 (/cover-letter/<lang>/), which were machine translated and corrected by agents; the pending languages per text are listed in the site CONTINUATION.md.
 
 ## VSC-511 — CV and cover letters fine-tuning after the operator manual QA: positions, dates (from-to) and descriptions must stay editable per skill profile
 
@@ -5049,56 +5029,6 @@ WHAT: the Android and AI CVs exist in English only as requested and nothing reco
 **Assigned-To:** conductor
 
 WHAT: in a clone without submodules, scripts/continuation-check.sh exits 1 with 36 DRIFT and 3 UNDET rows (37 DRIFT on main 533b8b4b; the extra one was a commit that did not update CONTINUATION.md). Measured 2026-12-27: every one of the 36 is a C5 row for a script path inside a submodule that is not initialised. C5 reports DRIFT when the first path segment exists, and an uninitialised submodule leaves an empty directory there. The state in a full checkout was not measured. ACCEPTANCE: C5 reports UNDET, naming the submodule, when the path lies in an uninitialised gitlink; a missing script in an initialised submodule is still DRIFT; a paired proof covers both; the result of a full-checkout run is recorded and any real drift is fixed. Roadmap: VSC-436.
-
-## VSC-527 — CV: the Harness position must read 05/2021 - 07/2022 in the source and in every published CV
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** medium
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: the operator decided the end month on 2026-12-27; profile.yaml on main still ends the position at 2024-12 and the served English CV was built from it. PROVE: _content/career/profile.yaml has exp.harness start 2021-05 and end 2022-07, and pdftotext of all published CV PDFs (language CVs and the two specialised ones) shows 05/2021 - 07/2022 and never 12/2024 on the Harness line. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-012, MG-010 (audit kept outside the repository). Roadmap: VSC-436.
-
-## VSC-528 — CV: the Increment Loop position (09/2023 - Present) is missing, and the live CV check on main still bans its name
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** medium
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: the operator decided on 2026-12-27 that the position is listed. profile.yaml and the English CV on main do not hold it, and _tools/career/check_unlinked_cv_pdfs.py lists Increment Loop as forbidden text, so the check would fail a correct release. PROVE: git grep finds the position in profile.yaml with start 2023-09 and no end, every published CV PDF shows it, and check_unlinked_cv_pdfs.py with its unit tests passes on a CV that names it and still refuses the old chronology. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-013 (audit kept outside the repository). Roadmap: VSC-436.
-
-## VSC-529 — Site: remove the public cover letter PDFs in all 15 languages
-
-**Status:** Queued
-**Type:** Task
-**Severity:** medium
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: operator decision 2026-12-27. The files downloads/Milos_Vasic_Cover_Letter_<LANG>.pdf are still served (EN and DE answered 200 when this item was written). PROVE: curl -s -o /dev/null -w '%{http_code}' https://milosvasic.ru/downloads/Milos_Vasic_Cover_Letter_<LANG>.pdf gives 404 for each language, and no page links to them. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-015, MG-012 (audit kept outside the repository). Roadmap: VSC-436.
-
-## VSC-530 — Site: delete the five legacy downloads/src/cover-letter*.md files
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: operator decision 2026-12-27. The files are still tracked on the site main branch. PROVE: git -C milosvasic.ru ls-files | grep -c '^downloads/src/cover-letter' prints 0 on main. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-016 (audit kept outside the repository). Roadmap: VSC-436.
-
-## VSC-531 — Site: publish an Android and Mobile cover letter in all 15 languages
-
-**Status:** Queued
-**Type:** Feature
-**Severity:** medium
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: operator decision 2026-12-27. Only the generic AI Engineer letter exists; /cover-letter/ answers 404. The translations are owed and need an independent language review (canon 11.4.256). PROVE: https://milosvasic.ru/cover-letter/ and /cover-letter/<lang>/ for the 14 other languages answer 200, with the review record committed. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-017, MG-014 (audit kept outside the repository). Roadmap: VSC-436.
 
 ## VSC-532 — CV: run a named resume parser over both specialised CV PDFs and keep its output
 
@@ -5391,4 +5321,42 @@ WHAT: 77 of the 95 gaps had no item. Gaps with work left are registered as VSC-5
 **Assigned-To:** conductor
 
 WHAT: scripts/pre-review-checklist.sh counted evidence-only ranges against the 400-line slice limit, although the operator decided on 2026-12-27 that pull requests changing only evidence/ are exempt. The product side recorded the decision as data in JSK-130 (job_seeker PR 501); the checker ignored the key. HOW: slice_line_limit_exempt in docs/governance/review-budget.yaml, read from BASE; one other changed path and every line counts. Record: docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md. PROVE: --prove-failure passes with the VSC-559 cases (ev, evmix, evmix300, evcode, addkey and others), the script before the change fails the evidence-only case, and requirement JS-081 is MET on main. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-560 — Site: the language switcher on cover-letter and expertise pages opens the home page, not the same page in the chosen language
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: these pages emit no MV_PAGE paths, so chooseLang in assets/js/main.js falls back to the home page although the page exists in 15 languages. Found in the review of milosvasic.ru PR 35. ACCEPTANCE: choosing a language on /cover-letter/<lang>/ and /expertise/<area>/<lang>/ opens the same page in that language, covered by a Playwright case. Roadmap: VSC-436.
+
+## VSC-561 — Site: check in a normal browser whether pages appear late after a click because of the view-transition rule
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: headless Chromium reports 'Transition was skipped' about 4 seconds after a click navigation; it happens on site v2.1.4 and v2.1.5 and disappears when the @view-transition rule of milosvasic.css is removed (18 of 18 against 0 of 18 runs). Whether a visitor sees a delay is not known. ACCEPTANCE: a recorded check in a headed browser; if there is a delay, a fix and a test; then the exception in milosvasic-ru-cover-letter.spec.js is removed or justified. Roadmap: VSC-436.
+
+## VSC-562 — CV and site: close the test gaps and wording nits of the PR 233 and PR 242 reviews
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: no test fails when exp.increment is dropped from areas/android.yaml, when the Turkish split sentence returns in locales/tr.yaml, or when the compact CSS reaches covers in render/html.py. Wording: exp.increment.b1 says Engineered for a current job; the ar and ko cv.md transliterate Yuno. Stale text: _tests/helixqa/v171-hardcoding-testbank.md still describes the removed Serbian cover-letter PDF. ACCEPTANCE: one failing-first test per gap, and the texts corrected. Roadmap: VSC-436.
+
+## VSC-563 — CV: the Russian and English levels differ between profile.yaml and the published site
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: which language levels are right WHY: only the operator knows the levels; the sources contradict each other UNBLOCK: - [1] Russian basic and English C2, as published (cost: profile.yaml and the generated CVs change)
+- [2] Russian professional working and English C1/C2, as in profile.yaml (cost: the site, 15 letters and CV texts change, with a new site release) WHO: operator
+**Severity:** medium
+**Created-By:** Claude
+
+WHAT: profile.yaml gives Russian as Professional working and English as C1/C2; the home page, the cover letter and downloads/src/cv.md say basic Russian and C2 English. Found in the review of milosvasic.ru PR 35. ACCEPTANCE: the operator states both levels, and every source and published text says the same. Roadmap: VSC-436.
 
