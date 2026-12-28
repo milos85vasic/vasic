@@ -12,6 +12,8 @@
 {"run": "de-letter-new-4", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
 {"run": "de-letter-round1", "verdict": "FAIL", "accuracy": 5, "fluency": 4, "completeness": 5, "untranslated_leftovers": true, "issues": ["Untranslated English job titles like \"Staff Software Engineer\" and \"Head of Mobile Development\" remain"]}
 {"run": "de-loop-final-1", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
+{"run": "de-loop-final-2", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
+{"run": "de-loop-final-3", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
 {"run": "de-loop-new-0", "verdict": "FAIL", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": true, "issues": ["Untranslated English term 'Software Engineer'"]}
 {"run": "de-loop-new-1", "verdict": "FAIL", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": true, "issues": ["Untranslated English term 'Software Engineer'"]}
 {"run": "de-loop-new-2", "verdict": "FAIL", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": true, "issues": ["English term \"Software Engineer\" left untranslated"]}

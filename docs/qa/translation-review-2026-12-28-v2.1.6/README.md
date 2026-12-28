@@ -50,7 +50,7 @@ A text is PASS only when both say PASS. A cell of B is verdict, accuracy/fluency
 
 | Lang | Letter A | Letter B | Loop A | Loop B | engine | adapted | hand edit |
 |---|---|---|---|---|---|---|---|
-| de | PASS (4 of 4 runs) | PASS 4/4/5, 0 + 5 | PASS | PASS 5/4/5, 0 + 3 | 5 | 2 | 4 |
+| de | PASS (4 of 4 runs) | PASS 4/4/5, 0 + 5 | PASS (3 of 3 runs) | PASS 5/4/5, 0 + 3 | 5 | 2 | 4 |
 | fa | PASS | PASS 4/4/5, 0 + 3 | unchanged | unchanged | 2 | 1 | 2 |
 | kk | PASS | PASS 4/4/5, 0 + 4 | unchanged | unchanged | 0 | 0 | 15 |
 | ko | PASS | PASS 4/4/5, 0 + 6 | unchanged | unchanged | 2 | 3 | 4 |
@@ -72,7 +72,7 @@ the quota ended most series before five runs.
 | Text | Runs of A | What followed |
 |---|---|---|
 | German letter, first version | FAIL: "Staff Software Engineer" and "Head of Mobile Development" left in English | both changed to German; then 4 of 4 PASS |
-| German Increment Loop, first version | 3 FAIL, 1 PASS: "Software Engineer" left in English | changed to `Softwareentwickler (auf Vertragsbasis, Teilzeit)` in the CV and on the two pages; then 1 of 1 PASS |
+| German Increment Loop, first version | 3 FAIL, 1 PASS: "Software Engineer" left in English | changed to `Softwareentwickler (auf Vertragsbasis, Teilzeit)` in the CV and on the two pages; then 3 of 3 PASS |
 | Arabic letter | 1 FAIL, 4 PASS: the English title in brackets | unchanged |
 | German Increment Loop as published in v2.1.5 (control) | 1 FAIL, 2 PASS | shows that the finding is not new |
 | Arabic letter as published in v2.1.5 (control) | 1 FAIL, 2 PASS | the FAIL claims a wrong company name that is not in the text |
