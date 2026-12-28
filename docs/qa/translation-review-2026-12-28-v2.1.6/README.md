@@ -44,13 +44,13 @@ A text is PASS only when both say PASS. A cell of B is verdict, accuracy/fluency
 | ru | PASS | PASS 5/4/5, 0 + 4 | unchanged | unchanged | 4 | 0 | 3 |
 | ja | PASS | PASS 5/4/5, 0 + 2 | PASS | PASS 5/4/5, 0 + 2 | 3 | 1 | 2 |
 
-One JSON file per language holds the verdicts, the open minor issues, and each changed string with its origin. `engine-output.json` holds
-what the engine returned, and `reviewer-a-runs.json` every run of A that is named below.
+One JSON file per language holds the verdicts, the open minor issues, and each changed string with its origin. `engine-output.jsonl` holds
+what the engine returned, and `reviewer-a-runs.jsonl` every run of A that is named below.
 
 ### Reviewer A is not stable
 
-A gave different verdicts for the same text. Where it said FAIL, the text was changed or judged again by a rule fixed beforehand: five
-runs, the majority counts.
+A gave different verdicts for the same text. Where it said FAIL, the text was changed or judged again by a rule fixed before the
+repeat runs: five runs, the majority counts.
 
 | Text | Runs of A | What followed |
 |---|---|---|
