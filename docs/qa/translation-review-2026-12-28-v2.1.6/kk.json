@@ -1,0 +1,4 @@
+{"lang":"kk","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/kk/index.html": "f098b8cbbc052ba783970ec9dbcf3d7e018f4efcc0544ae6905ba8ecacf5089d", "expertise/android/kk/index.html": "bf7f2374e2ee06a07a347f0896a5cb234a27334029e23d1d19370062cbc5c77d", "expertise/mobile/kk/index.html": "9eac97a17e44b627dcb2a45507891d330ee81f28e84cd834f2eabd2e307de762", "umbrella:_content_kk/docs/cv.md": "66e013664a22ddff913a38d21c3e9b1484493f794e4dd8ffc9e32640c153c5f3"},
+"cover_letter":{"verdict":"FAIL","unchanged_since":"v2.1.5","review":"docs/qa/translation-review-2026-12-28/kk.json"},
+"changes_in_v2.1.6":[]}
