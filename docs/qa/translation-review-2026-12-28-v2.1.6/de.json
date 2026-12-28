@@ -25,8 +25,8 @@
   {"text": "cover letter", "origin": "post-edit", "old": "bin Head of Mobile Development (auf", "new": "bin Leiter der Mobile-Entwicklung (auf"},
   {"text": "cover letter", "origin": "engine", "old": "Feature Flag SDK-Familie", "new": "Feature-Flag-SDK-Familie"},
   {"text": "cover letter", "origin": "engine", "old": "Mit freundlichen Grüßen,<br>", "new": "Mit freundlichen Grüßen<br>"},
-  {"text": "CV line", "origin": "engine", "old": "Android AOSP Engineer (befristet)", "new": "Android AOSP Engineer (auf Vertragsbasis)"},
+  {"text": "CV line", "origin": "adapted", "old": "Android AOSP Engineer (befristet)", "new": "Android AOSP Engineer (auf Vertragsbasis)"},
   {"text": "CV line", "origin": "engine", "old": "Software Engineer (befristet, Teilzeit)", "new": "Softwareentwickler (auf Vertragsbasis, Teilzeit)"},
-  {"text": "CV line", "origin": "engine", "old": "Leiter der mobilen Entwicklung (befristet, Teilzeit)", "new": "Leiter der mobilen Entwicklung (auf Vertragsbasis, Teilzeit)"},
+  {"text": "CV line", "origin": "adapted", "old": "Leiter der mobilen Entwicklung (befristet, Teilzeit)", "new": "Leiter der mobilen Entwicklung (auf Vertragsbasis, Teilzeit)"},
   {"text": "Android and Mobile page", "origin": "engine", "old": "Software Engineer (Vertrag, Teilzeit)", "new": "Softwareentwickler (auf Vertragsbasis, Teilzeit)"}
 ]}

@@ -17,8 +17,8 @@
   {"text": "cover letter", "origin": "post-edit", "old": "Multiplatform가 포함", "new": "Multiplatform이 포함"},
   {"text": "cover letter", "origin": "adapted", "old": "런타임을 아우르며, 각 플랫폼에서 관용적인 API를 갖춘 공유 평가 엔진을 중심으로 구축되었습니다.", "new": "런타임을 지원하며, 공유 평가 엔진을 중심으로 구축되어 각 플랫폼에 맞는 관용적인 API를 제공합니다."},
   {"text": "cover letter", "origin": "engine", "old": "제품군의 수석 개발자", "new": "제품군의 리드 개발자"},
-  {"text": "cover letter", "origin": "engine", "old": "앱을 작업했으며", "new": "앱 개발에 참여했으며"},
+  {"text": "cover letter", "origin": "adapted", "old": "앱을 작업했으며", "new": "앱 개발에 참여했으며"},
   {"text": "cover letter", "origin": "post-edit", "old": "Lead Android 개발자", "new": "리드 Android 개발자"},
   {"text": "cover letter", "origin": "engine", "old": "현대 정보 기술 M.Sc. 학위를", "new": "현대 정보 기술 분야의 석사 학위(M.Sc.)를"},
-  {"text": "cover letter", "origin": "engine", "old": "이 편지에 관한 자세한 내용은", "new": "이 편지에 기술된 경험의 세부 사항은"}
+  {"text": "cover letter", "origin": "adapted", "old": "이 편지에 관한 자세한 내용은", "new": "이 편지에 기술된 경험의 세부 사항은"}
 ]}

@@ -19,5 +19,5 @@
   {"text": "cover letter", "origin": "adapted", "old": ">ホームページ</a>", "new": ">トップページ</a>"},
   {"text": "cover letter", "origin": "post-edit", "old": ">Android 専門知識ページ<", "new": ">Android専門知識ページ<"},
   {"text": "CV line", "origin": "engine", "old": "ソフトウェアエンジニア（契約社員、パートタイム）", "new": "ソフトウェアエンジニア（契約、パートタイム）"},
-  {"text": "CV line", "origin": "engine", "old": "モバイル開発責任者（契約社員、パートタイム）", "new": "モバイル開発責任者（契約、パートタイム）"}
+  {"text": "CV line", "origin": "adapted", "old": "モバイル開発責任者（契約社員、パートタイム）", "new": "モバイル開発責任者（契約、パートタイム）"}
 ]}

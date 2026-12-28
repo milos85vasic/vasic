@@ -13,7 +13,7 @@
   {"text": "cover letter", "origin": "post-edit", "old": "инженер Android и мобильной разработки", "new": "инженер по Android- и мобильной разработке"},
   {"text": "cover letter", "origin": "engine", "old": "Уважаемая команда по найму,", "new": "Уважаемая команда по подбору персонала!"},
   {"text": "cover letter", "origin": "post-edit", "old": "инженера Android или мобильной разработки", "new": "инженера по Android- или мобильной разработке"},
-  {"text": "cover letter", "origin": "engine", "old": "программное обеспечение Android", "new": "программное обеспечение для Android"},
+  {"text": "cover letter", "origin": "adapted", "old": "программное обеспечение Android", "new": "программное обеспечение для Android"},
   {"text": "cover letter", "origin": "post-edit", "old": "на общем движке вычислений", "new": "на общем движке вычисления флагов"},
   {"text": "cover letter", "origin": "engine", "old": "3D-лазерных сканеров", "new": "лазерных 3D-сканеров"},
   {"text": "cover letter", "origin": "engine", "old": "степень M.Sc. по современным информационным технологиям университета Singidunum", "new": "степень магистра (M.Sc.) в области современных информационных технологий, полученная в университете Singidunum"}
