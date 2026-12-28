@@ -1,0 +1,57 @@
+schema: career.cv.v1
+lang: fa
+line: '- **{role} — {company}**{url}، {place} · {dates}. {text} *{tech_label}: {tech}.*'
+month: '{mm}/{y}'
+year: '{y}'
+range: '{start} – {end}'
+present: اکنون
+tech_label: فناوری‌ها
+tech_sep: '، '
+digits: ۰۱۲۳۴۵۶۷۸۹
+positions:
+  exp.svord:
+    tech: AOSP 15، پلتفرم اندروید، Kotlin، جاوا، Go، SELinux، VPN، OTA، ADB
+    text: 'پروژه سیستم‌عامل پایه Android 15 (AOSP): سفارشی‌سازی کامل سیستم‌عامل، از تصویر سیستم و پیکربندی ساخت تا اپ‌های سیستمی ممتاز و سرویس‌ها. یکپارچه‌سازی VPN و امنیت، تأمین دستگاه و به‌روزرسانی‌های سیستمی بی‌سیم (OTA) که با HelixOTA ارائه می‌شود (ایمیج‌های update_engine A/B، AVB / dm-verity، انتشار مرحله‌ای).'
+    replaces: {tech: 9883923a}
+  exp.increment:
+    tech: اندروید، Kotlin
+    text: اپلیکیشن Yuno.
+    replaces: {tech: d9e61cb8}
+  exp.gelato:
+    text: توسعهٔ موبایل در React Native.
+  exp.harness:
+    tech: اندروید، iOS، Flutter، React Native، TypeScript، JavaScript، Java، Kotlin، Swift، Go، Ruby
+    text: سرپرست فنی خانوادهٔ Feature Flag SDK برای تمام پلتفرم‌های اصلی موبایل و فراتر از آن؛ مشتریان و شرکا شامل AWS، Google و بانک‌ها بودند. SDKهایی را با موتور ارزیابی مشترک و APIهای طبیعی و ویژهٔ هر پلتفرم عرضه کرد؛ مسئولیت مهندسی انتشار را در هفت زبان و چهار اکوسیستم بسته بر عهده داشت.
+    replaces: {tech: b193973f}
+  exp.enreach:
+    tech: اندروید، Kotlin، جاوا
+    text: توسعه اندروید را در Enreach، گروه نرم‌افزاری اروپایی تلفن ابری و ارتباطات یکپارچه، رهبری کرد.
+    replaces: {tech: e0d92dd0}
+  exp.tntech:
+    tech: اندروید، Java، Kotlin، C++، Qt
+    text: 'کلاینت‌های پیام‌رسانی امن، ایمیل و مجموعه‌ای (Sekur: SekurMessenger، SekurMail، SekurSuite) برای Globex Data (کانادا، سوئیس) و کلاینت موبایل پلتفرم BusRide.'
+    replaces: {tech: 5d4c80c1}
+  exp.leica:
+    tech: اندروید، آی‌اواس، جاوا، Kotlin، Swift، C++
+    text: 'اپلیکیشن‌های اندروید و iOS برای اسکنرهای لیزری سه‌بعدی لایکا: ارتباط بلادرنگ با سخت‌افزار از طریق Bluetooth و وای‌فای، پردازش و همگام‌سازی داده‌ها؛ همکار: Autodesk. پشتیبانی از گوشی‌های هوشمند به اپلیکیشن تبلت موجود اضافه شد؛ رفع نقص‌ها و بهینه‌سازی کدبیس.'
+    replaces: {tech: 7076bf20}
+  exp.bosch:
+    tech: اندروید، جاوا
+    text: 'Connected Vehicles SDK: ارتباط بی‌درنگ Bluetooth با گذرگاه OBD2 و پردازش و ماندگاری داده‌ها با کارایی بالا.'
+    replaces: {tech: e3e9824e}
+  exp.deploy:
+    tech: اندروید، جاوا
+    text: تیم اندروید را رهبری کرد.
+    replaces: {tech: e3e9824e}
+  exp.youngculture:
+    tech: اندروید، جاوا، MVC
+    text: 'کلاینت اندروید Swisscom TV (۰۳–۱۱/۲۰۱۳)، که مدیر پروژه او را عضوی بی‌جایگزین تیم توصیف کرد. Feller KNX و zeptrion (۱۲/۲۰۱۳–۰۶/۲۰۱۴، با Sophisticode AG): هر دو اپلیکیشن iOS را به‌موقع به اندروید پورت کرد. همچنین در نخستین اپلیکیشن اندروید موبایل برای سیستم‌های EEG قابل‌حمل (mBrainTrain Smarting، ۲۰۱۳) مشارکت کرد.'
+    replaces: {tech: 1d7d6ec8}
+  exp.tehnicom:
+    tech: اندروید، جاوا، وب
+    text: 'سرپرست فنی پروژه‌های کلیدی مشتریان در صربستان و بریتانیا: اپلیکیشن‌های اندروید برای رسانه‌های صربستانی و پروژه‌های وب.'
+    replaces: {tech: 11cfb333}
+  exp.redelf:
+    tech: Kotlin، اندروید
+    text: ابزارهای متن‌باز اندروید و موبایل (Android-Toolkit و موارد دیگر).
+    replaces: {tech: 97eac192}

@@ -1,0 +1,36 @@
+schema: career.cv.v1
+lang: sr
+line: '- **{role} — {company}**{url}, {place} · {dates}. {text} *{tech_label}: {tech}.*'
+month: '{mm}/{y}'
+year: '{y}'
+range: '{start} – {end}'
+present: данас
+tech_label: Технологије
+tech_sep: ', '
+positions:
+  exp.svord:
+    tech: AOSP 15, Android платформа, Kotlin, Java, Go, SELinux, VPN, OTA, ADB
+    text: 'Пројекат основног оперативног система Android 15 (AOSP): потпуна прилагодба OS-а, од системске слике и build конфигурације до привилегованих системских апликација и сервиса. Интеграција VPN-а и безбедности, провизионисање уређаја и бежична ажурирања система испоручена помоћу HelixOTA (A/B update_engine слике, AVB / dm-verity, постепено увођење).'
+    replaces: {tech: 2b6dd844}
+  exp.increment:
+    text: Апликација Yuno.
+  exp.gelato:
+    text: Развој мобилних апликација у React Native.
+  exp.harness:
+    text: Водећи програмер фамилије Feature Flag SDK за све главне мобилне платформе и шире; клијенти и партнери укључивали су AWS, Google и банке. Испорука SDK-ова са заједничким engine-ом за евалуацију и идиоматским API-јима за сваку платформу; одговорност за release engineering у седам језика и четири пакетна екосистема.
+  exp.enreach:
+    text: Водио је развој Android апликација у Enreach-у, европској софтверској групи за cloud телефонију и уједињене комуникације.
+  exp.tntech:
+    text: 'Безбедни клијенти за размену порука, е-пошту и пакет апликација (Sekur: SekurMessenger, SekurMail, SekurSuite) за Globex Data (Канада, Швајцарска) и мобилни клијент платформе BusRide.'
+  exp.leica:
+    text: 'Android и iOS апликације за Leica 3D ласерске скенере: комуникација са хардвером у реалном времену преко Bluetooth и Wi-Fi-ја, обрада и синхронизација података; партнер: Autodesk. Додата је подршка за паметне телефоне у постојећу таблет апликацију; исправљени су недостаци и оптимизован је изворни код.'
+  exp.bosch:
+    text: 'Connected Vehicles SDK: комуникација Bluetooth у реалном времену са магистралом OBD2 и високоперформантна обрада података и перзистенција.'
+  exp.deploy:
+    text: Водио Android тим.
+  exp.youngculture:
+    text: 'Android клијент за Swisscom TV (03-11/2013), кога је пројектни руководилац описао као незаменљивог члана тима. Feller KNX и zeptrion (12/2013-06/2014, са Sophisticode AG): портовао обе iOS апликације на Android, на време. Допринео је и првој мобилној Android апликацији за мобилне ЕЕГ системе (mBrainTrain Smarting, 2013).'
+  exp.tehnicom:
+    text: 'Водећи програмер на кључним пројектима за клијенте у Србији и Уједињеном Краљевству: Android апликације за српске медије и веб пројекте.'
+  exp.redelf:
+    text: Android и мобилни алати отвореног кода (Android-Toolkit и други).

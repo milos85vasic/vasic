@@ -1,0 +1,54 @@
+schema: career.cv.v1
+lang: de
+line: '- **{role} — {company}**{url}, {place} · {dates}. {text} *{tech_label}: {tech}.*'
+month: '{mm}/{y}'
+year: '{y}'
+range: '{start} – {end}'
+present: Gegenwart
+tech_label: Technologien
+tech_sep: ', '
+positions:
+  exp.svord:
+    role: Android AOSP Engineer (befristet)
+    tech: AOSP 15, Android-Plattform, Kotlin, Java, Go, SELinux, VPN, OTA, ADB
+    text: 'Android 15 (AOSP) Basis-Betriebssystem-Projekt: vollständige OS-Anpassung, vom System-Image und der Build-Konfiguration bis hin zu privilegierten System-Apps und -Diensten. VPN- und Sicherheitsintegration, Gerätebereitstellung und Over-the-Air-Systemupdates bereitgestellt mit HelixOTA (A/B update_engine Images, AVB / dm-verity, gestaffelte Rollouts).'
+    replaces: {role: ad43275d, tech: 2b6dd844}
+  exp.increment:
+    role: Software Engineer (befristet, Teilzeit)
+    text: Die Yuno-Anwendung.
+    replaces: {role: 1e45be71}
+  exp.gelato:
+    role: Mobile Entwickler (React Native)
+    text: Mobile Entwicklung in React Native.
+    replaces: {role: bb5e6237}
+  exp.harness:
+    role: SDK Entwickler, Staff Software Engineer
+    text: Leitender Entwickler der Feature-Flag-Familie SDK für alle wichtigen mobilen Plattformen und darüber hinaus; Kunden und Partner umfassten AWS, Google und Banken. SDKs mit einer gemeinsamen Evaluierungs-Engine und idiomatischen plattformspezifischen APIs ausgeliefert; Release-Engineering über sieben Sprachen und vier Paket-Ökosysteme hinweg verantwortet.
+    replaces: {role: 88b1ac46}
+  exp.enreach:
+    role: Lead Android-Entwickler
+    text: Leitete die Android-Entwicklung bei Enreach, der europäischen Softwaregruppe für Cloud-Telefonie und Unified Communications.
+    replaces: {role: fb474dbb}
+  exp.tntech:
+    role: Leiter der mobilen Entwicklung (befristet, Teilzeit)
+    text: 'Sichere Messaging-, Mail- und Suite-Clients (Sekur: SekurMessenger, SekurMail, SekurSuite) für Globex Data (Kanada, Schweiz) sowie der mobile Client der BusRide-Plattform.'
+    replaces: {role: 1df1624e}
+  exp.leica:
+    text: 'Android- und iOS-Apps für Leica-3D-Laserscanner: Echtzeit-Hardwarekommunikation über Bluetooth und WLAN, Datenverarbeitung und -synchronisation; Partner: Autodesk. Smartphone-Unterstützung zur bestehenden Tablet-Anwendung hinzugefügt; Fehler behoben und die Codebasis optimiert.'
+  exp.bosch:
+    text: 'Connected Vehicles SDK: Echtzeit-Bluetooth-Kommunikation mit dem OBD2-Bus und hochleistungsfähige Datenverarbeitung und -persistenz.'
+  exp.deploy:
+    text: Leitete das Android-Team.
+  exp.youngculture:
+    role: Senior Softwareentwickler, Mobile-Team
+    text: 'Swisscom TV Android-Client (03–11/2013), vom Projektleiter als unverzichtbares Teammitglied beschrieben. Feller KNX und zeptrion (12/2013–06/2014, mit Sophisticode AG): beide iOS-Apps termingerecht auf Android portiert. Trug zudem zur ersten mobilen Android-App für mobile EEG-Systeme bei (mBrainTrain Smarting, 2013).'
+    line: '- **{role} — {company}**{url}{place} · {dates}. {text} *{tech_label}: {tech}.*'
+    replaces: {role: 0f8d2c36}
+  exp.tehnicom:
+    role: Senior-Entwickler, Android und Web
+    text: 'Leitender Entwickler bei wichtigen Kundenprojekten in Serbien und dem Vereinigten Königreich: Android-Apps für serbische Medien und Webprojekte.'
+    replaces: {role: a8a8591e}
+  exp.redelf:
+    text: Open-Source-Android- und Mobile-Tooling (Android-Toolkit u. a.).
+    line: '- **{role} – {company}**{url}, {place} · {dates}. {text} *{tech_label}: {tech}.*'
+    present: heute
