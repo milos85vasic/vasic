@@ -1,8 +1,10 @@
 """cv_md.py: the generated position lines are today's text, and a change in the source reaches every CV."""
 import contextlib
 import io
+import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -138,6 +140,22 @@ class CvMd(unittest.TestCase):
         rc, out = self.run_all("--write")
         self.assertEqual(rc, 2, out)
         self.assertIn("not written", out)
+
+
+class ExitCode(unittest.TestCase):
+    def test_script_combines_both_checks(self):
+        """verify-cv-positions.sh: a difference (1) outranks everything else that is not 0."""
+        with tempfile.TemporaryDirectory(prefix="cv-exit-") as tmp:
+            stub = Path(tmp) / "python3"
+            stub.write_text('#!/bin/sh\ncase "$1" in *check_positions.py) exit "$DATES";; *cv_md.py) exit "$TEXT";; esac\n')
+            stub.chmod(0o755)
+            for dates in (0, 1, 2, 127):
+                for text in (0, 1, 2, 127):
+                    env = {**os.environ, "PATH": f"{tmp}:{os.environ['PATH']}", "DATES": str(dates), "TEXT": str(text)}
+                    want = 1 if 1 in (dates, text) else 0 if dates == text == 0 else 2
+                    for args in ([], ["--prove-failure"]):
+                        run = subprocess.run(["bash", str(cp.REPO / "scripts/verify-cv-positions.sh"), *args], env=env)
+                        self.assertEqual(run.returncode, want, (dates, text, args))
 
 
 if __name__ == "__main__":
