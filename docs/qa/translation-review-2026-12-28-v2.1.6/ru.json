@@ -1,0 +1,20 @@
+{
+"lang":"ru","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/ru/index.html": "b4cd45b02716037940683bffebc08874135717ec35e3a11e94486c598fc74a0d", "expertise/android/ru/index.html": "5c35775feff28e7bc4a403f4a432642eb44e4164543883b26d480f2b3490317d", "expertise/mobile/ru/index.html": "72bb1d89f9e0ba35c2978b4263995faa0353ce79018f7207263ff301e7edd4ce", "umbrella:_content_ru/docs/cv.md": "53635a5660e89d17206f593efefab42a74bcfb77e2cdc9cb2f40c82f9e203ed2"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"174e210fd70fdb81d04bc40c6410ec5e5b69b93f9b1c9ccc5b3401caab2447a4","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p1", "found": "Я также работаю с React Native, Flutter и Swift.", "correction": "Я также выпускаю продукты на React Native, Flutter и Swift.", "why": "\"Ship with\" means delivering products; \"работаю с\" is slightly weaker than the source."},
+  {"severity": "minor", "where": "p4", "found": "защищённые клиенты для обмена сообщениями, почты и пакета приложений", "correction": "защищённые клиентские приложения для обмена сообщениями, электронной почты и офисного пакета", "why": "\"Клиенты для ... пакета приложений\" reads unclearly; the source \"suite\" is itself ambiguous, so \"офисного\" should be confirmed by the author."},
+  {"severity": "minor", "where": "p4", "found": "Я автор книги Fundamental Kotlin, а также я поддерживаю открытые инструменты Android, такие как Android-Toolkit.", "correction": "Я автор книги Fundamental Kotlin, а также поддерживаю инструменты для Android с открытым исходным кодом, такие как Android-Toolkit.", "why": "The repeated \"я\" is clumsy, and \"с открытым исходным кодом\" is the standard term for open source."},
+  {"severity": "minor", "where": "p6", "found": "Если вы создаёте что-то, что нуждается в стабильном публичном API, тщательной инженерии и спокойном процессе выпуска", "correction": "Если вы создаёте продукт, которому нужны стабильный публичный API, тщательная инженерная работа и спокойный процесс выпуска релизов", "why": "\"Что-то, что нуждается в\" and \"тщательной инженерии\" are literal calques from English."}
+ ]}]},
+"changes":[
+  {"text": "cover letter", "origin": "post-edit", "old": "инженер Android и мобильной разработки", "new": "инженер по Android- и мобильной разработке"},
+  {"text": "cover letter", "origin": "engine", "old": "Уважаемая команда по найму,", "new": "Уважаемая команда по подбору персонала!"},
+  {"text": "cover letter", "origin": "post-edit", "old": "инженера Android или мобильной разработки", "new": "инженера по Android- или мобильной разработке"},
+  {"text": "cover letter", "origin": "engine", "old": "программное обеспечение Android", "new": "программное обеспечение для Android"},
+  {"text": "cover letter", "origin": "post-edit", "old": "на общем движке вычислений", "new": "на общем движке вычисления флагов"},
+  {"text": "cover letter", "origin": "engine", "old": "3D-лазерных сканеров", "new": "лазерных 3D-сканеров"},
+  {"text": "cover letter", "origin": "engine", "old": "степень M.Sc. по современным информационным технологиям университета Singidunum", "new": "степень магистра (M.Sc.) в области современных информационных технологий, полученная в университете Singidunum"}
+]}

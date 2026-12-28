@@ -1,0 +1,22 @@
+{
+"lang":"tr","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/tr/index.html": "f48185e8bf0118f8eb67642ce570cfb3dd5ca59e770be9abe837f47742c067c7", "expertise/android/tr/index.html": "54f3feeb2e70cc31f137e562dcf5556a3e8d43e6b23f184cdf105b151499a85d", "expertise/mobile/tr/index.html": "569423a8f6d03ef70e6392f896cd094eeab99a64bedc25790b18c04692e01d8c", "umbrella:_content_tr/docs/cv.md": "542ed902da19d281b3b54d63f8c69df2fb6efc88ccacfaa194de2536f5891650"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"de7fabf49dee1df320cc4d6f2881a907f2eea4782d77021585caf873dd7bd5d3","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p3", "found": "3D lazer tarayıcılar için Android ve iOS uygulamaları üzerinde çalıştım; Bluetooth ve Wi-Fi üzerinden gerçek zamanlı iletişim, veri işleme ve senkronizasyon özelliklerini geliştirdim ve mevcut", "correction": "3D lazer tarayıcılar için Bluetooth ve Wi-Fi üzerinden gerçek zamanlı iletişim, veri işleme ve senkronizasyon özelliklerine sahip Android ve iOS uygulamaları üzerinde çalıştım ve mevcut", "why": "The source says the apps had these features; the translation slightly strengthens it to the author having developed them."},
+  {"severity": "minor", "where": "p2", "found": "inşa edilmiş olup, her platformun kurallarına uygun bir API sunarlar", "correction": "inşa edilmiş olup her platformun kurallarına uygun bir API sunar", "why": "No comma is needed after 'olup', and an inanimate plural subject normally takes a singular verb, as 'kapsar' does earlier in the sentence."},
+  {"severity": "minor", "where": "p1", "found": "Ayrıca React Native, Flutter ve Swift ile de ürün geliştiriyorum", "correction": "Ayrıca React Native, Flutter ve Swift ile ürün geliştiriyorum", "why": "'Ayrıca' together with 'de' is redundant."},
+  {"severity": "minor", "where": "p4", "found": "araçlarının geliştirme ve bakımını yürütüyorum", "correction": "araçlarının bakımını yürütüyorum", "why": "The source says only 'maintain'; 'geliştirme' is a slight addition."},
+  {"severity": "minor", "where": "p4", "found": "güvenli mesajlaşma, posta ve", "correction": "güvenli mesajlaşma, e-posta ve", "why": "'e-posta' is clearer for electronic mail; 'posta' is not certainly wrong in a software context."},
+  {"severity": "minor", "where": "p6", "found": "İstikrarlı bir genel API", "correction": "Kararlı bir herkese açık API", "why": "'genel API' can read as 'general API'; it is also an established rendering of 'public API', so this is not certainly an error."}
+ ]}]},
+"changes":[
+  {"text": "cover letter", "origin": "engine", "old": "Android ve Mobil Mühendis", "new": "Android ve Mobil Yazılım Mühendisi"},
+  {"text": "cover letter", "origin": "adapted", "old": "Harness'ta Staff Software Engineer ve", "new": "Harness'ta Kıdemli Uzman Yazılım Mühendisi (Staff Software Engineer) ve"},
+  {"text": "cover letter", "origin": "engine", "old": "kapsıyordu; her platformda kendine özgü bir API ile ortak bir değerlendirme motoru etrafında inşa edilmişti.", "new": "kapsar; ortak bir değerlendirme motoru etrafında inşa edilmiş olup, her platformun kurallarına uygun bir API sunarlar."},
+  {"text": "cover letter", "origin": "engine", "old": "senkronizasyon yaptım ve mevcut", "new": "senkronizasyon özelliklerini geliştirdim ve mevcut"},
+  {"text": "cover letter", "origin": "adapted", "old": "Lead Android Geliştiricisi", "new": "Baş Android Geliştiricisi"},
+  {"text": "cover letter", "origin": "post-edit", "old": "Android araçlarını sürdürüyorum", "new": "Android araçlarının geliştirme ve bakımını yürütüyorum"},
+  {"text": "cover letter", "origin": "adapted", "old": "M.Sc. derecesine sahibim", "new": "yüksek lisans derecesine (M.Sc.) sahibim"}
+]}

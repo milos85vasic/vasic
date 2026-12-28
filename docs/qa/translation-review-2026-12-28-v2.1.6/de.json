@@ -1,0 +1,32 @@
+{
+"lang":"de","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/de/index.html": "3324bdb543f4c83af1bc9f84e96fbea49a1eba8a73d3f7412805fa631873b5e2", "expertise/android/de/index.html": "8878bf3b166ead50f230c2456b2710f687678fe7804e690b9afd6a270b4aacc7", "expertise/mobile/de/index.html": "fb8e743f9d9395790acdcd1b32ae259c25f07c87a0b643f2aadb70454dbb8735", "umbrella:_content_de/docs/cv.md": "5f46cefb670888d7f647e4120fa64fc93e5ad2b20ffd3de2bda27ce47f5fe82c"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"b2a03765a7f4ee4ae07f6a3440cdee21e6ea55034a6a1957d7cb8397cb8f798c","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS", "PASS: minor phrasing slightly awkward", "PASS", "PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p1", "found": "Sehr geehrtes Einstellungsteam,", "correction": "Sehr geehrte Damen und Herren,", "why": "Literal rendering of 'Dear hiring team'; not an established German letter salutation."},
+  {"severity": "minor", "where": "p2", "found": "Außerdem arbeite ich mit React Native, Flutter und Swift.", "correction": "Außerdem liefere ich Software mit React Native, Flutter und Swift aus.", "why": "'I also ship with' is softened to 'I work with'; the sense of delivering released software is lost."},
+  {"severity": "minor", "where": "p3", "found": "Die SDKs umfassen Android, iOS, Flutter, React Native und serverseitige Laufzeitumgebungen, aufgebaut um", "correction": "Die SDKs decken Android, iOS, Flutter, React Native und serverseitige Laufzeitumgebungen ab und sind aufgebaut um", "why": "'umfassen' literally says the SDKs contain the platforms; 'abdecken' is the right verb for platform coverage."},
+  {"severity": "minor", "where": "p6", "found": "Zeitgenössischen Informationstechnologien", "correction": "Modernen Informationstechnologien", "why": "'zeitgenössisch' is mostly used for art and history; unsure, because an official German degree title may exist."},
+  {"severity": "minor", "where": "p6", "found": "Ich bin Muttersprachler im Serbischen", "correction": "Serbisch ist meine Muttersprache", "why": "Stilted phrasing; the correction is the usual German wording."}
+ ]}]},
+"increment_loop":{"verdict":"PASS","reviewed_text_sha256":"4ed05bffc263a56e5ce5b8d52169653979d9e7561fb7c67353024ad64035fc91","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "entry", "found": "Sept. 2023 – Heute", "correction": "Sept. 2023 – heute", "why": "The adverb 'heute' is lowercase in German when it ends a date range."},
+  {"severity": "minor", "where": "cv", "found": "09/2023 – Gegenwart", "correction": "09/2023 – heute", "why": "'heute' is the usual CV wording and matches the entry; 'Gegenwart' is understandable but stiff."},
+  {"severity": "minor", "where": "cv", "found": "Die Yuno-Anwendung.", "correction": "Die Yuno-App.", "why": "The same product is called 'Yuno-App' in the entry; one term should be used for both."}
+ ]}]},
+"changes":[
+  {"text": "cover letter", "origin": "post-edit", "old": "<p>Ich bewerbe mich auf", "new": "<p>ich bewerbe mich auf"},
+  {"text": "cover letter", "origin": "post-edit", "old": "Android und Mobile Engineer", "new": "Android- und Mobile-Engineer"},
+  {"text": "cover letter", "origin": "engine", "old": "Teamleitung und Release Engineering", "new": "Teamleitung und Release-Engineering"},
+  {"text": "cover letter", "origin": "post-edit", "old": "war ich Staff Software Engineer und leitender Entwickler", "new": "war ich leitender Softwareingenieur (Staff Software Engineer) und Hauptentwickler"},
+  {"text": "cover letter", "origin": "post-edit", "old": "bin Head of Mobile Development (auf", "new": "bin Leiter der Mobile-Entwicklung (auf"},
+  {"text": "cover letter", "origin": "engine", "old": "Feature Flag SDK-Familie", "new": "Feature-Flag-SDK-Familie"},
+  {"text": "cover letter", "origin": "engine", "old": "Mit freundlichen Grüßen,<br>", "new": "Mit freundlichen Grüßen<br>"},
+  {"text": "CV line", "origin": "engine", "old": "Android AOSP Engineer (befristet)", "new": "Android AOSP Engineer (auf Vertragsbasis)"},
+  {"text": "CV line", "origin": "engine", "old": "Software Engineer (befristet, Teilzeit)", "new": "Softwareentwickler (auf Vertragsbasis, Teilzeit)"},
+  {"text": "CV line", "origin": "engine", "old": "Leiter der mobilen Entwicklung (befristet, Teilzeit)", "new": "Leiter der mobilen Entwicklung (auf Vertragsbasis, Teilzeit)"},
+  {"text": "Android and Mobile page", "origin": "engine", "old": "Software Engineer (Vertrag, Teilzeit)", "new": "Softwareentwickler (auf Vertragsbasis, Teilzeit)"}
+]}

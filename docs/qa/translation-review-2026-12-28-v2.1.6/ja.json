@@ -1,0 +1,23 @@
+{
+"lang":"ja","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/ja/index.html": "9167f748d93064cf4262021ab0ed1add8b0f7ab25521619a7cede1b34c67e70f", "expertise/android/ja/index.html": "81198a584022b64e5645c02e6852daf40337019a752fa85d149489c4ec65bf69", "expertise/mobile/ja/index.html": "1a3a9f4b4681f9741631b9ed70c3084e86da2230b271d50574b87d2c0d24b152", "umbrella:_content_ja/docs/cv.md": "39f268aab91a6b74faa1baac117ef927353799cce369c2c67c56a4dd8777b1b3"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"8f12ccf9f63461053615652573638db6b05d13c214ce48ebf123d9d03343e210","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p1", "found": "私はエンジニア、チームリード、モバイル開発責任者として15年以上にわたりプロフェッショナルとしてAndroidソフトウェアを構築してきました。", "correction": "私はエンジニア、チームリード、モバイル開発責任者として、15年以上にわたり職業としてAndroidソフトウェアの開発に携わってきました。", "why": "Two として phrases in a row without a comma, plus the literal プロフェッショナルとして, read as translated text; the meaning is correct."},
+  {"severity": "minor", "where": "p1", "found": "また、React Native、Flutter、Swiftも活用しています。", "correction": "また、React Native、Flutter、Swiftでも製品をリリースしています。", "why": "'Ship with' means delivering released software; 活用しています (make use of) is slightly weaker."}
+ ]}]},
+"increment_loop":{"verdict":"PASS","reviewed_text_sha256":"81d0d64d8cf2d1fd7cda8f4b76ae742f6e815ea0e4eec5d4d2c4b888f65a8863","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "cv", "found": "2023年9月 – 現在", "correction": "2023年9月〜現在", "why": "The same date range is written with 〜 in the expertise entry; the spaced en dash is inconsistent and less usual in Japanese."},
+  {"severity": "minor", "where": "cv", "found": "Yunoアプリケーションの開発に携わる。", "correction": "Yunoアプリケーション。", "why": "The source line only names the application; the added 'involved in development' is supported by the entry text, so it is harmless, and I am unsure it needs changing."}
+ ]}]},
+"changes":[
+  {"text": "cover letter", "origin": "engine", "old": "のM.Sc.を取得しています", "new": "の修士号（M.Sc.）を取得しました"},
+  {"text": "cover letter", "origin": "post-edit", "old": "慎重な設計", "new": "丁寧なエンジニアリング"},
+  {"text": "cover letter", "origin": "adapted", "old": ">ホームページ</a>", "new": ">トップページ</a>"},
+  {"text": "cover letter", "origin": "post-edit", "old": ">Android 専門知識ページ<", "new": ">Android専門知識ページ<"},
+  {"text": "CV line", "origin": "engine", "old": "ソフトウェアエンジニア（契約社員、パートタイム）", "new": "ソフトウェアエンジニア（契約、パートタイム）"},
+  {"text": "CV line", "origin": "engine", "old": "モバイル開発責任者（契約社員、パートタイム）", "new": "モバイル開発責任者（契約、パートタイム）"}
+]}
