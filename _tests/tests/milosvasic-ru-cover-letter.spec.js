@@ -54,6 +54,21 @@ test.describe('milosvasic.ru cover letter', () => {
     });
   }
 
+  // `/` translates itself to the browser language on a first visit; the button must follow its label.
+  for (const l of ['en', 'ru', 'de', 'ar', 'ja']) {
+    test(`/ in a ${l} browser links the letter in the same language`, async ({ browser }) => {
+      const context = await browser.newContext({ locale: l });
+      const page = await context.newPage();
+      await page.goto(MV_BASE + '/');
+      expect(await page.getAttribute('html', 'lang')).toBe(l);
+      const button = page.locator('a[data-i18n="hero.cl"]');
+      await expect(button).toHaveAttribute('href', page_(l));
+      await button.click();
+      await expect(page).toHaveURL(MV_BASE + page_(l));
+      await context.close();
+    });
+  }
+
   test('no cover-letter PDF is published, and the CV PDFs are (positive control)', async ({ request }) => {
     for (const l of LANGS) {
       const L = l.toUpperCase();
