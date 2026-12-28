@@ -14,7 +14,7 @@ Canon wants every correction to come from the translation engine (HelixTranslate
 strings, 40 are hand edits.** They use the corrections of the previous review, some with small changes. 27 are engine output
 and 7 are engine wording with a name or a grammatical form kept. All 15 Kazakh changes are hand edits.
 
-The cause is that the engine had one working route that day (VSC-564):
+The cause is that the engine had one working route that day (tracker item "HelixTranslate: only one translation route works"):
 
 | Provider and model | Result |
 |---|---|
