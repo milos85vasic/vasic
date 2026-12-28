@@ -1,8 +1,3 @@
-{"run": "ar-letter-new-0", "verdict": "FAIL", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": true, "issues": ["English term 'Staff Software Engineer' left untranslated in parentheses"]}
-{"run": "ar-letter-new-1", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
-{"run": "ar-letter-new-2", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
-{"run": "ar-letter-new-3", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
-{"run": "ar-letter-new-4", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
 {"run": "ar-letter-v215-1", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
 {"run": "ar-letter-v215-2", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
 {"run": "ar-letter-v215-3", "verdict": "FAIL", "accuracy": 3, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": ["Incorrect company name translation (Svord rendered as Svink)"]}

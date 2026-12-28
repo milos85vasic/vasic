@@ -5,7 +5,7 @@
 | **Document** | `docs/qa/translation-review-2026-12-28-v2.1.6/README.md` |
 | **Revision** | 4 |
 | **Items** | VSC-531, VSC-510, VSC-564, VSC-566 (roadmap VSC-436) |
-| **Reviewed** | the cover letters in eight languages, and the German and Japanese Increment Loop texts, as prepared for site v2.1.6 |
+| **Reviewed** | the cover letters in eight languages, and the German and Japanese Increment Loop texts and three CV lines, as prepared for site v2.1.6 |
 | **Follows** | `docs/qa/translation-review-2026-12-28/` (site v2.1.5) |
 
 ## What ships and what does not
@@ -30,7 +30,8 @@ were first left out of the review and were reviewed afterwards: `cv-lines.jsonl`
    these errors. Tracked in VSC-566.
    - With the engine strings alone, reviewer B failed German and Korean again (A passed them): a capital `Ich` after the comma of
      the salutation, and the Korean particles `C++이`, `Retrofit와` and `Kotlin Multiplatform가`. Only hand edits fix those so far.
-   - The six changed letters also keep some errors, all rated minor in the latest review. Their corrections are among the 40.
+   - The six changed letters also keep errors. Reviewer B lists 29 minor issues in them; some corrections are among the 40, the
+     other issues are only in the JSON files.
 2. **The engine route is a deviation** (VSC-564). 11.4.255 names groq `llama-3.3-70b-versatile` and mistral `mistral-large-latest`. Both answered
    with errors, so HelixTranslate ran with a Cohere model (`_tools/helixtranslate-local.sh`). No other engine was used.
 3. **No native speaker has reviewed any of these texts** (VSC-510). Both reviewers are AI models.
@@ -69,17 +70,19 @@ One JSON file per language holds the verdicts, the open issues, and the shipped 
 `held-back.jsonl` has the 48 held-back strings and both verdicts on the withheld German and Korean letters. The version with all 74
 corrections had a PASS from both reviewers in every language; those verdicts are in commit `a7679e4d` of this branch.
 
-### Reviewer A is not stable
+### The reviewers are not stable
 
-A gave different verdicts for the same text in some runs. `reviewer-a-runs.jsonl` holds the repeated runs. The Arabic letter runs
-in it are for v2.1.5 and for the version with 74 corrections; each letter that ships had one run. Five runs on the German letter with hand
-edits are only in commit `a7679e4d`.
+**B on the Persian letter.** B failed it in v2.1.5 and asked for three corrections. Two ship, among them the only major error ("closed
+ecosystems"). The third, a translation of the title "Staff Software Engineer", is a hand edit and is held back. The first new run passed the
+letter without mentioning the title, so two more runs were made: both PASS and rate the title as minor (`reviewer-b-runs.jsonl`).
+
+A gave different verdicts for the same text in some runs. `reviewer-a-runs.jsonl` holds the repeated runs. Each letter that ships had one
+run of A. Runs on letter versions that do not ship are only in commit `a7679e4d`.
 
 | Text | Runs of A |
 |---|---|
 | German Increment Loop, first version | 3 FAIL, 1 PASS: "Software Engineer" left in English; the engine's `Softwareentwickler` is used since, then 3 of 3 PASS |
 | German Increment Loop as published in v2.1.5 | 1 FAIL, 2 PASS |
-| Arabic letter with all corrections | 1 FAIL, 4 PASS |
 | Arabic letter as published in v2.1.5 | 1 FAIL, 2 PASS; the FAIL claims a wrong company name that is not in the text |
 
 ## Also still open after v2.1.6
