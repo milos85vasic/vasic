@@ -31,7 +31,7 @@
 #                  is a finding carrying split advice (H.1). A delta-scanned DB weighs only the changed lines of its
 #                  `sqlite3 .dump` diff (base vs head), not its size.
 #                  EXEMPT (operator decision 2026-12-27, docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md; VSC-559):
-#                  an EVIDENCE-ONLY range, where EVERY changed path is a regular file (not a symlink or gitlink) under a path_prefix
+#                  an EVIDENCE-ONLY range, where EVERY changed path is a plain data file (mode 100644, no `#!` first line) under a path_prefix
 #                  of `slice_line_limit_exempt` with one of that entry's extensions (or exact `filenames`, such as SHA256SUMS). Any other changed path
 #                  ends the exemption for the whole range: every line counts, evidence lines too. The key is DATA in docs/governance/review-budget.yaml,
 #                  read from BASE, never from the PR's own HEAD; no key means no exemption. A used exemption is printed (NOTE).
@@ -138,20 +138,32 @@ if [ "$PROVE" = 1 ]; then
   mk v453 'printf "%s" "$GOODDOC" > "$R/docs/v.md"' $'subj\n\nRoadmap-Item: VSC-1\nco-authored-by: A <a@example.invalid>'
   # --- VSC-559 slice_line_limit_exempt fixtures (operator decision 2026-12-27): exbase declares the key, main does not ---
   G switch -q -c exbase main; mkdir -p "$R/docs/governance" "$R/evidence"; echo old > "$R/evidence/old.txt"
-  printf '# path_prefix: docs/\nslice_line_limit: 50\nslice_line_limit_exempt:\n  # - path_prefix: docs/\n  #   extensions: [txt]\n  - path_prefix: evidence/\n    extensions: [txt, md, json]\n    filenames: [SHA256SUMS]\n    decision: "x"\nother:\n  - path_prefix: docs/\n    extensions: [txt]\n' > "$R/docs/governance/review-budget.yaml"
+  printf '# path_prefix: docs/\nslice_line_limit: 50\nslice_line_limit_exempt:\n  # - path_prefix: docs/\n  #   extensions: [txt]\n  - path_prefix: evidence/\n    extensions: [txt, md, json,]\n    filenames: [SHA256SUMS]   # note\n    decision: "x extensions: [sh]"\n  - note: "path_prefix: evidence/"\n    extensions: [log]\nother:\n  - path_prefix: docs/\n    extensions: [txt]\n' > "$R/docs/governance/review-budget.yaml"
   G add -A; G commit -q -m exbase; EXB=$(G rev-parse HEAD); cp "$R/docs/governance/review-budget.yaml" "$W/exkey.yaml"
   mkx() { G switch -q -c "$1" "$2"; mkdir -p "$R/evidence/x" "$R/docs/governance"; eval "$3"; G add -A; G commit -q -m "$MSG"; } # DANGER-OK: eval runs only fixed fixture-writer literals defined in this --prove-failure block, never external input
   mkx ev exbase 'seq 1 90 > "$R/evidence/x/a.txt"'
   mkx evmix exbase 'seq 1 90 > "$R/evidence/x/a.txt"; seq 1 60 > "$R/docs/y.txt"'
   mkx evmix300 exbase 'seq 1 90 > "$R/evidence/x/a.txt"; seq 1 30 > "$R/docs/y.txt"'
   mkx evcode exbase 'seq 1 90 > "$R/evidence/x/run.sh"'
-  mkx evlook exbase 'mkdir -p "$R/evidenceX" "$R/docs/evidence"; seq 1 90 > "$R/evidenceX/a.txt"; seq 1 90 > "$R/docs/evidence/a.txt"'
+  mkx evlook exbase 'mkdir -p "$R/evidenceX"; seq 1 90 > "$R/evidenceX/a.txt"'
   mkx evdocs exbase 'seq 1 90 > "$R/docs/y.txt"'
   mkx evlink exbase 'seq 1 90 > "$R/evidence/x/a.txt"; ln -s ../../docs/x.txt "$R/evidence/x/l.txt"'
   mkx evname exbase 'seq 1 90 > "$R/evidence/x/SHA256SUMS"'
   mkx evname2 exbase 'seq 1 90 > "$R/evidence/x/run-SHA256SUMS"'
   mkx evname3 exbase 'seq 1 90 > "$R/evidence/x/txt"'
   mkx evhome exbase 'seq 1 90 > "$R/evidence/x/a.txt"; echo "$HM/$(printf %s frank)/x" >> "$R/evidence/x/a.txt"'
+  mkx evafter exbase 'mkdir -p "$R/scripts"; seq 1 90 > "$R/evidence/x/a.txt"; echo 1 > "$R/scripts/z.sh"'
+  mkx evinner exbase 'mkdir -p "$R/docs/evidence"; seq 1 90 > "$R/docs/evidence/a.txt"'
+  mkx evren exbase 'mkdir -p "$R/scripts"; mv "$R/evidence/old.txt" "$R/scripts/old.txt"; seq 1 90 > "$R/evidence/x/a.txt"'
+  mkx evjs exbase 'seq 1 90 > "$R/evidence/x/run.js"'
+  mkx evnopre exbase 'seq 1 90 > "$R/evidence/x/a.log"'
+  mkx evcomma exbase 'seq 1 90 > "$R/evidence/x/a.txt,md"'
+  mkx evdot exbase 'seq 1 90 > "$R/evidence/x/.txt"'
+  mkx evempty exbase 'seq 1 90 > "$R/evidence/x/a."'
+  mkx evexec exbase 'seq 1 90 > "$R/evidence/x/a.txt"; chmod 755 "$R/evidence/x/a.txt"'
+  mkx evbang exbase '{ echo "#!/bin/sh"; seq 1 89; } > "$R/evidence/x/a.txt"'
+  mkl() { G switch -q -c "$1" exbase; mkdir -p "$R/evidence/x"; seq 1 90 > "$R/evidence/x/a.txt"; G add -A; G update-index --add --cacheinfo "160000,$EXB,$2"; G commit -q -m "$MSG"; G switch -q -f main; } # adds a gitlink
+  mkl evgit evidence/x/sub.txt; mkl evsub submodules/m
   mkx evnokey main 'seq 1 90 > "$R/evidence/x/a.txt"'
   mkx addkey main 'cp "$W/exkey.yaml" "$R/docs/governance/review-budget.yaml"; seq 1 90 > "$R/evidence/x/a.txt"'
   mkx addwide main 'printf "slice_line_limit_exempt:\n  - path_prefix: docs/\n    extensions: [txt, yaml]\n" > "$R/docs/governance/review-budget.yaml"; seq 1 90 > "$R/docs/y.txt"'
@@ -223,13 +235,26 @@ if [ "$PROVE" = 1 ]; then
   chk "VSC-559 evmix: evidence plus a long document is a finding (rc 1)" 1 ex "$EXB" evmix
   chk "VSC-559 evmix300: evidence plus a document UNDER the limit counts ALL 120 lines" 0 exf "$EXB" evmix300 120
   chk "VSC-559 evcode: a script under evidence/ is not exempt" 0 exf "$EXB" evcode 90
-  chk "VSC-559 evlook: evidenceX/ and docs/evidence/ are not the prefix" 0 exf "$EXB" evlook 180
+  chk "VSC-559 evlook: evidenceX/ is not the prefix" 0 exf "$EXB" evlook 90
   chk "VSC-559 evdocs: a commented entry or one under another key exempts nothing" 0 exf "$EXB" evdocs 90
   chk "VSC-559 evlink: a symlink under evidence/ ends the exemption" 0 exf "$EXB" evlink 91
   chk "VSC-559 evname: a declared filename without extension (SHA256SUMS) is exempt" 0 ex "$EXB" evname
   chk "VSC-559 evname2: a name that only ends like it is not" 0 exf "$EXB" evname2 90
   chk "VSC-559 evname3: a file without extension NAMED like an extension is not" 0 exf "$EXB" evname3 90
   chk "VSC-559 evhome: the username rule still reads exempt evidence" 1 ex "$EXB" evhome
+  chk "VSC-559 evafter: another path that sorts AFTER evidence/ ends the exemption" 0 exf "$EXB" evafter 91
+  chk "VSC-559 evinner: docs/evidence/ alone is not the prefix" 0 exf "$EXB" evinner 90
+  chk "VSC-559 evren: evidence renamed out of evidence/ is not exempt" 0 exf "$EXB" evren 92
+  chk "VSC-559 evjs: .js is not .json" 0 exf "$EXB" evjs 90
+  chk "VSC-559 evnopre: an entry without its own path_prefix exempts nothing" 0 exf "$EXB" evnopre 90
+  chk "VSC-559 evcomma: a name ending .txt,md does not match the list" 0 exf "$EXB" evcomma 90
+  chk "VSC-559 evdot: a file named only .txt is not exempt" 0 exf "$EXB" evdot 90
+  chk "VSC-559 evempty: an empty extension never matches a trailing comma" 0 exf "$EXB" evempty 90
+  chk "VSC-559 evexec: an executable file is not exempt, whatever its extension" 0 exf "$EXB" evexec 90
+  chk "VSC-559 evbang: a file starting with #! is not exempt, whatever its extension" 0 exf "$EXB" evbang 90
+  chk "VSC-559 evgit: a gitlink under evidence/ is not exempt" 0 exf "$EXB" evgit 91
+  chk "VSC-559 evsub: a gitlink counts even when git is configured to ignore submodules" 0 env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=diff.ignoreSubmodules GIT_CONFIG_VALUE_0=all \
+    bash -c 'bash "$1" --root "$2" --limit 50 "$3..evsub" | grep -q "^FINDING slice 91 "' _ "$SELF" "$R" "$EXB"
   chk "VSC-559 evnokey: no key at BASE means no exemption" 0 exf "$BASE" evnokey 90
   chk "VSC-559 addkey: a range that adds the key itself gets no exemption" 1 ex "$BASE" addkey
   chk "VSC-559 addwide: a key covering its own file, only in HEAD, is not read" 1 ex "$BASE" addwide
@@ -268,18 +293,23 @@ DELTAS=$(dlist "$BASE"); DH=$(dlist "$HEAD")
 [ "$(printf '%s\n' $DELTAS | sort)" = "$(printf '%s\n' $DH | sort)" ] \
   || echo "NOTE delta_scanned_binaries changed in $RANGE (base: $DELTAS; head: $DH): the BASE list is used, new entries are weighed as ordinary binaries"
 # slice_line_limit_exempt (VSC-559): `prefix<TAB>extensions|filenames<TAB>a,b` rows of the BASE copy; comments stripped;
-# an entry without a prefix above its lists, or without a list, exempts nothing.
+# an entry without a prefix above its lists, or without a list, exempts nothing. Line-based: a key counts only at the start of its line.
 EXEMPT=$(g show "$BASE:docs/governance/review-budget.yaml" 2>/dev/null | awk '
   { sub(/(^|[ \t])#.*/,"") }
   /^slice_line_limit_exempt:/ { on=1; next }
   /^[^ \t-]/ { on=0 }
   on && /^[ \t]*-/ { p="" }
-  on && /path_prefix:/ { p=$0; sub(/.*path_prefix:/,"",p); gsub(/["\047 \t]/,"",p) }
-  on && /(extensions|filenames):[ \t]*\[.*\]/ { k=($0 ~ /extensions:/) ? "extensions" : "filenames"; e=$0; sub(/.*\[/,"",e); sub(/\].*/,"",e); gsub(/["\047 \t]/,"",e); if (p!="" && e!="") print p "\t" k "\t" e }')
+  on && /^[ \t]*(-[ \t]+)?path_prefix:/ { p=$0; sub(/^[^:]*:/,"",p); gsub(/["\047 \t]/,"",p) }
+  on && /^[ \t]*(-[ \t]+)?(extensions|filenames):[ \t]*\[.*\][ \t]*$/ { k=($0 ~ /^[ \t]*(-[ \t]+)?extensions:/) ? "extensions" : "filenames"
+    e=$0; sub(/^[^[]*\[/,"",e); sub(/\].*/,"",e); gsub(/["\047 \t]/,"",e); if (p!="" && e!="") print p "\t" k "\t" e }')
 isexempt() { local pre kind list b="${1##*/}" t; while IFS=$'\t' read -r pre kind list; do [ -n "$pre" ] || continue
     case "$1" in "$pre"*) ;; *) continue ;; esac
-    if [ "$kind" = filenames ]; then t="$b"; else case "$b" in *.*) t="${b##*.}" ;; *) continue ;; esac; fi
+    if [ "$kind" = filenames ]; then t="$b"; else case "$b" in ?*.*) t="${b##*.}" ;; *) continue ;; esac; fi
+    case "$t" in ''|*,*) continue ;; esac
     case ",$list," in *",$t,"*) return 0 ;; esac; done <<<"$EXEMPT"; return 1; }
+plaindata() { # oldmode newmode oldoid newoid: 100644 on every side that exists, and no `#!` first line
+  local x; case "$1 $2" in "100644 100644"|"000000 100644"|"100644 000000") ;; *) return 1 ;; esac
+  for x in "$3" "$4"; do case "$x" in *[!0]*) [ "$(g cat-file blob "$x" | head -c 2 | tr -d '\0')" != '#!' ] || return 1 ;; esac; done; }
 isdelta() { local d; for d in $DELTAS; do [ "$d" = "$1" ] && return 0; done; return 1; }
 declare -A DCNT DADD; TD=""
 dbdump() { # ref path out: sqlite3 .dump of the blob, empty when absent at that ref
@@ -370,10 +400,9 @@ if on slice; then
   n=0; NEX=0 # NEX: exempt files; back to 0 as soon as one changed path is not exempt evidence
   if on exempt && [ -n "$EXEMPT" ]; then
     while IFS= read -r -d '' meta && IFS= read -r -d '' path; do # raw records ":oldmode newmode ... status" NUL path NUL
-      read -r om nm _ <<<"${meta#:}"
-      case "$om $nm" in *120000*|*160000*) NEX=0; break ;; esac
-      isexempt "$path" || { NEX=0; break; }; NEX=$((NEX+1))
-    done < <(g diff -z --raw --no-renames "$BASE" "$HEAD")
+      read -r om nm oo no _ <<<"${meta#:}"
+      { isexempt "$path" && plaindata "$om" "$nm" "$oo" "$no"; } || { NEX=0; break; }; NEX=$((NEX+1))
+    done < <(g diff -z --raw --no-abbrev --no-renames --ignore-submodules=none "$BASE" "$HEAD")
     [ "$NEX" = 0 ] || echo "NOTE slice: evidence-only range exempt by operator decision 2026-12-27: $NEX file(s)"
   fi
   [ "$NEX" -gt 0 ] || while IFS=$'\t' read -r -d '' a d path; do
@@ -382,7 +411,7 @@ if on slice; then
       sz=0; for r in "$BASE" "$HEAD"; do x=$(g cat-file -s "$r:$path" 2>/dev/null || echo 0); [ "$x" -gt "$sz" ] && sz=$x; done
       w=$(( (sz+1023)/1024 )); [ "$w" -ge 1 ] || w=1; n=$((n+w))
     else n=$((n+a+d)); fi
-  done < <(g diff -z --numstat --no-renames "$BASE" "$HEAD")
+  done < <(g diff -z --numstat --no-renames --ignore-submodules=none "$BASE" "$HEAD")
   [ "$n" -le "$LIMIT" ] || find_ slice "$n changed lines exceed slice_line_limit $LIMIT: split into separate items before round 1 (H.1)"
 fi
 
