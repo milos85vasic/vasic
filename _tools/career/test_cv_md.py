@@ -109,6 +109,9 @@ class CvMd(unittest.TestCase):
                 (en, "text: Led the Android team.", "text: Led the Android team.\n    colour: red"),
                 (en, "text: Led the Android team.", "text: |\n      Led\n      the team"),
                 (en, "text: Led the Android team.", "text: Led the Android team.\n    role: Boss"),
+                (en, "text: Led the Android team.", "text: >\n      Led the team"),
+                (en, "present: Present", "present: Now"),
+                (f"{cv_md.DATA}/zh.yaml", r"open: '\{start\}", "open: '"),
                 (en, r"\{tech_label\}", "{}"),
                 (f"{cv_md.DATA}/fr.yaml", r"positions:\n", "positions:\n  exp.unknown:\n    text: x\n"),
                 (profile, '"2018-01"', '"2018-13"'),
@@ -127,6 +130,14 @@ class CvMd(unittest.TestCase):
                     self.assertEqual(self.run_all()[0], 1)  # a difference outranks, and later languages are still read
                 self.edit("_content_fr/docs/cv.md", "Bosh", "Bosch")
                 (self.root / rel).write_text(before, encoding="utf-8")
+
+
+    def test_failed_write_is_undetermined(self):
+        self.edit(f"{cv_md.DATA}/en.yaml", r"Led the Android team\.", "Led the Android team of six.")
+        cp.cv_path(self.root, "en").chmod(0o444)
+        rc, out = self.run_all("--write")
+        self.assertEqual(rc, 2, out)
+        self.assertIn("not written", out)
 
 
 if __name__ == "__main__":
