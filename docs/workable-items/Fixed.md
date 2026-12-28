@@ -6437,3 +6437,14 @@ WHAT: operator decision 2026-12-27. The files downloads/Milos_Vasic_Cover_Letter
 
 WHAT: operator decision 2026-12-27. The files are still tracked on the site main branch. PROVE: git -C milosvasic.ru ls-files | grep -c '^downloads/src/cover-letter' prints 0 on main. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-016 (audit kept outside the repository). Roadmap: VSC-436.
 
+## VSC-559 — The umbrella slice check applies the evidence-only exemption
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-559-evidence-slice-exempt-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/pre-review-checklist.sh counted evidence-only ranges against the 400-line slice limit, although the operator decided on 2026-12-27 that pull requests changing only evidence/ are exempt. The product side recorded the decision as data in JSK-130 (job_seeker PR 501); the checker ignored the key. HOW: slice_line_limit_exempt in docs/governance/review-budget.yaml, read from BASE; one other changed path and every line counts. Record: docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md. PROVE: --prove-failure passes with the VSC-559 cases (ev, evmix, evmix300, evcode, addkey and others), the script before the change fails the evidence-only case, and requirement JS-081 is MET on main. OWNER: agent. Roadmap: VSC-436.
+
