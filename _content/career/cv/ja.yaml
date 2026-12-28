@@ -17,10 +17,8 @@ positions:
     range: '{start} - {end}'
     replaces: {company: d605e5ac, place: d6b8e275, tech: 51e65637}
   exp.increment:
-    role: ソフトウェアエンジニア（契約社員、パートタイム）
     text: Yunoアプリケーションの開発に携わる。
     line: '- **{role} — {company}**{url}、{place}　·　{dates}。{text}*{tech_label}：{tech}。*'
-    replaces: {role: 7e570d62}
   exp.gelato:
     role: モバイル開発者 (React Native)
     tech: React Native, TypeScript
@@ -37,11 +35,10 @@ positions:
     text: 欧州のクラウドテレフォニーおよびユニファイドコミュニケーションソフトウェアグループであるEnreachにおいて、Android開発をリード。
     line: '- **{role} — {company}**{url}{place} · {dates}。{text} *{tech_label}: {tech}*'
   exp.tntech:
-    role: モバイル開発責任者（契約社員、パートタイム）
     place: ノヴィ・サド、セルビア
     text: Globex Data（カナダ、スイス）向けのセキュアなメッセージング、メール、スイートクライアント（Sekur：SekurMessenger、SekurMail、SekurSuite）およびBusRideプラットフォームのモバイルクライアントを開発。
     line: '- **{role} — {company}**{url}、{place}　·　{dates}。{text} *{tech_label}: {tech}。*'
-    replaces: {role: 8819da0a, place: 9b18eb7a}
+    replaces: {place: 9b18eb7a}
   exp.leica:
     url: ''
     place: レカ・ジオシステムズ（leica-geosystems.com）、ヘルブルック、スイス
