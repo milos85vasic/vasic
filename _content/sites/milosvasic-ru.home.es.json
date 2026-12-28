@@ -29,8 +29,8 @@
           "label": "Descargar CV"
         },
         {
-          "dl": "cl",
           "variant": "secondary",
+          "href": "/cover-letter/es/",
           "i18n": "hero.cl",
           "label": "Carta de presentación"
         },

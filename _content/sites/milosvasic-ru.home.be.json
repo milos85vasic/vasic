@@ -29,8 +29,8 @@
           "label": "Спампаваць CV"
         },
         {
-          "dl": "cl",
           "variant": "secondary",
+          "href": "/cover-letter/be/",
           "i18n": "hero.cl",
           "label": "Суправаджальны ліст"
         },

@@ -37,7 +37,7 @@ test.describe('i18n dictionary completeness (milosvasic.ru)', () => {
     vm.runInContext(src, sandbox);
     const dict = sandbox.window.MV_I18N;
     const langs = sandbox.window.MV_LANGS.map((l) => l.code);
-    const required = ['ds.based_v', 'ds.langs_v', 'dl.heading', 'dl.choose', 'dl.cv', 'dl.cl', 'card.more'];
+    const required = ['ds.based_v', 'ds.langs_v', 'dl.heading', 'dl.choose', 'dl.cv', 'hero.cl', 'card.more'];
     for (const code of langs) {
       expect(dict[code], `language table "${code}" exists`).toBeTruthy();
       for (const key of required) {

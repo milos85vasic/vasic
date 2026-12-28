@@ -485,16 +485,18 @@ func expertiseAreaLocaleCollisions(out string) []string {
 // page generator (_tools/career/catalog.py LOCALES) publishes them. Scheme
 // (_tools/career/expertise_pages.py hub_paths): EN hub /expertise/, EN area
 // /expertise/<area>/, localized hub /expertise/<lang>/, localized area
-// /expertise/<area>/<lang>/; x-default is the EN page. Only /expertise/ has
-// this scheme; no other page gets sitemap alternates.
+// /expertise/<area>/<lang>/; x-default is the EN page. /cover-letter/ follows the
+// hub half of the same scheme (EN /cover-letter/, localized /cover-letter/<lang>/).
+// No other page gets sitemap alternates.
 var expertiseLocales = []string{"en", "sr", "ru", "de", "es", "fr", "be", "zh", "kk", "hi", "ja", "ko", "ar", "tr", "fa"}
 
 // expertiseAlternates returns the <xhtml:link> lines for the sitemap entry at
 // site-relative path rel (pretty-URL form, e.g. "expertise/go/ru/"), or nil if
-// rel is not an expertise page. An alternate is emitted only when its
+// rel is neither an expertise nor a cover-letter page. An alternate is emitted only when its
 // index.html exists under out, so the sitemap never lists a 404.
 func expertiseAlternates(site *Site, out, rel string) []string {
-	if !strings.HasPrefix(rel, "expertise/") || !strings.HasSuffix(rel, "/") {
+	root, _, _ := strings.Cut(rel, "/")
+	if (root != "expertise" && root != "cover-letter") || !strings.HasSuffix(rel, "/") {
 		return nil
 	}
 	isLoc := func(x string) bool {
@@ -505,7 +507,7 @@ func expertiseAlternates(site *Site, out, rel string) []string {
 		}
 		return false
 	}
-	parts := strings.Split(strings.Trim(rel, "/"), "/")[1:] // after "expertise"
+	parts := strings.Split(strings.Trim(rel, "/"), "/")[1:] // after the root
 	area := ""
 	switch len(parts) {
 	case 0: // EN hub
@@ -521,7 +523,10 @@ func expertiseAlternates(site *Site, out, rel string) []string {
 	default:
 		return nil
 	}
-	prefix := "expertise/"
+	if root == "cover-letter" && area != "" {
+		return nil // the cover letter has no areas
+	}
+	prefix := root + "/"
 	if area != "" {
 		prefix += area + "/"
 	}

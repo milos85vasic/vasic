@@ -16,15 +16,6 @@ test.describe('milosvasic.ru — download popup (EN/SR/RU chooser)', () => {
     }
   });
 
-  test('popup switches to Cover Letter hrefs', async ({ page }) => {
-    await page.goto(BASE);
-    await page.locator('button[data-dl="cl"]').first().click();
-    const modal = page.locator('#dl-modal');
-    await expect(modal).toBeVisible();
-    await expect(modal.locator('.dl-lang[data-lang="EN"]')).toHaveAttribute('href', /Milos_Vasic_Cover_Letter_EN\.pdf$/);
-    await expect(modal.locator('.dl-lang[data-lang="SR"]')).toHaveAttribute('href', /Milos_Vasic_Cover_Letter_SR\.pdf$/);
-  });
-
   test('popup closes on Escape', async ({ page }) => {
     await page.goto(BASE);
     await page.locator('button[data-dl="cv"]').first().click();
@@ -34,9 +25,9 @@ test.describe('milosvasic.ru — download popup (EN/SR/RU chooser)', () => {
     await expect(modal).toBeHidden();
   });
 
-  test('EN CV and EN/SR Cover Letter PDFs return 200', async ({ page }) => {
+  test('EN CV PDF returns 200', async ({ page }) => {
     await page.goto(BASE);
-    for (const f of ['Milos_Vasic_CV_EN.pdf', 'Milos_Vasic_Cover_Letter_EN.pdf', 'Milos_Vasic_Cover_Letter_SR.pdf']) {
+    for (const f of ['Milos_Vasic_CV_EN.pdf']) {
       const resp = await page.request.get(`${BASE}/downloads/${f}`);
       expect(resp.status(), f).toBe(200);
     }

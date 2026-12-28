@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-27T16:49:28Z
+    Last-Updated: 2026-12-28T04:48:31Z
     Synced-Commit: 533b8b4bf46f
     Authority-Root: submodules/constitution
 
@@ -534,6 +534,14 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-28 (milosvasic.ru pin bump 2824c2a94688 -> 3416818b24d3 and cover-letter tooling; branch `task/v215-cover-letter-tooling`; VSC-436)
+
+Bump of the `milosvasic.ru` gitlink to site `main`, ff-only, 0 divergent / 26 ahead: site PR #33 (release v2.1.4, merge `3b71d98ea189`), PR #34 (its docs), PR #35 (release v2.1.5, merge `300b2b0a14f3`) and PR #36 (its docs). Tags: `v2.1.4` is `832eead30cff`, `v2.1.5` is `906a26c6fe3a`; the pin is past both. 2.1.4 corrects career facts (Harness ends 07/2022, Increment Loop listed); its source is umbrella PR #233, merged as `6622eedb4675`. 2.1.5 replaces the public cover-letter PDFs with `/cover-letter/<lang>/` pages in 15 languages; its generator and test changes are on this branch. The letters themselves are edited in the site repository.
+
+Read on 2026-12-28: `main` and both tags are equal on GitHub `milosvasic.ru`, GitHub `milosvasic.net.v2` and GitFlic; all 705 live sitemap pages answer 200 and show `v2.1.5`; the 15 old cover-letter PDFs answer 404. With this pin `scripts/verify-cv-positions.sh` passes again. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved.
+
+Open: native-speaker review of the localized text, now including the 14 cover letters (VSC-510); the language switcher on a letter page opens the home page; Chromium reports "Transition was skipped" about 4 seconds after a click because of the site-wide `@view-transition` rule (also on 2.1.4), so check in a normal browser whether pages appear late. Re-derive, do not quote.
 
 ## UPDATE 2026-12-27 (milosvasic.ru pin bump 89e25e07575d -> 2824c2a94688; branch `task/pin-milosvasic-ru-2.1.3`; VSC-436)
 

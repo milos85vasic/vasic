@@ -29,8 +29,8 @@
           "label": "下载简历"
         },
         {
-          "dl": "cl",
           "variant": "secondary",
+          "href": "/cover-letter/zh/",
           "i18n": "hero.cl",
           "label": "求职信"
         },

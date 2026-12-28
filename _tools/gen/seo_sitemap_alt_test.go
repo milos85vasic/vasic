@@ -221,3 +221,36 @@ func TestExpertiseAreaLocaleCollisionDetected(t *testing.T) {
 		t.Fatalf("want [ko], got %v", got)
 	}
 }
+
+// /cover-letter/ is a hub without areas: 15 locales, each with 16 alternates;
+// an unknown child page gets none.
+func TestSitemapCoverLetterAlternates(t *testing.T) {
+	root := t.TempDir()
+	pages := []string{"cover-letter", "cover-letter/other"}
+	for _, l := range altLocales[1:] {
+		pages = append(pages, "cover-letter/"+l)
+	}
+	for _, p := range pages {
+		if err := writeFile(filepath.Join(root, p, "index.html"), "<html></html>"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	d := parseSM(t, runSitemap(t, root))
+	if len(d.URLs) != 16 {
+		t.Fatalf("want 16 urls, got %d", len(d.URLs))
+	}
+	for _, u := range d.URLs {
+		want := 16
+		if strings.HasSuffix(u.Loc, "/other/") {
+			want = 0
+		}
+		if len(u.Links) != want {
+			t.Errorf("%s: want %d alternates, got %d", u.Loc, want, len(u.Links))
+		}
+		for _, l := range u.Links {
+			if !strings.Contains(l.Href, "/cover-letter/") {
+				t.Errorf("%s: alternate %s leaves the cover letter", u.Loc, l.Href)
+			}
+		}
+	}
+}

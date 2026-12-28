@@ -29,8 +29,8 @@
           "label": "CV'yi indir"
         },
         {
-          "dl": "cl",
           "variant": "secondary",
+          "href": "/cover-letter/tr/",
           "i18n": "hero.cl",
           "label": "Ön Yazı"
         },

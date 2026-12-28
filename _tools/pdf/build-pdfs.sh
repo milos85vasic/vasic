@@ -50,7 +50,7 @@
 #     the body, so it cannot leak as raw markup in the extracted text.
 #
 # Inputs:
-#   _content/docs/{cv,cover-letter,portfolio}.md   (EN masters)
+#   _content/docs/{cv,portfolio}.md                (EN masters)
 #   design-system/brand-milosvasic/milosvasic.css  (OpenDesign tokens)
 #   submodules/constitution/styles/default-pdf.css (A4 print stylesheet)
 #   design-system/diagrams/*.svg                   (architecture diagrams)
@@ -58,7 +58,6 @@
 #
 # Outputs:
 #   milosvasic.ru/downloads/Milos_Vasic_CV_EN.pdf
-#   milosvasic.ru/downloads/Milos_Vasic_Cover_Letter_EN.pdf
 #   milosvasic.ru/downloads/Portfolio_EN.pdf
 #   milosvasic.ru/assets/pdf/Milos_Vasic_CV_EN.pdf  (English build only:
 #     a copy of the CV above for an old URL, see UNLINKED_CV_DIR)
@@ -860,14 +859,14 @@ RTLCSS
 echo "Building OpenDesign-themed A4 PDFs [lang=${LANG_CODE} dir=${HTML_DIR}] -> $OUT_DIR"
 echo "  source docs: $DOCS_DIR$([ "$DOCS_FALLBACK" = "yes" ] && echo '  (EN fallback — _content_'"${LANG_CODE}"'/docs not present yet)')"
 
-# CV / Cover Letter = personal crimson brand (accent-700).
+# CV = personal crimson brand (accent-700).
 build "cv"           "Milos_Vasic_CV_${LANG_UP}"           "var(--od-accent-700)"
 if [ "$LANG_CODE" = "en" ] && [ -n "$UNLINKED_CV_DIR" ]; then
   mkdir -p "$UNLINKED_CV_DIR"
   cp -f "$OUT_DIR/Milos_Vasic_CV_EN.pdf" "$UNLINKED_CV_DIR/"
   echo "  -> $UNLINKED_CV_DIR/Milos_Vasic_CV_EN.pdf (copy of Milos_Vasic_CV_EN.pdf)"
 fi
-build "cover-letter" "Milos_Vasic_Cover_Letter_${LANG_UP}" "var(--od-accent-700)"
+# No cover-letter PDF: it is an HTML page on the site, /cover-letter/ (operator decision 2026-12-27).
 # Portfolio = the unified accent (accent-800), shared by vasic.digital & milosvasic.ru.
 build "portfolio"    "Portfolio_${LANG_UP}"                "var(--od-accent-800)"
 
