@@ -143,6 +143,10 @@ strings:
   exp.harness.location: Белград, Сербия
   exp.harness.role: SDK-разработчик, старший инженер по программному обеспечению
   exp.harness.summary: Ведущий разработчик семейства SDK для подразделения Feature Flag компании, охватывающего все основные мобильные платформы и не только. Среди клиентов и партнёров были AWS, Google и ряд банков.
+  exp.increment.b1: Разработал Android-приложение Yuno на Kotlin
+  exp.increment.location: Белград, Сербия
+  exp.increment.role: "Инженер-программист (контракт, неполный рабочий день)"
+  exp.increment.summary: Приложение Yuno для Android на Kotlin.
   exp.leica.b1: Реализовал обмен данными в реальном времени с 3D-сканерами по Bluetooth и Wi-Fi
   exp.leica.b2: Спроектировал конвейеры обработки и синхронизации данных на устройстве для больших пакетов облаков точек
   exp.leica.b3: Реализовал интеграцию с партнёром Autodesk в клиентах для Android и iOS

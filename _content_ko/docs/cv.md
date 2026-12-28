@@ -77,8 +77,9 @@ Go · Kotlin · Kotlin Multiplatform · TypeScript · JavaScript · Python · Sw
 *2009년부터 소프트웨어 엔지니어로서 기획, 개발, 팀 리딩, 배포에 이르는 전체 개발 생명주기를 수행해 왔습니다. 연대기는 지원자의 검증된 기록에 따라 역순으로 기술되었습니다.*
 
 - **안드로이드 AOSP 엔지니어 (계약직) — 스보드 인더스트리**카자흐스탄, 원격 근무 · 2025년 - 현재. Android 15(AOSP) 기반 운영체제 프로젝트: 시스템 이미지 및 빌드 구성부터 권한 있는 시스템 앱과 서비스에 이르기까지 OS 전체 커스터마이징. VPN 및 보안 통합, 디바이스 프로비저닝, HelixOTA를 통한 무선(OTA) 시스템 업데이트 제공(A/B update_engine 이미지, AVB/dm-verity, 단계적 롤아웃). *기술: AOSP 15, Android platform, Kotlin, Java, Go, SELinux, VPN, OTA, ADB.*
-- **SDK 개발자, 스태프 소프트웨어 엔지니어 — Harness** (harness.io), 세르비아 베오그라드 · 2021.05 – 2024.12. 주요 모바일 플랫폼 전반과 그 외 환경에서 기능 플래그 SDK 제품군의 리드 개발자; 고객 및 파트너사로 AWS, Google 및 은행권 포함. 공통 평가 엔진과 플랫폼별 관용적 API를 갖춘 SDK들을 출시; 7개 언어와 4개 패키지 생태계에 걸친 릴리스 엔지니어링 총괄. *기술: 안드로이드, iOS, Flutter, React Native, TypeScript, JavaScript, 자바, Kotlin, Swift, Go, Ruby.*
+- **소프트웨어 엔지니어(계약직, 파트타임) — Increment Loop** (incrementloop.com), 세르비아 베오그라드 · 2023년 9월 – 현재. 유노(Yuno) 애플리케이션 개발. *기술: 안드로이드, Kotlin.*
 - **모바일 개발자 (React Native) — 젤라또**, 오슬로, 노르웨이 (원격) · 2022.07 – 2023.07. React Native 모바일 개발. *기술: React Native, TypeScript.*
+- **SDK 개발자, 스태프 소프트웨어 엔지니어 — Harness** (harness.io), 세르비아 베오그라드 · 2021.05 – 2022.07. 주요 모바일 플랫폼 전반과 그 외 환경에서 기능 플래그 SDK 제품군의 리드 개발자; 고객 및 파트너사로 AWS, Google 및 은행권 포함. 공통 평가 엔진과 플랫폼별 관용적 API를 갖춘 SDK들을 출시; 7개 언어와 4개 패키지 생태계에 걸친 릴리스 엔지니어링 총괄. *기술: 안드로이드, iOS, Flutter, React Native, TypeScript, JavaScript, 자바, Kotlin, Swift, Go, Ruby.*
 - **리드 안드로이드 개발자 — Enreach (구 Summa)**베오그라드, 세르비아 · 2020.02 – 2021.05. 유럽의 클라우드 텔레포니 및 통합 커뮤니케이션 소프트웨어 그룹인 Enreach에서 안드로이드 개발을 주도함. *기술: Android, Kotlin, Java.*
 - **모바일 개발 총괄 (계약직, 파트타임) — TN-TECH** (tn-tech.co.rs), 노비사드, 세르비아 · 2017년 3월 – 현재. 글로벡스 데이터(캐나다, 스위스)를 위한 보안 메시징, 메일 및 스위트 클라이언트(세큐어: 세큐어메신저, 세큐어메일, 세큐어스위트) 및 버스라이드 플랫폼의 모바일 클라이언트 개발. *기술: Android, Java, Kotlin, C++, Qt.*
 - **소프트웨어 엔지니어 — Leica Geosystems** (leica-geosystems.com), 헤어브루크, 스위스 · 2019.05 – 2020.01. Leica 3D 레이저 스캐너용 Android 및 iOS 앱: Bluetooth 및 Wi-Fi를 통한 실시간 하드웨어 통신, 데이터 처리 및 동기화; 파트너: Autodesk. 기존 태블릿 애플리케이션에 스마트폰 지원 추가; 결함 수정 및 코드베이스 최적화. *기술: Android, iOS, Java, Kotlin, Swift, C++.*

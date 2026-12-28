@@ -128,6 +128,10 @@ strings:
   exp.harness.location: "세르비아 베오그라드"
   exp.harness.role: SDK 개발자, 스태프 소프트웨어 엔지니어
   exp.harness.summary: "Feature Flag 사업부 SDK 제품군의 리드 개발자로, 모든 주요 모바일 플랫폼과 그 외 환경을 대상으로 개발했습니다. 고객 및 파트너로는 AWS, Google, 여러 은행이 있습니다."
+  exp.increment.b1: "Kotlin으로 Yuno Android 애플리케이션을 개발했습니다"
+  exp.increment.location: "세르비아 베오그라드"
+  exp.increment.role: "소프트웨어 엔지니어 (계약직, 파트타임)"
+  exp.increment.summary: "Yuno 애플리케이션 — Android, Kotlin"
   exp.leica.b1: "Bluetooth와 Wi-Fi를 통해 3D 스캐닝 하드웨어와의 실시간 기기 통신을 구현했습니다"
   exp.leica.b2: "대용량 포인트 클라우드 페이로드를 위한 온디바이스 데이터 처리 및 동기화 파이프라인을 설계했습니다"
   exp.leica.b3: "Android 및 iOS 클라이언트 전반에서 Autodesk 파트너 연동을 완료했습니다"

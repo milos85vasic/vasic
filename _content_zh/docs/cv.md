@@ -77,8 +77,9 @@ Go · Kotlin · Kotlin Multiplatform · TypeScript · JavaScript · Python · Sw
 *自2009年起从事软件工程工作，涵盖完整开发生命周期——规划、开发、团队带领与部署。时间线依据候选人核实记录，按逆序排列。*
 
 - **Android AOSP 工程师（合同制）— Svord Industries**哈萨克斯坦，远程 · 2025 年至今。基于 Android 15 (AOSP) 的操作系统基础项目：全栈操作系统定制，涵盖系统镜像、构建配置至特权系统应用与服务。VPN 与安全集成、设备配置及空中下载 (OTA) 系统更新，基于 HelixOTA 交付（A/B update_engine 镜像、AVB / dm-verity、分阶段推送）。 *技术：AOSP 15、Android 平台、Kotlin、Java、Go、SELinux、VPN、OTA、ADB。*
-- **SDK 开发工程师，资深软件工程师 — Harness** (harness.io)，塞尔维亚贝尔格莱德 · 2021年5月 – 2024年12月。担任 SDK 功能标志系列的首席开发工程师，覆盖所有主流移动平台及更多场景；客户与合作伙伴包括 AWS、Google 及多家银行。交付了具备共享评估引擎与符合各平台惯用范式 API 的 SDK；全权负责跨七种语言与四大包管理生态系统的发布工程。 *技术：Android、iOS、Flutter、React Native、TypeScript、JavaScript、Java、Kotlin、Swift、Go、Ruby。*
+- **软件工程师（合同制，兼职） — Increment Loop** (incrementloop.com)，塞尔维亚，贝尔格莱德 · 2023年9月 – 至今。Yuno应用程序开发。*技术：Android、Kotlin。*
 - **移动开发工程师 (React Native) — Gelato**，奥斯陆, 挪威 (远程) · 2022年7月 – 2023年7月. 负责 React Native 移动端开发。 *技术：React Native，TypeScript。*
+- **SDK 开发工程师，资深软件工程师 — Harness** (harness.io)，塞尔维亚贝尔格莱德 · 2021年5月 – 2022年7月。担任 SDK 功能标志系列的首席开发工程师，覆盖所有主流移动平台及更多场景；客户与合作伙伴包括 AWS、Google 及多家银行。交付了具备共享评估引擎与符合各平台惯用范式 API 的 SDK；全权负责跨七种语言与四大包管理生态系统的发布工程。 *技术：Android、iOS、Flutter、React Native、TypeScript、JavaScript、Java、Kotlin、Swift、Go、Ruby。*
 - **Android 开发负责人 — Enreach（原 Summa）**贝尔格莱德，塞尔维亚 · 2020年2月 – 2021年5月。在Enreach领导Android开发，该公司为欧洲云电话与统一通信软件集团。 *技术：安卓，Kotlin，Java。*
 - **移动开发负责人（合同制，兼职）— TN-TECH** (tn-tech.co.rs)，诺维萨德，塞尔维亚 · 2017年3月 – 至今。为Globex Data（加拿大、瑞士）开发安全通讯、邮件和套件客户端（Sekur：SekurMessenger、SekurMail、SekurSuite）以及BusRide平台的移动客户端。 *技术：Android、Java、Kotlin、C++、Qt。*
 - **软件工程师 — Leica Geosystems** (leica-geosystems.com)，瑞士海尔布鲁格 · 2019 年 5 月 – 2020 年 1 月。面向徕卡 3D 激光扫描仪的 Android 与 iOS 应用：基于 Bluetooth 与 Wi-Fi 的实时硬件通信、数据处理与同步；合作伙伴：Autodesk。为现有平板应用新增智能手机支持；修复缺陷并优化代码库。 *技术：Android、iOS、Java、Kotlin、Swift、C++。*

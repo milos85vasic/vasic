@@ -17,6 +17,9 @@ date:
   month_year: '{month} {year}'
   range: '{start} – {end}'
 identical_ok:
+  exp.svord.b2:
+    reason: "KNOWN GAP v2.1.4: Kazakh text lacked a verb; English fallback until a native-speaker review"
+    en_sha: "34beaa810aa4b387"
   area.android-aosp.title:
     reason: "area name is a canonical product or technology name, kept verbatim"
     en_sha: "e8bb477f057587da"
@@ -148,6 +151,10 @@ strings:
   exp.harness.role: SDK әзірлеушісі, бас бағдарламалық инженер (Staff Software Engineer)
   exp.harness.summary: 'Компанияның Feature Flag бөліміне арналған SDK отбасының жетекші әзірлеушісі — барлық негізгі мобильді
     платформаларға және одан тыс бағытталған. Клиенттер мен әріптестер: AWS, Google және әртүрлі банктер.'
+  exp.increment.b1: Yuno Android қолданбасын Kotlin тілінде жасап шықтым.
+  exp.increment.location: Белград, Сербия
+  exp.increment.role: "Бағдарламалық жасақтама инженері (келісімшарт бойынша, толық емес жұмыс күні)"
+  exp.increment.summary: Yuno қолданбасы — Android, Kotlin.
   exp.leica.b1: Bluetooth және Wi-Fi арқылы 3D сканерлеу аппаратурасымен нақты уақыттағы байланыс жасадым.
   exp.leica.b2: Үлкен point-cloud көлемдері үшін құрылғыдағы деректерді өңдеу және синхрондау конвейерлерін жобаладым.
   exp.leica.b3: Android және iOS клиенттерінде Autodesk әріптестік интеграциясын жеткіздім.
@@ -160,7 +167,7 @@ strings:
   exp.redelf.role: Негізін қалаушы, өзін-өзі жұмыспен қамтыған
   exp.redelf.summary: Ашық бастапқы кодты Android және мобильді құралдар (Android-Toolkit және басқалары).
   exp.svord.b1: Android 15 (AOSP) операциялық жүйесін жүйелік образ мен құрастыру конфигурациясынан бастап артықшылықты жүйелік қосымшалар мен қызметтерге дейін бейімдеді
-  exp.svord.b2: HelixOTA арқылы жеткізілетін кіріктірілген VPN және қауіпсіздік мүмкіндіктері, құрылғыны баптау және әуе арқылы жүйелік жаңартулар (A/B update_engine бейнелері, AVB / dm-verity, кезең-кезеңімен тарату)
+  exp.svord.b2: Integrated VPN and security features, device provisioning and over-the-air system updates delivered with HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)
   exp.svord.location: Қазақстан, қашықтан
   exp.svord.role: Android AOSP инженері (келісімшарт бойынша)
   exp.svord.summary: Android 15 (AOSP) негізгі операциялық жүйе жобасы – жүйелік образ мен құрастыру конфигурациясынан бастап артықшылықты жүйелік қосымшалар мен қызметтерге дейінгі операциялық жүйені толық бейімдеу.

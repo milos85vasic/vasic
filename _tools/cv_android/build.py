@@ -104,15 +104,17 @@ EXPERIENCE = [
       "VPN and security integration, device provisioning and over-the-air system updates delivered with "
       "HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)."],
      "AOSP 15, Android platform, Kotlin, Java, Go, VPN, OTA, ADB"),
-    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 12/2024",
+    ("Software Engineer (contract, part-time)", "Increment Loop", "Belgrade, Serbia", "09/2023 - Present",
+     "", ["Engineering the Yuno Android application in Kotlin."], "Android, Kotlin"),
+    ("Mobile Developer (React Native)", "Gelato", "Oslo, Norway (remote)", "07/2022 - 07/2023",
+     "", ["Mobile development in React Native."], "React Native, TypeScript"),
+    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 07/2022",
      "",
      ["Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond; customers and "
       "partners included AWS, Google and banks.",
       "Shipped SDKs with a shared evaluation engine and idiomatic per-platform APIs; owned release engineering "
       "across seven languages and four package ecosystems."],
      "Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby"),
-    ("Mobile Developer (React Native)", "Gelato", "Oslo, Norway (remote)", "07/2022 - 07/2023",
-     "", ["Mobile development in React Native."], "React Native, TypeScript"),
     ("Lead Android Developer", "Enreach (formerly Summa)", "Belgrade, Serbia", "02/2020 - 05/2021",
      "", ["Led Android development at Enreach, the European cloud-telephony and unified-communications "
           "software group."],
@@ -249,7 +251,8 @@ def render() -> str:
 
     o.append(t("Written references on request: Leica Geosystems, Tehnicom Solutions, youngculture AG, Sophisticode AG, "
       "mBrainTrain.") + r"\par")
-    o.append(r"\clearpage")
+    # No page break here: Education continues onto page 3, and the screenshot
+    # heights below are set so the whole CV stays inside the 3-page budget.
     o.append(section("Android portfolio: apps published on Google Play"))
     for name, note, desc, role, play, shots in PORTFOLIO:
         pid = play.split("id=")[1]
@@ -261,9 +264,9 @@ def render() -> str:
     strip = lambda ids, h: r"\noindent\hfill" + r"\hspace{2mm}".join(
         rf"\includegraphics[height={h}mm,alt={{App screenshot from Google Play}}]{{{(HERE / 'screens' / (s + '.jpg')).as_posix()}}}"
         for s in ids) + r"\hfill\null\par"
-    o.append(r"\vspace{4pt}" + strip(["knx1", "knx2", "zep1", "zep2", "sc1", "sc2"], 48))
+    o.append(r"\vspace{4pt}" + strip(["knx1", "knx2", "zep1", "zep2", "sc1", "sc2"], 40))
     o.append(r"{\scriptsize\color{milosmuted}Feller KNX (2), Feller zeptrion (2), Swisscom blue TV (2)}\par\vspace{3pt}")
-    o.append(strip(["wx1", "wx2", "globus1", "exl1", "exl2", "nov1"], 53))
+    o.append(strip(["wx1", "wx2", "globus1", "exl1", "exl2", "nov1"], 44))
     o.append(r"{\scriptsize\color{milosmuted}" + t(
         "Weather Alarm (2), Globus, Ex Libris (2), Vecernje Novosti. All images are from the public Google Play "
         "listings and may show newer releases than the version I worked on.") + r"\par}")

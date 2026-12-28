@@ -803,6 +803,9 @@ FIG
 </style>
 RTLCSS
     fi
+    # CV only: slightly closer list items, so a new job does not push one or two
+    # lines of Education onto an extra page (EN and FA, 2026-12-27).
+    if [ "$base" = "cv" ]; then echo '<style>.od-doc li { margin-bottom: 0.5mm; }</style>'; fi
     # Non-Latin glyph fallback (ar/fa Arabic, zh/ja/ko CJK); prints nothing for
     # Latin langs so the EN/Latin generated HTML stays byte-identical.
     lang_font_css

@@ -137,6 +137,10 @@ strings:
   "exp.harness.location": "Belgrado, Serbia"
   exp.harness.role: Desarrollador SDK, Ingeniero de Software Staff
   "exp.harness.summary": "Desarrollador principal de la familia de SDKs de la división de Feature Flags de la empresa, con enfoque en todas las grandes plataformas móviles y más allá. Clientes y socios incluyeron a AWS, Google y varios bancos."
+  "exp.increment.b1": "Desarrollé la aplicación Android de Yuno en Kotlin"
+  "exp.increment.location": "Belgrado, Serbia"
+  "exp.increment.role": "Ingeniero de software (contrato, tiempo parcial)"
+  "exp.increment.summary": "La aplicación Yuno — Android, Kotlin."
   "exp.leica.b1": "Construí la comunicación en tiempo real de dispositivos con hardware de escaneo 3D por Bluetooth y Wi-Fi"
   "exp.leica.b2": "Diseñé pipelines de procesamiento y sincronización de datos en el dispositivo para grandes cargas de nubes de puntos"
   "exp.leica.b3": "Entregué la integración con el socio Autodesk a través de clientes Android e iOS"

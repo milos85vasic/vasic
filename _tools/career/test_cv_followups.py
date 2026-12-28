@@ -107,6 +107,17 @@ class RecipesFollowTheEnglishCv(unittest.TestCase):
         errors = validate(model.profile, model.areas)
         self.assertTrue(any("page_experience" in e for e in errors), errors)
 
+    def test_compact_layout_only_for_the_long_job_lists(self):
+        """android and mobile need the compact CV layout to fit three pages; no other area gets it."""
+        from career.render import html, latex
+        self.assertEqual({a.id for a in MODEL.areas if a.compact}, {"android", "mobile"})
+        for area, want in (("android", True), ("mobile", True), ("go", False)):
+            doc = resolve_mod.resolve(MODEL, area, "en", root=REPO, epoch=0)
+            self.assertEqual(latex._COMPACT in latex._preamble(doc, cover=False), want, area)
+            self.assertNotIn(latex._COMPACT, latex._preamble(doc, cover=True))
+            fa = resolve_mod.resolve(MODEL, area, "fa", root=REPO, epoch=0)
+            self.assertEqual(html._COMPACT_CSS in html.render_document(fa), want, area)
+
 
 class TehnicomWebProjectsAreSeparate(unittest.TestCase):
     def test_cv_entry(self):

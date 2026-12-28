@@ -137,6 +137,10 @@ strings:
   exp.harness.location: 'بلگراد، صربستان'
   exp.harness.role: توسعه‌دهندهٔ SDK، مهندس نرم‌افزار Staff
   exp.harness.summary: 'سرپرست فنی خانوادهٔ SDKهای بخش Feature Flag شرکت، با تمرکز بر همهٔ پلتفرم‌های اصلی موبایل و فراتر از آن. مشتریان و شرکا شامل AWS، Google و چند بانک بودند.'
+  exp.increment.b1: 'مهندسی اپلیکیشن Android با نام Yuno به زبان Kotlin'
+  exp.increment.location: 'بلگراد، صربستان'
+  exp.increment.role: "مهندس نرم‌افزار (قراردادی، پاره‌وقت)"
+  exp.increment.summary: 'اپلیکیشن Yuno — Android، Kotlin.'
   exp.leica.b1: 'ساخت ارتباط بی‌درنگ با سخت‌افزار اسکن سه‌بعدی از طریق Bluetooth و Wi-Fi'
   exp.leica.b2: 'طراحی خط لوله‌های پردازش روی دستگاه و همگام‌سازی برای دادهٔ حجیم ابر نقاط'
   exp.leica.b3: 'تحویل یکپارچه‌سازی با شریک Autodesk در کلاینت‌های Android و iOS'

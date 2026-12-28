@@ -3,6 +3,8 @@ id: android
 order: 2
 accent: "#3ddc84"
 icon: android
+# Smaller type and margins: this area lists the most jobs and must fit 3 pages.
+compact: true
 title_i18n: area.android.title
 title: "Android Engineering"
 tagline_i18n: area.android.tagline
@@ -44,6 +46,7 @@ projects:
   - proj.helixconstitution
 experience:
   - exp.svord
+  - exp.increment
   - exp.harness
   - exp.enreach
   - exp.tntech

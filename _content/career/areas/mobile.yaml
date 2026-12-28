@@ -3,6 +3,8 @@ id: mobile
 order: 7
 accent: "#ec4899"
 icon: mobile
+# Smaller type and margins: this area lists the most jobs and must fit 3 pages.
+compact: true
 title_i18n: area.mobile.title
 title: "Mobile Engineering"
 tagline_i18n: area.mobile.tagline
@@ -40,6 +42,7 @@ projects:
   - proj.visionengine
 experience:
   - exp.svord
+  - exp.increment
   - exp.harness
   - exp.gelato
   - exp.enreach

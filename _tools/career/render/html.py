@@ -159,6 +159,11 @@ def _accent(doc: dict[str, Any]) -> str:
     return raw
 
 
+_COMPACT_CSS = """@page { margin: 11mm 17mm 13mm 17mm; }
+html { font-size: 10pt; line-height: 1.26; }
+"""
+
+
 def render_document(doc: dict[str, Any]) -> str:
     """Complete, self-contained HTML source for ``doc``."""
     kind = doc["kind"]
@@ -169,6 +174,8 @@ def render_document(doc: dict[str, Any]) -> str:
     created = _dt.datetime.fromtimestamp(epoch, _dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     body = _cv_body(doc) if kind == "cv" else _cover_body(doc)
     css = _CSS % {"fonts": _fonts(lang), "accent": _accent(doc)}
+    # Same reason as latex._COMPACT: two areas list more jobs than fit three pages.
+    compact = _COMPACT_CSS if doc["area"].get("compact") and doc["kind"] == "cv" else ""
     return (
         f'<!doctype html>\n<html lang="{_e(lang)}" dir="{_e(doc.get("dir", "rtl"))}">\n<head>\n'
         '<meta charset="utf-8">\n'
@@ -179,7 +186,7 @@ def render_document(doc: dict[str, Any]) -> str:
         f'<meta name="keywords" content="{_e(", ".join(doc["ats"]["keywords"]))}">\n'
         f'<meta name="dcterms.created" content="{created}">\n'
         f'<meta name="dcterms.modified" content="{created}">\n'
-        f"<style>{css}</style>\n</head>\n<body>\n{body}\n</body>\n</html>\n"
+        f"<style>{css}{compact}</style>\n</head>\n<body>\n{body}\n</body>\n</html>\n"
     )
 
 

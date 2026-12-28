@@ -53,17 +53,19 @@ EXPERIENCE = [
      "Android 15 (AOSP) base operating-system project: full OS customisation, system apps and services, VPN and "
      "security integration, provisioning and OTA delivery with HelixOTA (A/B images, AVB, staged rollouts).",
      "AOSP 15, Kotlin, Java, Go"),
+    ("Software Engineer (contract, part-time)", "Increment Loop", "Belgrade, Serbia", "09/2023 - Present",
+     "Engineering the Yuno Android application in Kotlin.", "Android, Kotlin"),
     ("Founder, AI platforms", "Vasic Digital and HelixDevelopment", "Belgrade, Serbia", "Open source",
      "Design and build of the Helix family of LLM, agent, memory and QA platforms and the shared constitution that "
      "governs 140+ repositories (see Selected AI projects).",
      "Go, Gin, PostgreSQL, Redis, MCP, llama.cpp, Kotlin, TypeScript"),
-    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 12/2024",
+    ("Mobile Developer (React Native)", "Gelato", "Oslo, Norway (remote)", "07/2022 - 07/2023",
+     "Mobile development in React Native.", "React Native, TypeScript"),
+    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 07/2022",
      "Lead developer of the Feature Flag SDK family across Android, iOS, Flutter, React Native and server runtimes "
      "(customers and partners included AWS, Google and banks); shared evaluation engine, release engineering over "
      "seven languages and four package ecosystems.",
      "Kotlin, Java, Swift, TypeScript, Go, Ruby"),
-    ("Mobile Developer (React Native)", "Gelato", "Oslo, Norway (remote)", "07/2022 - 07/2023",
-     "Mobile development in React Native.", "React Native, TypeScript"),
     ("Lead Android Developer", "Enreach (formerly Summa)", "Belgrade, Serbia", "02/2020 - 05/2021",
      "Led Android development at the European cloud-telephony and unified-communications software group.",
      "Android, Kotlin, Java"),
