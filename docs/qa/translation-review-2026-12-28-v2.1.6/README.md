@@ -72,12 +72,13 @@ corrections had a PASS from both reviewers in every language; those verdicts are
 
 ### The reviewers are not stable
 
-**B on the Persian letter.** B failed it in v2.1.5 and asked for three corrections. Two ship, among them the only major error ("closed
+**B on the Persian letter.** B failed it in v2.1.5 and three corrections needed to pass. Two ship, among them the only major error ("closed
 ecosystems"). The third, a translation of the title "Staff Software Engineer", is a hand edit and is held back. The first new run passed the
 letter without mentioning the title, so two more runs were made: both PASS and rate the title as minor (`reviewer-b-runs.jsonl`).
 
 A gave different verdicts for the same text in some runs. `reviewer-a-runs.jsonl` holds the repeated runs. Each letter that ships had one
-run of A. Runs on letter versions that do not ship are only in commit `a7679e4d`.
+run of A. Runs on the versions with hand edits are only in commit `a7679e4d`. One of five runs on the Arabic letter with all
+corrections failed it for the English title in brackets, which also ships; the other four passed.
 
 | Text | Runs of A |
 |---|---|
