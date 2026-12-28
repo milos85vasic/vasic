@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build as B  # noqa: E402
+import positions  # noqa: E402
 from build import HERE, NAME, EMAIL, SITE1, SITE2, t, link, section, compile_pdf  # noqa: E402
 
 TITLE = "AI Engineer: LLM Infrastructure and Autonomous Agents"
@@ -47,46 +48,29 @@ SKILLS = [
      "Russian (basic)"),
 ]
 
-# (role, employer, location, period, bullet, tech)
-EXPERIENCE = [
-    ("Android AOSP Engineer (contract)", "Svord Industries", "Kazakhstan, remote", "2025 - Present",
-     "Android 15 (AOSP) base operating-system project: full OS customisation, system apps and services, VPN and "
-     "security integration, provisioning and OTA delivery with HelixOTA (A/B images, AVB, staged rollouts).",
-     "AOSP 15, Kotlin, Java, Go"),
-    ("Software Engineer (contract, part-time)", "Increment Loop", "Belgrade, Serbia", "09/2023 - Present",
-     "Engineering the Yuno Android application in Kotlin.", "Android, Kotlin"),
-    ("Founder, AI platforms", "Vasic Digital and HelixDevelopment", "Belgrade, Serbia", "Open source",
-     "Design and build of the Helix family of LLM, agent, memory and QA platforms and the shared constitution that "
-     "governs 140+ repositories (see Selected AI projects).",
-     "Go, Gin, PostgreSQL, Redis, MCP, llama.cpp, Kotlin, TypeScript"),
-    ("Mobile Developer (React Native)", "Gelato", "Oslo, Norway (remote)", "07/2022 - 07/2023",
-     "Mobile development in React Native.", "React Native, TypeScript"),
-    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 07/2022",
-     "Lead developer of the Feature Flag SDK family across Android, iOS, Flutter, React Native and server runtimes "
+# (profile id, bullet, tech); None starts a complete row: (None, role, employer, place, period, bullet, tech)
+POSITIONS = [
+    ("exp.svord", "Android 15 (AOSP) base operating-system project: full OS customisation, system apps and services, VPN and "
+     "security integration, provisioning and OTA delivery with HelixOTA (A/B images, AVB, staged rollouts).", "AOSP 15, Kotlin, Java, Go"),
+    ("exp.increment", "Engineering the Yuno Android application in Kotlin.", "Android, Kotlin"),
+    (None, "Founder, AI platforms", "Vasic Digital and HelixDevelopment", "Belgrade, Serbia", "Open source", "Design and build of the Helix family of LLM, agent, memory and QA platforms and the shared constitution that "
+     "governs 140+ repositories (see Selected AI projects).", "Go, Gin, PostgreSQL, Redis, MCP, llama.cpp, Kotlin, TypeScript"),
+    ("exp.gelato", "Mobile development in React Native.", "React Native, TypeScript"),
+    ("exp.harness", "Lead developer of the Feature Flag SDK family across Android, iOS, Flutter, React Native and server runtimes "
      "(customers and partners included AWS, Google and banks); shared evaluation engine, release engineering over "
-     "seven languages and four package ecosystems.",
-     "Kotlin, Java, Swift, TypeScript, Go, Ruby"),
-    ("Lead Android Developer", "Enreach (formerly Summa)", "Belgrade, Serbia", "02/2020 - 05/2021",
-     "Led Android development at the European cloud-telephony and unified-communications software group.",
-     "Android, Kotlin, Java"),
-    ("Head of Mobile Development (contract, part-time)", "TN-TECH", "Novi Sad, Serbia", "03/2017 - Present",
-     "Secure messaging, mail and suite clients for Globex Data (Canada, Switzerland) and the BusRide mobile client.",
-     "Android, Java, Kotlin, C++, Qt"),
-    ("Software Engineer", "Leica Geosystems", "Heerbrugg, Switzerland", "05/2019 - 01/2020",
-     "Android and iOS apps for 3D laser scanners: real-time hardware communication, data processing and "
+     "seven languages and four package ecosystems.", "Kotlin, Java, Swift, TypeScript, Go, Ruby"),
+    ("exp.enreach", "Led Android development at the European cloud-telephony and unified-communications software group.", "Android, Kotlin, Java"),
+    ("exp.tntech", "Secure messaging, mail and suite clients for Globex Data (Canada, Switzerland) and the BusRide mobile client.", "Android, Java, Kotlin, C++, Qt"),
+    ("exp.leica", "Android and iOS apps for 3D laser scanners: real-time hardware communication, data processing and "
      "synchronisation; partner Autodesk.", "Android, iOS, Kotlin, Swift, C++"),
-    ("Android SDK Developer", "Bosch", "Belgrade, Serbia", "04/2016 - 01/2018",
-     "Connected Vehicles SDK: real-time Bluetooth communication with the OBD2 bus, high-performance data processing "
+    ("exp.bosch", "Connected Vehicles SDK: real-time Bluetooth communication with the OBD2 bus, high-performance data processing "
      "and persistence.", "Android, Java"),
-    ("Android Team Lead", "Deploy Inc.", "Belgrade, Serbia", "09/2014 - 04/2016", "Led the Android team.",
-     "Android, Java"),
-    ("Senior Software Engineer", "youngculture AG", "Belgrade, Serbia (for youngculture AG, Zurich)",
-     "03/2013 - 07/2014",
-     "Swisscom TV and Feller KNX/zeptrion Android clients; contributed to the first mobile Android app for mobile EEG "
+    ("exp.deploy", "Led the Android team.", "Android, Java"),
+    ("exp.youngculture", "Swisscom TV and Feller KNX/zeptrion Android clients; contributed to the first mobile Android app for mobile EEG "
      "(mBrainTrain).", "Android, Java"),
-    ("Senior Developer, Android and Web", "Tehnicom Solutions", "Belgrade, Serbia", "11/2010 - 03/2013",
-     "Lead developer on client projects in Serbia and the United Kingdom.", "Android, Java, Web"),
+    ("exp.tehnicom", "Lead developer on client projects in Serbia and the United Kingdom.", "Android, Java, Web"),
 ]
+EXPERIENCE = positions.experience(POSITIONS)
 
 # (name, url, text)
 PROJECTS = [

@@ -7,7 +7,7 @@ generation, in 15 languages and several notations. This read-only check
 normalises digits, dashes and notations and compares every copy:
 
   cv.md          _content[_<lang>]/docs/cv.md, 15 files
-  cv_android     the EXPERIENCE lists of _tools/cv_android/build.py and build_ai.py
+  cv_android     the POSITIONS lists of _tools/cv_android/build.py and build_ai.py
   site sources   README.md and downloads/src/cv*.md
   site pages     expertise/<area>[/<lang>]/index.html, against the career engine
   site PDFs      the public CV PDFs, against the file they are built from
@@ -199,21 +199,32 @@ def check_markdown(path: Path, lang: str, positions: list[Position]) -> list[str
     return bad + by_employer([(str(n), line.split("**")[1], period) for n, line, period in found], positions)
 
 
-def script_entries(path: Path) -> list[tuple[str, str, Period]]:
-    """(line, employer, period) of the EXPERIENCE tuples (role, employer, location, period, ...)."""
+def script_rows(path: Path) -> list[tuple]:
+    """The experience rows a CV script prints: its POSITIONS list, completed from profile.yaml by cv_android/positions.py."""
     tree = ast.parse(read(path))
-    stores = [n for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id == "EXPERIENCE" and isinstance(n.ctx, ast.Store)]
+    stores = [n for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id == "POSITIONS" and isinstance(n.ctx, ast.Store)]
     values = [n.value for n in tree.body if isinstance(n, ast.Assign) and n.targets == stores]
     changed = [n for n in ast.walk(tree) if isinstance(n, (ast.Attribute, ast.Subscript))
-               and isinstance(n.value, ast.Name) and n.value.id == "EXPERIENCE"]
+               and isinstance(n.value, ast.Name) and n.value.id == "POSITIONS"]
     if changed or len(values) != 1 or not isinstance(values[0], ast.List):
-        raise Undetermined(f"{path}: EXPERIENCE is not one plain list")
+        raise Undetermined(f"{path}: POSITIONS is not one plain list")
+    sys.path.insert(0, str(REPO / "_tools/cv_android"))
+    import positions
+    try:  # the script sits at <root>/_tools/cv_android/
+        return positions.experience([ast.literal_eval(item) for item in values[0].elts],
+                                    path.parents[2] / "_content/career/profile.yaml")
+    except (ValueError, KeyError) as err:
+        raise Undetermined(f"{path}: POSITIONS: {err}") from err
+
+
+def script_entries(path: Path) -> list[tuple[str, str, Period]]:
+    """(line, employer, period) of each dated row of a CV script."""
     out = []
-    for item in values[0].elts:
-        employer, dates = (norm(ast.literal_eval(item.elts[i])) for i in (1, 3))
+    for number, row in enumerate(script_rows(path), 1):
+        employer, dates = norm(row[1]), norm(row[3])
         if dates != UNDATED:
             match = period_re("en").fullmatch(dates)
-            out.append((str(item.lineno), employer, as_period(match) if match else (dates, "?")))
+            out.append((str(number), employer, as_period(match) if match else (dates, "?")))
     return out
 
 
@@ -257,13 +268,14 @@ def pdf_text(path: Path) -> str:
 
 
 def script_text(path: Path) -> str:
-    """The strings of a CV script, without docstrings and REFERENCES, which are not printed."""
+    """The strings of a CV script, without docstrings and REFERENCES, which are not printed; its jobs as printed."""
     tree = ast.parse(read(path))
     unused = {id(n) for top in tree.body if isinstance(top, ast.Assign)
-              and getattr(top.targets[0], "id", "") == "REFERENCES" for n in ast.walk(top)}
+              and getattr(top.targets[0], "id", "") in ("REFERENCES", "POSITIONS") for n in ast.walk(top)}
     unused |= {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Expr)}
-    return "\n".join(n.value for n in ast.walk(tree)
-                     if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in unused)
+    rows = [cell for row in script_rows(path) for cell in map(str, row)]
+    return "\n".join([n.value for n in ast.walk(tree)
+                      if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in unused] + rows)
 
 
 def check_pdf(path: Path, source_text: str) -> list[str]:
