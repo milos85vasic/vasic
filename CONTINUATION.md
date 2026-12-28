@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-28T04:48:31Z
-    Synced-Commit: 533b8b4bf46f
+    Last-Updated: 2026-12-28T21:42:05Z
+    Synced-Commit: 5899eaf33b94
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,12 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-28 (constitution pin bump bbb73a91ed88 -> b3317accee17; branch `task/constitution-pin-2026-12-28`; VSC-436)
+
+Standing-authorization fast-forward, 0 divergent / 72 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` UNCHANGED: blob `b25ac3320334`, 13,615 lines, 287 anchors, 2,476,445 bytes, sha256 `95cadbe6f0bb` on both sides; the highest anchor is still 11.4.305, so no new rule. The range (242 files) is context-efficiency tooling (a rule router in shadow mode that no hook calls, a live A/B harness, two new gates), component guides and operator-decision records of the constitution project. All four canonical carriers are still declared `full` in `config/carrier_forms.tsv`; check that file before every bump, because upstream has decided to make them thin (VSC-499). The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved.
+
+Measured the same day with the upstream read-only tools, not fixed here: `verify_unmerged_have_prs.sh` finds 7 umbrella branches outside `main` with no pull request and no recorded exemption (11.4.302(E)); `cm_payg_default_cheap_tier.sh` fails on this host's provider aliases (11.4.301, the operator's act); `cm_carrier_script_classes` still fails on upstream itself (VSC-498). The branch is local: umbrella pushes wait for the gate 0 baseline. Re-derive, do not quote.
 
 ## UPDATE 2026-12-28 (milosvasic.ru pin bump 2824c2a94688 -> 3416818b24d3 and cover-letter tooling; branch `task/v215-cover-letter-tooling`; VSC-436)
 
