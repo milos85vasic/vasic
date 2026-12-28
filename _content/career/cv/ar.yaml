@@ -14,24 +14,30 @@ positions:
     tech: AOSP 15، منصة Android، Kotlin، Java، Go، SELinux، VPN، OTA، ADB
     text: 'مشروع نظام تشغيل أساسي Android 15 (AOSP): تخصيص كامل لنظام التشغيل، بدءاً من صورة النظام وتكوين البناء وصولاً إلى تطبيقات وخدمات النظام المميزة. تكامل VPN والأمان، وتوفير الأجهزة، وتحديثات النظام عبر الهواء (OTA) تم تسليمها مع HelixOTA (صور update_engine بنظام A/B، AVB / dm-verity، طرح مرحلي).'
     range: '{start} - {end}'
+    replaces: {role: 028dc393, company: d605e5ac, tech: 9883923a}
   exp.increment:
     tech: أندرويد، Kotlin
     text: تطبيق "يونو" (Yuno).
+    replaces: {tech: d9e61cb8}
   exp.gelato:
     role: مطور تطبيقات الهاتف المحمول (React Native)
     company: جيلاتو
     text: تطوير تطبيقات الجوال في React Native.
+    replaces: {role: 8721c4d1, company: ae28e88c}
   exp.harness:
     role: SDK مطور، مهندس برمجيات رئيسي
     tech: أندرويد، آي أو إس، Flutter، React Native، TypeScript، JavaScript، جافا، Kotlin، Swift، Go، Ruby
     text: مطور رئيسي لعائلة Feature Flag SDK لجميع منصات الهاتف المحمول الرئيسية وما بعدها؛ شمل العملاء والشركاء AWS، وGoogle، والبنوك. تم إصدار حزم SDK مع محرك تقييم مشترك وواجهات برمجة تطبيقات أصيلة لكل منصة؛ تولى هندسة الإصدار عبر سبع لغات وأربعة نظم بيئية للحزم.
+    replaces: {role: 311d5f1a, tech: b193973f}
   exp.enreach:
     tech: أندرويد، Kotlin، جافا
     text: قاد تطوير أندرويد في Enreach، المجموعة الأوروبية لبرمجيات الاتصالات السحابية والاتصالات الموحدة.
+    replaces: {tech: e0d92dd0}
   exp.tntech:
     role: رئيس تطوير تطبيقات الجوال (عقد، دوام جزئي)
     url: ' (شركة tn-tech.co.rs)'
     text: 'تطوير عملاء مراسلة وبريد وحزمة تطبيقات آمنين (Sekur: SekurMessenger، SekurMail، SekurSuite) لشركة Globex Data (كندا، سويسرا)، وتطبيق الهاتف المحمول لمنصة BusRide.'
+    replaces: {role: 420e806f, url: f9797e74}
   exp.leica:
     text: 'تطبيقات Android و iOS لأجهزة المسح بالليزر ثلاثية الأبعاد من Leica: اتصال فوري بالأجهزة عبر Bluetooth و Wi-Fi، معالجة البيانات ومزامنتها؛ الشريك: Autodesk. إضافة دعم الهواتف الذكية للتطبيق الحالي على الأجهزة اللوحية؛ إصلاح الأخطاء وتحسين قاعدة الكود.'
   exp.bosch:
@@ -39,20 +45,25 @@ positions:
     url: ' (بوش.آر إس)'
     tech: أندرويد، جافا
     text: 'المركبات المتصلة SDK: اتصال Bluetooth في الوقت الفعلي مع ناقل OBD2 ومعالجة البيانات عالية الأداء وتخزينها.'
+    replaces: {role: e3d719eb, url: 28d1d5c7, tech: e3e9824e}
   exp.deploy:
     tech: أندرويد، جافا
     text: قيادة فريق أندرويد.
     line: '- **{role} — {company}**{url}{place} · {dates}. {text} *{tech_label}: {tech}.*'
+    replaces: {tech: e3e9824e}
   exp.youngculture:
     role: مهندس برمجيات أول، فريق الجوال
     place: بلغراد، صربيا (لحساب youngculture AG، زيورخ)
     tech: أندرويد، جافا، إم في سي
     text: 'تطبيق Swisscom TV لنظام Android (03-11/2013)، وصفه قائد المشروع بأنه عضو لا غنى عنه في الفريق. تطبيقا Feller KNX و zeptrion (12/2013-06/2014، مع Sophisticode AG): تم نقل تطبيقَي iOS إلى Android في الموعد المحدد. كما ساهم في أول تطبيق Android محمول لأنظمة EEG المحمولة (mBrainTrain Smarting، 2013).'
+    replaces: {role: ab1a3bb7, place: '31665207', tech: 1d7d6ec8}
   exp.tehnicom:
     company: تيهنيكوم سوليوشنز
     tech: أندرويد، جافا، ويب
     text: 'مطور رئيسي في مشاريع عملاء رئيسية في صربيا والمملكة المتحدة: تطبيقات أندرويد للإعلام الصربي ومشاريع الويب.'
+    replaces: {company: 9065fca1, tech: 11cfb333}
   exp.redelf:
     company: ريد إلف
     tech: Kotlin، أندرويد
     text: أدوات أندرويد والجوال مفتوحة المصدر (Android-Toolkit وغيرها).
+    replaces: {company: c24a042b, tech: 97eac192}

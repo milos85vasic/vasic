@@ -11,6 +11,7 @@ positions:
   exp.svord:
     tech: AOSP 15, Android платформасы, Kotlin, Java, Go, SELinux, VPN, OTA, ADB
     text: 'Android 15 (AOSP) базалық операциялық жүйе жобасы: жүйелік образ мен құрастыру конфигурациясынан бастап артықшылықты жүйелік қосымшалар мен қызметтерге дейінгі ОЖ-ны толық бейімдеу. VPN және қауіпсіздік интеграциясы, құрылғыны баптау және HelixOTA арқылы жеткізілетін әуе арқылы жүйелік жаңартулар (A/B update_engine бейнелері, AVB / dm-verity, кезеңдік таратулар).'
+    replaces: {tech: 2b6dd844}
   exp.increment:
     text: Yuno қолданбасы.
     tech_label: Технологиялар

@@ -15,14 +15,17 @@ positions:
     text: 'Android 15 (AOSP) बेस ऑपरेटिंग सिस्टम प्रोजेक्ट: सिस्टम इमेज और बिल्ड कॉन्फ़िगरेशन से लेकर प्रिविलेज्ड सिस्टम ऐप्स और सर्विसेज तक, पूर्ण OS कस्टमाइज़ेशन। VPN और सुरक्षा एकीकरण, डिवाइस प्रोविजनिंग और ओवर-द-एयर सिस्टम अपडेट्स HelixOTA के साथ डिलीवर किए गए (A/B update_engine इमेजेज, AVB / dm-verity, स्टेज्ड रोलआउट्स)।'
     line: '- **{role} — {company}**{url}, {place} · {dates}। {text} *{tech_label}: {tech}।*'
     range: '{start} - {end}'
+    replaces: {role: 4fa5913f, company: d605e5ac, tech: 2b6dd844}
   exp.increment:
     role: सॉफ़्टवेयर इंजीनियर (अनुबंध, अंशकालिक)
     tech: एंड्रॉइड, Kotlin
     text: Yuno एप्लिकेशन।
     line: '- **{role} — {company}**{url}, {place} · {dates}। {text} *{tech_label}: {tech}।*'
+    replaces: {role: 1408507e, tech: 71bb95ad}
   exp.gelato:
     company: जिलेटो
     text: React Native में मोबाइल डेवलपमेंट।
+    replaces: {company: ae28e88c}
   exp.harness:
     text: सभी प्रमुख मोबाइल प्लेटफ़ॉर्म और उससे आगे के लिए Feature Flag SDK परिवार के प्रमुख डेवलपर; ग्राहकों और भागीदारों में AWS, Google और बैंक शामिल थे। साझा मूल्यांकन इंजन और प्लेटफ़ॉर्म-विशिष्ट इडियोमैटिक API वाले SDK जारी किए; सात भाषाओं और चार पैकेज इकोसिस्टम में रिलीज़ इंजीनियरिंग का स्वामित्व संभाला।
   exp.enreach:
@@ -33,30 +36,37 @@ positions:
     place: नोवी सैड, सर्बिया
     text: 'ग्लोबेक्स डेटा (कनाडा, स्विट्जरलैंड) के लिए सुरक्षित मैसेजिंग, मेल और सूट क्लाइंट्स (सिक्योर: सिक्योरमैसेंजर, सिक्योरमेल, सिक्योरसूट) और बसराइड प्लेटफॉर्म का मोबाइल क्लाइंट।'
     line: '- **{role} — {company}**{url}, {place} · {dates}। {text} *{tech_label}: {tech}.*'
+    replaces: {role: 2e0fedda, place: 633f2fb6}
   exp.leica:
     role: सॉफ्टवेयर इंजीनियर
     place: हीरब्रग, स्विट्ज़रलैंड
     text: 'लाइका 3D लेज़र स्कैनर्स के लिए Android और iOS ऐप्स: Bluetooth और वाई-फ़ाई पर रियल-टाइम हार्डवेयर संचार, डेटा प्रोसेसिंग और सिंक्रोनाइज़ेशन; पार्टनर: Autodesk. मौजूदा टैबलेट एप्लिकेशन में स्मार्टफ़ोन सपोर्ट जोड़ा; डिफ़ेक्ट्स ठीक किए और कोडबेस को ऑप्टिमाइज़ किया।'
+    replaces: {role: 0e7e3881, place: 3409e886}
   exp.bosch:
     url: ' (बॉश.आरएस)'
     tech: एंड्रॉइड, जावा
     text: 'कनेक्टेड व्हीकल्स SDK: OBD2 बस के साथ रीयल-टाइम Bluetooth संचार और उच्च-प्रदर्शन डेटा प्रोसेसिंग और पर्सिस्टेंस।'
+    replaces: {url: 28d1d5c7, tech: 1642b184}
   exp.deploy:
     company: डिप्लॉय इंक.
     tech: एंड्रॉइड, जावा
     text: एंड्रॉइड टीम का नेतृत्व किया।
+    replaces: {company: 42ade019, tech: 1642b184}
   exp.youngculture:
     role: वरिष्ठ सॉफ्टवेयर इंजीनियर, मोबाइल टीम
     place: बेलग्रेड, सर्बिया (यंगकल्चर एजी, ज़्यूरिख के लिए)
     text: 'स्विसकॉम टीवी एंड्रॉइड क्लाइंट (03-11/2013), जिसे प्रोजेक्ट लीड ने एक अपूरणीय टीम सदस्य बताया। फेलर केएनएक्स और ज़ेप्ट्रियन (12/2013-06/2014, सोफिस्टिकोड एजी के साथ): दोनों iOS ऐप्स को समय पर एंड्रॉइड पर पोर्ट किया। मोबाइल EEG सिस्टम (mBrainTrain Smarting, 2013) के लिए पहले मोबाइल एंड्रॉइड ऐप में भी योगदान दिया।'
     line: '- **{role} — {company}**{url}{place} · {dates}। {text} *{tech_label}: {tech}.*'
+    replaces: {role: 8cca4cd7, place: d22cb102}
   exp.tehnicom:
     role: वरिष्ठ डेवलपर, एंड्रॉइड और वेब
     company: टेक्निकॉम सॉल्यूशंस
     tech: एंड्रॉइड, जावा, वेब
     text: 'सर्बिया और यूनाइटेड किंगडम में प्रमुख क्लाइंट परियोजनाओं पर लीड डेवलपर: सर्बियाई मीडिया के लिए एंड्रॉइड ऐप्स और वेब परियोजनाएँ।'
+    replaces: {role: ff0a6159, company: 9065fca1, tech: 0aeeb2d3}
   exp.redelf:
     company: रेड एल्फ
     tech: Kotlin, एंड्रॉइड
     text: ओपन-सोर्स एंड्रॉइड और मोबाइल टूलिंग (Android-Toolkit और अन्य)।
     line: '- **{role} — {company}**{url}, {place} · {dates}। {text} *{tech_label}: {tech}।*'
+    replaces: {company: c24a042b, tech: 358a8353}

@@ -15,20 +15,24 @@ positions:
     text: Android 15（AOSP）ベースのオペレーティングシステムプロジェクト：システムイメージおよびビルド設定からシステム権限アプリおよびサービスに至るまで、OSのフルカスタマイズを実施。VPNおよびセキュリティ統合、デバイスプロビジョニング、OTAシステムアップデートをHelixOTAにて提供（A/B update_engineイメージ、AVB / dm-verity、段階的ロールアウト対応）。
     line: '- **{role} ― {company}**{url}{place} · {dates}。{text} *{tech_label}: {tech}。*'
     range: '{start} - {end}'
+    replaces: {company: d605e5ac, place: d6b8e275, tech: 51e65637}
   exp.increment:
     role: ソフトウェアエンジニア（契約社員、パートタイム）
     text: Yunoアプリケーションの開発に携わる。
     line: '- **{role} — {company}**{url}、{place}　·　{dates}。{text}*{tech_label}：{tech}。*'
+    replaces: {role: 7e570d62}
   exp.gelato:
     role: モバイル開発者 (React Native)
     tech: React Native, TypeScript
     text: React Nativeにおけるモバイル開発。
+    replaces: {role: 35c3e459, tech: a0e9d9ef}
   exp.harness:
     place: ベオグラード、セルビア
     tech: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby
     text: 主要モバイルプラットフォームすべておよびそれ以外向けの Feature Flag SDK ファミリーのリード開発者。顧客およびパートナーには AWS、Google、銀行が含まれる。共通評価エンジンと各プラットフォームにイディオマチックな API を備えた SDK を提供。7 言語および 4 つのパッケージエコシステムにおけるリリースエンジニアリングを統括。
     line: '- **{role} — {company}**{url}、{place} · {dates}。{text} *{tech_label}: {tech}.*'
     tech_label: Tech
+    replaces: {place: 4737b673, tech: c66e249c}
   exp.enreach:
     text: 欧州のクラウドテレフォニーおよびユニファイドコミュニケーションソフトウェアグループであるEnreachにおいて、Android開発をリード。
     line: '- **{role} — {company}**{url}{place} · {dates}。{text} *{tech_label}: {tech}*'
@@ -37,16 +41,19 @@ positions:
     place: ノヴィ・サド、セルビア
     text: Globex Data（カナダ、スイス）向けのセキュアなメッセージング、メール、スイートクライアント（Sekur：SekurMessenger、SekurMail、SekurSuite）およびBusRideプラットフォームのモバイルクライアントを開発。
     line: '- **{role} — {company}**{url}、{place}　·　{dates}。{text} *{tech_label}: {tech}。*'
+    replaces: {role: 8819da0a, place: 9b18eb7a}
   exp.leica:
     url: ''
     place: レカ・ジオシステムズ（leica-geosystems.com）、ヘルブルック、スイス
     text: Leica 3Dレーザースキャナー向けAndroidおよびiOSアプリ：BluetoothおよびWi-Fiを介したリアルタイムハードウェア通信、データ処理および同期；パートナー：Autodesk。既存のタブレットアプリケーションにスマートフォン対応を追加；不具合を修正し、コードベースを最適化。
     line: '- **{role} — {company}**{url}{place} · {dates}。{text} *{tech_label}: {tech}。*'
+    replaces: {url: 3a3adfdd, place: ca9d64af}
   exp.bosch:
     role: Android SDK デベロッパー
     place: ベオグラード、セルビア
     text: コネクテッドビークル SDK：OBD2 バスとのリアルタイム Bluetooth 通信、および高性能データ処理と永続化を担当。
     line: '- **{role} — {company}**{url}、{place} · {dates}。{text} *{tech_label}: {tech}*'
+    replaces: {role: '40280758', place: 4737b673}
   exp.deploy:
     text: Androidチームをリードした。
   exp.youngculture:
@@ -56,8 +63,10 @@ positions:
     place: ベオグラード、セルビア
     text: セルビアおよびイギリスにおける主要クライアントプロジェクトのリード開発者を担当：セルビアのメディア向けAndroidアプリおよびWebプロジェクト。
     line: '- **{role} — {company}**{url}{place} · {dates}。{text} *{tech_label}：{tech}。*'
+    replaces: {place: 56291c46}
   exp.redelf:
     role: 創業者、自営業
     text: オープンソースのAndroidおよびモバイルツール（Android-Toolkitなど）の開発。
     line: '- **{role} — {company}**{url}、{place} · {dates}。{text} *{tech_label}: {tech}*'
     tech_label: 技術仕様
+    replaces: {role: e70fc8ea}

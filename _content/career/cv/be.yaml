@@ -11,6 +11,7 @@ positions:
   exp.svord:
     tech: AOSP 15, платформа Android, Kotlin, Java, Go, SELinux, VPN, OTA, ADB
     text: 'Праект базавай аперацыйнай сістэмы Android 15 (AOSP): поўная кастамізацыя АС, ад сістэмнага вобраза і канфігурацыі зборкі да прывілеяваных сістэмных праграм і службаў. Інтэграцыя VPN і бяспекі, забеспячэнне прылад і абнаўленні сістэмы па паветры (OTA), якія пастаўляюцца з HelixOTA (вобразы update_engine A/B, AVB / dm-verity, паэтапнае разгортванне).'
+    replaces: {tech: 2b6dd844}
   exp.increment:
     text: Праграма Yuno.
   exp.gelato:

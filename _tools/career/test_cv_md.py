@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> _tools
@@ -27,12 +28,12 @@ class CvMd(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(cp.cv_path(cp.REPO, lang), target)
 
-    def run_all(self, *args):
-        """The worst exit code over LANGS, and the output."""
+    def run_all(self, *args, langs=None):
+        """Exit code and output of one run over LANGS."""
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            codes = [cv_md.main(["--root", str(self.root), "--lang", lang, *args]) for lang in LANGS]
-        return max(codes), out.getvalue()
+        with contextlib.redirect_stdout(out), mock.patch.object(cv_md, "LOCALES", langs or LANGS):
+            code = cv_md.main(["--root", str(self.root), *args])
+        return code, out.getvalue()
 
     def edit(self, rel, old, new):
         path = self.root / rel
@@ -74,15 +75,57 @@ class CvMd(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("Led an Android team", out)
 
-    def test_undetermined_is_never_a_pass(self):
-        for rel, old, new in ((f"{cv_md.DATA}/en.yaml", "exp.bosch:", "exp.bsoch:"),
-                              (f"{cv_md.DATA}/en.yaml", "tech_label: Tech\n", ""),
-                              (f"{cv_md.DATA}/fr.yaml", r"positions:\n", "positions:\n  exp.unknown:\n    text: x\n"),
-                              ("_content/docs/cv.md", r"(- \*\*.*Bosch)", r"\n\1")):
-            with self.subTest(old):
+    def test_closing_a_job_closes_it_in_every_language(self):
+        for company in ("Svord Industries", "TN-TECH"):
+            self.edit("_content/career/profile.yaml", rf'(company: {company}\n(?:.*\n)*?    end: )""\n    current: true',
+                      r'\1"2031-06"\n    current: false')
+        self.assertEqual(self.run_all("--write")[0], 0)
+        for lang in LANGS:
+            ends = [cp.dated_lines(new, lang)[0][0][2][1] for _, new in self.changed(lang)]
+            self.assertEqual(ends, ["2031-06"] * 2, lang)
+
+    def test_order_is_the_english_one(self):
+        self.edit(f"{cv_md.DATA}/en.yaml", r"(  exp\.deploy:\n    text: .*\n)((?:.*\n)*)", r"\2\1")
+        self.assertEqual(self.run_all("--write")[0], 0)
+        for lang in LANGS:
+            last = cp.dated_lines(cp.read(cp.cv_path(self.root, lang)), lang)[0][-1]
+            self.assertEqual(last[2], ("2014-09", "2016-04"), lang)  # Deploy Inc.
+
+    def test_source_edit_hidden_by_the_cv_wording_is_reported(self):
+        self.edit(f"{cv_md.DATA}/fr.yaml", r"  exp\.bosch:\n",
+                  f"  exp.bosch:\n    url: ' (bosch.example)'\n    replaces: {{url: '{cv_md.checksum(' (bosch.rs)')}'}}\n")
+        self.assertEqual(self.run_all("--write")[0], 0)
+        self.edit("_content/career/profile.yaml", "https://bosch.rs", "https://bosch.com")
+        rc, out = self.run_all("--write")
+        self.assertEqual(rc, 1)
+        self.assertIn("fr.yaml: exp.bosch.url: the source is now ' (bosch.com)'", out)
+
+    def test_undetermined_writes_nothing(self):
+        en, profile, cv = f"{cv_md.DATA}/en.yaml", "_content/career/profile.yaml", "_content/docs/cv.md"
+        for rel, old, new in (
+                (en, "exp.bosch:", "exp.bsoch:"),
+                (en, "tech_label: Tech\n", ""),
+                (en, "text: Led the Android team.", "txet: Led the Android team."),
+                (en, "text: Led the Android team.", "text: Led the Android team.\n    colour: red"),
+                (en, "text: Led the Android team.", "text: |\n      Led\n      the team"),
+                (en, "text: Led the Android team.", "text: Led the Android team.\n    role: Boss"),
+                (en, r"\{tech_label\}", "{}"),
+                (f"{cv_md.DATA}/fr.yaml", r"positions:\n", "positions:\n  exp.unknown:\n    text: x\n"),
+                (profile, '"2018-01"', '"2018-13"'),
+                (cv, r"(- \*\*.*Bosch)", r"\n\1"),
+                (cv, "2025 - Present", "2025 - now"),
+                (cv, "^", "\u2028\n")):
+            with self.subTest(new):
                 before = (self.root / rel).read_text(encoding="utf-8")
                 self.edit(rel, old, new)
-                self.assertEqual(self.run_all()[0], 2)
+                self.edit("_content_fr/docs/cv.md", "Bosch", "Bosh")  # a difference that --write would repair
+                rc, out = self.run_all("--write")
+                self.assertEqual(rc, 2, out)
+                self.assertIn("nothing written", out)
+                self.assertIn("Bosh", cp.read(self.root / "_content_fr/docs/cv.md"))
+                if rel == cv:
+                    self.assertEqual(self.run_all()[0], 1)  # a difference outranks, and later languages are still read
+                self.edit("_content_fr/docs/cv.md", "Bosh", "Bosch")
                 (self.root / rel).write_text(before, encoding="utf-8")
 
 
