@@ -1,0 +1,21 @@
+{
+"lang":"ko","reviewed_on":"2026-12-28","native_speaker_review":false,"site_ref":"v2.1.5 906a26c6fe3a",
+"files_sha256":{"cover-letter/ko/index.html": "094955fe9d1443073197d1a985f5ee7d48276eee8ad5939c45dc1c293a1884b1", "expertise/android/ko/index.html": "79088ef6a151d0e4724096a89be99e5a56cef5045dcbb19dca935f3b9199d672", "expertise/mobile/ko/index.html": "7595d5f04aa099e89d6648bf6cd39db3d9f95f13038f62eedbf0747d8a6c283b", "umbrella:_content_ko/docs/cv.md": "bd1169be28002b88428a2e8231e0bf1c0b48925d09dd20182e0af56230450995"},
+"cover_letter":{"verdict":"FAIL","reviewed_text_sha256":"520233e91a66cc9d287c0b119b11d9aefa44e31a154f5a685bed17c5961d6f34","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "FAIL", "accuracy": 4, "fluency": 3, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "major", "where": "p1", "found": "C++이 저의", "correction": "C++가 저의", "why": "Wrong subject particle: C++ is read 'peulleoseu' and ends in a vowel, so it takes 가."},
+  {"severity": "major", "where": "p1", "found": "Retrofit와 OkHttp", "correction": "Retrofit과 OkHttp", "why": "Wrong particle: Retrofit (레트로핏) ends in a consonant, so it takes 과."},
+  {"severity": "major", "where": "p1", "found": "Kotlin Multiplatform가 포함됩니다", "correction": "Kotlin Multiplatform이 포함됩니다", "why": "Wrong subject particle: Multiplatform (멀티플랫폼) ends in a consonant, so it takes 이."},
+  {"severity": "minor", "where": "p2", "found": "각 플랫폼에서 관용적인 API를 갖춘 공유 평가 엔진을 중심으로 구축되었습니다", "correction": "공유 평가 엔진을 중심으로 구축되었고 각 플랫폼에 맞는 관용적인 API를 제공합니다", "why": "The Korean attaches the idiomatic API to the engine, while the source attributes it to the SDKs."},
+  {"severity": "minor", "where": "p2", "found": "수석 개발자", "correction": "리드 개발자", "why": "수석 usually denotes a seniority rank rather than the lead role on a project."},
+  {"severity": "minor", "where": "p3", "found": "앱을 작업했으며", "correction": "앱 개발에 참여했으며", "why": "앱을 작업하다 is a literal, unidiomatic rendering of 'worked on apps'."},
+  {"severity": "minor", "where": "p4", "found": "Lead Android 개발자였고", "correction": "리드 Android 개발자였고", "why": "The title is left half in English while the neighbouring titles use 리드."},
+  {"severity": "minor", "where": "p5", "found": "현대 정보 기술 M.Sc. 학위", "correction": "현대 정보 기술 석사(M.Sc.) 학위", "why": "The degree has a standard Korean name, 석사, which readers expect."},
+  {"severity": "minor", "where": "p6", "found": "이 편지에 관한 자세한 내용은", "correction": "이 편지에서 소개한 경력에 관한 자세한 내용은", "why": "The Korean says details about the letter itself, not the detail behind what it describes."}]}]},
+"increment_loop":{"verdict":"PASS","reviewed_text_sha256":"6f6572dd9a892542157eaf58dec53070a50ac049ef5c9633d4e8d86d1ab47409","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "cv", "found": "안드로이드, Kotlin", "correction": "Android, Kotlin", "why": "Android is in Latin script everywhere else, including the other entries for this job."},
+  {"severity": "minor", "where": "cv", "found": "유노(Yuno) 애플리케이션", "correction": "Yuno 애플리케이션", "why": "The product name is written differently from the experience entry for the same job."}]}]}
+}

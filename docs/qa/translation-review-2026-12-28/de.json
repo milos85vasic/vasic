@@ -1,0 +1,21 @@
+{
+"lang":"de","reviewed_on":"2026-12-28","native_speaker_review":false,"site_ref":"v2.1.5 906a26c6fe3a",
+"files_sha256":{"cover-letter/de/index.html": "a81e5f39fbca27c668d4dd68c609b51d0c3eede3854bf4dac0c9ec2a77d1f787", "expertise/android/de/index.html": "71d953abc5d97fab1552cab28ac78858881493eb957c861722ab4cc3433a1ab7", "expertise/mobile/de/index.html": "8a26a1c29eb149a3287da1ba39e0650e8b1149107c40fd6ef0777e8247830072", "umbrella:_content_de/docs/cv.md": "101bfeb174f9fbbd18426223a47b4e8995a4b1eaf5a9c115147e44774530114c"},
+"cover_letter":{"verdict":"FAIL","reviewed_text_sha256":"d16485771118b7ab3879cda8c8ada12204fdfa5eab9b31ac5b0fce8a833e6999","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": ["minor awkward phrasing in a few sentences"]},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "FAIL", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "major", "where": "p1", "found": "Ich bewerbe mich auf eine Stelle", "correction": "ich bewerbe mich auf eine Stelle", "why": "After a salutation ending in a comma, German continues in lower case; the capital is a clear spelling error in a cover letter."},
+  {"severity": "minor", "where": "title", "found": "Android und Mobile Engineer", "correction": "Android- und Mobile-Engineer", "why": "The shared compound element needs a suspended hyphen, as the page body already does."},
+  {"severity": "minor", "where": "description", "found": "Release Engineering", "correction": "Release-Engineering", "why": "The body spells this term with a hyphen; the spelling should be consistent."},
+  {"severity": "minor", "where": "p1", "found": "Außerdem arbeite ich mit React Native, Flutter und Swift.", "correction": "Außerdem liefere ich Apps mit React Native, Flutter und Swift aus.", "why": "\"Ship with\" means delivering released software; \"arbeite mit\" weakens the claim slightly."},
+  {"severity": "minor", "where": "p2", "found": "Feature Flag SDK-Familie", "correction": "Feature-Flag-SDK-Familie", "why": "German compounds with multi-word elements are hyphenated throughout."},
+  {"severity": "minor", "where": "closing", "found": "Mit freundlichen Grüßen,", "correction": "Mit freundlichen Grüßen", "why": "German uses no comma after the closing formula."}]}]},
+"increment_loop":{"verdict":"FAIL","reviewed_text_sha256":"d8d0848ab6c0de987296789d56c5284045636fbb1fcb57e94d0c16dfa12e3e6b","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "FAIL", "accuracy": 3, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "major", "where": "cv", "found": "befristet, Teilzeit", "correction": "auf Vertragsbasis, Teilzeit", "why": "\"Befristet\" means fixed-term, which the source does not say, and it contradicts the other two places."},
+  {"severity": "minor", "where": "entry", "found": "Software Engineer (Vertrag, Teilzeit) — Sept. 2023", "correction": "Software Engineer (auf Vertragsbasis, Teilzeit) — Sept. 2023", "why": "The bare noun \"Vertrag\" is a literal rendering and not idiomatic as an employment type."},
+  {"severity": "minor", "where": "timeline", "found": "Increment Loop — Software Engineer (Vertrag, Teilzeit)", "correction": "Increment Loop — Software Engineer (auf Vertragsbasis, Teilzeit)", "why": "Same unidiomatic literal rendering of \"contract\"."},
+  {"severity": "minor", "where": "entry", "found": "Sept. 2023 – Heute", "correction": "Sept. 2023 – heute", "why": "The adverb \"heute\" is written in lower case in a date range."},
+  {"severity": "minor", "where": "cv", "found": "09/2023 – Gegenwart", "correction": "09/2023 – heute", "why": "\"Gegenwart\" is a literal rendering; German CVs use \"heute\", as the entry does."}]}]}
+}
