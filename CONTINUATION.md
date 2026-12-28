@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-28T04:48:31Z
+    Last-Updated: 2026-12-28T23:33:26Z
     Synced-Commit: 533b8b4bf46f
     Authority-Root: submodules/constitution
 
@@ -534,6 +534,14 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-29 (milosvasic.ru pin bump 3416818b24d3 -> 611107dccc9c and the CV sources of site 2.1.6; branch `task/v216-translation-corrections`; VSC-436)
+
+Bump of the `milosvasic.ru` gitlink to site `main`, ff-only, 0 divergent / 9 ahead: site PR #37 (release v2.1.6, merge `7c5c3cae658a`) and PR #38 (its docs). Tag `v2.1.6` is `467e5a74e19e`; the pin is past the tag. 2.1.6 has 26 translation corrections. The German and Japanese CV sources on this branch belong to it: three German jobs and two Japanese ones say contract, not fixed-term.
+
+Read on 2026-12-29: `main` and the tag are equal on GitHub and GitFlic (`milosvasic.net.v2` is the same GitHub repository); Pages run 52408948901 for the pinned commit succeeded; all 705 live sitemap pages answer 200 and show `v2.1.6`. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved.
+
+Open: the German, Korean and Kazakh cover letters still fail the translation review; 48 held-back corrections wait for a working translation route (VSC-566, VSC-564); native review (VSC-510); `pre-push-gates.sh --install` puts the hook in the wrong folder in a git worktree (VSC-567). Record: `docs/qa/translation-review-2026-12-28-v2.1.6/`. Re-derive, do not quote.
 
 ## UPDATE 2026-12-28 (milosvasic.ru pin bump 2824c2a94688 -> 3416818b24d3 and cover-letter tooling; branch `task/v215-cover-letter-tooling`; VSC-436)
 
