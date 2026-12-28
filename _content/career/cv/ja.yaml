@@ -1,0 +1,63 @@
+schema: career.cv.v1
+lang: ja
+line: '- **{role} — {company}**{url}、{place} · {dates}。{text} *{tech_label}: {tech}。*'
+month: '{y}年{m}月'
+year: '{y}年'
+range: '{start} – {end}'
+present: 現在
+tech_label: 技術
+tech_sep: 、
+positions:
+  exp.svord:
+    company: スヴォード・インダストリーズ
+    place: カザフスタン、リモート
+    tech: AOSP 15、Androidプラットフォーム、Kotlin、Java、Go、SELinux、VPN、OTA、ADB
+    text: Android 15（AOSP）ベースのオペレーティングシステムプロジェクト：システムイメージおよびビルド設定からシステム権限アプリおよびサービスに至るまで、OSのフルカスタマイズを実施。VPNおよびセキュリティ統合、デバイスプロビジョニング、OTAシステムアップデートをHelixOTAにて提供（A/B update_engineイメージ、AVB / dm-verity、段階的ロールアウト対応）。
+    line: '- **{role} ― {company}**{url}{place} · {dates}。{text} *{tech_label}: {tech}。*'
+    range: '{start} - {end}'
+  exp.increment:
+    role: ソフトウェアエンジニア（契約社員、パートタイム）
+    text: Yunoアプリケーションの開発に携わる。
+    line: '- **{role} — {company}**{url}、{place}　·　{dates}。{text}*{tech_label}：{tech}。*'
+  exp.gelato:
+    role: モバイル開発者 (React Native)
+    tech: React Native, TypeScript
+    text: React Nativeにおけるモバイル開発。
+  exp.harness:
+    place: ベオグラード、セルビア
+    tech: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby
+    text: 主要モバイルプラットフォームすべておよびそれ以外向けの Feature Flag SDK ファミリーのリード開発者。顧客およびパートナーには AWS、Google、銀行が含まれる。共通評価エンジンと各プラットフォームにイディオマチックな API を備えた SDK を提供。7 言語および 4 つのパッケージエコシステムにおけるリリースエンジニアリングを統括。
+    line: '- **{role} — {company}**{url}、{place} · {dates}。{text} *{tech_label}: {tech}.*'
+    tech_label: Tech
+  exp.enreach:
+    text: 欧州のクラウドテレフォニーおよびユニファイドコミュニケーションソフトウェアグループであるEnreachにおいて、Android開発をリード。
+    line: '- **{role} — {company}**{url}{place} · {dates}。{text} *{tech_label}: {tech}*'
+  exp.tntech:
+    role: モバイル開発責任者（契約社員、パートタイム）
+    place: ノヴィ・サド、セルビア
+    text: Globex Data（カナダ、スイス）向けのセキュアなメッセージング、メール、スイートクライアント（Sekur：SekurMessenger、SekurMail、SekurSuite）およびBusRideプラットフォームのモバイルクライアントを開発。
+    line: '- **{role} — {company}**{url}、{place}　·　{dates}。{text} *{tech_label}: {tech}。*'
+  exp.leica:
+    url: ''
+    place: レカ・ジオシステムズ（leica-geosystems.com）、ヘルブルック、スイス
+    text: Leica 3Dレーザースキャナー向けAndroidおよびiOSアプリ：BluetoothおよびWi-Fiを介したリアルタイムハードウェア通信、データ処理および同期；パートナー：Autodesk。既存のタブレットアプリケーションにスマートフォン対応を追加；不具合を修正し、コードベースを最適化。
+    line: '- **{role} — {company}**{url}{place} · {dates}。{text} *{tech_label}: {tech}。*'
+  exp.bosch:
+    role: Android SDK デベロッパー
+    place: ベオグラード、セルビア
+    text: コネクテッドビークル SDK：OBD2 バスとのリアルタイム Bluetooth 通信、および高性能データ処理と永続化を担当。
+    line: '- **{role} — {company}**{url}、{place} · {dates}。{text} *{tech_label}: {tech}*'
+  exp.deploy:
+    text: Androidチームをリードした。
+  exp.youngculture:
+    text: Swisscom TV Androidクライアント（2013年3月〜11月）、プロジェクトリーダーから「代替不可能なチームメンバー」と評価。Feller KNXおよびzeptrion（2013年12月〜2014年6月、Sophisticode AGと共同）：両iOSアプリをAndroidへ移植、期限通りに完了。また、モバイルEEGシステム初のAndroidアプリ（mBrainTrain Smarting、2013年）にも貢献。
+    line: '- **{role} ― {company}**{url}、{place} · {dates}。{text} *{tech_label}: {tech}。*'
+  exp.tehnicom:
+    place: ベオグラード、セルビア
+    text: セルビアおよびイギリスにおける主要クライアントプロジェクトのリード開発者を担当：セルビアのメディア向けAndroidアプリおよびWebプロジェクト。
+    line: '- **{role} — {company}**{url}{place} · {dates}。{text} *{tech_label}：{tech}。*'
+  exp.redelf:
+    role: 創業者、自営業
+    text: オープンソースのAndroidおよびモバイルツール（Android-Toolkitなど）の開発。
+    line: '- **{role} — {company}**{url}、{place} · {dates}。{text} *{tech_label}: {tech}*'
+    tech_label: 技術仕様

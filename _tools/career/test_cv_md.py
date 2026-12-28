@@ -48,7 +48,7 @@ class CvMd(unittest.TestCase):
 
     def test_golden_master(self):
         """Generating writes nothing: the repository's files are byte-identical to the output."""
-        self.assertIn("en", LANGS)
+        self.assertEqual(LANGS, sorted(cv_md.LOCALES))
         rc, out = self.run_all()
         self.assertEqual(rc, 0, out)
 
