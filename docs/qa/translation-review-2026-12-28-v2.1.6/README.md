@@ -92,7 +92,8 @@ the quota ended most series before five runs.
 | Style remarks (be, ru, ja, ko, tr and others) | not changed: listed as open minor issues in the JSON files |
 
 **Open in the corrected languages:** Korean `계약직` usually means a fixed-term employee, the same problem as `befristet` and `契約社員`. It is in
-the letter and in three CV jobs. No reviewer agent reported it here; it needs a native speaker (VSC-510).
+the letter and in three CV jobs. No reviewer agent reported it here; it needs a native speaker (VSC-510). The German expertise
+pages still say `(Vertrag)` for Svord Industries and TN-TECH: literal, but not wrong.
 
 **Not covered: es, fr, hi, sr, zh.** They passed the first review and were not changed. All five still have a bare "M.Sc."; es, fr and sr also have
 "Staff Software Engineer" without a translation, and sr a doubtful salutation. These are the defects fixed above, left for a later release.
