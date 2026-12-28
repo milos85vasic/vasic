@@ -14,21 +14,26 @@ The review of v2.1.5 led to 74 corrections. **Operator decision of 2026-12-28: s
 are hand edits, which canon 11.4.255(a) and 11.4.256(e) forbid, and are held back (VSC-566). All 15 Kazakh corrections are among them, so the
 Kazakh letter stays as in v2.1.5.
 
+**All nine letters keep some of the 40 errors**, also those with a PASS.
+
 The 34 are 28 strings in eight letters, five CV lines (three German, two Japanese) and the Increment Loop entry of the German Android and
-Mobile pages. A script compared each one with the engine answers: 28 stand in an answer as a whole. For the other six, every inserted word
+Mobile pages. A script compared each one with the engine answers: 28 stand in an answer as a whole (HTML entities, direction marks and one
+Arabic vowel sign aside). For the other six, every inserted word
 comes from one answer, and the rest of the sentence is the text already published.
 
 ## Read before approving the release
 
-- **Three letters still have a FAIL from reviewer B: German, Korean and Kazakh.** 11.4.256(d) says a FAIL blocks the release. The four
+- **Three letters still have a FAIL from reviewer B: German, Korean and Kazakh.** 11.4.256(d) says a FAIL blocks the release, and canon gives no
+  exemption ("No escape hatch"), so releasing is an explicit operator decision. The four
   errors behind the German and Korean FAIL are already live in v2.1.5; v2.1.6 neither adds nor fixes them. Their corrections are among the 40.
   - German: capital `Ich` after the comma of the salutation.
   - Korean: three wrong particles, `C++이`, `Retrofit와` and `Kotlin Multiplatform가`.
 - **The engine route is a deviation.** 11.4.255 names groq `llama-3.3-70b-versatile` and mistral `mistral-large-latest`. Both answered with
-  errors, so the text comes from Cohere.
+  errors, so HelixTranslate ran with a Cohere model (`_tools/helixtranslate-local.sh`). No other engine was used.
 - **The engine did not get the exact English of the site.** Each sentence was reworded to remove the ambiguity behind the error, for example
   "software package management ecosystems" for "package ecosystems". In rounds 2 and 3 product names were masked for most languages.
-  An agent chose which answers to use. `engine-output.jsonl` has every text sent and every answer.
+  An agent chose which answers to use. `engine-output.jsonl` has every text sent and every answer; its field
+  `passed_script_check` says whether the answer had the wording that the agent expected.
 
 | Provider and model (tracker item VSC-564) | Result on 2026-12-28 |
 |---|---|
