@@ -5382,3 +5382,13 @@ WHAT: the workshop is frozen since 2026-12-01, so six groups of requirements are
 
 WHAT: 77 of the 95 gaps had no item. Gaps with work left are registered as VSC-527 to VSC-557 and, for the constitution pin, under CON-002 or, for the product, in the private job_seeker tracker (not merged yet). No own item, with the reason: MG-013 accepted by operator decision; MG-016, MG-020, MG-022, MG-024, MG-071, MG-085 and MG-086 passed the later light checks (MV-046, MV-040, MV-042, MV-044, PR-011, PR-026, PR-027); MG-074 is under VSC-526; MG-088 is under VSC-489; MG-089 lists past one-off orders that need no action, except two: D-074 is VSC-542, and D-100 (TestF011Security timeout) is JSK-204, prepared for the job_seeker tracker. PR-043 (the hosted decision model answers) can only be shown inside a session. PROVE: a script finds each MG id of the audit in the title or description of an item of one of the two trackers. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-019, MG-077 (audit kept outside the repository). Roadmap: VSC-436.
 
+## VSC-559 — The umbrella slice check applies the evidence-only exemption
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/pre-review-checklist.sh counted evidence-only ranges against the 400-line slice limit, although the operator decided on 2026-12-27 that pull requests changing only evidence/ are exempt. The product side recorded the decision as data in JSK-130 (job_seeker PR 501); the checker ignored the key. HOW: slice_line_limit_exempt in docs/governance/review-budget.yaml, read from BASE; one other changed path and every line counts. Record: docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md. PROVE: --prove-failure passes with the VSC-559 cases (ev, evmix, evmix300, evcode, addkey and others), the script before the change fails the evidence-only case, and requirement JS-081 is MET on main. OWNER: agent. Roadmap: VSC-436.
+
