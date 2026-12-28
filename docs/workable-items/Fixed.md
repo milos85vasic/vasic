@@ -6371,3 +6371,69 @@ The untracked or unreferenced file docs/BUILD-2026-11-20.md needs a disposition:
 
 OPERATOR DECISION 2026-12-22: ARCHIVE IT (ballot answer). The only tracked file of that name was docs/plans/2026-11-19-milosvasic-ru-rework/BUILD-2026-11-20.md (no file exists at docs/BUILD-2026-11-20.md); moved with git mv to docs/archive/plans/2026-11-19-milosvasic-ru-rework/BUILD-2026-11-20.md with an archive header, indexed in docs/archive/INDEX.md, docs-chain context updated. Nothing deleted. Closure evidence class: documentary (operator decision plus file move); no live reproduction applies.
 
+## VSC-500 — Release v2.1.3 of milosvasic.ru is not shipped: old CV URLs still serve the full CV and the old chronology
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the live site still answers 200 for the full-form CV PDF and the old English CV text carries the old Harness and Increment Loop lines; site PR #31 and umbrella PRs #224 and #226 are open and no v2.1.3 tag exists. ACCEPTANCE: merge in the RELEASING.md order, annotated tag on every host, GitHub release page answers 200, the live CV URLs serve the current CV, check_unlinked_cv_pdfs.py exits 0 against the live site. Audit rows MG-001, MG-002 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-501 — Hindi spelling of Android is mixed on the site and in the Hindi CV (two spellings in use)
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator-approved Hindi spelling is the one with the long vowel sign; a count over the site main branch and the umbrella tree still finds the other spelling many times and a live Hindi expertise page mixes both. ACCEPTANCE: git grep for the wrong spelling returns nothing outside CHANGELOG.md in milosvasic.ru and the umbrella, the Hindi CV PDF contains none, the live Hindi Android page shows zero. Audit row MG-003. Roadmap: VSC-436.
+
+## VSC-527 — CV: the Harness position must read 05/2021 - 07/2022 in the source and in every published CV
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator decided the end month on 2026-12-27; profile.yaml on main still ends the position at 2024-12 and the served English CV was built from it. PROVE: _content/career/profile.yaml has exp.harness start 2021-05 and end 2022-07, and pdftotext of all published CV PDFs (language CVs and the two specialised ones) shows 05/2021 - 07/2022 and never 12/2024 on the Harness line. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-012, MG-010 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-528 — CV: the Increment Loop position (09/2023 - Present) is missing, and the live CV check on main still bans its name
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator decided on 2026-12-27 that the position is listed. profile.yaml and the English CV on main do not hold it, and _tools/career/check_unlinked_cv_pdfs.py lists Increment Loop as forbidden text, so the check would fail a correct release. PROVE: git grep finds the position in profile.yaml with start 2023-09 and no end, every published CV PDF shows it, and check_unlinked_cv_pdfs.py with its unit tests passes on a CV that names it and still refuses the old chronology. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-013 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-529 — Site: remove the public cover letter PDFs in all 15 languages
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: operator decision 2026-12-27. The files downloads/Milos_Vasic_Cover_Letter_<LANG>.pdf are still served (EN and DE answered 200 when this item was written). PROVE: curl -s -o /dev/null -w '%{http_code}' https://milosvasic.ru/downloads/Milos_Vasic_Cover_Letter_<LANG>.pdf gives 404 for each language, and no page links to them. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-015, MG-012 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-530 — Site: delete the five legacy downloads/src/cover-letter*.md files
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: operator decision 2026-12-27. The files are still tracked on the site main branch. PROVE: git -C milosvasic.ru ls-files | grep -c '^downloads/src/cover-letter' prints 0 on main. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-016 (audit kept outside the repository). Roadmap: VSC-436.
+
