@@ -6437,14 +6437,3 @@ WHAT: operator decision 2026-12-27. The files downloads/Milos_Vasic_Cover_Letter
 
 WHAT: operator decision 2026-12-27. The files are still tracked on the site main branch. PROVE: git -C milosvasic.ru ls-files | grep -c '^downloads/src/cover-letter' prints 0 on main. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-016 (audit kept outside the repository). Roadmap: VSC-436.
 
-## VSC-531 — Site: publish an Android and Mobile cover letter in all 15 languages
-
-**Status:** Implemented (→ Fixed.md)
-**Type:** Feature
-**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
-**Severity:** medium
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: operator decision 2026-12-27. Only the generic AI Engineer letter exists; /cover-letter/ answers 404. The translations are owed and need an independent language review (canon 11.4.256). PROVE: https://milosvasic.ru/cover-letter/ and /cover-letter/<lang>/ for the 14 other languages answer 200, with the review record committed. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-017, MG-014 (audit kept outside the repository). Roadmap: VSC-436.
-

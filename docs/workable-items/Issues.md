@@ -5030,6 +5030,16 @@ WHAT: the Android and AI CVs exist in English only as requested and nothing reco
 
 WHAT: in a clone without submodules, scripts/continuation-check.sh exits 1 with 36 DRIFT and 3 UNDET rows (37 DRIFT on main 533b8b4b; the extra one was a commit that did not update CONTINUATION.md). Measured 2026-12-27: every one of the 36 is a C5 row for a script path inside a submodule that is not initialised. C5 reports DRIFT when the first path segment exists, and an uninitialised submodule leaves an empty directory there. The state in a full checkout was not measured. ACCEPTANCE: C5 reports UNDET, naming the submodule, when the path lies in an uninitialised gitlink; a missing script in an initialised submodule is still DRIFT; a paired proof covers both; the result of a full-checkout run is recorded and any real drift is fixed. Roadmap: VSC-436.
 
+## VSC-531 — Site: publish an Android and Mobile cover letter in all 15 languages
+
+**Status:** Queued
+**Type:** Feature
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: operator decision 2026-12-27. Only the generic AI Engineer letter exists; /cover-letter/ answers 404. The translations are owed and need an independent language review (canon 11.4.256). PROVE: https://milosvasic.ru/cover-letter/ and /cover-letter/<lang>/ for the 14 other languages answer 200, with the review record committed. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-017, MG-014 (audit kept outside the repository). Roadmap: VSC-436. UPDATE 2026-12-28: the 15 pages are live since site v2.1.5 and answer 200. STILL OWED: the review record of canon 11.4.256(d), a stored PASS/FAIL verdict with scores and issues per language. The release shipped without it. The letters were machine translated with DeepSeek and then corrected by agents by hand, which 11.4.256(e) does not allow; three review rounds on milosvasic.ru PR 35 gave one verdict for all letters. The 14 Increment Loop texts of site v2.1.4 were written by an agent and have no such record either. NEXT: run scripts/translation/review-translations.sh with a reviewer model other than the translator, commit the verdicts, and fix every FAIL in a new site release.
+
 ## VSC-532 — CV: run a named resume parser over both specialised CV PDFs and keep its output
 
 **Status:** Queued
@@ -5347,7 +5357,7 @@ WHAT: headless Chromium reports 'Transition was skipped' about 4 seconds after a
 **Severity:** low
 **Created-By:** Claude
 
-WHAT: no test fails when exp.increment is dropped from areas/android.yaml, when the Turkish split sentence returns in locales/tr.yaml, or when the compact CSS reaches covers in render/html.py. Wording: exp.increment.b1 says Engineered for a current job; the ar and ko cv.md transliterate Yuno. Stale text: _tests/helixqa/v171-hardcoding-testbank.md still describes the removed Serbian cover-letter PDF. ACCEPTANCE: one failing-first test per gap, and the texts corrected. Roadmap: VSC-436.
+WHAT: no test fails when exp.increment is dropped from areas/android.yaml, when the Turkish split sentence returns in locales/tr.yaml, or when the compact CSS reaches covers in render/html.py; two more were not re-run in round 2: the list spacing in _tools/pdf/build-pdfs.sh and the old Hindi spelling returning in locales/hi.yaml. Wording: exp.increment.b1 says Engineered for a current job; the ar and ko cv.md transliterate Yuno. Stale text: _tests/helixqa/v171-hardcoding-testbank.md still describes the removed Serbian cover-letter PDF. ACCEPTANCE: one failing-first test per gap, and the texts corrected. Roadmap: VSC-436.
 
 ## VSC-563 — CV: the Russian and English levels differ between profile.yaml and the published site
 
