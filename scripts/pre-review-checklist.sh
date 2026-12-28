@@ -138,7 +138,8 @@ if [ "$PROVE" = 1 ]; then
   mk v453 'printf "%s" "$GOODDOC" > "$R/docs/v.md"' $'subj\n\nRoadmap-Item: VSC-1\nco-authored-by: A <a@example.invalid>'
   # --- VSC-559 slice_line_limit_exempt fixtures (operator decision 2026-12-27): exbase declares the key, main does not ---
   G switch -q -c exbase main; mkdir -p "$R/docs/governance" "$R/evidence"; echo old > "$R/evidence/old.txt"
-  printf '# path_prefix: docs/\nslice_line_limit: 50\nslice_line_limit_exempt:\n  # - path_prefix: docs/\n  #   extensions: [txt]\n  - path_prefix: evidence/\n    extensions: [txt, md, json,]\n    filenames: [SHA256SUMS]   # note\n    decision: "x extensions: [sh]"\n  - note: "path_prefix: evidence/"\n    extensions: [log]\nother:\n  - path_prefix: docs/\n    extensions: [txt]\n' > "$R/docs/governance/review-budget.yaml"
+  seq 1 90 > "$R/evidence/long.txt"; { echo "#!/bin/sh"; seq 1 89; } > "$R/evidence/bang.txt"; seq 1 90 > "$R/evidence/exec.txt"; chmod 755 "$R/evidence/exec.txt"
+  printf '# path_prefix: docs/\nslice_line_limit: 50\nslice_line_limit_exempt:\n  # - path_prefix: docs/\n  #   extensions: [txt]\n  - path_prefix: evidence/\n    extensions: [txt, md, json,]\n    filenames: [SHA256SUMS]   # note\n    decision: "x extensions: [sh]"\n  - note: "path_prefix: evidence/"\n    extensions: [log]\n  - path_prefix: evidence/\n    extensions: [csv] and more\nother:\n  - path_prefix: docs/\n    extensions: [txt]\n' > "$R/docs/governance/review-budget.yaml"
   G add -A; G commit -q -m exbase; EXB=$(G rev-parse HEAD); cp "$R/docs/governance/review-budget.yaml" "$W/exkey.yaml"
   mkx() { G switch -q -c "$1" "$2"; mkdir -p "$R/evidence/x" "$R/docs/governance"; eval "$3"; G add -A; G commit -q -m "$MSG"; } # DANGER-OK: eval runs only fixed fixture-writer literals defined in this --prove-failure block, never external input
   mkx ev exbase 'seq 1 90 > "$R/evidence/x/a.txt"'
@@ -157,6 +158,11 @@ if [ "$PROVE" = 1 ]; then
   mkx evren exbase 'mkdir -p "$R/scripts"; mv "$R/evidence/old.txt" "$R/scripts/old.txt"; seq 1 90 > "$R/evidence/x/a.txt"'
   mkx evjs exbase 'seq 1 90 > "$R/evidence/x/run.js"'
   mkx evnopre exbase 'seq 1 90 > "$R/evidence/x/a.log"'
+  mkx evmod exbase 'seq 101 190 > "$R/evidence/long.txt"'
+  mkx evdel exbase 'git -C "$R" rm -q evidence/long.txt'
+  mkx evunbang exbase 'seq 101 190 > "$R/evidence/bang.txt"'
+  mkx evunexec exbase 'seq 101 190 > "$R/evidence/exec.txt"; chmod 644 "$R/evidence/exec.txt"'
+  mkx evtext exbase 'seq 1 90 > "$R/evidence/x/a.csv"'
   mkx evcomma exbase 'seq 1 90 > "$R/evidence/x/a.txt,md"'
   mkx evdot exbase 'seq 1 90 > "$R/evidence/x/.txt"'
   mkx evempty exbase 'seq 1 90 > "$R/evidence/x/a."'
@@ -247,6 +253,11 @@ if [ "$PROVE" = 1 ]; then
   chk "VSC-559 evren: evidence renamed out of evidence/ is not exempt" 0 exf "$EXB" evren 92
   chk "VSC-559 evjs: .js is not .json" 0 exf "$EXB" evjs 90
   chk "VSC-559 evnopre: an entry without its own path_prefix exempts nothing" 0 exf "$EXB" evnopre 90
+  chk "VSC-559 evmod: modified evidence is exempt" 0 ex "$EXB" evmod
+  chk "VSC-559 evdel: deleted evidence is exempt" 0 ex "$EXB" evdel
+  chk "VSC-559 evunbang: a #! file turned into data is not exempt" 0 exf "$EXB" evunbang 180
+  chk "VSC-559 evunexec: an executable turned into data is not exempt" 0 exf "$EXB" evunexec 180
+  chk "VSC-559 evtext: a list followed by text is not read" 0 exf "$EXB" evtext 90
   chk "VSC-559 evcomma: a name ending .txt,md does not match the list" 0 exf "$EXB" evcomma 90
   chk "VSC-559 evdot: a file named only .txt is not exempt" 0 exf "$EXB" evdot 90
   chk "VSC-559 evempty: an empty extension never matches a trailing comma" 0 exf "$EXB" evempty 90

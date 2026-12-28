@@ -13,8 +13,9 @@ review_round_cap: 3                 # (H.5) default 3, never above 5; critical-s
 reviewer_mutant_cap: 15             # (H.2) round-1 reviewer-authored mutants, at most this many
 slice_line_limit: 400               # (H.1) split a slice of more than this many changed lines before round 1
 # (H.1) exemption, operator decision 2026-12-27 (docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md, VSC-559; same key as
-# job_seeker, JSK-130): a range whose EVERY changed path has this prefix and one of these extensions or names is not counted; one other path and every
-# line counts. Read by scripts/pre-review-checklist.sh from BASE, never from the pull request's own HEAD.
+# job_seeker, JSK-130): a range is not counted when EVERY changed path has this prefix, has one of these extensions or names, has git mode
+# 100644 and does not start with "#!". One other path and every line counts. Read by scripts/pre-review-checklist.sh from BASE, never from
+# the pull request's own HEAD. Keep each list on one line; do not write a line that looks like one of these keys inside a longer text.
 slice_line_limit_exempt:
   - path_prefix: evidence/
     extensions: [txt, md, json, png, jpg, log, results, sha256, yaml, yml]
