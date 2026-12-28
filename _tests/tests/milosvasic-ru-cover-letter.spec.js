@@ -18,7 +18,9 @@ test.describe('milosvasic.ru cover letter', () => {
   for (const l of LANGS) {
     test(`${page_(l)} renders, is linked from the home page and links only to live pages`, async ({ page, request }) => {
       const errors = [];
-      page.on('pageerror', (e) => errors.push(e.message));
+      // Chromium reports "Transition was skipped" when a click interrupts the site-wide cross-document
+      // view transition (milosvasic.css); the navigation itself is unaffected.
+      page.on('pageerror', (e) => { if (e.message !== 'Transition was skipped') errors.push(e.message); });
       // The visitor's route: the hero button of the same-language home page.
       await page.goto(MV_BASE + home(l));
       const button = page.locator(`a.od-btn[href="${page_(l)}"]`);
