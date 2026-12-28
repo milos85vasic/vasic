@@ -1,24 +1,25 @@
 {
 "lang":"ko","reviewed_on":"2026-12-28","native_speaker_review":false,
-"files_sha256":{"cover-letter/ko/index.html": "e4963cbd2d6081fa5dfc079a53df39c189ad5a2590a3681629324ccd968bd408", "expertise/android/ko/index.html": "79088ef6a151d0e4724096a89be99e5a56cef5045dcbb19dca935f3b9199d672", "expertise/mobile/ko/index.html": "7595d5f04aa099e89d6648bf6cd39db3d9f95f13038f62eedbf0747d8a6c283b", "umbrella:_content_ko/docs/cv.md": "bd1169be28002b88428a2e8231e0bf1c0b48925d09dd20182e0af56230450995"},
-"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"1efe0dc178b521ae7bba14a9efd3344525ad8415a705ffbd0e4995375072a1f4","reviews":[
+"files_sha256":{"cover-letter/ko/index.html": "fa68e47f587847863a2b6a285154fd6827dab01ac41f6730fca79b6373a4afea", "expertise/android/ko/index.html": "79088ef6a151d0e4724096a89be99e5a56cef5045dcbb19dca935f3b9199d672", "expertise/mobile/ko/index.html": "7595d5f04aa099e89d6648bf6cd39db3d9f95f13038f62eedbf0747d8a6c283b", "umbrella:_content_ko/docs/cv.md": "bd1169be28002b88428a2e8231e0bf1c0b48925d09dd20182e0af56230450995"},
+"cover_letter":{"verdict":"FAIL","reviewed_text_sha256":"f1b9fbcc608c08dfc5a04010f14db13e7f336904dc3dee641684fdd8adea46aa","reviews":[
  {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
- {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
-  {"severity": "minor", "where": "p1", "found": "15년 이상 전문적으로", "correction": "15년 넘게 전문적으로", "why": "The source says 'more than fifteen years'; '이상' strictly means 'fifteen or more', though it is commonly used this way."},
-  {"severity": "minor", "where": "p1", "found": "React Native, Flutter, Swift로도 개발합니다.", "correction": "React Native, Flutter, Swift로도 제품을 개발해 출시합니다.", "why": "'Ship with' implies released products, while the translation only says 'develop'."},
-  {"severity": "minor", "where": "p3", "found": "Bluetooth와 Wi-Fi를 통한 실시간 통신, 데이터 처리 및 동기화를 담당했고, 기존 태블릿 애플리케이션에", "correction": "이 앱들은 Bluetooth와 Wi-Fi를 통한 실시간 통신, 데이터 처리 및 동기화 기능을 갖추고 있었습니다. 또한 기존 태블릿 애플리케이션에", "why": "The source describes these as features of the apps, while '담당했고' slightly strengthens it to personal responsibility."},
-  {"severity": "minor", "where": "p3", "found": "권한 있는 시스템 앱과 서비스", "correction": "특권(privileged) 시스템 앱과 서비스", "why": "'권한 있는' reads as 'authorised'; the Android term 'privileged' is clearer as '특권', though I am not sure the current form is wrong."},
-  {"severity": "minor", "where": "p4", "found": "모바일 개발 책임자(계약직)로 재직 중이며, 제 팀은", "correction": "모바일 개발 책임자(계약직)로 재직 중입니다. 제 팀은", "why": "Two consecutive '-며' clauses with a change of subject make the sentence run on."},
-  {"severity": "minor", "where": "p6", "found": "홈페이지의 연락처 섹션을", "correction": "홈 화면의 연락처 섹션을", "why": "In Korean '홈페이지' usually means the whole website, so the reference to the home page is ambiguous."}
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "FAIL", "accuracy": 4, "fluency": 3, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "major", "where": "p1", "found": "C++이 저의", "correction": "C++가 저의", "why": "C++ is read 'peulleoseu', ending in a vowel, so the subject particle must be 가."},
+  {"severity": "major", "where": "p1", "found": "Retrofit와 OkHttp", "correction": "Retrofit과 OkHttp", "why": "Retrofit is read 레트로핏, ending in a consonant, so the particle must be 과."},
+  {"severity": "major", "where": "p1", "found": "Kotlin Multiplatform가 포함됩니다", "correction": "Kotlin Multiplatform이 포함됩니다", "why": "Multiplatform is read 멀티플랫폼, ending in a consonant, so the particle must be 이."},
+  {"severity": "minor", "where": "p3", "found": "Bluetooth와 Wi-Fi를 통한 실시간 통신, 데이터 처리 및 동기화를 담당했고, 기존 태블릿", "correction": "이 앱들은 Bluetooth와 Wi-Fi를 통한 실시간 통신, 데이터 처리 및 동기화 기능을 갖추고 있었습니다. 또한 기존 태블릿", "why": "The source gives these as features of the apps, while the translation says the author was in charge of them, a slight strengthening."},
+  {"severity": "minor", "where": "p4", "found": "Lead Android 개발자였고", "correction": "리드 Android 개발자였고", "why": "The English word 'Lead' is left in Latin script although 리드 is used for the same word elsewhere in the letter."}
  ]}]},
-"changes":[
-  {"text": "cover letter", "origin": "post-edit", "old": "C++이 저의", "new": "C++가 저의"},
-  {"text": "cover letter", "origin": "post-edit", "old": "Retrofit와 OkHttp", "new": "Retrofit과 OkHttp"},
-  {"text": "cover letter", "origin": "post-edit", "old": "Multiplatform가 포함", "new": "Multiplatform이 포함"},
-  {"text": "cover letter", "origin": "adapted", "old": "런타임을 아우르며, 각 플랫폼에서 관용적인 API를 갖춘 공유 평가 엔진을 중심으로 구축되었습니다.", "new": "런타임을 지원하며, 공유 평가 엔진을 중심으로 구축되어 각 플랫폼에 맞는 관용적인 API를 제공합니다."},
-  {"text": "cover letter", "origin": "engine", "old": "제품군의 수석 개발자", "new": "제품군의 리드 개발자"},
-  {"text": "cover letter", "origin": "adapted", "old": "앱을 작업했으며", "new": "앱 개발에 참여했으며"},
-  {"text": "cover letter", "origin": "post-edit", "old": "Lead Android 개발자", "new": "리드 Android 개발자"},
-  {"text": "cover letter", "origin": "engine", "old": "현대 정보 기술 M.Sc. 학위를", "new": "현대 정보 기술 분야의 석사 학위(M.Sc.)를"},
-  {"text": "cover letter", "origin": "adapted", "old": "이 편지에 관한 자세한 내용은", "new": "이 편지에 기술된 경험의 세부 사항은"}
+"changes_in_v2.1.6":[
+  {"text": "cover letter", "old": "런타임을 아우르며, 각 플랫폼에서 관용적인 API를 갖춘 공유 평가 엔진을 중심으로 구축되었습니다.", "new": "런타임을 아우르며, 공유 평가 엔진을 중심으로 구축되어 각 플랫폼에 맞는 관용적인 API를 제공합니다."},
+  {"text": "cover letter", "old": "제품군의 수석 개발자", "new": "제품군의 리드 개발자"},
+  {"text": "cover letter", "old": "앱을 작업했으며", "new": "앱 개발에 참여했으며"},
+  {"text": "cover letter", "old": "현대 정보 기술 M.Sc. 학위를", "new": "현대 정보 기술 분야의 석사 학위(M.Sc.)를"},
+  {"text": "cover letter", "old": "이 편지에 관한 자세한 내용은", "new": "이 편지에 설명된 경험의 세부 사항은"}
+],
+"held_back_hand_edits":[
+  {"text": "cover letter", "old": "C++이 저의", "proposed": "C++가 저의"},
+  {"text": "cover letter", "old": "Retrofit와 OkHttp", "proposed": "Retrofit과 OkHttp"},
+  {"text": "cover letter", "old": "Multiplatform가 포함", "proposed": "Multiplatform이 포함"},
+  {"text": "cover letter", "old": "Lead Android 개발자", "proposed": "리드 Android 개발자"}
 ]}

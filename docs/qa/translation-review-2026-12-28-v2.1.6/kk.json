@@ -1,28 +1,23 @@
 {
 "lang":"kk","reviewed_on":"2026-12-28","native_speaker_review":false,
-"files_sha256":{"cover-letter/kk/index.html": "3c9342fb124125dc972a7793fb7ff04253fefe2d6f488342b58eb62b9e81a3e6", "expertise/android/kk/index.html": "bf7f2374e2ee06a07a347f0896a5cb234a27334029e23d1d19370062cbc5c77d", "expertise/mobile/kk/index.html": "9eac97a17e44b627dcb2a45507891d330ee81f28e84cd834f2eabd2e307de762", "umbrella:_content_kk/docs/cv.md": "66e013664a22ddff913a38d21c3e9b1484493f794e4dd8ffc9e32640c153c5f3"},
-"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"aac7061ebbf32f673b6c3e00dd92d43388252ab4cb18a688e00b22a55fc3d70b","reviews":[
- {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
- {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
-  {"severity": "minor", "where": "p2", "found": "Мен сондай-ақ React Native, Flutter және Swift қолданамын.", "correction": "Мен сондай-ақ React Native, Flutter және Swift арқылы дайын өнімдер шығарамын.", "why": "The source says 'ship with' (deliver products), while the translation only says 'use'."},
-  {"severity": "minor", "where": "p3", "found": "Feature Flag SDK тобының жетекші әзірлеушісі", "correction": "Feature Flag SDK топтамасының жетекші әзірлеушісі", "why": "'SDK тобы' can be read as the SDK team rather than the family of SDKs."},
-  {"severity": "minor", "where": "p4", "found": "Connected Vehicles SDK әзірлеуге қатыстым", "correction": "Connected Vehicles SDK-сын әзірлеуге қатыстым", "why": "A specific named object of the verb should take the possessive and accusative ending."},
-  {"severity": "minor", "where": "p7", "found": "сабырлы релиз процесі", "correction": "бірқалыпты релиз процесі", "why": "'Сабырлы' mainly describes a patient person and sounds unusual for a process; I am not certain it is wrong."}
- ]}]},
-"changes":[
-  {"text": "cover letter", "origin": "post-edit", "old": "Құрметті жалдау тобы,", "new": "Құрметті жұмысқа қабылдау тобы!"},
-  {"text": "cover letter", "origin": "post-edit", "old": "инженерия рөлдеріне", "new": "инженерия лауазымдарына"},
-  {"text": "cover letter", "origin": "post-edit", "old": "мобильді инженериялық рөлдер<", "new": "мобильді инженерия лауазымдары<"},
-  {"text": "cover letter", "origin": "post-edit", "old": "мен Staff Software Engineer және", "new": "мен бас бағдарламалық инженер (Staff Software Engineer) және"},
-  {"text": "cover letter", "origin": "post-edit", "old": "олар әр платформада идиоматикалық API бар ортақ бағалау қозғалтқышының айналасында құрылған.", "new": "олар ортақ бағалау ядросының негізінде құрылған және әр платформада идиоматикалық API ұсынады."},
-  {"text": "cover letter", "origin": "post-edit", "old": "Тұтынушылар мен серіктестер", "new": "Клиенттер мен серіктестер"},
-  {"text": "cover letter", "origin": "post-edit", "old": "Leica Geosystems-де мен", "new": "Leica Geosystems компаниясында мен"},
-  {"text": "cover letter", "origin": "post-edit", "old": "жұмыс істедім: Bluetooth және Wi-Fi арқылы нақты уақыттағы байланысты, деректерді өңдеу мен синхрондауды іске асырдым, сондай-ақ бар планшет", "new": "жұмыс істедім; олар Bluetooth және Wi-Fi арқылы нақты уақыттағы байланысты, деректерді өңдеу мен синхрондауды қамтыды. Сондай-ақ қолданыстағы планшет"},
-  {"text": "cover letter", "origin": "post-edit", "old": "Bosch-де мен", "new": "Bosch-та мен"},
-  {"text": "cover letter", "origin": "post-edit", "old": "Бүгін мен Svord", "new": "Қазіргі уақытта мен Svord"},
-  {"text": "cover letter", "origin": "post-edit", "old": "эфир арқылы жаңартулар", "new": "сымсыз (OTA) жаңартулар"},
-  {"text": "cover letter", "origin": "post-edit", "old": "қауіпсіз хабарлама, пошта және жиынтық клиенттерін", "new": "қауіпсіз хабар алмасу, пошта және бағдарламалар пакеті клиенттерін"},
-  {"text": "cover letter", "origin": "post-edit", "old": "Singidunum университетінде заманауи ақпараттық технологиялар бойынша M.Sc. дәрежесіне", "new": "Singidunum университетінің заманауи ақпараттық технологиялар бойынша магистр (M.Sc.) дәрежесіне"},
-  {"text": "cover letter", "origin": "post-edit", "old": "мұқият инженериялық жобалау және байыпты шығару процесін қажет ететін бірдеңе құрып жатсаңыз", "new": "мұқият инженерлік жұмыс және сабырлы релиз процесі қажет өнім жасап жатсаңыз"},
-  {"text": "cover letter", "origin": "post-edit", "old": "Android сараптама бетінде", "new": "Android тәжірибесі бетінде"}
+"files_sha256":{"cover-letter/kk/index.html": "f098b8cbbc052ba783970ec9dbcf3d7e018f4efcc0544ae6905ba8ecacf5089d", "expertise/android/kk/index.html": "bf7f2374e2ee06a07a347f0896a5cb234a27334029e23d1d19370062cbc5c77d", "expertise/mobile/kk/index.html": "9eac97a17e44b627dcb2a45507891d330ee81f28e84cd834f2eabd2e307de762", "umbrella:_content_kk/docs/cv.md": "66e013664a22ddff913a38d21c3e9b1484493f794e4dd8ffc9e32640c153c5f3"},
+"cover_letter":{"verdict":"FAIL","unchanged_since":"v2.1.5","review":"docs/qa/translation-review-2026-12-28/kk.json"},
+"changes_in_v2.1.6":[
+],
+"held_back_hand_edits":[
+  {"text": "cover letter", "old": "Құрметті жалдау тобы,", "proposed": "Құрметті жұмысқа қабылдау тобы!"},
+  {"text": "cover letter", "old": "инженерия рөлдеріне", "proposed": "инженерия лауазымдарына"},
+  {"text": "cover letter", "old": "мобильді инженериялық рөлдер<", "proposed": "мобильді инженерия лауазымдары<"},
+  {"text": "cover letter", "old": "мен Staff Software Engineer және", "proposed": "мен бас бағдарламалық инженер (Staff Software Engineer) және"},
+  {"text": "cover letter", "old": "олар әр платформада идиоматикалық API бар ортақ бағалау қозғалтқышының айналасында құрылған.", "proposed": "олар ортақ бағалау ядросының негізінде құрылған және әр платформада идиоматикалық API ұсынады."},
+  {"text": "cover letter", "old": "Тұтынушылар мен серіктестер", "proposed": "Клиенттер мен серіктестер"},
+  {"text": "cover letter", "old": "Leica Geosystems-де мен", "proposed": "Leica Geosystems компаниясында мен"},
+  {"text": "cover letter", "old": "жұмыс істедім: Bluetooth және Wi-Fi арқылы нақты уақыттағы байланысты, деректерді өңдеу мен синхрондауды іске асырдым, сондай-ақ бар планшет", "proposed": "жұмыс істедім; олар Bluetooth және Wi-Fi арқылы нақты уақыттағы байланысты, деректерді өңдеу мен синхрондауды қамтыды. Сондай-ақ қолданыстағы планшет"},
+  {"text": "cover letter", "old": "Bosch-де мен", "proposed": "Bosch-та мен"},
+  {"text": "cover letter", "old": "Бүгін мен Svord", "proposed": "Қазіргі уақытта мен Svord"},
+  {"text": "cover letter", "old": "эфир арқылы жаңартулар", "proposed": "сымсыз (OTA) жаңартулар"},
+  {"text": "cover letter", "old": "қауіпсіз хабарлама, пошта және жиынтық клиенттерін", "proposed": "қауіпсіз хабар алмасу, пошта және бағдарламалар пакеті клиенттерін"},
+  {"text": "cover letter", "old": "Singidunum университетінде заманауи ақпараттық технологиялар бойынша M.Sc. дәрежесіне", "proposed": "Singidunum университетінің заманауи ақпараттық технологиялар бойынша магистр (M.Sc.) дәрежесіне"},
+  {"text": "cover letter", "old": "мұқият инженериялық жобалау және байыпты шығару процесін қажет ететін бірдеңе құрып жатсаңыз", "proposed": "мұқият инженерлік жұмыс және сабырлы релиз процесі қажет өнім жасап жатсаңыз"},
+  {"text": "cover letter", "old": "Android сараптама бетінде", "proposed": "Android тәжірибесі бетінде"}
 ]}
