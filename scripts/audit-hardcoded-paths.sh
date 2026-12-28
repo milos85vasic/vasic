@@ -27,6 +27,8 @@
 # Comment-only lines are ignored: documenting the historical bug is not the bug.
 # Genuine exceptions go in .hardcoded-paths-allow as `path/to/file` with a
 # reason on the preceding `#` line — anything else is a failure.
+# Known debt inside owned submodules is COUNTED in .hardcoded-paths-baseline-allow
+# (operator decision 2026-12-28); see the note above BASELINE_FILE below.
 #
 # THE GITLINK BLIND SPOT (fixed 2026-09-01)
 # -----------------------------------------
@@ -173,6 +175,7 @@ if [[ "$MODE" == "prove" ]]; then
     echo "----------------------------------------------------------------------"
 
     p_fails=0
+    p_total=0
 
     # ---- PRE-FLIGHT: the REAL entry point against the REAL tree -------------
     # Reported, never gating. Its job is to prove the instrument STARTS.
@@ -221,6 +224,7 @@ if [[ "$MODE" == "prove" ]]; then
     p_assert() {
         local label="$1" desc="$2" want="$3" needle="$4"; shift 4
         local dir out rc slug
+        p_total=$((p_total+1))
         slug="$(printf '%s' "$label" | tr -cd 'A-Za-z0-9')"
         dir="${SB}/mut_${slug}"
         rm -rf "$dir"
@@ -384,6 +388,40 @@ D=\"$SYN_PLANT\""; }
     p_assert "E21 shebang-scanned"    "an extension-less script (shebang) under docs/qa/ is still caught        " 1 "docs/qa/tools/probe"     ev_shebang
     p_assert "E22 noext-log-exempt"   "an extension-less log with NO shebang stays exempt AND counted           " 0 "$EVN: 1 occurrence(s) in 1 file(s)" ev_plain_noext
 
+    # B0-B13: the counted submodule baseline (operator decision 2026-12-28). Every
+    # case plants one real occurrence in a swept submodule file; `row` baselines it.
+    BLF=".hardcoded-paths-baseline-allow"; SUBF="vendor/thing/docs/Issues.md"
+    row()        { printf '%s\t%s\t%s\n' "$2" "$3" "${4-synthetic debt}" >> "$1/$BLF"; }
+    sub_put()    { printf '%s\n' "$3" >> "$1/vendor/thing/$2" && sgit -C "$1/vendor/thing" add -- "$2" >/dev/null 2>&1; }
+    bl_exact()   { ev_sub_issues "$1" && row "$1" "$SUBF" 1; }
+    bl_newfile() { bl_exact "$1" && sub_put "$1" new.md "see $SYN_PLANT"; }
+    bl_grown()   { bl_exact "$1" && sub_put "$1" docs/Issues.md "again $SYN_PLANT"; }
+    bl_removed() { bl_newfile "$1" && rm "$1/$BLF" && row "$1" vendor/thing/new.md 1; }
+    bl_stale()   { bl_exact "$1" && printf 'clean\n' > "$1/$SUBF"; }
+    bl_shrunk()  { ev_sub_issues "$1" && row "$1" "$SUBF" 2; }
+    bl_root()    { bl_exact "$1" && plant "$1" && row "$1" scripts/tool.sh 1; }
+    bl_badnum()  { ev_sub_issues "$1" && row "$1" "$SUBF" many; }
+    bl_noreason(){ ev_sub_issues "$1" && row "$1" "$SUBF" 1 " "; }
+    bl_dup()     { bl_exact "$1" && row "$1" "$SUBF" 1; }
+    bl_shadow()  { ev_sub_qa "$1" && row "$1" vendor/thing/docs/qa/run.log 1; }
+    bl_rootleak(){ bl_exact "$1" && plant "$1"; }
+    bl_dir()     { ev_sub_issues "$1" && row "$1" vendor/thing/docs 1; }
+    BLN="submodule baseline by operator decision 2026-12-28"
+    p_assert "B0 baseline-line-always" "the baseline line prints even with no baseline file (never silent)" 0 "$BLN: 0 occurrence(s) in 0 file(s)" pad_noop
+    p_assert "B1 baseline-exact"      "a baselined file at its exact count passes AND is counted         " 0 "$BLN: 1 occurrence(s) in 1 file(s)" bl_exact
+    p_assert "B2 new-file-caught"     "a NEW offending file beside a baselined one is caught             " 1 "❌ vendor/thing/new.md" bl_newfile
+    p_assert "B3 grown-count-caught"  "one more occurrence in a baselined file is caught                 " 1 "grew from 1 to 2" bl_grown
+    p_assert "B4 removed-row-caught"  "removing a file's row makes the file fail again                   " 1 "❌ $SUBF" bl_removed
+    p_assert "B5 stale-row-caught"    "a row whose file is now clean fails until it is removed           " 1 "$SUBF: baselined at 1, now 0" bl_stale
+    p_assert "B6 slack-caught"        "a row higher than the live count fails (a leak could hide in it)  " 1 "shrank from 2 to 1" bl_shrunk
+    p_assert "B7 root-file-refused"   "a row naming this repository's OWN file is refused                " 2 "not inside an owned submodule: scripts/tool.sh" bl_root
+    p_assert "B8 bad-count-refused"   "a non-integer count is no verdict, never a pass                   " 2 "not a positive integer" bl_badnum
+    p_assert "B9 no-reason-refused"   "a row without a reason is no verdict, never a pass                " 2 "needs path<TAB>count<TAB>reason" bl_noreason
+    p_assert "B10 duplicate-refused"  "a duplicate row is no verdict, never a pass                       " 2 "duplicate row" bl_dup
+    p_assert "B11 evidence-unchanged" "the 2026-12-16 exemption wins; a row it shadows is stale          " 1 "vendor/thing/docs/qa/run.log: baselined at 1, now 0" bl_shadow
+    p_assert "B12 root-leak-caught"   "a leak in this repository's own file beside a baseline is caught  " 1 "❌ scripts/tool.sh" bl_rootleak
+    p_assert "B13 dir-row-is-no-glob" "a row naming a directory covers no file under it                  " 1 "❌ $SUBF" bl_dir
+
     # ---- restored control ----------------------------------------------------
     bash "$SELF_ABS" "$PRISTINE" >/dev/null 2>&1; rc=$?
     if [[ $rc -eq 0 ]]; then
@@ -397,11 +435,12 @@ D=\"$SYN_PLANT\""; }
     if [[ $p_fails -eq 0 ]]; then
         echo "✅ CM-HARDCODED-PATHS §1.1 MUTATION PROOF: PASS — the REAL entry point ran against"
         echo "   the REAL tree (reported, never gating), a SYNTHETIC control green by construction"
-        echo "   passed, and 36 mutations each produced the required THREE-VALUED verdict while"
+        echo "   passed, and ${p_total} mutations each produced the required THREE-VALUED verdict while"
         echo "   NAMING the offending thing: a planted violation as rc=1; three suppression"
         echo "   mechanisms as rc=0 that still name what they suppressed; a comment-only mention"
         echo "   correctly ignored; a multi-batch scan (three or more xargs batches) still naming a violation in its first and last batch; and four could-not-determine states as rc=2 — never as a pass"
         echo "   and the 2026-12-16 evidence exemption: exempt ONLY <repo-root>/docs/qa/ and evidence/ non-code files, COUNTED on every run (E0-E2, E7), while code under those prefixes, a nested evidence dir, docs/Issues.*, and a real violation beside an exempt log are still caught (E3-E6, E8-E21), and an extension-less log without a shebang stays exempt (E22)"
+        echo "   and the counted submodule baseline of 2026-12-28 (B0-B13): exact counts pass and are printed; a new file, a grown count, a removed, stale or slack row fail; malformed or umbrella-root rows are rc=2"
         echo "   and never as an accusation. The control is still green."
         exit 0
     fi
@@ -473,6 +512,22 @@ SKIP='^(_content|_analysis|_tests/evidence/|\.test-evidence/|\.superpowers/|\.as
 EVIDENCE_EXEMPT_RE='^(docs/qa|evidence)/'
 EVIDENCE_CODE_EXT='\.(sh|bash|zsh|py|rb|pl|go|js|mjs|cjs|ts|tsx|jsx|java|kts?|c|h|cc|cpp|hpp|rs|php|lua|ps1|psm1|psd1|bat|cmd|sql|cs|swift|scala|groovy|mk|dockerfile)$'
 EVIDENCE_CODE_NAME='^((gnu)?makefile|dockerfile|containerfile)([._-].*)?$'
+
+# COUNTED SUBMODULE BASELINE — operator decision 2026-12-28, option A
+# --------------------------------------------------------------------
+# Record: docs/governance/OPERATOR-DECISION-HARDCODED-PATHS-BASELINE-2026-12-28.md
+# DATA, one row per file: path<TAB>count<TAB>reason. It is a ratchet, not an
+# exemption: the count must equal the live count EXACTLY. More is a new leak; fewer
+# would leave slack for the next leak to hide in, so the row must be lowered or
+# removed in the same change (a pin bump). A new file is never covered. A row may
+# name only a file inside an OWNED submodule, never one of this repository's own.
+# A malformed row is rc 2. The *-allow file name is load-bearing: it is what makes
+# scripts/zero-gap-guard-checks.sh demand a paired waiver for every added row.
+# Precedence: last, so the allow-list, third-party NOTE and evidence exemption are
+# unchanged; a row they shadow never fires and is reported stale.
+# HONEST LIMIT: it counts LINES. One offending line swapped for another in the same
+# file, or a second path added to an already offending line, keeps the count.
+BASELINE_FILE="$ROOT/.hardcoded-paths-baseline-allow"
 
 # Known-binary: never read. Known-text: always read, whatever the size.
 # Anything else is read only below MAXBYTES, and is otherwise reported as
@@ -704,6 +759,37 @@ allow_kind() {   # echoes REASON|BASELINE|UNMARKED, or nothing when not allowed
     awk -F'\t' -v want="$1" '$2 == want { print $1; found = 1; exit } END { exit !found }' "$WORK/allow.tsv"
 }
 
+# ---- counted submodule baseline (operator decision 2026-12-28) ---------------
+: > "$WORK/bl.tsv"; : > "$WORK/bl.bad"; : > "$WORK/bl.fired"
+if [[ -e "$BASELINE_FILE" && "$SWEEP" == "1" ]]; then
+    printf '%s' "$FLEET_OWNED" > "$WORK/bl.owned"
+    # Not initialised: contents unknown, the run ends rc 2, the row is not judged.
+    printf '%s' "$FLEET_UNINIT" | cut -f1 > "$WORK/bl.uninit"
+    awk -F'\t' -v good="$WORK/bl.tsv" -v owned="$WORK/bl.owned" -v uninit="$WORK/bl.uninit" '
+        function under(set, p,   k) { for (k in set) if (index(p, k "/") == 1) return 1; return 0 }
+        BEGIN {
+            while ((getline l < owned)  > 0) if (l != "") o[l] = 1
+            while ((getline l < uninit) > 0) if (l != "") u[l] = 1
+        }
+        /^[[:space:]]*(#|$)/ { next }
+        NF != 3 || $1 == "" || $3 !~ /[^[:space:]]/ { print "line " FNR ": needs path<TAB>count<TAB>reason: " $1; next }
+        $2 !~ /^[1-9][0-9]*$/ { print "line " FNR ": count is not a positive integer: " $1; next }
+        seen[$1]++            { print "line " FNR ": duplicate row: " $1; next }
+        under(u, $1)          { next }
+        !under(o, $1)         { print "line " FNR ": not inside an owned submodule: " $1; next }
+        { print $1 "\t" $2 > good }
+    ' "$BASELINE_FILE" > "$WORK/bl.bad" \
+        || { echo "FATAL: cannot read $BASELINE_FILE" >&2; exit 2; }
+    if [[ -s "$WORK/bl.bad" ]]; then
+        echo "FATAL: malformed row(s) in $(basename "$BASELINE_FILE") — no verdict:" >&2
+        sed 's/^/       /' "$WORK/bl.bad" >&2
+        exit 2
+    fi
+fi
+baseline_count() {   # echoes the recorded count, or nothing when not baselined
+    awk -F'\t' -v want="$1" '$1 == want { print $2; exit }' "$WORK/bl.tsv"
+}
+
 # ---- the scan ----------------------------------------------------------------
 # ONE awk process over the whole fleet. The previous implementation ran two
 # subprocesses PER FILE; at 491 root files that cost 3.5 s, and the fleet is
@@ -805,6 +891,7 @@ is_evidence_exempt() {   # $1 = scan path; echoes the owning repository when exe
 
 violations=0; files_hit=0; allowed=0; baselined=0; note_files=0; note_hits=0
 ev_files=0; ev_hits=0
+bl_files=0; bl_hits=0; bl_stale=0
 : > "$WORK/evidence.txt"
 : > "$WORK/baselined.txt"
 : > "$WORK/notes.txt"
@@ -843,11 +930,34 @@ while IFS= read -r f; do
         continue
     fi
 
+    show=3
+    bl="$(baseline_count "$f")"
+    if [[ -n "$bl" ]]; then
+        printf '%s\n' "$f" >> "$WORK/bl.fired"
+        if [[ "$n" -eq "$bl" ]]; then
+            bl_files=$((bl_files+1)); bl_hits=$((bl_hits+n))
+            printf '%s\t%s\n' "$f" "$n" >> "$WORK/bl.ok"
+            continue
+        elif [[ "$n" -lt "$bl" ]]; then
+            printf '%s: count shrank from %s to %s — lower the row\n' "$f" "$bl" "$n" >> "$WORK/bl.stale"
+            bl_stale=$((bl_stale+1))
+            continue
+        fi
+        printf "${RED}❌ baselined count grew from %s to %s — every occurrence is listed:${NC}\n" "$bl" "$n"
+        show=$n
+    fi
+
     files_hit=$((files_hit+1))
     violations=$((violations+n))
     printf "${RED}❌ %s${NC}  (%s occurrence(s))\n" "$f" "$n"
-    awk -F'\t' -v f="$f" '$2 == f { printf "     %s:%s\n", $3, $4 }' "$WORK/hits.tsv" | head -3
+    awk -F'\t' -v f="$f" '$2 == f { printf "     %s:%s\n", $3, $4 }' "$WORK/hits.tsv" | head -n "$show"
 done < "$WORK/hitfiles.txt"
+
+while IFS=$'\t' read -r f n; do
+    grep -qxF -- "$f" "$WORK/bl.fired" && continue
+    printf '%s: baselined at %s, now 0 — remove the row\n' "$f" "$n" >> "$WORK/bl.stale"
+    bl_stale=$((bl_stale+1))
+done < "$WORK/bl.tsv"
 
 echo "────────────────────────────────────────────────────────"
 printf '%sscanned %d file(s) across %d repositor%s%s\n' \
@@ -884,6 +994,19 @@ if [[ "$ev_files" -gt 0 ]]; then
 fi
 printf '%s   Exempt = committed run logs under <repo>/docs/qa/ or <repo>/evidence/, non-code files only (no code extension, Makefile, Dockerfile or shebang script).%s\n' "$YELLOW" "$NC"
 printf '%s   docs/Issues.*, docs/Fixed.*, docs/mission, scripts, source and configs are NOT exempt.%s\n' "$YELLOW" "$NC"
+
+# The counted baseline is PRINTED ON EVERY RUN too, file by file, including when 0.
+if [[ "$SWEEP" == "1" ]]; then
+    printf '%s⚠️  submodule baseline by operator decision 2026-12-28: %d occurrence(s) in %d file(s) — REAL, UNFIXED, counted%s\n' \
+        "$YELLOW" "$bl_hits" "$bl_files" "$NC"
+    [[ -s "$WORK/bl.ok" ]] && awk -F'\t' '{ printf "     %s (%s occurrence(s))\n", $1, $2 }' "$WORK/bl.ok"
+else
+    printf '%s⚠️  submodule baseline NOT JUDGED: --no-submodules reads no submodule file%s\n' "$YELLOW" "$NC"
+fi
+if [[ "$bl_stale" -gt 0 ]]; then
+    printf '%s❌ %d stale submodule baseline row(s) — slack hides the next leak, so this FAILS:%s\n' "$RED" "$bl_stale" "$NC"
+    sed 's/^/     /' "$WORK/bl.stale"
+fi
 
 # A baseline that no longer fires is rot: it hides the next real finding.
 if [[ -s "$WORK/allow.tsv" ]]; then
@@ -925,8 +1048,13 @@ if [[ -n "$FLEET_UNINIT" ]]; then
     exit 2
 fi
 
+if [[ $violations -eq 0 && $bl_stale -gt 0 ]]; then
+    printf '%s❌ [DEFECT] no new occurrence, but %d stale row(s) in %s%s\n' "$RED" "$bl_stale" "$(basename "$BASELINE_FILE")" "$NC"
+    exit 1
+fi
 if [[ $violations -eq 0 ]]; then
     printf "${GREEN}✅ no machine-specific hardcoded paths${NC}"
+    [[ $bl_hits -gt 0 ]] && printf " beyond the %d baselined in submodules" "$bl_hits"
     [[ $allowed -gt 0 ]] && printf " (%d file(s) explicitly allowed)" "$allowed"
     echo
     exit 0
