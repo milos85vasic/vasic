@@ -1,0 +1,19 @@
+{
+"lang":"ar","reviewed_on":"2026-12-28","native_speaker_review":false,"site_ref":"v2.1.5 906a26c6fe3a",
+"files_sha256":{"cover-letter/ar/index.html": "89e738bcbc0bc083e30829588fc4c625edcdca9f3fe76efc1b0cff8025e0b716", "expertise/android/ar/index.html": "e506566a8692dda888401bbd1377a2cd8936318c348d48d5f23d31324e2dc3bc", "expertise/mobile/ar/index.html": "a6d92cca205cba3c73007ab633a20a27366a011719b5168dff79f35486d46c15", "umbrella:_content_ar/docs/cv.md": "a94e4bae6d59f9ceb0a2938fe4c9331018ed17c73ebb8c68192c88e4001a8727"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"c7e4dca35f960c0b7af1d15f559351884ce4994a8a94854edbe6713b4c67aaf9","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p1", "found": "ورئيسًا لتطوير الجوال", "correction": "ورئيسًا لتطوير تطبيقات الجوال", "why": "Literally says developing the phone itself; the page heading already uses \"mobile applications\"."},
+  {"severity": "minor", "where": "p2", "found": "كنت Staff Software Engineer والمطور الرئيسي", "correction": "كنت مهندس برمجيات أول (Staff Software Engineer) والمطور الرئيسي", "why": "Only job title left in English while all others are translated; there is no single standard Arabic equivalent, so the original is kept in brackets."},
+  {"severity": "minor", "where": "p2", "found": "مع API أصيل على كل منصة", "correction": "مع واجهة API تتبع أعراف كل منصة", "why": "\"أصيل\" reads as native or authentic, not idiomatic to each platform."},
+  {"severity": "minor", "where": "p2", "found": "شمل العملاء والشركاء AWS وGoogle والبنوك", "correction": "شمل العملاء والشركاء AWS وGoogle وبنوكًا", "why": "The definite form suggests banks in general; the source means some banks."},
+  {"severity": "minor", "where": "p4", "found": "وأنا رئيس تطوير الجوال (بعقد)", "correction": "وأنا رئيس تطوير تطبيقات الجوال (بعقد)", "why": "Same wording problem as in p1: mobile development means mobile application development."},
+  {"severity": "minor", "where": "p6", "found": "إذا كنت تبني شيئًا", "correction": "إذا كنتم تبنون شيئًا", "why": "The letter opens with a plural formal address, then switches to the singular."},
+  {"severity": "minor", "where": "p6", "found": "يمكنك التواصل معي", "correction": "يمكنكم التواصل معي", "why": "Same switch from plural formal address to singular."}]}]},
+"increment_loop":{"verdict":"PASS","reviewed_text_sha256":"79a9beb0cb7a69caaf1c2df8f4013303489d6bca9c1005f2d7f285b53eafa823","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "cv", "found": "تطبيق \"يونو\" (Yuno)", "correction": "تطبيق Yuno", "why": "Adds a transliteration and straight quotes absent from the source and from the expertise entry."},
+  {"severity": "minor", "where": "cv", "found": "التقنيات: أندرويد، Kotlin", "correction": "التقنيات: Android، Kotlin", "why": "Android is transliterated here but in Latin script in the entry; consistency only."}]}]}
+}

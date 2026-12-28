@@ -1,0 +1,19 @@
+{
+"lang":"zh","reviewed_on":"2026-12-28","native_speaker_review":false,"site_ref":"v2.1.5 906a26c6fe3a",
+"files_sha256":{"cover-letter/zh/index.html": "db03f96e36d89cbc1c4b8999a600439b2d4da0c1bf43199d33c3380f6dcefc11", "expertise/android/zh/index.html": "d35516ad63c69e8527bb7b605440d38114f864c0d6cbc14356bb3ac401267b24", "expertise/mobile/zh/index.html": "5814657df80d20131d3f05f79de62c2615c49d92b5ce6856757a78be569d1d71", "umbrella:_content_zh/docs/cv.md": "5290b0284cb3cd8ec99903177c41837e35200507d12baa6f989158b53d8aeb60"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"603b7afc1fe87b91d25fd16a6f949640ccf9c6ebfdf60a34199cb89d3ae5bca0","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"where": "p1", "found": "我正在申请Android或移动工程岗位", "correction": "我正在申请Android或移动开发岗位", "why": "'移动工程' is a literal rendering; the usual Chinese term for this field is '移动开发' (also applies to the description and heading).", "severity": "minor"},
+  {"where": "p3", "found": "我为3D激光扫描仪开发了Android和iOS应用，通过Bluetooth和Wi-Fi实现实时通信、数据处理与同步", "correction": "我参与开发了用于3D激光扫描仪的Android和iOS应用，涉及通过蓝牙和Wi-Fi进行的实时通信，以及数据处理与同步", "why": "'Worked on' is slightly strengthened to sole development, data processing reads as done over Bluetooth, and Bluetooth is normally written 蓝牙.", "severity": "minor"},
+  {"where": "p3", "found": "该SDK通过Bluetooth与OBD2总线实时通信", "correction": "该SDK通过蓝牙与OBD2总线实时通信", "why": "The established Chinese word for Bluetooth is 蓝牙; the Latin form is understandable but unusual in Chinese prose.", "severity": "minor"},
+  {"where": "p3", "found": "我正在为Svord Industries开发一个Android 15（AOSP）平台项目", "correction": "我正在为Svord Industries参与一个Android 15（AOSP）平台项目的开发", "why": "'Work on a project' is slightly strengthened, and '开发…项目' is a loose collocation.", "severity": "minor"},
+  {"where": "p4", "found": "并维护 Android-Toolkit 等开源 Android 工具", "correction": "并维护Android-Toolkit等开源Android工具", "why": "Spacing between Chinese and Latin text is inconsistent with most of the letter, which uses no spaces.", "severity": "minor"},
+  {"where": "p5", "found": "当代信息技术 M.Sc. 学位", "correction": "当代信息技术理学硕士学位", "why": "The degree abbreviation is normally translated as 理学硕士 in a Chinese letter.", "severity": "minor"},
+  {"where": "closing", "found": "此致敬礼", "correction": "此致\n敬礼", "why": "The conventional Chinese letter closing is set on two lines.", "severity": "minor"}]}]},
+"increment_loop":{"verdict":"PASS","reviewed_text_sha256":"5b0827341212dc60813be6278daa1bb0d34ad2ba7856869a1b8335bdd6f05cdb","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": ["Location order reversed in Chinese translation"]},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"where": "entry", "found": "2023年9月—至今", "correction": "2023年9月至今", "why": "A dash before 至今 is redundant because 至 already means 'to'; unsure whether the site's date style requires it.", "severity": "minor"},
+  {"where": "cv", "found": "Yuno应用程序开发。", "correction": "Yuno 应用。", "why": "The source only names the application; '开发' is added, and the wording and spacing differ from the entry's 'Yuno 应用'.", "severity": "minor"}]}]}
+}
