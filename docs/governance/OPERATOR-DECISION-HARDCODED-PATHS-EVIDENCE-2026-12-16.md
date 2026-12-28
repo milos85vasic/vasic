@@ -2,11 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Revision | 1 |
+| Revision | 2 |
 | Recorded | 2026-12-16 |
 | Decision date | 2026-12-16 (operator instruction in session; identifier UNCONFIRMED) |
 | Instrument | `scripts/audit-hardcoded-paths.sh` (registered as `hardcoded-paths`, proof `--prove-failure`) |
 | Scope | the umbrella and every swept owned submodule, each judged against ITS OWN repository root |
+
+Amended 2026-12-28: submodule files listed at their exact count in `.hardcoded-paths-baseline-allow` no longer fail, `docs/Issues.*`,
+`docs/Fixed.*` and `docs/mission` included. See [the baseline decision](OPERATOR-DECISION-HARDCODED-PATHS-BASELINE-2026-12-28.md).
 
 ## The decision
 
