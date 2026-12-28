@@ -1,5 +1,4 @@
-{
-"lang":"ar","reviewed_on":"2026-12-28","native_speaker_review":false,
+{"lang":"ar","reviewed_on":"2026-12-28","native_speaker_review":false,
 "files_sha256":{"cover-letter/ar/index.html": "9d18f120f0dfad1fb8852fbdaf7138b6723171e51ed0f9b1a5254347148f3080", "expertise/android/ar/index.html": "e506566a8692dda888401bbd1377a2cd8936318c348d48d5f23d31324e2dc3bc", "expertise/mobile/ar/index.html": "a6d92cca205cba3c73007ab633a20a27366a011719b5168dff79f35486d46c15", "umbrella:_content_ar/docs/cv.md": "a94e4bae6d59f9ceb0a2938fe4c9331018ed17c73ebb8c68192c88e4001a8727"},
 "cover_letter":{"verdict":"PASS","reviewed_text_sha256":"3d6f6640e4040e3ba9be7bd070d24b01e260703dd1912e19f08d427f3c1f73ff","reviews":[
  {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
@@ -15,11 +14,4 @@
 "changes_in_v2.1.6":[
   {"text": "cover letter", "old": "كنت Staff Software Engineer والمطور", "new": "كنت مهندس برمجيات أول (Staff Software Engineer) والمطور"},
   {"text": "cover letter", "old": "أحمل شهادة M.Sc.&lrm; في", "new": "أحمل درجة الماجستير (M.Sc.&lrm;) في"}
-],
-"held_back_hand_edits":[
-  {"text": "cover letter", "old": "ورئيسًا لتطوير الجوال", "proposed": "ورئيسًا لتطوير تطبيقات الجوال"},
-  {"text": "cover letter", "old": "مع API أصيل على كل منصة", "proposed": "مع واجهة API تتبع أعراف كل منصة"},
-  {"text": "cover letter", "old": "رئيس تطوير الجوال (بعقد)", "proposed": "رئيس تطوير تطبيقات الجوال (بعقد)"},
-  {"text": "cover letter", "old": "إذا كنت تبني شيئًا", "proposed": "إذا كنتم تبنون شيئًا"},
-  {"text": "cover letter", "old": "يمكنك التواصل", "proposed": "يمكنكم التواصل"}
 ]}

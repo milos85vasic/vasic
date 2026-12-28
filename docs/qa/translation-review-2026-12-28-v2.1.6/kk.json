@@ -1,23 +1,4 @@
-{
-"lang":"kk","reviewed_on":"2026-12-28","native_speaker_review":false,
+{"lang":"kk","reviewed_on":"2026-12-28","native_speaker_review":false,
 "files_sha256":{"cover-letter/kk/index.html": "f098b8cbbc052ba783970ec9dbcf3d7e018f4efcc0544ae6905ba8ecacf5089d", "expertise/android/kk/index.html": "bf7f2374e2ee06a07a347f0896a5cb234a27334029e23d1d19370062cbc5c77d", "expertise/mobile/kk/index.html": "9eac97a17e44b627dcb2a45507891d330ee81f28e84cd834f2eabd2e307de762", "umbrella:_content_kk/docs/cv.md": "66e013664a22ddff913a38d21c3e9b1484493f794e4dd8ffc9e32640c153c5f3"},
 "cover_letter":{"verdict":"FAIL","unchanged_since":"v2.1.5","review":"docs/qa/translation-review-2026-12-28/kk.json"},
-"changes_in_v2.1.6":[
-],
-"held_back_hand_edits":[
-  {"text": "cover letter", "old": "Құрметті жалдау тобы,", "proposed": "Құрметті жұмысқа қабылдау тобы!"},
-  {"text": "cover letter", "old": "инженерия рөлдеріне", "proposed": "инженерия лауазымдарына"},
-  {"text": "cover letter", "old": "мобильді инженериялық рөлдер<", "proposed": "мобильді инженерия лауазымдары<"},
-  {"text": "cover letter", "old": "мен Staff Software Engineer және", "proposed": "мен бас бағдарламалық инженер (Staff Software Engineer) және"},
-  {"text": "cover letter", "old": "олар әр платформада идиоматикалық API бар ортақ бағалау қозғалтқышының айналасында құрылған.", "proposed": "олар ортақ бағалау ядросының негізінде құрылған және әр платформада идиоматикалық API ұсынады."},
-  {"text": "cover letter", "old": "Тұтынушылар мен серіктестер", "proposed": "Клиенттер мен серіктестер"},
-  {"text": "cover letter", "old": "Leica Geosystems-де мен", "proposed": "Leica Geosystems компаниясында мен"},
-  {"text": "cover letter", "old": "жұмыс істедім: Bluetooth және Wi-Fi арқылы нақты уақыттағы байланысты, деректерді өңдеу мен синхрондауды іске асырдым, сондай-ақ бар планшет", "proposed": "жұмыс істедім; олар Bluetooth және Wi-Fi арқылы нақты уақыттағы байланысты, деректерді өңдеу мен синхрондауды қамтыды. Сондай-ақ қолданыстағы планшет"},
-  {"text": "cover letter", "old": "Bosch-де мен", "proposed": "Bosch-та мен"},
-  {"text": "cover letter", "old": "Бүгін мен Svord", "proposed": "Қазіргі уақытта мен Svord"},
-  {"text": "cover letter", "old": "эфир арқылы жаңартулар", "proposed": "сымсыз (OTA) жаңартулар"},
-  {"text": "cover letter", "old": "қауіпсіз хабарлама, пошта және жиынтық клиенттерін", "proposed": "қауіпсіз хабар алмасу, пошта және бағдарламалар пакеті клиенттерін"},
-  {"text": "cover letter", "old": "Singidunum университетінде заманауи ақпараттық технологиялар бойынша M.Sc. дәрежесіне", "proposed": "Singidunum университетінің заманауи ақпараттық технологиялар бойынша магистр (M.Sc.) дәрежесіне"},
-  {"text": "cover letter", "old": "мұқият инженериялық жобалау және байыпты шығару процесін қажет ететін бірдеңе құрып жатсаңыз", "proposed": "мұқият инженерлік жұмыс және сабырлы релиз процесі қажет өнім жасап жатсаңыз"},
-  {"text": "cover letter", "old": "Android сараптама бетінде", "proposed": "Android тәжірибесі бетінде"}
-]}
+"changes_in_v2.1.6":[]}

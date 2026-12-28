@@ -1,5 +1,4 @@
-{
-"lang":"fa","reviewed_on":"2026-12-28","native_speaker_review":false,
+{"lang":"fa","reviewed_on":"2026-12-28","native_speaker_review":false,
 "files_sha256":{"cover-letter/fa/index.html": "b7b67d49cf50f0506f1f402795daceaac4f5cda94ad775628142c865b03bf83f", "expertise/android/fa/index.html": "4ae5e216e60447c86285fe88ef1e517700439ac6e6f93aa7c7afb8d4e27ed10c", "expertise/mobile/fa/index.html": "80f79e8911d8ebbbe2cf67566307077e30eb67644aedf51978bb301aef299a9a", "umbrella:_content_fa/docs/cv.md": "368a7e83be1cbf6ada5502f25bf73fd91749bc1bd97df1d88d934e5ef21a4423"},
 "cover_letter":{"verdict":"PASS","reviewed_text_sha256":"78866d7dae4d4b2c137d2f0b06c80c5b95c8bce00a95c390b4665d1b7577cf05","reviews":[
  {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
@@ -14,8 +13,4 @@
   {"text": "cover letter", "old": "من همچنین مسئولیت مهندسی انتشار در هفت زبان و چهار اکوسیستم بسته را بر عهده داشتم.", "new": "من همچنین مسئول مهندسی انتشار در هفت زبان برنامه‌نویسی و چهار اکوسیستم مدیریت بسته‌های نرم‌افزاری بودم."},
   {"text": "cover letter", "old": "کیت‌های توسعه نرم‌افزار شامل Android، iOS، Flutter، React Native و محیط‌های اجرایی سمت سرور می‌شدند که حول یک موتور ارزیابی مشترک با یک API متناسب با هر پلتفرم ساخته شده بودند.", "new": "این SDKها شامل Android، iOS، Flutter، React Native و محیط‌های اجرایی سمت سرور می‌شوند؛ آنها حول یک موتور ارزیابی مشترک ساخته شده‌اند و API‌ای ارائه می‌دهند که برای هر پلتفرم مناسب است."},
   {"text": "cover letter", "old": "مدرک M.Sc.&lrm; در", "new": "مدرک کارشناسی ارشد در"}
-],
-"held_back_hand_edits":[
-  {"text": "cover letter", "old": "من Staff Software Engineer و", "proposed": "من مهندس ارشد نرم‌افزار (Staff Software Engineer) و"},
-  {"text": "cover letter", "old": "سرگروه و مدیر ارشد توسعه موبایل", "proposed": "رهبر تیم و رئیس توسعه موبایل"}
 ]}

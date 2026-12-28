@@ -1,5 +1,4 @@
-{
-"lang":"tr","reviewed_on":"2026-12-28","native_speaker_review":false,
+{"lang":"tr","reviewed_on":"2026-12-28","native_speaker_review":false,
 "files_sha256":{"cover-letter/tr/index.html": "5cdc0be955f37605435810354d598cbc784f3971e7845452818116465c7624cd", "expertise/android/tr/index.html": "54f3feeb2e70cc31f137e562dcf5556a3e8d43e6b23f184cdf105b151499a85d", "expertise/mobile/tr/index.html": "569423a8f6d03ef70e6392f896cd094eeab99a64bedc25790b18c04692e01d8c", "umbrella:_content_tr/docs/cv.md": "542ed902da19d281b3b54d63f8c69df2fb6efc88ccacfaa194de2536f5891650"},
 "cover_letter":{"verdict":"PASS","reviewed_text_sha256":"0003cfbd8fbfa2dd749a0641b43bf14b08bbf5ba31f33517b733541c9d5efa5c","reviews":[
  {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
@@ -15,7 +14,4 @@
   {"text": "cover letter", "old": "senkronizasyon yaptım ve mevcut", "new": "senkronizasyon özelliklerini geliştirdim ve mevcut"},
   {"text": "cover letter", "old": "Lead Android Geliştiricisi", "new": "Baş Android Geliştiricisi"},
   {"text": "cover letter", "old": "M.Sc. derecesine sahibim", "new": "yüksek lisans derecem (M.Sc.) var"}
-],
-"held_back_hand_edits":[
-  {"text": "cover letter", "old": "Android araçlarını sürdürüyorum", "proposed": "Android araçlarının geliştirme ve bakımını yürütüyorum"}
 ]}

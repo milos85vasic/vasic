@@ -1,17 +1,6 @@
-{
-"lang":"de","reviewed_on":"2026-12-28","native_speaker_review":false,
-"files_sha256":{"cover-letter/de/index.html": "5977e4aa0e60927dea1d3ebe2dc7ad8bd128ddb3d7c7954e6eab06d48e0a6a2c", "expertise/android/de/index.html": "8878bf3b166ead50f230c2456b2710f687678fe7804e690b9afd6a270b4aacc7", "expertise/mobile/de/index.html": "fb8e743f9d9395790acdcd1b32ae259c25f07c87a0b643f2aadb70454dbb8735", "umbrella:_content_de/docs/cv.md": "5f46cefb670888d7f647e4120fa64fc93e5ad2b20ffd3de2bda27ce47f5fe82c"},
-"cover_letter":{"verdict":"FAIL","reviewed_text_sha256":"36f6778c54f2d3ca8b276439ddf4056983eabe41a65fbc29fc9b72ca8f49cef6","reviews":[
- {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
- {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "FAIL", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
-  {"severity": "major", "where": "p1", "found": "Ich bewerbe mich auf eine Stelle", "correction": "ich bewerbe mich auf eine Stelle", "why": "After a salutation ending in a comma, German orthography requires the first word of the letter body to be lowercase."},
-  {"severity": "minor", "where": "title", "found": "Android und Mobile Engineer", "correction": "Android- und Mobile-Engineer", "why": "The coordinated compound needs hyphens, as already used in the heading and description."},
-  {"severity": "minor", "where": "salutation", "found": "Sehr geehrtes Einstellungsteam,", "correction": "Sehr geehrte Damen und Herren,", "why": "\"Einstellungsteam\" is a literal calque and not an established form of address in German applications."},
-  {"severity": "minor", "where": "p1", "found": "Außerdem arbeite ich mit React Native, Flutter und Swift.", "correction": "Außerdem liefere ich Software mit React Native, Flutter und Swift aus.", "why": "The source says \"ship with\", so \"arbeite mit\" slightly weakens the claim of delivered software."},
-  {"severity": "minor", "where": "p2", "found": "über sieben Sprachen und vier Paket-Ökosysteme verantwortlich", "correction": "über sieben Sprachen und vier Paket-Ökosysteme hinweg verantwortlich", "why": "Without \"hinweg\" the preposition \"über\" does not clearly express \"across\"."},
-  {"severity": "minor", "where": "p3", "found": "Ich fühle mich in der Nähe der Hardware wohl.", "correction": "In der hardwarenahen Entwicklung fühle ich mich zu Hause.", "why": "The literal wording suggests physical proximity to hardware instead of low-level work."},
-  {"severity": "minor", "where": "p5", "found": "Ich bin Muttersprachler im Serbischen", "correction": "Serbisch ist meine Muttersprache", "why": "The phrase is understandable but unidiomatic in a German application."}
- ]}]},
+{"lang":"de","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/de/index.html": "a81e5f39fbca27c668d4dd68c609b51d0c3eede3854bf4dac0c9ec2a77d1f787", "expertise/android/de/index.html": "8878bf3b166ead50f230c2456b2710f687678fe7804e690b9afd6a270b4aacc7", "expertise/mobile/de/index.html": "fb8e743f9d9395790acdcd1b32ae259c25f07c87a0b643f2aadb70454dbb8735", "umbrella:_content_de/docs/cv.md": "5f46cefb670888d7f647e4120fa64fc93e5ad2b20ffd3de2bda27ce47f5fe82c"},
+"cover_letter":{"verdict":"FAIL","unchanged_since":"v2.1.5","review":"docs/qa/translation-review-2026-12-28/de.json"},
 "increment_loop":{"verdict":"PASS","reviewed_text_sha256":"4ed05bffc263a56e5ce5b8d52169653979d9e7561fb7c67353024ad64035fc91","reviews":[
  {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS", "PASS", "PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
  {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
@@ -20,17 +9,8 @@
   {"severity": "minor", "where": "cv", "found": "Die Yuno-Anwendung.", "correction": "Die Yuno-App.", "why": "The same product is called 'Yuno-App' in the entry; one term should be used for both."}
  ]}]},
 "changes_in_v2.1.6":[
-  {"text": "cover letter", "old": "Teamleitung und Release Engineering", "new": "Teamleitung und Release-Engineering"},
-  {"text": "cover letter", "old": "Feature Flag SDK-Familie", "new": "Feature-Flag-SDK-Familie"},
-  {"text": "cover letter", "old": "Mit freundlichen Grüßen,<br>", "new": "Mit freundlichen Grüßen<br>"},
   {"text": "CV line", "old": "Android AOSP Engineer (befristet)", "new": "Android AOSP Engineer (auf Vertragsbasis)"},
   {"text": "CV line", "old": "Software Engineer (befristet, Teilzeit)", "new": "Softwareentwickler (auf Vertragsbasis, Teilzeit)"},
   {"text": "CV line", "old": "Leiter der mobilen Entwicklung (befristet, Teilzeit)", "new": "Leiter der mobilen Entwicklung (auf Vertragsbasis, Teilzeit)"},
   {"text": "Android and Mobile page", "old": "Software Engineer (Vertrag, Teilzeit)", "new": "Softwareentwickler (auf Vertragsbasis, Teilzeit)"}
-],
-"held_back_hand_edits":[
-  {"text": "cover letter", "old": "<p>Ich bewerbe mich auf", "proposed": "<p>ich bewerbe mich auf"},
-  {"text": "cover letter", "old": "Android und Mobile Engineer", "proposed": "Android- und Mobile-Engineer"},
-  {"text": "cover letter", "old": "war ich Staff Software Engineer und leitender Entwickler", "proposed": "war ich leitender Softwareingenieur (Staff Software Engineer) und Hauptentwickler"},
-  {"text": "cover letter", "old": "bin Head of Mobile Development (auf", "proposed": "bin Leiter der Mobile-Entwicklung (auf"}
 ]}

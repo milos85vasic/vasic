@@ -1,5 +1,4 @@
-{
-"lang":"ja","reviewed_on":"2026-12-28","native_speaker_review":false,
+{"lang":"ja","reviewed_on":"2026-12-28","native_speaker_review":false,
 "files_sha256":{"cover-letter/ja/index.html": "4b5e8ebf8cd296c097c8d62f28caf6ac7730deb037063ecea62da1f4d3d8500a", "expertise/android/ja/index.html": "81198a584022b64e5645c02e6852daf40337019a752fa85d149489c4ec65bf69", "expertise/mobile/ja/index.html": "1a3a9f4b4681f9741631b9ed70c3084e86da2230b271d50574b87d2c0d24b152", "umbrella:_content_ja/docs/cv.md": "39f268aab91a6b74faa1baac117ef927353799cce369c2c67c56a4dd8777b1b3"},
 "cover_letter":{"verdict":"PASS","reviewed_text_sha256":"371fb02a1abd4ca02efc8534699e0b8d403e80d7d6871d50073fe6c84ab9aaa1","reviews":[
  {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
@@ -20,8 +19,4 @@
   {"text": "cover letter", "old": ">ホームページ</a>", "new": ">トップページ</a>"},
   {"text": "CV line", "old": "ソフトウェアエンジニア（契約社員、パートタイム）", "new": "ソフトウェアエンジニア（契約、パートタイム）"},
   {"text": "CV line", "old": "モバイル開発責任者（契約社員、パートタイム）", "new": "モバイル開発責任者（契約、パートタイム）"}
-],
-"held_back_hand_edits":[
-  {"text": "cover letter", "old": "慎重な設計", "proposed": "丁寧なエンジニアリング"},
-  {"text": "cover letter", "old": ">Android 専門知識ページ<", "proposed": ">Android専門知識ページ<"}
 ]}

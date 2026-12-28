@@ -1,5 +1,4 @@
-{
-"lang":"be","reviewed_on":"2026-12-28","native_speaker_review":false,
+{"lang":"be","reviewed_on":"2026-12-28","native_speaker_review":false,
 "files_sha256":{"cover-letter/be/index.html": "081844b5de4101bbda0416212723c7e5b1a831ef8259db84d1a6036f2d3ab460", "expertise/android/be/index.html": "a84ddae02dea48868ac0e259af74567a633dcd59f62c2b1e4ec6d6afa7606f6b", "expertise/mobile/be/index.html": "6a164c4169828b3b0d0bb246e5f2d5629378dd13dfa421b81c7f960e14c779eb", "umbrella:_content_be/docs/cv.md": "5eed186a3491992fb6f1a4c2d8158c52f5798e397e1ab0200c963bc1aa237356"},
 "cover_letter":{"verdict":"PASS","reviewed_text_sha256":"8f02db759d9598ddf66f96a3825287f7c7c00dbc3ce0d006c06174b33c519fe9","reviews":[
  {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS: title slightly deviates from \"Mobile Engineer\""],"verdict": "PASS", "accuracy": 4, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": ["title slightly deviates from \"Mobile Engineer\""]},
@@ -13,10 +12,4 @@
   {"text": "cover letter", "old": ">Дадому<", "new": ">Галоўная<"},
   {"text": "cover letter", "old": "праграмнае забеспячэнне Android", "new": "праграмнае забеспячэнне для Android"},
   {"text": "cover letter", "old": "3D-лазерных сканераў", "new": "лазерных 3D-сканераў"}
-],
-"held_back_hand_edits":[
-  {"text": "cover letter", "old": "Шаноўная каманда па найме,", "proposed": "Шаноўная каманда па найме!"},
-  {"text": "cover letter", "old": "асяроддзі выканання, пабудаваныя вакол агульнага рухавіка вылічэнняў з ідыяматычным API на кожнай платформе.", "proposed": "асяроддзі выканання; яны пабудаваныя вакол агульнага рухавіка ацэнкі флагаў і маюць ідыяматычны API на кожнай платформе."},
-  {"text": "cover letter", "old": "да існуючай планшэтнай праграмы", "proposed": "у наяўную планшэтную праграму"},
-  {"text": "cover letter", "old": "ступень M.Sc. у галіне", "proposed": "ступень магістра (M.Sc.) у галіне"}
 ]}

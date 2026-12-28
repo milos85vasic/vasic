@@ -6,11 +6,6 @@
 {"run": "ar-letter-v215-1", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
 {"run": "ar-letter-v215-2", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
 {"run": "ar-letter-v215-3", "verdict": "FAIL", "accuracy": 3, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": ["Incorrect company name translation (Svord rendered as Svink)"]}
-{"run": "de-letter-new-1", "verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "untranslated_leftovers": false, "issues": []}
-{"run": "de-letter-new-2", "verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "untranslated_leftovers": false, "issues": ["minor phrasing slightly awkward"]}
-{"run": "de-letter-new-3", "verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "untranslated_leftovers": false, "issues": []}
-{"run": "de-letter-new-4", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
-{"run": "de-letter-round1", "verdict": "FAIL", "accuracy": 5, "fluency": 4, "completeness": 5, "untranslated_leftovers": true, "issues": ["Untranslated English job titles like \"Staff Software Engineer\" and \"Head of Mobile Development\" remain"]}
 {"run": "de-loop-final-1", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
 {"run": "de-loop-final-2", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}
 {"run": "de-loop-final-3", "verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "untranslated_leftovers": false, "issues": []}

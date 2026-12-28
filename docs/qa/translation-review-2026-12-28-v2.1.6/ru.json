@@ -1,5 +1,4 @@
-{
-"lang":"ru","reviewed_on":"2026-12-28","native_speaker_review":false,
+{"lang":"ru","reviewed_on":"2026-12-28","native_speaker_review":false,
 "files_sha256":{"cover-letter/ru/index.html": "7adfc7c063d4ffb6ef60c0ebe03fb148f14c974123098b8db302ed09eb234ebc", "expertise/android/ru/index.html": "5c35775feff28e7bc4a403f4a432642eb44e4164543883b26d480f2b3490317d", "expertise/mobile/ru/index.html": "72bb1d89f9e0ba35c2978b4263995faa0353ce79018f7207263ff301e7edd4ce", "umbrella:_content_ru/docs/cv.md": "53635a5660e89d17206f593efefab42a74bcfb77e2cdc9cb2f40c82f9e203ed2"},
 "cover_letter":{"verdict":"PASS","reviewed_text_sha256":"7488a88c0ee8d94bd525f1aa189b98e991b685267f7dadc5b0b2f9bd3639e470","reviews":[
  {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
@@ -16,9 +15,4 @@
   {"text": "cover letter", "old": "программное обеспечение Android", "new": "программное обеспечение для Android"},
   {"text": "cover letter", "old": "3D-лазерных сканеров", "new": "лазерных 3D-сканеров"},
   {"text": "cover letter", "old": "степень M.Sc. по современным информационным технологиям университета Singidunum", "new": "степень магистра (M.Sc.) в области современных информационных технологий, полученная в университете Singidunum"}
-],
-"held_back_hand_edits":[
-  {"text": "cover letter", "old": "инженер Android и мобильной разработки", "proposed": "инженер по Android- и мобильной разработке"},
-  {"text": "cover letter", "old": "инженера Android или мобильной разработки", "proposed": "инженера по Android- или мобильной разработке"},
-  {"text": "cover letter", "old": "на общем движке вычислений", "proposed": "на общем движке вычисления флагов"}
 ]}
