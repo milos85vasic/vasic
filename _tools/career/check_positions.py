@@ -208,6 +208,14 @@ def script_rows(path: Path) -> list[tuple]:
                and isinstance(n.value, ast.Name) and n.value.id == "POSITIONS"]
     if changed or len(values) != 1 or not isinstance(values[0], ast.List):
         raise Undetermined(f"{path}: POSITIONS is not one plain list")
+    # What the CV prints is EXPERIENCE: it must be exactly that list, completed once, and never touched afterwards.
+    exp_stores = [n for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id == "EXPERIENCE" and isinstance(n.ctx, ast.Store)]
+    exp_values = [n.value for n in tree.body if isinstance(n, ast.Assign) and n.targets == exp_stores[:1]]
+    exp_uses = [n for n in ast.walk(tree) if isinstance(n, (ast.Attribute, ast.Subscript))
+                and isinstance(n.value, ast.Name) and n.value.id == "EXPERIENCE"]
+    if len(exp_stores) != 1 or exp_uses or len(exp_values) != 1 or ast.dump(exp_values[0]) != ast.dump(
+            ast.parse("positions.experience(POSITIONS)", mode="eval").body):
+        raise Undetermined(f"{path}: EXPERIENCE is not one plain `positions.experience(POSITIONS)`")
     sys.path.insert(0, str(REPO / "_tools/cv_android"))
     import positions
     try:  # the script sits at <root>/_tools/cv_android/
