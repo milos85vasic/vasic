@@ -48,7 +48,7 @@ def checksum(value: str) -> str:
 
 
 def one_line(value: object, empty_ok: bool = False) -> bool:
-    return isinstance(value, str) and (len(value.splitlines()) == 1 or (empty_ok and value == ""))
+    return isinstance(value, str) and (value.splitlines() == [value] or (empty_ok and value == ""))
 
 
 def load_cv(root: Path, lang: str, job_ids: set[str]) -> dict:
@@ -126,6 +126,16 @@ def splice(text: str, lang: str, lines: list[str]) -> str:
     return "\n".join(old[:numbers[0] - 1] + lines + old[numbers[-1]:])
 
 
+def read_back(text: str, lang: str, mdl: model.Model, order: list[str]) -> None:
+    """The finished file has to read as the source's periods, in order, before it is written."""
+    source = {p.id: p.period for p in map(cp.Position, mdl.profile.raw["experience"])}
+    found, odd = cp.dated_lines(text, lang)
+    got, want = [period for _, _, period in found], [source[pid] for pid in order]
+    if odd or got != want:
+        raise cp.Undetermined(f"the new lines of the {lang} CV do not read back as the source: "
+                              f"{odd or [f'{cp.show(a)} for {cp.show(b)}' for a, b in zip(got, want) if a != b]}")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Generate or check the position lines of every cv.md.")
     ap.add_argument("--root", type=Path, default=cp.REPO)
@@ -143,6 +153,8 @@ def main(argv: list[str] | None = None) -> int:
             before = cp.read(path)
             lines, stale = render(args.root, mdl, lang)
             after = splice(before, lang, lines)
+            job_ids = {str(job["id"]) for job in mdl.profile.raw["experience"]}
+            read_back(after, lang, mdl, list(load_cv(args.root, "en", job_ids)["positions"]))
         except Exception as err:  # noqa: BLE001 -- whatever could not be read is no difference
             print(f"UNDETERMINED {lang}: {err if isinstance(err, cp.Undetermined) else repr(err)[:300]}")
             undet += 1
@@ -159,8 +171,12 @@ def main(argv: list[str] | None = None) -> int:
                         print(f"FAIL {path}:{number}\n  file:   {old}\n  source: {new}")
     if args.write and not undet:
         for path, after in changed.items():
-            path.write_text(after, encoding="utf-8")
-            print(f"written {path}")
+            try:
+                path.write_text(after, encoding="utf-8")
+                print(f"written {path}")
+            except OSError as err:
+                print(f"UNDETERMINED {path}: not written: {err.strerror}")
+                undet += 1
     elif args.write:
         print("nothing written")
     print(f"cv_md: {bad} differences, {undet} undetermined")

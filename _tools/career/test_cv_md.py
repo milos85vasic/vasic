@@ -1,8 +1,10 @@
 """cv_md.py: the generated position lines are today's text, and a change in the source reaches every CV."""
 import contextlib
 import io
+import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -109,6 +111,9 @@ class CvMd(unittest.TestCase):
                 (en, "text: Led the Android team.", "text: Led the Android team.\n    colour: red"),
                 (en, "text: Led the Android team.", "text: |\n      Led\n      the team"),
                 (en, "text: Led the Android team.", "text: Led the Android team.\n    role: Boss"),
+                (en, "text: Led the Android team.", "text: >\n      Led the team"),
+                (en, "present: Present", "present: Now"),
+                (f"{cv_md.DATA}/zh.yaml", r"open: '\{start\}", "open: '"),
                 (en, r"\{tech_label\}", "{}"),
                 (f"{cv_md.DATA}/fr.yaml", r"positions:\n", "positions:\n  exp.unknown:\n    text: x\n"),
                 (profile, '"2018-01"', '"2018-13"'),
@@ -127,6 +132,30 @@ class CvMd(unittest.TestCase):
                     self.assertEqual(self.run_all()[0], 1)  # a difference outranks, and later languages are still read
                 self.edit("_content_fr/docs/cv.md", "Bosh", "Bosch")
                 (self.root / rel).write_text(before, encoding="utf-8")
+
+
+    def test_failed_write_is_undetermined(self):
+        self.edit(f"{cv_md.DATA}/en.yaml", r"Led the Android team\.", "Led the Android team of six.")
+        cp.cv_path(self.root, "en").chmod(0o444)
+        rc, out = self.run_all("--write")
+        self.assertEqual(rc, 2, out)
+        self.assertIn("not written", out)
+
+
+class ExitCode(unittest.TestCase):
+    def test_script_combines_both_checks(self):
+        """verify-cv-positions.sh: a difference (1) outranks everything else that is not 0."""
+        with tempfile.TemporaryDirectory(prefix="cv-exit-") as tmp:
+            stub = Path(tmp) / "python3"
+            stub.write_text('#!/bin/sh\ncase "$1" in *check_positions.py) exit "$DATES";; *cv_md.py) exit "$TEXT";; esac\n')
+            stub.chmod(0o755)
+            for dates in (0, 1, 2, 127):
+                for text in (0, 1, 2, 127):
+                    env = {**os.environ, "PATH": f"{tmp}:{os.environ['PATH']}", "DATES": str(dates), "TEXT": str(text)}
+                    want = 1 if 1 in (dates, text) else 0 if dates == text == 0 else 2
+                    for args in ([], ["--prove-failure"]):
+                        run = subprocess.run(["bash", str(cp.REPO / "scripts/verify-cv-positions.sh"), *args], env=env)
+                        self.assertEqual(run.returncode, want, (dates, text, args))
 
 
 if __name__ == "__main__":
