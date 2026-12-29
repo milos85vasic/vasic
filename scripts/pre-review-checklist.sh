@@ -177,7 +177,7 @@ if [ "$PROVE" = 1 ]; then
   mk mbtopic 'seq 1 10 > "$R/docs/mbt.txt"' "$MSG"
   mk mbbig 'seq 1 60 > "$R/docs/mbb.txt"' "$MSG"
   G switch -q -c mbadv main; seq 1 80 > "$R/docs/mba.txt"; G add -A; G commit -q -m adv; G switch -q main
-  G switch -q -c unrel --orphan 2>/dev/null || G checkout -q --orphan unrel; G rm -rfq . 2>/dev/null; echo u > "$R/u.txt"; G add -A; G commit -q -m "$MSG"; G switch -q main
+  G branch unrel "$(G commit-tree -m "$MSG" "main^{tree}")" # a parentless commit: no history shared with main, work tree untouched
   mkx evnokey main 'seq 1 90 > "$R/evidence/x/a.txt"'
   mkx addkey main 'cp "$W/exkey.yaml" "$R/docs/governance/review-budget.yaml"; seq 1 90 > "$R/evidence/x/a.txt"'
   mkx addwide main 'printf "slice_line_limit_exempt:\n  - path_prefix: docs/\n    extensions: [txt, yaml]\n" > "$R/docs/governance/review-budget.yaml"; seq 1 90 > "$R/docs/y.txt"'
