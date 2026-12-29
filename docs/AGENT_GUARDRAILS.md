@@ -179,6 +179,12 @@ For every review round, in this order (§11.4.276(H), (J)):
 
 This is discipline, not enforcement: nothing refuses a dispatch that skips step 1. That wiring is VSC-446.
 
+**Trial, 2026-12-29 to 2027-01-05 (operator decision 2026-12-29: "Trial by discipline first").** In step 1, also run
+`bash submodules/constitution/scripts/review/precheck.sh run --base origin/main` and paste its result and this line into the
+review dispatch: `PRECHECK-RECEIPT: <receipt.json> HEAD: <40-hex sha>`. Dispatch only on `RESULT: GREEN`; a new head needs a new
+receipt. The constitution's `guard-review-precheck.sh` hook, which would enforce this, is NOT registered; registering it is a
+new operator decision after the trial.
+
 ---
 
 ## (D) HOST RESOURCE SAFETY

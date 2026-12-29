@@ -366,3 +366,5 @@ add-allow	submodules/constitution/tests/context/golden_independent/34_edit_const
 add-allow	submodules/constitution/tests/context/shell_allow_cases.py	hardcoded-paths	operator decision 2026-12-28, amendment 1: counted baseline row (1); proof cases B0-B13 catch a new file, a grown count and a stale row
 add-allow	submodules/constitution/tests/context/test_live_ab.sh	hardcoded-paths	operator decision 2026-12-28, amendment 1: counted baseline row (1); proof cases B0-B13 catch a new file, a grown count and a stale row
 add-allow	submodules/constitution/tests/context/test_live_ab_mutation.sh	hardcoded-paths	operator decision 2026-12-28, amendment 1: counted baseline row (1); proof cases B0-B13 catch a new file, a grown count and a stale row
+add-allow	submodules/constitution/tests/context/hook_cases.py	hardcoded-paths	operator decision 2026-12-29, amendment 2: counted baseline row (9); proof cases B0-B13 catch a new file, a grown count and a stale row
+add-allow	submodules/constitution/tests/speed/test_pr_metrics.sh	hardcoded-paths	operator decision 2026-12-29, amendment 2: counted baseline row (1); proof cases B0-B13 catch a new file, a grown count and a stale row
