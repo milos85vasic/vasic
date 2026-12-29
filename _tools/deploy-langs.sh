@@ -151,6 +151,12 @@ deploy_commit_args() {
 # went on to commit and push both site submodules. Derive it from the script's
 # own location instead, and make the cd fatal.
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+# A relative TMPDIR means "relative to the CALLER's directory". This script and
+# its proofs change directory (cd, git -C), so a relative temp path stops naming
+# the same place: --prove-args and --prove-deploy-scope then failed on correct
+# code. Make it absolute once, before the cd. A missing directory still makes
+# mktemp fail, which the proofs report as rc 2. Proved by T1/T2 + M19.
+case "${TMPDIR:-}" in ''|/*) ;; *) TMPDIR="$PWD/$TMPDIR" ;; esac
 cd "$ROOT" || { echo "FATAL: cannot cd to repository root '$ROOT'" >&2; exit 1; }
 GEN="$ROOT/_tools/gen"
 PDF="$ROOT/_tools/pdf/build-pdfs.sh"
@@ -582,7 +588,8 @@ fi
 # no real site is touched. Mutants are sed edits of the SHIPPED parser region /
 # deploy_commit_args text, each judged by the same predicate the real code must
 # satisfy: M9 unknown args swallowed, M9b --help before validation, M9c combos
-# unchecked, M10 hardcoded trailer, M10b DEPLOY_COAUTHOR ignored.
+# unchecked, M10 hardcoded trailer, M10b DEPLOY_COAUTHOR ignored, M19 relative
+# TMPDIR not made absolute.
 PROVE_ARGS=0
 for a in "$@"; do case "$a" in --prove-args) PROVE_ARGS=1 ;; esac; done
 if [ "$PROVE_ARGS" = "1" ]; then
@@ -593,7 +600,7 @@ if [ "$PROVE_ARGS" = "1" ]; then
   [ -r "$AP_SELF" ] || { echo "◍ COULD NOT DETERMINE — cannot read $AP_SELF"; exit 2; }
   AP_TMP="$(mktemp -d "${TMPDIR:-/tmp}/deploy-args.XXXXXX")" || { echo "◍ COULD NOT DETERMINE — mktemp failed"; exit 2; }
   trap 'rm -rf "${AP_TMP:?}"' EXIT
-  AP_PASS=0; AP_FAIL=0; AP_MUT9=0; AP_MUT9B=0; AP_MUT9C=0; AP_MUT10=0; AP_MUT10B=0
+  AP_PASS=0; AP_FAIL=0; AP_MUT9=0; AP_MUT9B=0; AP_MUT9C=0; AP_MUT10=0; AP_MUT10B=0; AP_MUT19=0
   ap_ok()  { AP_PASS=$((AP_PASS+1)); printf '✅ %-24s %s\n' "$1" "$2"; }
   ap_bad() { AP_FAIL=$((AP_FAIL+1)); printf '❌ %-24s %s\n' "$1" "$2"; }
   AP_R="$AP_TMP/repo"; mkdir -p "$AP_R/_tools" "$AP_R/vasic.digital" "$AP_R/milosvasic.ru"
@@ -705,10 +712,28 @@ if [ "$PROVE_ARGS" = "1" ]; then
   sed 's/COMMIT_MSG_ARGS+=(-m "$DEPLOY_COAUTHOR")/COMMIT_MSG_ARGS+=(-m "fixed trailer")/' "$AP_TMP/commit.real.sh" > "$AP_TMP/commit.m10b.sh"
   cmp -s "$AP_TMP/commit.real.sh" "$AP_TMP/commit.m10b.sh" && { echo "◍ COULD NOT DETERMINE — M10b mutation did not apply"; exit 2; }
   if ! pred_c3 "$AP_TMP/commit.m10b.sh"; then AP_MUT10B=1; ap_ok "M10b env-ignored-mutant" "env-ignoring variant of the real function: C3 is FALSE on it"; else ap_bad "M10b env-ignored-mutant" "mutant passed C3"; fi
+  # T — relative TMPDIR. The whole script (a copy, in the scratch repo) runs its
+  # --prove-deploy-scope battery with TMPDIR=rel_tmp: T1 from the repository root,
+  # T2 from another directory (rel_tmp exists only there). M19 is the shipped
+  # script without the normalisation line: it must fail T1 with rc 1 (relative
+  # bare origin, the reported defect) and T2 with rc 2 (mktemp has no directory).
+  mkdir -p "$AP_R/rel_tmp" "$AP_TMP/caller/rel_tmp2"; cp -R "$ROOT/_tools/lib" "$AP_R/_tools/lib"
+  sed '/^case "${TMPDIR:-}" in /d' "$AP_SELF" > "$AP_R/_tools/deploy-langs.m19.sh"
+  cmp -s "$AP_SELF" "$AP_R/_tools/deploy-langs.m19.sh" && { echo "◍ COULD NOT DETERMINE — M19 mutation did not apply"; exit 2; }
+  # ap_rel <script> <cwd> <relative TMPDIR> -> AP_RC AP_OUT (stdout + stderr)
+  ap_rel() { AP_RC=0; AP_OUT="$(cd "$2" && TMPDIR="$3" timeout 300 bash "$1" --prove-deploy-scope 2>&1)" || AP_RC=$?; }
+  ap_rel "$AP_REAL" "$AP_R" rel_tmp
+  [ "$AP_RC" = "0" ] && ap_ok "T1 relative-tmpdir" "--prove-deploy-scope with a relative TMPDIR -> rc 0" || ap_bad "T1 relative-tmpdir" "rc=$AP_RC: $(printf '%s\n' "$AP_OUT" | tail -n 1)"
+  ap_rel "$AP_REAL" "$AP_TMP/caller" rel_tmp2
+  [ "$AP_RC" = "0" ] && ap_ok "T2 caller-relative" "a relative TMPDIR is resolved against the caller's directory, not the repository root" || ap_bad "T2 caller-relative" "rc=$AP_RC: $(printf '%s\n' "$AP_OUT" | tail -n 1)"
+  ap_rel "$AP_R/_tools/deploy-langs.m19.sh" "$AP_R" rel_tmp; T1M=$AP_RC; T1O="$AP_OUT"
+  ap_rel "$AP_R/_tools/deploy-langs.m19.sh" "$AP_TMP/caller" rel_tmp2
+  if [ "$T1M" = "1" ] && [ "$AP_RC" = "2" ] && printf '%s' "$T1O" | grep -q '❌ P10a synced-main-ok'; then AP_MUT19=1; ap_ok "M19 tmpdir-mutant-caught" "without the normalisation T1 is rc 1 (P10a false failure) and T2 is rc 2"
+  else ap_bad "M19 tmpdir-mutant-caught" "mutant not discriminated (T1 rc=$T1M, T2 rc=$AP_RC)"; fi
   echo "----------------------------------------------------------------------"
   if [ "$AP_FAIL" -gt 0 ]; then echo "❌ args §1.1 PROOF: FAIL — ${AP_FAIL} of $((AP_PASS+AP_FAIL)) assertion(s) did not hold."; exit 1; fi
-  if [ "$AP_MUT9" -eq 0 ] || [ "$AP_MUT9B" -eq 0 ] || [ "$AP_MUT9C" -eq 0 ] || [ "$AP_MUT10" -eq 0 ] || [ "$AP_MUT10B" -eq 0 ]; then echo "◍ args §1.1 PROOF: COULD NOT DETERMINE — mutant not shown to fail."; exit 2; fi
-  echo "✅ args §1.1 MUTATION PROOF: PASS — ${AP_PASS} assertions incl. mutants M9, M9b, M9c, M10, M10b."
+  if [ "$AP_MUT9" -eq 0 ] || [ "$AP_MUT9B" -eq 0 ] || [ "$AP_MUT9C" -eq 0 ] || [ "$AP_MUT10" -eq 0 ] || [ "$AP_MUT10B" -eq 0 ] || [ "$AP_MUT19" -eq 0 ]; then echo "◍ args §1.1 PROOF: COULD NOT DETERMINE — mutant not shown to fail."; exit 2; fi
+  echo "✅ args §1.1 MUTATION PROOF: PASS — ${AP_PASS} assertions incl. mutants M9, M9b, M9c, M10, M10b, M19."
   exit 0
 fi
 
