@@ -4203,7 +4203,7 @@ OPERATOR DECISION 2026-12-22: the operator named the tag vasic-1.0.0-dev-0.0.8 A
 **Severity:** medium
 **Created-By:** Claude
 
-The expertise pages (165 in the sitemap) do not yet carry hreflang alternate links in sitemap.xml; the generator is _tools/gen/seo.go. Open, not started; the exact current sitemap output was not re-measured by this record.
+The expertise pages (165 in the sitemap) do not yet carry hreflang alternate links in sitemap.xml; the generator is _tools/gen/seo.go. Open, not started; the exact current sitemap output was not re-measured by this record. UPDATE 2026-12-29: read live: all 165 expertise URLs of the live sitemap carry hreflang alternates. The work looks done; close it with a stored output.
 
 ## MVR-009 — og:image PNG cards for expertise pages
 
@@ -4212,7 +4212,7 @@ The expertise pages (165 in the sitemap) do not yet carry hreflang alternate lin
 **Severity:** medium
 **Created-By:** Claude
 
-Expertise pages currently reference SVG OG images under assets/og/; many social crawlers need PNG. Generate PNG cards and point og:image at them. Open, not started.
+Expertise pages currently reference SVG OG images under assets/og/; many social crawlers need PNG. Generate PNG cards and point og:image at them. Open, not started. UPDATE 2026-12-29: read live: all 165 expertise pages name a PNG as og:image, and the two card files that were fetched answer 200 as image/png. The work looks done; close it with a stored output.
 
 ## MVR-010 — og:locale for zh_CN is wrong or missing
 
@@ -4221,7 +4221,7 @@ Expertise pages currently reference SVG OG images under assets/og/; many social 
 **Severity:** low
 **Created-By:** Claude
 
-The og:locale value for the Chinese pages needs to be zh_CN in the Open Graph form; the currently emitted value was not re-measured by this record and is UNCONFIRMED. Open, in _tools/gen/seo.go.
+The og:locale value for the Chinese pages needs to be zh_CN in the Open Graph form; the currently emitted value was not re-measured by this record and is UNCONFIRMED. Open, in _tools/gen/seo.go. UPDATE 2026-12-29: read live: the live Chinese home page sends og:locale zh_CN. The work looks done; close it with a stored output.
 
 ## MVR-011 — sameAs data source for structured data
 
@@ -5068,7 +5068,7 @@ WHAT: two builds were never compared. Heavy run, needs an admission slot. PROVE:
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: the archive under assets/milosvasic.ru/static/archive is untracked and absent from a clone, and no file says which inputs were used or where a screenshot came from. PROVE: docs/cv/archive-manifest.sha256 and docs/cv/screenshot-provenance.tsv are tracked, the manifest marks each file used or not used, and sha256sum -c passes where the archive is present. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-038, MG-018 (audit kept outside the repository). Roadmap: VSC-436.
+WHAT: the archive under assets/milosvasic.ru/static/archive is untracked and absent from a clone, and no file says which inputs were used or where a screenshot came from. PROVE: docs/cv/archive-manifest.sha256 and docs/cv/screenshot-provenance.tsv are tracked, the manifest marks each file used or not used, and sha256sum -c passes where the archive is present. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-038, MG-018 (audit kept outside the repository). Roadmap: VSC-436. UPDATE 2026-12-29: add a table with one row per portfolio app: link, screenshot, source, or no public image found. The prompt audit counted screenshots for 7 apps, all from the Google Play listing.
 
 ## VSC-535 — CV: a technical reviewer reads both specialised CVs and the outcome is recorded
 
@@ -5101,7 +5101,7 @@ WHAT: canon 11.4.298 asks for a run on target hardware, which has no defined mea
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: 23 hand-typed files hold copies of the dates and _tools/career/check_positions.py does not exist. S1 is a read-only checker with mutation proofs; S2 generates the Experience section of every cv.md from the source without changing its text; the later slices do the same for the other outputs. This is the tooling that VSC-511 needs. PROVE: python3 _tools/career/check_positions.py --prove-failure and then python3 _tools/career/check_positions.py both exit 0, and the script is in scripts/check-registry.tsv. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-047, and MV-049 for the manual QA under VSC-511 (audit kept outside the repository). Roadmap: VSC-436.
+WHAT: 23 hand-typed files hold copies of the dates and _tools/career/check_positions.py does not exist. S1 is a read-only checker with mutation proofs; S2 generates the Experience section of every cv.md from the source without changing its text; the later slices do the same for the other outputs. This is the tooling that VSC-511 needs. PROVE: python3 _tools/career/check_positions.py --prove-failure and then python3 _tools/career/check_positions.py both exit 0, and the script is in scripts/check-registry.tsv. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-047, and MV-049 for the manual QA under VSC-511 (audit kept outside the repository). Roadmap: VSC-436. UPDATE 2026-12-29: slice S3 is merged (PR 248, b37fb03e). The slices do not cover the cover letters; add one for them.
 
 ## VSC-538 — Career locale de does not validate: three role texts equal the English master
 
@@ -5409,7 +5409,7 @@ WHAT: scripts/pre-push-gates.sh --install, run in a linked git worktree, writes 
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: scripts/pre-review-checklist.sh charged a branch behind main for everything main had gained (seen on job_seeker PR 523: 418 lines, over the limit of 400). FIXED by umbrella PR 250, merged 2026-12-29 as 81f3d0b1. The review left four follow-ups. F1: the proof has no case for four choices of base (exemption key, database list, patch text, name and status list), so mutants of them survive. F2: with a criss-cross history one of two merge bases is taken, which can count too much. F3: scripts/zero-gap-guard-checks.sh and scripts/zero-gap-third-party-guard.sh default to a merge base and no gate passes --base, so they have no defect today; an explicit --base with a moved tip would still compare from the tip. F4: docs/check-registry.md gives an old number of proof cases. ACCEPTANCE: F1 has its cases, F2 and F3 are handled or named in the usage text, F4 is corrected. OWNER: agent. Roadmap: VSC-436.
+WHAT: scripts/pre-review-checklist.sh charged a branch behind main for everything main had gained (seen on job_seeker PR 523: 418 lines, over the limit of 400). FIXED by umbrella PR 250, merged 2026-12-29 as 81f3d0b1. The review left four follow-ups. F1: the proof has no case for four choices of base (exemption key, database list, patch text, name and status list), so mutants of them survive. F2: with a criss-cross history one of two merge bases is taken, which can count too much. F3: scripts/zero-gap-guard-checks.sh and scripts/zero-gap-third-party-guard.sh default to a merge base and no gate passes --base, so they have no defect today; an explicit --base with a moved tip would still compare from the tip. F4: docs/check-registry.md gives an old number of proof cases. ACCEPTANCE: F1 has its cases, F2 and F3 are handled or named in the usage text, F4 is corrected. OWNER: agent. Roadmap: VSC-436. LIMIT of the fix: pass the main ref as BASE. If BASE is the old fork point and the branch has merged main since, the changes of main are in the range and still count. DETAIL: of the four base choices in F1, name and status list is not proven separately by the review either. The usage text of the two sibling guards needs one line that warns against --base with a moved main tip. F4: the document says 36 proof cases, the script has 106. F2: the review measured 110 lines where the branch had 40.
 
 ## VSC-569 — Seven umbrella branches hold commits outside main with no pull request and no recorded exemption (canon 11.4.302(E))
 
@@ -5502,4 +5502,167 @@ WHAT: on 2026-12-29 the process list shows llmctl-decide serve and an onnx model
 **Severity:** medium
 
 Repaired in claude_toolkit v1.34.0: helix-constitution marketplace repair, claude-sync-plugins and the unloadable report. Evidence docs/releases/0.0.7.md and CONTINUATION.md; not re-executed in the closing session. REOPENED 2026-12-29: claude plugin list in one alias reports helix@helix-constitution failed to load (cache-miss). The marketplace path in the settings of all seven alias directories names a folder that no longer exists; in the alias that was tested it is a deleted scratch folder. Loading in the other six was not tested. ACCEPTANCE: the path points at a lasting checkout and the plugin loads in every alias.
+
+## VSC-577 — CV: rebuild and publish the AI Engineer PDF so that it shows the youngculture title from the profile
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator chose on 2026-12-28 the longer title of the profile, Senior Software Engineer, mobile team. The generator prints it since PR 248 (b37fb03e), but the published downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf still says Senior Software Engineer, youngculture AG (read live 2026-12-29). Site pull request 39 (2.1.7) carries the rebuilt PDF; it is open. ACCEPTANCE: pdftotext of the live PDF shows the longer title. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-578 — CV: the AI Engineer PDF prints the address www.milosvasic.net/products/, which answers 404
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: _tools/cv_android/build_ai.py prints this address on page 3. It redirects to milosvasic.ru/products/ and answers HTTP 404 (read live 2026-12-29), while single product pages answer 200. The link check reads clickable links only, so it cannot see a printed address. ACCEPTANCE: the printed address works, the check also reads printed addresses and has a case that fails on this one, and the PDF is rebuilt. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-579 — CV position checker can be evaded by an alias or by changing the positions module
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: script_rows in _tools/career/check_positions.py reads the source text of the CV scripts only. Reproduced on 2026-12-29 at b37fb03e on a scratch copy: adding rows = EXPERIENCE followed by rows.append of a made-up position gives exit 0, and replacing positions.experience inside build_ai.py gives exit 0. A direct EXPERIENCE.append is caught (exit 2). ACCEPTANCE: the checker compares its rows with the EXPERIENCE list of the imported script, both cases stop giving exit 0, and both are mutants in --prove-failure. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-580 — CV: real descriptions for Enreach, Deploy Inc. and Gelato, and the Android projects missing from the Android CV
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator asked on 2026-12-11 for descriptions, role notes and the full Android portfolio. profile.yaml, cv.md and build.py still give these three positions one sentence that repeats the title. The archive CVs V9 and V13, which are not in this repository, hold more detail. The prompt audit also names six Android projects from V6 and V13 that the Android CV leaves out. The names are not listed here, because the operator has not confirmed them for publication. ACCEPTANCE: the operator confirms the facts; they enter profile.yaml and every output is regenerated; each of the six projects is added or its omission is agreed. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-581 — CV: two questions for the operator about Increment Loop and Red Elf
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: Does the answer of 2026-12-27 cover the two specialised CVs, and must the AI Engineer CV list Red Elf? WHY: Two operator statements differ and no decision covers the omission UNBLOCK: - [1] keep Increment Loop in both and accept the Red Elf omission (cost: none)
+- [2] remove Increment Loop from the specialised CVs (cost: rebuild two PDFs)
+- [3] add Red Elf to the AI Engineer CV (cost: rebuild one PDF) WHO: operator
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: (1) on 2026-12-11 the operator ordered Increment Loop removed from the two specialised CVs; on 2026-12-27 the operator chose to add it, in a question that named only the CV. Both specialised PDFs list it now. (2) The AI Engineer CV has no Red Elf entry (04/2020 - Present), although the chosen chronology has one. Nothing changes before the answers. ACCEPTANCE: both answers are recorded and the PDFs follow them. OWNER: operator. Roadmap: VSC-436.
+
+## VSC-582 — CV: one recorded independent review of the final specialised PDFs
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: umbrella PRs 145, 146 and 147 made the two specialised CVs and have no review on GitHub. The prompt audit found that all three changed after their last recorded verdict or merged without a second review. ACCEPTANCE: one independent review of the PDFs that are live after the open content items, recorded under docs/qa with the hash of each file. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-583 — Site: remove the unused deploy key secret PRIVATE_VAULT_DEPLOY_KEY
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: on 2026-12-01 the operator chose Remove all, which included this key. The secret still exists in the private-vault environment of the site repository (read live 2026-12-29), and pages.yml reads no secret. ACCEPTANCE: just before removal it is checked again that no workflow on any branch reads it; the secret is removed, with its public deploy key if one still exists; the listing is read back and the next site deployment succeeds. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-584 — Site: a regression check for five live features
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: share images, the zh_CN locale, sitemap language alternates, Organization data and the translated hero text were ordered on 2026-11-23. They are live, but no check would notice their loss. ACCEPTANCE: one check of the live or built site covers all five, with a mutant for each, and runs in the site release steps. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-585 — Refuse a production tag without its own recorded operator approval
+
+**Status:** Queued
+**Type:** Task
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator chose per-release approval on 2026-12-23. The rule is only text in docs/RELEASING.md of the site and in VERSIONS.md of job_seeker; no tagging step checks it. ACCEPTANCE: the tagging step of each product stops unless a dated approval record names that version and commit, with a proof case for a missing, an old and a wrong-commit record. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-586 — A completeness check for every release of each product
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator asked on 2026-12-22 that every release has a version, version code, tag, change log, version log and current documents. The requirement checks have rows for site 2.1.3 and job_seeker 0.0.9, but none for site 2.1.4, 2.1.5 and 2.1.6 or for 0.1.0. ACCEPTANCE: one read-only check per product takes a version and exits 1 when a part is missing; it passes on site 2.1.6 and has a mutant for each part. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-587 — Boot every service and website from a fresh checkout and test it live
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: ordered on 2026-10-23; no record shows it for the present state. ACCEPTANCE: one record per service and website in scope (milosvasic.ru, vasic.digital, job_seeker server and console) with the commit, the start command, the live test output and the result. Workshop and ai_interviewing are frozen and left out until the operator lifts the freeze. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-588 — A scan for placeholders, mocks and stubs in both products
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: ordered on 2026-12-23. No scan exists, and the prompt audit counted 46 job_seeker test files that mention mock, stub or fake and are not sorted into unit tests and others. ACCEPTANCE: a scan that finds a planted example, a list that sorts those files, and an item for each real placeholder. The job_seeker half is tracked in its own tracker. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-589 — Turn inbound tracker changes into proposals
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator decided on 2026-11-25 on one pipeline in which the database wins and inbound changes are proposals. .workable-items-sync.yaml has inbound enabled: false. DEPENDS ON: VSC-515. ACCEPTANCE: a changed issue on a proven host produces a proposal and never a direct write to the database, shown with a live example. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-590 — List which HelixQA capabilities each product uses, and why not the others
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator asked on 2026-12-24 for the fullest use of HelixQA. There is no list of capabilities used and not used, and milosvasic.ru has no entry at all. ACCEPTANCE: a table under docs/qa with one row per capability and a column per product (used, not used with the reason, or planned with an item id). OWNER: agent. Roadmap: VSC-436.
+
+## VSC-591 — Small housekeeping: worktree ignore rules, intended owners, umbrella release page 0.0.7
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: (1) job_seeker and milosvasic.ru have no ignore rule for agent worktrees; the umbrella ignores .claude/worktrees/ and *-wt-*/ only. (2) No list says which organisation each repository belongs to; milosvasic.ru is under milos85vasic and most others are under vasic-digital. (3) The umbrella has the 0.0.7 tag but no GitHub release (read live 2026-12-29). ACCEPTANCE: the rules exist in all three repositories; the owner list is confirmed by the operator; the release page exists or the operator declines it. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-592 — Pre-push gate 5 ended once with exit 2 for an unknown reason
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: during the pre-push run of the author of PR 250, gate 5 (tests of the harness itself, _tests/run-harness-selfvalidation.sh) ended once with exit 2, cannot determine. It passed at the first try in the run of the reviewer and did not come back. CAUSE: UNKNOWN; reported, not reproduced here. NEXT: keep the gate log of any further exit 2 and look first at the missing-tool and time-limit paths, because exit 2 means that a check could not run. ACCEPTANCE: the cause is found and fixed, or 20 runs in a row under the normal load of this host give no exit 2 and that record is stored. OWNER: agent. Roadmap: VSC-436.
 

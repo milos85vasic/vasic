@@ -1,8 +1,8 @@
-# Second prompt audit: source of the registered gaps, slice 1 (process and constitution)
+# Second prompt audit: source of the registered gaps
 
 | Field | Value |
 |---|---|
-| Revision | 1 |
+| Revision | 2 |
 | Created | 2026-12-29 |
 | Status of this document | Record of what was measured. It proves no closure. |
 
@@ -24,6 +24,20 @@ fresh umbrella clone with its 27 submodules, or live. "Reported" means it was ta
 | VSC-404, VSC-424, VSC-481 | SH-28, SH-14, SH-22 | measured: provider setting, branch list, `df` |
 | VSC-464, VSC-473, VSC-523, VSC-565 | SH-21, SH-26, SH-11, brief | reported; the log length of VSC-473 is from the audit |
 | VSC-510, VSC-564, VSC-566 | operator, 2026-12-29 | [decision record](../governance/OPERATOR-DECISION-TRANSLATION-AI-REVIEW-2026-12-29.md) |
+| VSC-577 | MS-02, PR 248 | measured: text of the live PDF |
+| VSC-578 | MS-04 | measured: HTTP 404 and the text of the live PDF |
+| VSC-579 | review of PR 248 | measured: both evasions exit 0, control 0, direct append 2 |
+| VSC-580 | MS-03, MS-05 | sources read; the archive content is reported |
+| VSC-581 | MS-06, MS-07 | measured: text of both live PDFs |
+| VSC-582 | MS-11 | reported |
+| VSC-583 | MS-13 | measured: secret listed by GitHub; no `secrets.` in pages.yml |
+| VSC-584 | MS-17 | reported; zh_CN, alternates and expertise images measured |
+| VSC-585, VSC-586, VSC-587, VSC-588 | SH-06, SH-07, SH-09, SH-10 | reported |
+| VSC-589, VSC-590 | SH-13, SH-16 | reported |
+| VSC-591 | SH-27, SH-29, SH-24 | measured: ignore files and release list; owners reported |
+| VSC-592, VSC-568 | review of PR 250 | reported |
+| MVR-008, MVR-009, MVR-010 | MS-17 | measured: live sitemap and all 165 expertise pages |
+| VSC-534, VSC-537 | MS-08, MS-09 | reported |
 
 ## VSC-400: the plugin does not load
 
@@ -37,6 +51,7 @@ fresh umbrella clone with its 27 submodules, or live. "Reported" means it was ta
 ## Not registered
 
 - SH-02 and SH-08 (credential files on this host): reported to the conductor, not described in this public repository.
-- SH-06, SH-07, SH-09, SH-10, SH-13, SH-16, SH-24, SH-27, SH-29 and the site entries `MS-` follow in slice 2.
+- MS-01 is done: site v2.1.6 is tagged (467e5a74e19e) and live, and the umbrella pins site main.
+- Already covered, no change: MS-10 (VSC-532), MS-12 (VSC-507), MS-14 (VSC-510), MS-15 (VSC-535), MS-16 (VSC-525).
 - Already covered, no change: SH-01 (VSC-541), SH-03 (VSC-544), SH-12 (VSC-515), SH-17 (VSC-547, VSC-548),
   SH-23 (VSC-514), SH-25 (VSC-403). The five lagging nested constitution pins are VSC-448; the worktree hook is VSC-567.
