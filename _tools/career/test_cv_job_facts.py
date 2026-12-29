@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import ast
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -69,18 +70,25 @@ class CvJobFacts(unittest.TestCase):
                 self.assertEqual(cv_jobs(path.read_text(encoding="utf-8")), want)
 
     def test_standalone_cvs_match_the_profile(self):
+        """The scripts name jobs by id, newest first; their dates are the profile's (cv_android/positions.py)."""
+        sys.path.insert(0, str(REPO / "_tools/cv_android"))
+        import positions
         for name in ("build.py", "build_ai.py"):
             tree = ast.parse((REPO / "_tools/cv_android" / name).read_text(encoding="utf-8"))
-            rows = next(ast.literal_eval(n.value) for n in tree.body
-                        if isinstance(n, ast.Assign) and n.targets[0].id == "EXPERIENCE")
-            got = [dates(row[3]) for row in rows if row[3] != "Open source"]
+            entries = next(ast.literal_eval(n.value) for n in tree.body
+                           if isinstance(n, ast.Assign) and n.targets[0].id == "POSITIONS")
+            ids = [e[0].removeprefix("exp.") for e in entries if e[0]]
             with self.subTest(cv=name):
-                self.assertGreaterEqual(len(got), 10)
-                by_dates = {tuple(expected(j)): j for j in CV_ORDER}
-                unknown = [g for g in got if tuple(g) not in by_dates]
-                self.assertEqual(unknown, [])
-                order = [CV_ORDER.index(by_dates[tuple(g)]) for g in got]
-                self.assertEqual(order, sorted(order))
+                self.assertGreaterEqual(len(ids), 10)
+                self.assertEqual([CV_ORDER.index(i) for i in ids], sorted(CV_ORDER.index(i) for i in ids))
+                rows = positions.experience(entries)
+                self.assertEqual([dates(r[3]) for r in rows if r[3] != "Open source"], [expected(i) for i in ids])
+
+    def test_positions_refuse_an_unknown_id(self):
+        sys.path.insert(0, str(REPO / "_tools/cv_android"))
+        import positions
+        with self.assertRaises(KeyError):
+            positions.experience([("exp.nobody", "")])
 
 
 if __name__ == "__main__":

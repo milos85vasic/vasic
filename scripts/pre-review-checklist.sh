@@ -36,6 +36,9 @@
 #                  ends the exemption for the whole range: every line counts, evidence lines too. The key is DATA in docs/governance/review-budget.yaml,
 #                  read from BASE, never from the PR's own HEAD; no key means no exemption. A used exemption is printed (NOTE).
 #                  Only `slice` is relaxed: every other rule still reads the evidence.
+#        range    BASE..HEAD is measured from `git merge-base BASE HEAD`, so a branch BEHIND BASE is not charged for (or credited with)
+#                 what BASE gained since the branch point (VSC-MB). Policy keys (slice_line_limit_exempt, delta_scanned_binaries)
+#                 are still read from the supplied BASE tip. Unrelated histories (no merge base) => rc 2.
 #        trailers key is case-sensitive: a lowercase `co-authored-by:` is NOT a trailer here and is a finding (VSC-453).
 #        revision  value must be a positive integer (VSC-449).
 # LIMITS delta-scanned DBs: a username stored in a BLOB column appears as X'hex' in the dump, so the delta scan cannot see it
@@ -170,6 +173,11 @@ if [ "$PROVE" = 1 ]; then
   mkx evbang exbase '{ echo "#!/bin/sh"; seq 1 89; } > "$R/evidence/x/a.txt"'
   mkl() { G switch -q -c "$1" exbase; mkdir -p "$R/evidence/x"; seq 1 90 > "$R/evidence/x/a.txt"; G add -A; G update-index --add --cacheinfo "160000,$EXB,$2"; G commit -q -m "$MSG"; G switch -q -f main; } # adds a gitlink
   mkl evgit evidence/x/sub.txt; mkl evsub submodules/m
+  # VSC-MB: a branch BEHIND main. mbtopic = 10 lines on the old base; mbadv = main + 80 lines merged since; mbbig = 60 lines on the old base
+  mk mbtopic 'seq 1 10 > "$R/docs/mbt.txt"' "$MSG"
+  mk mbbig 'seq 1 60 > "$R/docs/mbb.txt"' "$MSG"
+  G switch -q -c mbadv main; seq 1 80 > "$R/docs/mba.txt"; G add -A; G commit -q -m adv; G switch -q main
+  G switch -q -c unrel --orphan 2>/dev/null || G checkout -q --orphan unrel; G rm -rfq . 2>/dev/null; echo u > "$R/u.txt"; G add -A; G commit -q -m "$MSG"; G switch -q main
   mkx evnokey main 'seq 1 90 > "$R/evidence/x/a.txt"'
   mkx addkey main 'cp "$W/exkey.yaml" "$R/docs/governance/review-budget.yaml"; seq 1 90 > "$R/evidence/x/a.txt"'
   mkx addwide main 'printf "slice_line_limit_exempt:\n  - path_prefix: docs/\n    extensions: [txt, yaml]\n" > "$R/docs/governance/review-budget.yaml"; seq 1 90 > "$R/docs/y.txt"'
@@ -269,6 +277,12 @@ if [ "$PROVE" = 1 ]; then
   chk "VSC-559 evnokey: no key at BASE means no exemption" 0 exf "$BASE" evnokey 90
   chk "VSC-559 addkey: a range that adds the key itself gets no exemption" 1 ex "$BASE" addkey
   chk "VSC-559 addwide: a key covering its own file, only in HEAD, is not read" 1 ex "$BASE" addwide
+  chk "VSC-MB: a branch behind BASE is measured from the merge base (10 lines, clean)" 0 bash "$SELF" --root "$R" --limit 50 mbadv..mbtopic
+  chk "VSC-MB mutant: the old two-point range charges the 80 merged lines (false finding)" 1 env PRC_DISABLE=mergebase bash "$SELF" --root "$R" --limit 50 mbadv..mbtopic
+  chk "VSC-MB: the false finding is the slice rule" 0 bash -c 'PRC_DISABLE=mergebase bash "$1" --root "$2" --limit 50 mbadv..mbtopic | grep -q "^FINDING slice 90 "' _ "$SELF" "$R"
+  chk "VSC-MB control: a branch behind BASE that is genuinely over the limit is still a finding" 1 bash "$SELF" --root "$R" --limit 50 mbadv..mbbig
+  chk "VSC-MB control: a branch not behind BASE is unchanged" 0 bash "$SELF" --root "$R" --limit 50 "$BASE..mbtopic"
+  chk "VSC-MB: unrelated histories are rc 2, never a pass" 2 bash "$SELF" --root "$R" --limit 50 mbadv..unrel
   chk "rc2: unresolvable range" 2 bash "$SELF" --root "$R" --limit 50 "nonexistent1..nonexistent2"
   chk "rc2: root is not a repository" 2 bash "$SELF" --root "$W" --limit 50 "$BASE..good"
   chk "rc2: no slice limit declared anywhere" 2 bash "$SELF" --root "$R" "$BASE..good"
@@ -289,6 +303,14 @@ g rev-parse -q --verify "$BASE^{commit}" >/dev/null && g rev-parse -q --verify "
 COMMITS=$(g rev-list --no-merges "$BASE..$HEAD") || { echo "UNDET git rev-list failed" >&2; exit 2; }
 [ "$(g rev-list --count "$BASE..$HEAD" 2>/dev/null)" -gt 0 ] 2>/dev/null \
   || { echo "UNDET range $RANGE contains no commits (empty or reversed): nothing to check, never a pass" >&2; exit 2; }
+# VSC-MB: every tree comparison below runs from the MERGE BASE, not from the supplied BASE tip. A branch BEHIND main would otherwise
+# see everything merged to main since its branch point as reversed changes (a false "N changed lines" finding). BASE0 (the supplied
+# tip) is kept for the policy keys, which stay read from it and never from the PR's own HEAD. PRC_DISABLE=mergebase restores the old
+# two-point behaviour so --prove-failure can show the rule is what fixes the case.
+BASE0="$BASE"
+if on mergebase; then
+  BASE=$(g merge-base "$BASE0" "$HEAD" 2>/dev/null) && [ -n "$BASE" ] || { echo "UNDET no merge base between $BASE0 and $HEAD (unrelated histories): cannot determine, never a pass" >&2; exit 2; }
+fi
 DIFF=$(g -c core.quotePath=false diff -U0 --no-color --no-renames "$BASE" "$HEAD") || { echo "UNDET git diff failed" >&2; exit 2; }
 if [ -z "$LIMIT" ]; then
   if g cat-file -e "$HEAD:docs/governance/review-budget.yaml" 2>/dev/null; then
@@ -300,12 +322,12 @@ case "$LIMIT" in ''|*[!0-9]*) echo "UNDET no numeric slice_line_limit (--limit o
 # its own blob to dodge weighing); safe default when absent. A changed list is NOTEd; new entries are ordinary binaries.
 dlist() { local k; k=$(g show "$1:docs/governance/review-budget.yaml" 2>/dev/null | sed -n 's/^delta_scanned_binaries:[[:space:]]*\[\(.*\)\].*/\1/p' | head -1)
   if [ -n "$k" ]; then printf '%s' "$k" | tr ',"\047' '   '; else printf 'docs/workable_items.db'; fi; }
-DELTAS=$(dlist "$BASE"); DH=$(dlist "$HEAD")
+DELTAS=$(dlist "$BASE0"); DH=$(dlist "$HEAD")
 [ "$(printf '%s\n' $DELTAS | sort)" = "$(printf '%s\n' $DH | sort)" ] \
   || echo "NOTE delta_scanned_binaries changed in $RANGE (base: $DELTAS; head: $DH): the BASE list is used, new entries are weighed as ordinary binaries"
 # slice_line_limit_exempt (VSC-559): `prefix<TAB>extensions|filenames<TAB>a,b` rows of the BASE copy; comments stripped;
 # an entry without a prefix above its lists, or without a list, exempts nothing. Line-based: a key counts only at the start of its line.
-EXEMPT=$(g show "$BASE:docs/governance/review-budget.yaml" 2>/dev/null | awk '
+EXEMPT=$(g show "$BASE0:docs/governance/review-budget.yaml" 2>/dev/null | awk '
   { sub(/(^|[ \t])#.*/,"") }
   /^slice_line_limit_exempt:/ { on=1; next }
   /^[^ \t-]/ { on=0 }
