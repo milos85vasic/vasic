@@ -3639,7 +3639,7 @@ Owned gitlink not bumped. Observation: HelixDevelopment/LLMProvider and vasic-di
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
 
-The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository).
+The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). UPDATE 2026-12-29: the gitlink is still bbb73a91ed88; upstream main is 6fcf88882485, 129 commits ahead and 0 behind (GitHub compare). A bump to b3317accee17 is prepared on branch task/constitution-pin-2026-12-28. Constitution.md is the same blob there, so it brings no new rule; it adds 14 hardcoded-path occurrences, which the operator accepted into the baseline.
 
 ## VSC-362 — Decision record 2026-09-09: three findings from #12 not yet decided (row repair)
 
@@ -4082,7 +4082,7 @@ The local main and the mirror main are diverged: 125 commits ahead and 1 behind.
 - [3] Keep master as default (cost: the default branch differs from the working branch) WHO: operator
 **Severity:** low
 
-llm_orchestrator and vision_engine had main fast-forwarded to master on origin, HelixDevelopment and GitLab; the GitHub default branch setting still names master and is a provider-side setting changeable only by the operator. Source CONTINUATION.md.
+llm_orchestrator and vision_engine had main fast-forwarded to master on origin, HelixDevelopment and GitLab; the GitHub default branch setting still names master and is a provider-side setting changeable only by the operator. Source CONTINUATION.md. UPDATE 2026-12-29: the default branch is master in four repositories, not two: DocProcessor, LLMOrchestrator, LLMProvider and VisionEngine (read live).
 
 ## VSC-405 — helix_code constitution pin is 116 commits behind (separate repository, another session)
 
@@ -4310,7 +4310,7 @@ WHAT: the vault v1 passphrase must be backed up by the operator outside the repo
 
 WHAT: merged pr/ and feat/ branches remain on the remote and in local worktrees after PR merges. Closes when each is confirmed merged and removal is decided by the operator, per the no-silent-removal rule.
 
-OPERATOR DECISION 2026-12-22: KEEP the old merged remote branches for now. Nothing is deleted; revisit later (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md)
+OPERATOR DECISION 2026-12-22: KEEP the old merged remote branches for now. Nothing is deleted; revisit later (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md) UPDATE 2026-12-29: the later decision of 2026-12-25 is Delete merged only, which replaces the decision to keep them. NEXT: a list-first pass. Live on 2026-12-29 the umbrella has 238 merged branches. A candidate list for four repositories was made on 2026-12-28 and is kept outside this repository. For each branch, check again just before deletion that its tip is contained in main and that no open pull request uses it, record name and tip commit, then delete by exact name. Keep unmerged branches, and keep task/jsk-028-aasa-route in job_seeker, which the operator keeps for their own removal.
 
 ## VSC-425 — research programme docs/research/protocols: protocol research set
 
@@ -4463,7 +4463,7 @@ Measured 2026-12-19 on the umbrella DB: 0 of 691 items carry a closure_date, and
 
 The states freeze subcommand arms the closure gate once and exempts items already closed. The umbrella DB has 13 items with a non-UNSET reproduction_state and no recorded freeze, so closure is not yet gated on a reproduction record. Needs an operator decision on when to arm it and on whether open items must first be classified; run the freeze only after that decision, with a dry-run first.
 
-OPERATOR DECISION 2026-12-22: ARM the reproduction-closure gate AFTER the first dev release of Job Seeker. Nothing is armed now; states freeze was not run (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md)
+OPERATOR DECISION 2026-12-22: ARM the reproduction-closure gate AFTER the first dev release of Job Seeker. Nothing is armed now; states freeze was not run (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md) UPDATE 2026-12-29: the condition of the decision is met, the first dev release (0.0.9) is tagged. Next step: the dry run of states freeze.
 
 ## VSC-465 — verify-upstream-sync.sh: AHEAD and DIFFERS are remote-perspective labels, so a local checkout that is BEHIND its gitlink reads as a local problem
 
@@ -4484,7 +4484,7 @@ OPERATOR DECISION 2026-12-22: ARM the reproduction-closure gate AFTER the first 
 
 The constitution pin e74ca256 carries the gate-timing store. Record one baseline run of the umbrella gates (per-gate wall time, host, commit, date) under docs/qa/ so later ratchets have something to compare against; do not claim a ratchet from it. Tagging every gate in scripts/pre-push-gates.sh with T0 to T3 stays under VSC-454 and follows the baseline. Two upstream items are owed by the constitution and are NOT fixable in this repository: CON-PENDING-GATE-RATCHETS (gate-count and T0 wall-time ratchets) and CON-PENDING-FULLSUITE-HANG-GUARD (a hang guard for the full-suite run); they are recorded here so the umbrella does not read them as done. Owner: conductor. Acceptance: a docs/qa baseline file with the raw timing rows and the command that produced them, run on a quiet host; the two upstream placeholders cited by name with the pin they were read at.
 
-## VSC-468 — Umbrella job_seeker and jobseeker_firebase_config gitlinks are behind their main: the next bump waits for the 0.0.9 tag and an operator decision
+## VSC-468 — Umbrella job_seeker and jobseeker_firebase_config gitlinks are behind their main: the 0.0.9 tag exists, the bump is due
 
 **Status:** Queued
 **Type:** Task
@@ -4492,7 +4492,7 @@ The constitution pin e74ca256 carries the gate-timing store. Record one baseline
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-State read live 2026-12-26: the umbrella gitlink job_seeker records 2f6a70be63a7 (bumped by PR #208, merged 2026-12-24, operator approved). job_seeker main is 70f8e36b1776 on GitHub vasic-digital, GitHub milos85vasic and git.m3w.org, 72 commits ahead of the gitlink and 0 divergent. The jobseeker_firebase_config gitlink dc8ea0fe3641 is also behind its main 46984453355a. The next bump of both pointers together waits for the 0.0.9 tag, which does not exist yet, and for the operator's approval. Do not bump either gitlink on an agent initiative: bumping a gitlink here is an operator decision per bump (the standing authorization covers only submodules/constitution) and earlier approvals do not carry over. Owner: conductor. Acceptance: the operator decides bump or hold, with the target commit named (a tagged, RC-green commit is the natural candidate); if bump, a fast-forward-only bump PR with the helix-deps.yaml refs in the same change, verify-manifest-pins.sh green, and the diff stat reported. History: this item earlier recorded the pin 95d66728743f (PR #180).
+State read live 2026-12-26: the umbrella gitlink job_seeker records 2f6a70be63a7 (bumped by PR #208, merged 2026-12-24, operator approved). job_seeker main is 70f8e36b1776 on GitHub vasic-digital, GitHub milos85vasic and git.m3w.org, 72 commits ahead of the gitlink and 0 divergent. The jobseeker_firebase_config gitlink dc8ea0fe3641 is also behind its main 46984453355a. The next bump of both pointers together waits for the 0.0.9 tag, which does not exist yet, and for the operator's approval. Do not bump either gitlink on an agent initiative: bumping a gitlink here is an operator decision per bump (the standing authorization covers only submodules/constitution) and earlier approvals do not carry over. Owner: conductor. Acceptance: the operator decides bump or hold, with the target commit named (a tagged, RC-green commit is the natural candidate); if bump, a fast-forward-only bump PR with the helix-deps.yaml refs in the same change, verify-manifest-pins.sh green, and the diff stat reported. History: this item earlier recorded the pin 95d66728743f (PR #180). CORRECTION 2026-12-29: the 0.0.9 tag exists. job_seeker-0.1.0-dev-0.0.9 peels to b04d830434ab, so the condition of this item is met. job_seeker main is 293 ahead of the gitlink and jobseeker_firebase_config is 2 ahead, both 0 behind. What remains is the bump itself, with the target commit named to the operator.
 
 ## VSC-469 — CV ja: missing separator before ベオグラード in the Enreach (line 82) and Tehnicom Solutions (line 88) entries of _content_ja/docs/cv.md (PR #162 review)
 
@@ -4512,7 +4512,7 @@ _content_ja/docs/cv.md lines 82 (Enreach) and 88 (Tehnicom Solutions): each role
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-~/.cache/claude-tmp holds scratch directories from earlier agent sessions (the main disk is the full one on this host). Clean only what is provably ours and stale: list by age, confirm no live session or running process uses an entry, and remove with the operator's approval. Owner: conductor. Acceptance: a recorded before and after size, a list of what was removed, and nothing removed that a live session was using.
+~/.cache/claude-tmp holds scratch directories from earlier agent sessions (the main disk is the full one on this host). Clean only what is provably ours and stale: list by age, confirm no live session or running process uses an entry, and remove with the operator's approval. Owner: conductor. Acceptance: a recorded before and after size, a list of what was removed, and nothing removed that a live session was using. UPDATE 2026-12-29: the deletion took place on 2026-12-22 and its log has 31055 lines, kept outside this repository. No size before and after was found, so the item stays open for that record.
 
 ## VSC-474 — job_seeker gates/verify_public_readiness.sh is red on main: 4 findings in Issues.md (owner contact address x3, one absolute home-directory path)
 
@@ -4586,7 +4586,7 @@ WHAT: the gate runner is serial, keeps no per-gate time and compares the gates i
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: active work trees and Go caches sit on the rotating disk, which was 92 to 111 percent busy when sampled, while the NVMe was 1 to 14 percent busy. Operator decision 2026-12-25: move first, then use 3 slots. Operator instruction 2026-12-26 changed the order: raise the limit now, host safety unchanged. DONE IN THE PULL REQUEST of branch task/admission-slots-3-2026-12-26: scripts/agent-admit.sh defaults to 3 slots at 4G and refuses (BLOCKED, rc 2) when the -m caps of all admitted jobs would exceed 60 percent of the smaller of RAM and the app.slice limit, 12.70 GiB on this host; scripts/env-fast.sh is an opt-in environment that puts new clones, Go caches and temp files on the fast drive. OPEN: use it for new runs and record disk load before and after; run three heavy jobs together and record memory pressure; switch the mutation and release-candidate scripts after the current release candidate. Archives stay on the large disk. Do not move anything under a running job, and keep 100 GiB free on the fast drive because it also holds the container storage. ACCEPTANCE: disk load before and after the move is recorded, then three heavy jobs run together with memory pressure inside the limits of agent-admit.sh, and its --prove-failure exits 0. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436.
+WHAT: active work trees and Go caches sit on the rotating disk, which was 92 to 111 percent busy when sampled, while the NVMe was 1 to 14 percent busy. Operator decision 2026-12-25: move first, then use 3 slots. Operator instruction 2026-12-26 changed the order: raise the limit now, host safety unchanged. DONE IN THE PULL REQUEST of branch task/admission-slots-3-2026-12-26: scripts/agent-admit.sh defaults to 3 slots at 4G and refuses (BLOCKED, rc 2) when the -m caps of all admitted jobs would exceed 60 percent of the smaller of RAM and the app.slice limit, 12.70 GiB on this host; scripts/env-fast.sh is an opt-in environment that puts new clones, Go caches and temp files on the fast drive. OPEN: use it for new runs and record disk load before and after; run three heavy jobs together and record memory pressure; switch the mutation and release-candidate scripts after the current release candidate. Archives stay on the large disk. Do not move anything under a running job, and keep 100 GiB free on the fast drive because it also holds the container storage. ACCEPTANCE: disk load before and after the move is recorded, then three heavy jobs run together with memory pressure inside the limits of agent-admit.sh, and its --prove-failure exits 0. Record: docs/governance/OPERATOR-DECISION-EFFICIENCY-2026-12-25.md. Owner: conductor. Roadmap: VSC-436. UPDATE 2026-12-29: the fast drive is 95 percent full with 50 GiB free, below the 100 GiB this item wants to keep. The operator named DATA7TB as the target on 2026-12-20; this item names the NVMe drive. Settle the target first.
 
 ## VSC-482 — Use PROVISIONAL-DONE and VERIFIED-DONE labels in the trackers (section 11.4.290)
 
@@ -4862,7 +4862,7 @@ WHAT: the English profile source says Enreach (formerly Summa); the es site and 
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: native review of the six locales is pending and the site CONTINUATION.md does not say so; the Increment Loop CV line in 14 languages was composed by an agent, and the Latin Serbian text was reported as agent-composed (not re-verified here). Existing PASS files are self-written and zero U+FFFD does not show quality. ACCEPTANCE: a dated pending-review line per language in the site CONTINUATION.md, one tracked sub-record per language, each reviewer verdict recorded with the reviewer handle when received. Audit rows MG-006, MG-054. Reviewers are operator-supplied. Roadmap: VSC-436. UPDATE 2026-12-28: also owed are the 14 translated cover letters of site v2.1.5 (/cover-letter/<lang>/), which were machine translated and corrected by agents; the pending languages per text are listed in the site CONTINUATION.md. UPDATE 2 (2026-12-28), OPEN FINDING: the 26 corrections prepared for site v2.1.6 (ar, be, fa, ja, ru and tr letters, German and Japanese CV lines, German Increment Loop entry) have two AI reviews and no native review either.
+WHAT: native review of the six locales is pending and the site CONTINUATION.md does not say so; the Increment Loop CV line in 14 languages was composed by an agent, and the Latin Serbian text was reported as agent-composed (not re-verified here). Existing PASS files are self-written and zero U+FFFD does not show quality. ACCEPTANCE: a dated pending-review line per language in the site CONTINUATION.md, one tracked sub-record per language, each reviewer verdict recorded with the reviewer handle when received. Audit rows MG-006, MG-054. Reviewers are operator-supplied. Roadmap: VSC-436. UPDATE 2026-12-28: also owed are the 14 translated cover letters of site v2.1.5 (/cover-letter/<lang>/), which were machine translated and corrected by agents; the pending languages per text are listed in the site CONTINUATION.md. UPDATE 2 (2026-12-28), OPEN FINDING: the 26 corrections prepared for site v2.1.6 (ar, be, fa, ja, ru and tr letters, German and Japanese CV lines, German Increment Loop entry) have two AI reviews and no native review either. OPERATOR DECISION 2026-12-29: Accept AI-only review, record it. Texts may ship without a native reviewer for now. This is an accepted DEVIATION from canon 11.4.256, not compliance, and an AI review is never reported as a native review. This item stays open for native review. Record: docs/governance/OPERATOR-DECISION-TRANSLATION-AI-REVIEW-2026-12-29.md.
 
 ## VSC-511 — CV and cover letters fine-tuning after the operator manual QA: positions, dates (from-to) and descriptions must stay editable per skill profile
 
@@ -4988,7 +4988,7 @@ WHAT: the full sweep, bash scripts/verify-content-boundary.sh and bash scripts/v
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: scripts/audit-hardcoded-paths.sh still has residual occurrences outside the evidence exemption and a fresh clone has no pre-push hook installed. ACCEPTANCE: the gate exits 0 (fix or submodule bump, no re-baselining) and pre-push-gates.sh --install is run on the working checkout. Audit row MG-068. Roadmap: VSC-436.
+WHAT: scripts/audit-hardcoded-paths.sh still has residual occurrences outside the evidence exemption and a fresh clone has no pre-push hook installed. ACCEPTANCE: the gate exits 0 (fix or submodule bump, no re-baselining) and pre-push-gates.sh --install is run on the working checkout. Audit row MG-068. Roadmap: VSC-436. UPDATE 2026-12-29: gate 0 exits 0 since PR 249. The words no re-baselining above are superseded by the operator decision of 2026-12-28 (A: Baseline the 235 files). Open: the hook in the working checkout, and VSC-567 for worktrees.
 
 ## VSC-523 — Record independent review verdicts as PR comments and stop direct commits to main, or declare pin syncs exempt
 
@@ -4998,7 +4998,7 @@ WHAT: scripts/audit-hardcoded-paths.sh still has residual occurrences outside th
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: since 2026-11-24 the umbrella main carries direct non-merge commits and several merged PRs have no recorded review verdict. ACCEPTANCE: each merged PR has a verdict comment; direct commits are zero or an exemption for pin syncs is declared in docs/governance/pr-delivery.yaml by operator decision. Audit row MG-072. Roadmap: VSC-436.
+WHAT: since 2026-11-24 the umbrella main carries direct non-merge commits and several merged PRs have no recorded review verdict. ACCEPTANCE: each merged PR has a verdict comment; direct commits are zero or an exemption for pin syncs is declared in docs/governance/pr-delivery.yaml by operator decision. Audit row MG-072. Roadmap: VSC-436. UPDATE 2026-12-29: the audit of prompts asks for the same proof back to 2026-12-17. It counted a GO in a comment or review for 28 of 194 merged job_seeker pull requests, 1 of 57 in the umbrella and 1 of 10 in the site; descriptions were not read, so these are lower bounds. Read descriptions and other review records before calling a pull request unreviewed.
 
 ## VSC-524 — Containers submodule: run its tests and decide the pin bump (umbrella pin is behind the remote)
 
@@ -5008,7 +5008,7 @@ WHAT: since 2026-11-24 the umbrella main carries direct non-merge commits and se
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: the umbrella pin of submodules/containers differs from the remote head and its test suite was not run in the audit. ACCEPTANCE: go test ./... output stored, bump or hold recorded by operator decision. Audit row MG-079. Roadmap: VSC-436.
+WHAT: the umbrella pin of submodules/containers differs from the remote head and its test suite was not run in the audit. ACCEPTANCE: go test ./... output stored, bump or hold recorded by operator decision. Audit row MG-079. Roadmap: VSC-436. UPDATE 2026-12-29: the pin 39b4865ae717 is 8 commits behind containers main d14b089338dd and 0 ahead.
 
 ## VSC-525 — Document that the Android and AI specialised CVs are English only by request
 
@@ -5288,7 +5288,7 @@ WHAT: merge commits are the only allowed landing form. Both repositories still a
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: scripts/verify-check-registry.sh exits 1 with FACT DRIFT on _tools/pdf/build-pdfs.sh and _tools/deploy-langs.sh. Reproduced on main eae56731. PROVE: each declared reason is read against the present file, corrected if it is no longer true, the new digest is recorded, and scripts/verify-check-registry.sh exits 0. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-046 (audit kept outside the repository). Roadmap: VSC-436.
+WHAT: scripts/verify-check-registry.sh exits 1 with FACT DRIFT on _tools/pdf/build-pdfs.sh and _tools/deploy-langs.sh. Reproduced on main eae56731. PROVE: each declared reason is read against the present file, corrected if it is no longer true, the new digest is recorded, and scripts/verify-check-registry.sh exits 0. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-046 (audit kept outside the repository). Roadmap: VSC-436. UPDATE 2026-12-29: a fix exists. Commit bb0a1b44 on branch task/constitution-pin-2026-12-28 re-verifies both rows; the branch was not pushed and had no pull request when this was written.
 
 ## VSC-556 — Close VSC-500 and VSC-506 with committed evidence
 
@@ -5368,7 +5368,7 @@ WHAT: profile.yaml gives Russian as Professional working and English as C1/C2; t
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: two leftovers of the PR 241 review (VSC-559), both minor. (1) SPEED: scripts/pre-review-checklist.sh starts two git processes for each evidence file to look for a #! first line; the reviewer measured 32 seconds for 2000 small files. (2) READING: slice_line_limit_exempt is read line by line, so a line inside a multi-line text value that looks like a list key is taken as a list. The current data has no such text and the decision record states the limit. PROVE: a range of 2000 small evidence files is checked in under 5 seconds on the same host with the same verdict, and a proof case shows that a key-like line inside a multi-line text value exempts nothing. OWNER: agent. Roadmap: VSC-436.
+WHAT: two leftovers of the PR 241 review (VSC-559), both minor. (1) SPEED: scripts/pre-review-checklist.sh starts one git process for each added or deleted evidence file and two for each modified one, to look for a #! first line; the reviewer measured 32 seconds for 2000 small files. A later measurement attributes about 12 of 28.5 seconds to the revision rule, so the #! check is not the only cost (reported, not re-run here). (2) READING: slice_line_limit_exempt is read line by line, so a line inside a multi-line text value that looks like a list key is taken as a list. The current data has no such text and the decision record states the limit. PROVE: a range of 2000 small evidence files is checked in under 5 seconds on the same host with the same verdict, and a proof case shows that a key-like line inside a multi-line text value exempts nothing. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-564 — HelixTranslate: only one translation route works; restore the canonical providers
 
@@ -5377,7 +5377,7 @@ WHAT: two leftovers of the PR 241 review (VSC-559), both minor. (1) SPEED: scrip
 **Severity:** high
 **Created-By:** Claude
 
-WHAT: measured 2026-12-28 through the HelixTranslate container with its configured keys: groq llama-3.3-70b-versatile answers 404, mistral mistral-large-latest 403 and smaller Mistral models 429, deepseek deepseek-chat 401 (invalid key); only cohere command-a-03-2025 translates, with wrong words and broken grammar in most Kazakh and some Belarusian answers. Canon 11.4.255 names the groq and mistral models as the routes. Because of this, 40 corrections could only be written by hand, against 11.4.256(e); the operator held them back from site v2.1.6 (VSC-566). OPEN FINDING: the engine text that site v2.1.6 does ship comes from the Cohere model, a route that 11.4.255 does not name. ACCEPTANCE: two providers translate a test text into all 14 languages through the engine; the canonical model names are updated upstream or the deviation is recorded; VSC-566 can start. An operator decision is needed for keys or subscriptions. Roadmap: VSC-436.
+WHAT: measured 2026-12-28 through the HelixTranslate container with its configured keys: groq llama-3.3-70b-versatile answers 404, mistral mistral-large-latest 403 and smaller Mistral models 429, deepseek deepseek-chat 401 (invalid key); only cohere command-a-03-2025 translates, with wrong words and broken grammar in most Kazakh and some Belarusian answers. Canon 11.4.255 names the groq and mistral models as the routes. Because of this, 40 corrections could only be written by hand, against 11.4.256(e); the operator held them back from site v2.1.6 (VSC-566). OPEN FINDING: the engine text that site v2.1.6 does ship comes from the Cohere model, a route that 11.4.255 does not name. ACCEPTANCE: two providers translate a test text into all 14 languages through the engine; the canonical model names are updated upstream or the deviation is recorded; VSC-566 can start. An operator decision is needed for keys or subscriptions. Roadmap: VSC-436. OPERATOR DECISION 2026-12-29: Accept AI-only review, record it. The existing engine route may be used although 11.4.255 does not name it; this is a recorded deviation. The item stays open: the canonical routes are still broken. Record: docs/governance/OPERATOR-DECISION-TRANSLATION-AI-REVIEW-2026-12-29.md.
 
 ## VSC-566 — Cover letters: ship the 48 held-back corrections through the translation engine; de, ko and kk still fail
 
@@ -5387,7 +5387,7 @@ WHAT: measured 2026-12-28 through the HelixTranslate container with its configur
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: 48 corrections of the cover letters are held back from site v2.1.6 by operator decisions of 2026-12-28. 40 are hand edits, which canon 11.4.255 and 11.4.256(e) forbid: kk 15, ar 5, be 4, de 4, ko 4, ru 3, fa 2, ja 2, tr 1. 8 are engine strings, de 3 and ko 5, withheld because reviewer B still failed those two letters. The German, Korean and Kazakh letters therefore stay as in v2.1.5 and still have a FAIL (11.4.256(d)). Each string is in docs/qa/translation-review-2026-12-28-v2.1.6/held-back.jsonl. ALSO: reviewer B lists 29 minor issues in the six changed letters (ar 7, be 4, fa 5, ja 4, ru 6, tr 3), most without a held-back correction. DEPENDS ON: VSC-564. ACCEPTANCE: each of the 40 errors is corrected with text from the translation engine, no hand edits; each of the 29 minor issues is corrected the same way or recorded as accepted; the 8 engine strings ship with them; every changed letter has a stored PASS from both reviewers; the letters are live in a site release that the operator approved. OWNER: agent. Roadmap: VSC-436.
+WHAT: 48 corrections of the cover letters are held back from site v2.1.6 by operator decisions of 2026-12-28. 40 are hand edits, which canon 11.4.255 and 11.4.256(e) forbid: kk 15, ar 5, be 4, de 4, ko 4, ru 3, fa 2, ja 2, tr 1. 8 are engine strings, de 3 and ko 5, withheld because reviewer B still failed those two letters. The German, Korean and Kazakh letters therefore stay as in v2.1.5 and still have a FAIL (11.4.256(d)). Each string is in docs/qa/translation-review-2026-12-28-v2.1.6/held-back.jsonl. ALSO: reviewer B lists 29 minor issues in the six changed letters (ar 7, be 4, fa 5, ja 4, ru 6, tr 3), most without a held-back correction. DEPENDS ON: VSC-564. ACCEPTANCE: each of the 40 errors is corrected with text from the translation engine, no hand edits; each of the 29 minor issues is corrected the same way or recorded as accepted; the 8 engine strings ship with them; every changed letter has a stored PASS from both reviewers; the letters are live in a site release that the operator approved. OWNER: agent. Roadmap: VSC-436. OPERATOR DECISION 2026-12-29: Accept AI-only review, record it. The held-back corrections may go through the existing engine route plus AI review, so VSC-564 no longer blocks this item. No hand edits, and a stored PASS from both AI reviewers is still required. This is a recorded deviation from canon 11.4.256. Record: docs/governance/OPERATOR-DECISION-TRANSLATION-AI-REVIEW-2026-12-29.md.
 
 ## VSC-567 — pre-push-gates.sh --install in a git worktree puts the hook where git never reads it
 
@@ -5400,4 +5400,106 @@ WHAT: 48 corrections of the cover letters are held back from site v2.1.6 by oper
 **Investigation:** root-cause-found-with-evidence — root-cause `install_hook builds the path from git rev-parse --git-dir, which in a linked worktree is the private worktree folder` — evidence `docs/qa/vsc567-prepush-install-worktree/red.txt` — updated 2026-12-28T20:28:48Z — by `Claude`
 
 WHAT: scripts/pre-push-gates.sh --install, run in a linked git worktree, writes the hook to .git/worktrees/<name>/hooks. Git reads hooks from the common .git/hooks, so a push from that worktree runs no gate, although the installer reports success. CAUSE: install_hook uses git rev-parse --git-dir; git rev-parse --git-path hooks gives the path git reads. uninstall_hook builds its path the same way. REPRODUCE: docs/qa/vsc567-prepush-install-worktree/reproduce.sh <worktree> exits 1 on main 5899eaf3; in the main checkout the same script reports the right path. WORKAROUND: install from the main checkout. ACCEPTANCE: the script exits 0 in a linked worktree, --uninstall removes the same file, a core.hooksPath setting is respected or refused with a message, and the --prove-failure battery has a worktree case. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-568 — pre-review-checklist measures from the merge base since PR 250: four follow-ups of its review
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/pre-review-checklist.sh charged a branch behind main for everything main had gained (seen on job_seeker PR 523: 418 lines, over the limit of 400). FIXED by umbrella PR 250, merged 2026-12-29 as 81f3d0b1. The review left four follow-ups. F1: the proof has no case for four choices of base (exemption key, database list, patch text, name and status list), so mutants of them survive. F2: with a criss-cross history one of two merge bases is taken, which can count too much. F3: scripts/zero-gap-guard-checks.sh and scripts/zero-gap-third-party-guard.sh default to a merge base and no gate passes --base, so they have no defect today; an explicit --base with a moved tip would still compare from the tip. F4: docs/check-registry.md gives an old number of proof cases. ACCEPTANCE: F1 has its cases, F2 and F3 are handled or named in the usage text, F4 is corrected. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-569 — Seven umbrella branches hold commits outside main with no pull request and no recorded exemption (canon 11.4.302(E))
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: verify_unmerged_have_prs.sh of the constitution, run live on 2026-12-29, exits 1 and names pr/workable-provenance-backfill, rescue/hostdeps-automation-umbrella, rescue/n7-010-umbrella, task/tracker-vsc470-close-pubread-red, task/v214-sources, task/vsc537-s2-generator and wip/pr/runner-matrix-b. The first rescue branch holds docs/decisions/operator-memo-decisions-2026-10-22.md, which main lacks; its commit message calls it the only surviving copy. ACCEPTANCE: each branch is compared with main, then landed by a pull request or listed with a reason in an exemption file; the instrument exits 0; it is registered in scripts/check-registry.tsv; it is also run on every owned submodule (not done yet). No branch is deleted before its comparison is recorded. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-570 — Provider aliases on this host break the cheap-tier default (canon 11.4.301)
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: Choose per alias: change the default to the cheap tier, or register a reason. The two fable defaults can only be changed. WHY: Canon 11.4.301(G) makes the alias change an operator act UNBLOCK: - [1] apply the commands the gate prints (cost: those aliases use the cheap model by default)
+- [2] name the aliases that keep an expensive default, with a reason for each (cost: they keep costing more) WHO: operator
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: cm_payg_default_cheap_tier.sh of the constitution, run on 2026-12-29, reads the 72 alias files and fails: 32 violate the rule, 5 have an unclassified model, 27 are cheap by default and 8 are registered exceptions. The defaults of llmctl-vision and opencode-zen1 are fable, which no flag and no exception can excuse. Clause (G) reserves the change for the operator, so agents must not edit the aliases. ACCEPTANCE: the gate exits 0, or every alias that stays expensive has a registered reason. OWNER: operator. Roadmap: VSC-436.
+
+## VSC-571 — Governance cascade is red: jobseeker_firebase_config has no carriers and the workshop carriers are out of lockstep
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/verify-governance-cascade.sh in a full checkout on 2026-12-29 exits 1 with 10 PASS and 2 FAIL. C2: jobseeker_firebase_config has none of the four agent carriers. C8: workshop/AGENTS.md differs from its three siblings after the header is normalised. The workshop is frozen, so the C8 half waits for VSC-557. VSC-543 asks for the run; this item is the repair. ACCEPTANCE: the four carriers are added to jobseeker_firebase_config by a pull request there and the pin moves; the C8 half is fixed after the freeze; the verifier exits 0. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-572 — Root carriers still describe gate 0 as red with 869 occurrences
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: CLAUDE.md, AGENTS.md, QWEN.md and GEMINI.md say that scripts/audit-hardcoded-paths.sh exits 1 with 869 occurrences in 185 files. Since PR 249 the gate exits 0: 965 occurrences in 235 submodule files are counted debt by the operator decision of 2026-12-28 (docs/governance/OPERATOR-DECISION-HARDCODED-PATHS-BASELINE-2026-12-28.md). ACCEPTANCE: the shared part of the four carriers names the baseline and its decision record, the old reading is marked historical, and cascade check C5 stays green. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-573 — Gate 0 baseline: three follow-ups of the PR 249 review
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: (1) no proof case has two files with the same basename, so a mutant that matches rows by basename survives; (2) no proof case checks that the per-file listing is printed, so a mutant that drops it survives; (3) the length of the count is not capped, and bash reads 18446744073709551617 as 1. The review found that none of them lets a leak through today. ACCEPTANCE: two new cases in scripts/audit-hardcoded-paths.sh --prove-failure that fail on those mutants, and a count longer than a fixed number of digits gives exit 2 with its own case. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-574 — verify-name-in-path.sh cannot scan the full fleet: Argument list too long
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/verify-name-in-path.sh passes every file name to one awk call. In a checkout with all 27 submodules on 2026-12-29 the list was about 2 MB, over the limit of the host (ARG_MAX 2097152), so awk did not start and the script exited 2. It reported no false pass, but the full fleet has no verdict. CAUSE: line 636 expands the whole FILES array on the command line. ACCEPTANCE: the names reach awk in batches or through a file, the counts are added up over all batches, a proof case uses a list longer than ARG_MAX, and the full-fleet run exits 0 or 1. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-575 — Drive the last seven zero-findings entries to a final state
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the burn-down of VSC-432 met its own acceptance and stopped at 7: six open gap rows of docs/constitution-adoption/INVENTORY.md and one kept file, .github/workflows/ci.yml.disabled. Measured again on 2026-12-29: still 7, equal to the ceiling. Canon 11.4.302(C) says that tracked is not a final state. ACCEPTANCE: each of the seven is fixed or carries one of the final states of 11.4.302(C) with its evidence; the ceilings in docs/findings/zero_findings_ratchet.tsv are only lowered; no detector is weakened. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-576 — A local decision service runs on this host although the operator chose the hosted model only
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: on 2026-12-29 the process list shows llmctl-decide serve and an onnx model server of llmctl. docs/governance/OVERRIDE-JEV-HOSTED-ONLY.md says that this umbrella uses only the hosted decision model. UNCONFIRMED: who started the service, and whether anything of this umbrella calls it; it may belong to another project. No check watches this. ACCEPTANCE: owner and callers are recorded; the service is stopped by its owner, or its use is shown to lie outside the override; a read-only check tells the two cases apart. Agents must not stop a process they did not start. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-400 — helix-constitution marketplace plugin unloadable in claude alias
+
+**Status:** Reopened
+**Type:** Bug
+**Reopened-Details:** By: AI On: 2026-12-29 Reason: captured-evidence-contradicts Evidence: docs/qa/prompt-audit2-gaps-2026-12-29.md
+**Evidence:** docs/releases/0.0.7.md
+**Severity:** medium
+
+Repaired in claude_toolkit v1.34.0: helix-constitution marketplace repair, claude-sync-plugins and the unloadable report. Evidence docs/releases/0.0.7.md and CONTINUATION.md; not re-executed in the closing session. REOPENED 2026-12-29: claude plugin list in one alias reports helix@helix-constitution failed to load (cache-miss). The marketplace path in the settings of all seven alias directories names a folder that no longer exists; in the alias that was tested it is a deleted scratch folder. Loading in the other six was not tested. ACCEPTANCE: the path points at a lasting checkout and the plugin loads in every alias.
 

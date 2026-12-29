@@ -5891,15 +5891,6 @@ Done 2026-10-28/29: override documented in docs/governance/OVERRIDE-JEV-HOSTED-O
 
 Done for release 0.0.7: submodules/constitution fast-forwarded to 6374feb7fa93, Constitution.md 12420 to 12602 lines and 267 to 271 anchors, gitlink and helix-deps.yaml ref in one change. Evidence docs/releases/0.0.7.md and CONTINUATION.md.
 
-## VSC-400 — helix-constitution marketplace plugin unloadable in claude alias
-
-**Status:** Fixed (→ Fixed.md)
-**Type:** Bug
-**Evidence:** docs/releases/0.0.7.md
-**Severity:** medium
-
-Repaired in claude_toolkit v1.34.0: helix-constitution marketplace repair, claude-sync-plugins and the unloadable report. Evidence docs/releases/0.0.7.md and CONTINUATION.md; not re-executed in the closing session.
-
 ## VSC-401 — claude_toolkit v1.34.0 released and tagged
 
 **Status:** Completed (→ Fixed.md)
@@ -6042,7 +6033,7 @@ WHAT: rebuild all 300 career PDFs with link annotations, tagged PDF/XMP and keyw
 **Severity:** medium
 **Created-By:** Claude
 
-WHAT: the §11.4.261 sweep refused the seam at 63 findings against ceilings totalling 23. Operator decision 2026-11-24: burn-down. Acceptance: live count at or under every class ceiling, no ceiling raised, no detector weakened; remainder listed with reasons.
+WHAT: the §11.4.261 sweep refused the seam at 63 findings against ceilings totalling 23. Operator decision 2026-11-24: burn-down. Acceptance: live count at or under every class ceiling, no ceiling raised, no detector weakened; remainder listed with reasons. CORRECTION 2026-12-29: closed with seven left, which this acceptance allows because the rest is listed with reasons in docs/qa/ratchet-burndown-2026-11-24.md. The seven are now driven by a separate item, because canon 11.4.302(C) does not accept tracked as a final state.
 
 ## VSC-422 — operator item: zero-gap ratchet baseline 63 versus 23
 
