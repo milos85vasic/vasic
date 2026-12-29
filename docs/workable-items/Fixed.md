@@ -6033,7 +6033,7 @@ WHAT: rebuild all 300 career PDFs with link annotations, tagged PDF/XMP and keyw
 **Severity:** medium
 **Created-By:** Claude
 
-WHAT: the §11.4.261 sweep refused the seam at 63 findings against ceilings totalling 23. Operator decision 2026-11-24: burn-down. Acceptance: live count at or under every class ceiling, no ceiling raised, no detector weakened; remainder listed with reasons. CORRECTION 2026-12-29: closed with seven left, which this acceptance allows because the rest is listed with reasons in docs/qa/ratchet-burndown-2026-11-24.md. The seven are now driven by a separate item, because canon 11.4.302(C) does not accept tracked as a final state.
+WHAT: the §11.4.261 sweep refused the seam at 63 findings against ceilings totalling 23. Operator decision 2026-11-24: burn-down. Acceptance: live count at or under every class ceiling, no ceiling raised, no detector weakened; remainder listed with reasons. CORRECTION 2026-12-29: this item was closed with seven entries left. Its acceptance allows that, because the rest is listed with reasons in docs/qa/ratchet-burndown-2026-11-24.md. Main now has 8 and the sweep is red since PR 250. The new finding and the seven old ones are VSC-575.
 
 ## VSC-422 — operator item: zero-gap ratchet baseline 63 versus 23
 

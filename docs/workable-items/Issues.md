@@ -3639,7 +3639,7 @@ Owned gitlink not bumped. Observation: HelixDevelopment/LLMProvider and vasic-di
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
 
-The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). UPDATE 2026-12-29: the gitlink is still bbb73a91ed88; upstream main is 6fcf88882485, 129 commits ahead and 0 behind (GitHub compare). A bump to b3317accee17 is prepared on branch task/constitution-pin-2026-12-28. Constitution.md is the same blob there, so it brings no new rule; it adds 14 hardcoded-path occurrences, which the operator accepted into the baseline.
+The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). UPDATE 2026-12-29: the gitlink is still bbb73a91ed88; upstream main is 6fcf88882485, 129 commits ahead and 0 behind (GitHub compare). A bump to b3317accee17 is open as PR 252. Constitution.md is the same blob there, so it brings no new rule; it adds 14 hardcoded-path occurrences, which the operator accepted into the baseline.
 
 ## VSC-362 — Decision record 2026-09-09: three findings from #12 not yet decided (row repair)
 
@@ -4310,7 +4310,7 @@ WHAT: the vault v1 passphrase must be backed up by the operator outside the repo
 
 WHAT: merged pr/ and feat/ branches remain on the remote and in local worktrees after PR merges. Closes when each is confirmed merged and removal is decided by the operator, per the no-silent-removal rule.
 
-OPERATOR DECISION 2026-12-22: KEEP the old merged remote branches for now. Nothing is deleted; revisit later (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md) UPDATE 2026-12-29: the later decision of 2026-12-25 is Delete merged only, which replaces the decision to keep them. NEXT: a list-first pass. Live on 2026-12-29 the umbrella has 238 merged branches. A candidate list for four repositories was made on 2026-12-28 and is kept outside this repository. For each branch, check again just before deletion that its tip is contained in main and that no open pull request uses it, record name and tip commit, then delete by exact name. Keep unmerged branches, and keep task/jsk-028-aasa-route in job_seeker, which the operator keeps for their own removal.
+OPERATOR DECISION 2026-12-22: KEEP the old merged remote branches for now. Nothing is deleted; revisit later (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md) UPDATE 2026-12-29: NO DELETION IS APPROVED BY THIS ITEM. Facts: on 2026-12-22 the operator chose to keep the old merged branches for now, and that stands. On 2026-12-25 the operator was asked only about 31 branches without a pull request and chose: Delete the 8 branches already contained in main, keep everything else. That answer does not cover other branches. Live on 2026-12-29 the umbrella has 238 branches whose tip is in main. A read-only candidate list for four repositories was made on 2026-12-28 and is kept outside this repository. NEXT: show the operator the list and ask which branches, if any, may go. Until that answer names them, nobody deletes a branch.
 
 ## VSC-425 — research programme docs/research/protocols: protocol research set
 
@@ -4463,7 +4463,7 @@ Measured 2026-12-19 on the umbrella DB: 0 of 691 items carry a closure_date, and
 
 The states freeze subcommand arms the closure gate once and exempts items already closed. The umbrella DB has 13 items with a non-UNSET reproduction_state and no recorded freeze, so closure is not yet gated on a reproduction record. Needs an operator decision on when to arm it and on whether open items must first be classified; run the freeze only after that decision, with a dry-run first.
 
-OPERATOR DECISION 2026-12-22: ARM the reproduction-closure gate AFTER the first dev release of Job Seeker. Nothing is armed now; states freeze was not run (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md) UPDATE 2026-12-29: the condition of the decision is met, the first dev release (0.0.9) is tagged. Next step: the dry run of states freeze.
+OPERATOR DECISION 2026-12-22: ARM the reproduction-closure gate AFTER the first dev release of Job Seeker. Nothing is armed now; states freeze was not run (record: docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md) UPDATE 2026-12-29: a dev release of Job Seeker was tagged after the decision: job_seeker-0.1.0-dev-0.0.9. It is not the first one, 0.0.1 was tagged on 2026-11-25, before the decision. The condition is met. Next step: the dry run of states freeze.
 
 ## VSC-465 — verify-upstream-sync.sh: AHEAD and DIFFERS are remote-perspective labels, so a local checkout that is BEHIND its gitlink reads as a local problem
 
@@ -5288,7 +5288,7 @@ WHAT: merge commits are the only allowed landing form. Both repositories still a
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: scripts/verify-check-registry.sh exits 1 with FACT DRIFT on _tools/pdf/build-pdfs.sh and _tools/deploy-langs.sh. Reproduced on main eae56731. PROVE: each declared reason is read against the present file, corrected if it is no longer true, the new digest is recorded, and scripts/verify-check-registry.sh exits 0. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-046 (audit kept outside the repository). Roadmap: VSC-436. UPDATE 2026-12-29: a fix exists. Commit bb0a1b44 on branch task/constitution-pin-2026-12-28 re-verifies both rows; the branch was not pushed and had no pull request when this was written.
+WHAT: scripts/verify-check-registry.sh exits 1 with FACT DRIFT on _tools/pdf/build-pdfs.sh and _tools/deploy-langs.sh. Reproduced on main eae56731. PROVE: each declared reason is read against the present file, corrected if it is no longer true, the new digest is recorded, and scripts/verify-check-registry.sh exits 0. OWNER: agent. SOURCE: requirements audit of 2026-12-27, PR-046 (audit kept outside the repository). Roadmap: VSC-436. UPDATE 2026-12-29: a fix exists. Commit bb0a1b44 on branch task/constitution-pin-2026-12-28 re-verifies both rows; it is in PR 252, which is open.
 
 ## VSC-556 — Close VSC-500 and VSC-506 with committed evidence
 
@@ -5409,9 +5409,9 @@ WHAT: scripts/pre-push-gates.sh --install, run in a linked git worktree, writes 
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: scripts/pre-review-checklist.sh charged a branch behind main for everything main had gained (seen on job_seeker PR 523: 418 lines, over the limit of 400). FIXED by umbrella PR 250, merged 2026-12-29 as 81f3d0b1. The review left four follow-ups. F1: the proof has no case for four choices of base (exemption key, database list, patch text, name and status list), so mutants of them survive. F2: with a criss-cross history one of two merge bases is taken, which can count too much. F3: scripts/zero-gap-guard-checks.sh and scripts/zero-gap-third-party-guard.sh default to a merge base and no gate passes --base, so they have no defect today; an explicit --base with a moved tip would still compare from the tip. F4: docs/check-registry.md gives an old number of proof cases. ACCEPTANCE: F1 has its cases, F2 and F3 are handled or named in the usage text, F4 is corrected. OWNER: agent. Roadmap: VSC-436.
+WHAT: scripts/pre-review-checklist.sh charged a branch behind main for everything main had gained (seen on job_seeker PR 523: 418 lines, over the limit of 400). FIXED by umbrella PR 250, merged 2026-12-29 as 81f3d0b1. The review left four follow-ups. F1: the proof has no case for four choices of base (exemption key, database list, patch text, name and status list), so mutants of them survive. F2: with a criss-cross history one of two merge bases is taken, which can count too much. F3: scripts/zero-gap-guard-checks.sh and scripts/zero-gap-third-party-guard.sh default to a merge base and no gate passes --base, so they have no defect today; an explicit --base with a moved tip would still compare from the tip. F4: docs/check-registry.md gives 36 proof cases in its base paragraph and other old numbers later; the script has 106. ACCEPTANCE: F1 has its cases, F2 and F3 are handled or named in the usage text, F4 is corrected. OWNER: agent. Roadmap: VSC-436.
 
-## VSC-569 — Seven umbrella branches hold commits outside main with no pull request and no recorded exemption (canon 11.4.302(E))
+## VSC-569 — Seven umbrella branches hold commits outside main with no open pull request and no recorded exemption (canon 11.4.302(E))
 
 **Status:** Queued
 **Type:** Task
@@ -5419,7 +5419,7 @@ WHAT: scripts/pre-review-checklist.sh charged a branch behind main for everythin
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: verify_unmerged_have_prs.sh of the constitution, run live on 2026-12-29, exits 1 and names pr/workable-provenance-backfill, rescue/hostdeps-automation-umbrella, rescue/n7-010-umbrella, task/tracker-vsc470-close-pubread-red, task/v214-sources, task/vsc537-s2-generator and wip/pr/runner-matrix-b. The first rescue branch holds docs/decisions/operator-memo-decisions-2026-10-22.md, which main lacks; its commit message calls it the only surviving copy. ACCEPTANCE: each branch is compared with main, then landed by a pull request or listed with a reason in an exemption file; the instrument exits 0; it is registered in scripts/check-registry.tsv; it is also run on every owned submodule (not done yet). No branch is deleted before its comparison is recorded. OWNER: agent. Roadmap: VSC-436.
+WHAT: verify_unmerged_have_prs.sh of the constitution, run live on 2026-12-29, exits 1 and names pr/workable-provenance-backfill, rescue/hostdeps-automation-umbrella, rescue/n7-010-umbrella, task/tracker-vsc470-close-pubread-red, task/v214-sources, task/vsc537-s2-generator and wip/pr/runner-matrix-b. The first rescue branch holds docs/decisions/operator-memo-decisions-2026-10-22.md, which main lacks; its commit message calls it the only surviving copy. Two of the seven had pull requests that were closed without a merge: pr/workable-provenance-backfill (26) and task/tracker-vsc470-close-pubread-red (185). OPERATOR DECISION 2026-12-25: open porting PRs for the two rescue branches. So the rescue branches may not go into an exemption file instead. ACCEPTANCE: the two rescue branches are ported by pull requests; each of the other five is compared with main, then landed by a pull request or listed with a reason in an exemption file; the instrument exits 0; it is registered in scripts/check-registry.tsv; it is also run on every owned submodule (not done yet). No branch is deleted before its comparison is recorded. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-570 — Provider aliases on this host break the cheap-tier default (canon 11.4.301)
 
@@ -5473,15 +5473,15 @@ WHAT: (1) no proof case has two files with the same basename, so a mutant that m
 
 WHAT: scripts/verify-name-in-path.sh passes every file name to one awk call. In a checkout with all 27 submodules on 2026-12-29 the list was about 2 MB, over the limit of the host (ARG_MAX 2097152), so awk did not start and the script exited 2. It reported no false pass, but the full fleet has no verdict. CAUSE: line 636 expands the whole FILES array on the command line. ACCEPTANCE: the names reach awk in batches or through a file, the counts are added up over all batches, a proof case uses a list longer than ARG_MAX, and the full-fleet run exits 0 or 1. OWNER: agent. Roadmap: VSC-436.
 
-## VSC-575 — Drive the last seven zero-findings entries to a final state
+## VSC-575 — Zero-findings sweep is red on main: 8 findings against a ceiling of 7
 
 **Status:** Queued
-**Type:** Task
-**Severity:** medium
+**Type:** Bug
+**Severity:** high
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: the burn-down of VSC-432 met its own acceptance and stopped at 7: six open gap rows of docs/constitution-adoption/INVENTORY.md and one kept file, .github/workflows/ci.yml.disabled. Measured again on 2026-12-29: still 7, equal to the ceiling. Canon 11.4.302(C) says that tracked is not a final state. ACCEPTANCE: each of the seven is fixed or carries one of the final states of 11.4.302(C) with its evidence; the ceilings in docs/findings/zero_findings_ratchet.tsv are only lowered; no detector is weakened. OWNER: agent. Roadmap: VSC-436.
+WHAT: scripts/audit/zero_findings_sweep.sh exits 1 on main 81f3d0b1 (run 2026-12-29): danger-zones 1 against 0, TOTAL 8 against 7. (1) NEW: line 180 of scripts/pre-review-checklist.sh, G rm -rfq . in the --prove-failure fixtures, came in with PR 250. The conductor starts a separate pull request for it; it must name this item. (2) OLD: the seven entries that VSC-432 left, six open gap rows of docs/constitution-adoption/INVENTORY.md and the kept file .github/workflows/ci.yml.disabled. Canon 11.4.302(C) says that tracked is not a final state. ACCEPTANCE: for (1) the sweep exits 0 with no ceiling raised and no detector weakened; for (2) each of the seven is fixed or carries a final state of 11.4.302(C) with its evidence, and the ceilings only go down. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-576 — A local decision service runs on this host although the operator chose the hosted model only
 
@@ -5491,7 +5491,7 @@ WHAT: the burn-down of VSC-432 met its own acceptance and stopped at 7: six open
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: on 2026-12-29 the process list shows llmctl-decide serve and an onnx model server of llmctl. docs/governance/OVERRIDE-JEV-HOSTED-ONLY.md says that this umbrella uses only the hosted decision model. UNCONFIRMED: who started the service, and whether anything of this umbrella calls it; it may belong to another project. No check watches this. ACCEPTANCE: owner and callers are recorded; the service is stopped by its owner, or its use is shown to lie outside the override; a read-only check tells the two cases apart. Agents must not stop a process they did not start. OWNER: agent. Roadmap: VSC-436.
+WHAT: on 2026-12-29 the process list shows llmctl-decide serve and an onnx model server of llmctl. docs/governance/OVERRIDE-JEV-HOSTED-ONLY.md says that this umbrella uses only the hosted decision model. UNCONFIRMED: who started the service, and whether anything of this umbrella calls it; it may belong to another project. No check watches this. ACCEPTANCE: owner and callers are recorded; the service is stopped by its owner, or its use is shown to lie outside the override; a read-only check tells the two cases apart. Agents must not stop a process they did not start. QUESTION FOR THE OPERATOR: is this service meant to run on this host in spite of the hosted-only decision? If yes, record what it serves; if no, the operator stops it or tells an agent to. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-400 — helix-constitution marketplace plugin unloadable in claude alias
 
@@ -5501,5 +5501,5 @@ WHAT: on 2026-12-29 the process list shows llmctl-decide serve and an onnx model
 **Evidence:** docs/releases/0.0.7.md
 **Severity:** medium
 
-Repaired in claude_toolkit v1.34.0: helix-constitution marketplace repair, claude-sync-plugins and the unloadable report. Evidence docs/releases/0.0.7.md and CONTINUATION.md; not re-executed in the closing session. REOPENED 2026-12-29: claude plugin list in one alias reports helix@helix-constitution failed to load (cache-miss). The marketplace path in the settings of all seven alias directories names a folder that no longer exists; in the alias that was tested it is a deleted scratch folder. Loading in the other six was not tested. ACCEPTANCE: the path points at a lasting checkout and the plugin loads in every alias.
+Repaired in claude_toolkit v1.34.0: helix-constitution marketplace repair, claude-sync-plugins and the unloadable report. Evidence docs/releases/0.0.7.md and CONTINUATION.md; not re-executed in the closing session. REOPENED 2026-12-29: claude plugin list in one alias reports helix@helix-constitution failed to load (cache-miss). The marketplace path in plugins/known_marketplaces.json of all seven alias directories names a folder that no longer exists; in the alias that was tested it is a deleted scratch folder. Loading in the other six was not tested. ACCEPTANCE: the path points at a lasting checkout and the plugin loads in every alias.
 
