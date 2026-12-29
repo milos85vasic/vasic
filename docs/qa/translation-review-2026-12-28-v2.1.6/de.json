@@ -1,0 +1,16 @@
+{"lang":"de","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/de/index.html": "a81e5f39fbca27c668d4dd68c609b51d0c3eede3854bf4dac0c9ec2a77d1f787", "expertise/android/de/index.html": "8878bf3b166ead50f230c2456b2710f687678fe7804e690b9afd6a270b4aacc7", "expertise/mobile/de/index.html": "fb8e743f9d9395790acdcd1b32ae259c25f07c87a0b643f2aadb70454dbb8735", "umbrella:_content_de/docs/cv.md": "5f46cefb670888d7f647e4120fa64fc93e5ad2b20ffd3de2bda27ce47f5fe82c"},
+"cover_letter":{"verdict":"FAIL","unchanged_since":"v2.1.5","review":"docs/qa/translation-review-2026-12-28/de.json"},
+"increment_loop":{"verdict":"PASS","reviewed_text_sha256":"4ed05bffc263a56e5ce5b8d52169653979d9e7561fb7c67353024ad64035fc91","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS", "PASS", "PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "entry", "found": "Sept. 2023 – Heute", "correction": "Sept. 2023 – heute", "why": "The adverb 'heute' is lowercase in German when it ends a date range."},
+  {"severity": "minor", "where": "cv", "found": "09/2023 – Gegenwart", "correction": "09/2023 – heute", "why": "'heute' is the usual CV wording and matches the entry; 'Gegenwart' is understandable but stiff."},
+  {"severity": "minor", "where": "cv", "found": "Die Yuno-Anwendung.", "correction": "Die Yuno-App.", "why": "The same product is called 'Yuno-App' in the entry; one term should be used for both."}
+ ]}]},
+"changes_in_v2.1.6":[
+  {"text": "CV line", "old": "Android AOSP Engineer (befristet)", "new": "Android AOSP Engineer (auf Vertragsbasis)"},
+  {"text": "CV line", "old": "Software Engineer (befristet, Teilzeit)", "new": "Softwareentwickler (auf Vertragsbasis, Teilzeit)"},
+  {"text": "CV line", "old": "Leiter der mobilen Entwicklung (befristet, Teilzeit)", "new": "Leiter der mobilen Entwicklung (auf Vertragsbasis, Teilzeit)"},
+  {"text": "Android and Mobile page", "old": "Software Engineer (Vertrag, Teilzeit)", "new": "Softwareentwickler (auf Vertragsbasis, Teilzeit)"}
+]}

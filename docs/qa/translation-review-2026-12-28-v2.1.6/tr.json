@@ -1,0 +1,17 @@
+{"lang":"tr","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/tr/index.html": "5cdc0be955f37605435810354d598cbc784f3971e7845452818116465c7624cd", "expertise/android/tr/index.html": "54f3feeb2e70cc31f137e562dcf5556a3e8d43e6b23f184cdf105b151499a85d", "expertise/mobile/tr/index.html": "569423a8f6d03ef70e6392f896cd094eeab99a64bedc25790b18c04692e01d8c", "umbrella:_content_tr/docs/cv.md": "542ed902da19d281b3b54d63f8c69df2fb6efc88ccacfaa194de2536f5891650"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"0003cfbd8fbfa2dd749a0641b43bf14b08bbf5ba31f33517b733541c9d5efa5c","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p2", "found": "inşa edilmiş olup, her platformun", "correction": "inşa edilmiş olup her platformun", "why": "Turkish punctuation does not put a comma after the converb form 'olup'."},
+  {"severity": "minor", "where": "p3", "found": "3D lazer tarayıcılar için Android ve iOS uygulamaları üzerinde çalıştım; Bluetooth ve Wi-Fi üzerinden gerçek zamanlı iletişim, veri işleme ve senkronizasyon özelliklerini geliştirdim ve mevcut", "correction": "3D lazer tarayıcılar için Bluetooth ve Wi-Fi üzerinden gerçek zamanlı iletişim, veri işleme ve senkronizasyon içeren Android ve iOS uygulamaları üzerinde çalıştım ve mevcut", "why": "The source describes the apps as having these features, while the translation slightly strengthens it to a claim of having developed them personally."},
+  {"severity": "minor", "where": "p4", "found": "açık kaynaklı Android araçlarını sürdürüyorum", "correction": "açık kaynaklı Android araçlarının bakımını yapıyorum", "why": "'Araçları sürdürmek' is a calque of 'maintain'; software maintenance is normally 'bakımını yapmak'."}
+ ]}]},
+"changes_in_v2.1.6":[
+  {"text": "cover letter", "old": "Android ve Mobil Mühendis", "new": "Android ve Mobil Yazılım Mühendisi"},
+  {"text": "cover letter", "old": "Harness'ta Staff Software Engineer ve", "new": "Harness'ta Kıdemli Uzman Yazılım Mühendisi (Staff Software Engineer) ve"},
+  {"text": "cover letter", "old": "kapsıyordu; her platformda kendine özgü bir API ile ortak bir değerlendirme motoru etrafında inşa edilmişti.", "new": "kapsar; ortak bir değerlendirme motoru etrafında inşa edilmiş olup, her platformun kurallarına uygun bir API sunarlar."},
+  {"text": "cover letter", "old": "senkronizasyon yaptım ve mevcut", "new": "senkronizasyon özelliklerini geliştirdim ve mevcut"},
+  {"text": "cover letter", "old": "Lead Android Geliştiricisi", "new": "Baş Android Geliştiricisi"},
+  {"text": "cover letter", "old": "M.Sc. derecesine sahibim", "new": "yüksek lisans derecem (M.Sc.) var"}
+]}

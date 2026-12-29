@@ -77,11 +77,11 @@ Go・Kotlin・Kotlin Multiplatform・TypeScript・JavaScript・Python・Swift・
 *2009年よりソフトウェアエンジニアとして従事し、開発ライフサイクル全般—企画、開発、チームリーディング、デプロイ—を担当。候補者の実証済み実績に基づき、経歴を逆順で記載。*
 
 - **Android AOSPエンジニア（契約） ― スヴォード・インダストリーズ**カザフスタン、リモート · 2025年 - 現在。Android 15（AOSP）ベースのオペレーティングシステムプロジェクト：システムイメージおよびビルド設定からシステム権限アプリおよびサービスに至るまで、OSのフルカスタマイズを実施。VPNおよびセキュリティ統合、デバイスプロビジョニング、OTAシステムアップデートをHelixOTAにて提供（A/B update_engineイメージ、AVB / dm-verity、段階的ロールアウト対応）。 *技術: AOSP 15、Androidプラットフォーム、Kotlin、Java、Go、SELinux、VPN、OTA、ADB。*
-- **ソフトウェアエンジニア（契約社員、パートタイム） — Increment Loop** (incrementloop.com)、セルビア・ベオグラード　·　2023年9月 – 現在。Yunoアプリケーションの開発に携わる。*技術：Android、Kotlin。*
+- **ソフトウェアエンジニア（契約、パートタイム） — Increment Loop** (incrementloop.com)、セルビア・ベオグラード　·　2023年9月 – 現在。Yunoアプリケーションの開発に携わる。*技術：Android、Kotlin。*
 - **モバイル開発者 (React Native) — Gelato**、オスロ、ノルウェー（リモート） · 2022年7月 – 2023年7月。React Nativeにおけるモバイル開発。 *技術: React Native, TypeScript。*
 - **SDK デベロッパー、スタッフ ソフトウェア エンジニア — Harness** (harness.io)、ベオグラード、セルビア · 2021年5月 – 2022年7月。主要モバイルプラットフォームすべておよびそれ以外向けの Feature Flag SDK ファミリーのリード開発者。顧客およびパートナーには AWS、Google、銀行が含まれる。共通評価エンジンと各プラットフォームにイディオマチックな API を備えた SDK を提供。7 言語および 4 つのパッケージエコシステムにおけるリリースエンジニアリングを統括。 *Tech: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
 - **リード Android デベロッパー — Enreach（旧 Summa）**ベオグラード、セルビア · 2020年2月 – 2021年5月。欧州のクラウドテレフォニーおよびユニファイドコミュニケーションソフトウェアグループであるEnreachにおいて、Android開発をリード。 *技術: Android、Kotlin、Java*
-- **モバイル開発責任者（契約社員、パートタイム） — TN-TECH** (tn-tech.co.rs)、ノヴィ・サド、セルビア　·　2017年3月 – 現在。Globex Data（カナダ、スイス）向けのセキュアなメッセージング、メール、スイートクライアント（Sekur：SekurMessenger、SekurMail、SekurSuite）およびBusRideプラットフォームのモバイルクライアントを開発。 *技術: Android、Java、Kotlin、C++、Qt。*
+- **モバイル開発責任者（契約、パートタイム） — TN-TECH** (tn-tech.co.rs)、ノヴィ・サド、セルビア　·　2017年3月 – 現在。Globex Data（カナダ、スイス）向けのセキュアなメッセージング、メール、スイートクライアント（Sekur：SekurMessenger、SekurMail、SekurSuite）およびBusRideプラットフォームのモバイルクライアントを開発。 *技術: Android、Java、Kotlin、C++、Qt。*
 - **ソフトウェアエンジニア — Leica Geosystems**レカ・ジオシステムズ（leica-geosystems.com）、ヘルブルック、スイス · 2019年5月 – 2020年1月。Leica 3Dレーザースキャナー向けAndroidおよびiOSアプリ：BluetoothおよびWi-Fiを介したリアルタイムハードウェア通信、データ処理および同期；パートナー：Autodesk。既存のタブレットアプリケーションにスマートフォン対応を追加；不具合を修正し、コードベースを最適化。 *技術: Android、iOS、Java、Kotlin、Swift、C++。*
 - **Android SDK デベロッパー — Bosch** (bosch.rs)、ベオグラード、セルビア · 2016年4月 – 2018年1月。コネクテッドビークル SDK：OBD2 バスとのリアルタイム Bluetooth 通信、および高性能データ処理と永続化を担当。 *技術: Android、Java*
 - **Androidチームリーダー — Deploy Inc.**、ベオグラード、セルビア · 2014年9月 – 2016年4月。Androidチームをリードした。 *技術: Android、Java。*

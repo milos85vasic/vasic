@@ -51,7 +51,7 @@ identical_ok:
     reason: "English job title in common use in German IT; kept in the wording of the English record"
     en_sha: "88b1ac46861fce24"
   exp.leica.role:
-    reason: "Software Engineer is the established German job title and matches exp.increment.role and exp.tntech.role"
+    reason: "Software Engineer is an established job title in German IT"
     en_sha: "6a50d1018d769001"
   pub.fundamentalkotlin.title:
     reason: "published book title, kept verbatim in its original form"
@@ -163,7 +163,7 @@ strings:
   exp.harness.summary: Lead-Entwickler der SDK-Familie für die Feature-Flag-Sparte des Unternehmens — mit Fokus auf alle großen mobilen Plattformen und darüber hinaus. Zu den Kunden und Partnern zählten AWS, Google und verschiedene Banken.
   exp.increment.b1: Entwickelte die Yuno-Android-App in Kotlin
   exp.increment.location: Belgrad, Serbien
-  exp.increment.role: "Software Engineer (Vertrag, Teilzeit)"
+  exp.increment.role: "Softwareentwickler (auf Vertragsbasis, Teilzeit)"
   exp.increment.summary: Die Yuno-App — Android, Kotlin.
   exp.leica.b1: Entwickelte die Echtzeit-Gerätekommunikation mit 3D-Scan-Hardware über Bluetooth und WLAN
   exp.leica.b2: Entwarf Pipelines zur Datenverarbeitung und Synchronisation auf dem Gerät für große Punktwolken-Datenmengen

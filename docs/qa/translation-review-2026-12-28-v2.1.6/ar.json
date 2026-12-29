@@ -1,0 +1,17 @@
+{"lang":"ar","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/ar/index.html": "9d18f120f0dfad1fb8852fbdaf7138b6723171e51ed0f9b1a5254347148f3080", "expertise/android/ar/index.html": "e506566a8692dda888401bbd1377a2cd8936318c348d48d5f23d31324e2dc3bc", "expertise/mobile/ar/index.html": "a6d92cca205cba3c73007ab633a20a27366a011719b5168dff79f35486d46c15", "umbrella:_content_ar/docs/cv.md": "a94e4bae6d59f9ceb0a2938fe4c9331018ed17c73ebb8c68192c88e4001a8727"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"3d6f6640e4040e3ba9be7bd070d24b01e260703dd1912e19f08d427f3c1f73ff","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS"],"verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p2", "found": "كما أعمل باستخدام React Native وFlutter وSwift.", "correction": "كما أُصدر تطبيقات باستخدام React Native وFlutter وSwift.", "why": "The source says 'ship' (deliver products); the translation weakens it to 'work with'."},
+  {"severity": "minor", "where": "p3", "found": "شمل العملاء والشركاء AWS وGoogle والبنوك.", "correction": "شمل العملاء والشركاء AWS وGoogle وبنوكًا.", "why": "The definite form reads as 'the banks' in general, while the source means some banks."},
+  {"severity": "minor", "where": "p4", "found": "والتطبيقات والخدمات النظامية ذات الصلاحيات الخاصة", "correction": "وتطبيقات النظام وخدماته ذات الصلاحيات الخاصة", "why": "The adjective 'نظامية' can be read as 'regular' or 'lawful'; the usual term for system apps is 'تطبيقات النظام'."},
+  {"severity": "minor", "where": "p5", "found": "حيث يبني فريقي تطبيقات آمنة للمراسلة والبريد وحزمة متكاملة", "correction": "حيث يبني فريقي تطبيقات عميلة آمنة للمراسلة والبريد والحزمة المتكاملة", "why": "The source means clients for messaging, mail and the suite; the translation can be read as building a separate integrated suite."},
+  {"severity": "minor", "where": "p5", "found": "وأنا رئيس تطوير الجوال (بعقد)", "correction": "وأنا رئيس تطوير تطبيقات الجوال (بعقد)", "why": "Literally 'phone development'; the title and heading use 'تطبيقات الجوال' (not certain this is an error, the short form is also seen)."},
+  {"severity": "minor", "where": "p7", "found": "إذا كنت تبني شيئًا", "correction": "إذا كنتم تبنون شيئًا", "why": "The greeting addresses a team in the plural, so the singular address is inconsistent."},
+  {"severity": "minor", "where": "p7", "found": "يمكنك التواصل معي", "correction": "يمكنكم التواصل معي", "why": "Same inconsistency: singular address after a plural greeting."}
+ ]}]},
+"changes_in_v2.1.6":[
+  {"text": "cover letter", "old": "كنت Staff Software Engineer والمطور", "new": "كنت مهندس برمجيات أول (Staff Software Engineer) والمطور"},
+  {"text": "cover letter", "old": "أحمل شهادة M.Sc.&lrm; في", "new": "أحمل درجة الماجستير (M.Sc.&lrm;) في"}
+]}
