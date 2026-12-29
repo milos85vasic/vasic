@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-29T09:30:15Z
-    Synced-Commit: a99a2cd2b1c3
+    Last-Updated: 2026-12-29T18:23:15Z
+    Synced-Commit: 191138f3e46a
     Authority-Root: submodules/constitution
 
 
@@ -534,6 +534,19 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-29 (constitution pin bump b3317accee17 -> e6c466735d12; branch `task/constitution-pin-2026-12-29`; VSC-436)
+
+Standing-authorization fast-forward, 0 divergent / 95 behind, `git merge --ff-only`; nothing pushed to the constitution repository. `Constitution.md` UNCHANGED: blob `b25ac3320334`, 13,615 lines, 287 anchors, 2,476,445 bytes, sha256 `95cadbe6f0bb` on both sides; the highest anchor is still 11.4.305, so there is no new or changed rule. The range (168 files) is delivery tooling. All four canonical carriers are still declared `full` in `config/carrier_forms.tsv` and `consumer_mode.sh check` exits 0. The gitlink and its `helix-deps.yaml` ref moved together (C9); no other gitlink moved.
+
+What the new tooling means here. Nothing below is wired; each step needs its own decision:
+
+- `scripts/review/precheck.sh` writes a receipt bound to the exact head, and `scripts/hooks/guard-review-precheck.sh` refuses a review dispatch without one. Both work on this repository without configuration: a trial on pull request 252 was green, and the unregistered hook refused a missing receipt and a receipt for another head. This is a ready way to close VSC-446. It does not replace `scripts/pre-review-checklist.sh`, which also finds home paths and has the 400-line slice limit.
+- `scripts/speed/pr_metrics.py report` reads git history only. For pull requests 200 to 254: 51 merged, first commit to merge median 0.87 h, 75th percentile 4.11 h. Review, fix and queue times are UNKNOWN, because no step records them yet.
+- The verdict cache (`--cache off|shadow|verify`) belongs to the constitution's own suite runner, is off by default and reuses no verdict. It does not deliver VSC-479.
+- The context hook and the thin-carrier generator are not registered and not used. No live session has run the hook, by upstream's own statement.
+
+Measured 2026-12-29, not fixed here: two constitution files outside its evidence folder gain machine-specific paths, `tests/context/hook_cases.py` (9 lines, invented test data) and `tests/speed/test_pr_metrics.sh` (1 line, a real host path used as a default). They are not in the gate 0 baseline, so gate 0 is expected to fail until the operator decides, as with amendment 1 of `docs/governance/OPERATOR-DECISION-HARDCODED-PATHS-BASELINE-2026-12-28.md`. The cascade has 10 PASS and 2 FAIL, both older than this bump (VSC-571). Of 29 nested constitution submodules, 23 equal their remote and six do not (VSC-448); compared with `git ls-remote`, not checked out. Four umbrella gitlinks are behind their `main`: `job_seeker`, `jobseeker_firebase_config`, `milosvasic.ru` and `submodules/containers`. `cm_carrier_script_classes` still fails on upstream, now with 4 defects (VSC-498). Re-derive, do not quote.
 
 ## UPDATE 2026-12-29 (constitution pin bump bbb73a91ed88 -> b3317accee17; branch `task/constitution-pin-2026-12-28`; VSC-436)
 
