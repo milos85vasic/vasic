@@ -15,6 +15,11 @@ The criterion is: pdftotext of the live PDF shows the longer title. Read on 2026
     $ pdftotext -layout live.pdf - | grep -A1 youngculture
     Senior Software Engineer, mobile team, youngculture AG · Belgrade, Serbia (for youngculture AG,
     Zurich) · 03/2013 - 07/2014
+    $ pdftotext -layout live.pdf - | grep -c 'Senior Software Engineer, youngculture AG'
+    0
+
+The title is "Senior Software Engineer, mobile team"; the employer is printed after it. Without `-layout` the two lines
+are the same. The old text, counted by the last command, is gone.
 
 The file on site main has the same checksum. The copy in this repository, `assets/milosvasic.ru/static/cv/`, is still
 the file of 2.1.6 (`15f72110a5d7`); replacing it is part of VSC-595.
