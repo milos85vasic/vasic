@@ -6,9 +6,10 @@ only its own prose (summary, bullets, tech) in `POSITIONS`, keyed by profile id.
 
 Items to register:
 
-1. **Content change, needs the operator's decision.** The AI Engineer CV printed the youngculture role as
+1. **Content change, decided.** The AI Engineer CV printed the youngculture role as
    `Senior Software Engineer`; the profile says `Senior Software Engineer, mobile team` (the Android CV already
-   used that). Deriving from the profile makes the AI CV say the longer title. Accept it, or change the profile.
+   used that). Deriving from the profile makes the AI CV say the longer title. The operator decided on 2026-12-28:
+   "Profile's longer title", so the longer title stays. Tracked as VSC-577 until the published PDF shows it.
    No other printed value changed (all other 23 rows of both scripts equal the old tuples).
 2. **Rebuild of the two published PDFs** (`downloads/Milos_Vasic_CV_Android_Mobile_FullStack_EN.pdf`,
    `downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf`, site repo) is NOT part of this slice: the site submodule is not
