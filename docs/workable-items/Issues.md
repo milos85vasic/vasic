@@ -5668,16 +5668,6 @@ WHAT: during the pre-push run of the author of PR 250, gate 5 (tests of the harn
 
 WHAT: VSC-475 is used twice. The first item (registered 2026-12-20, completed 2026-12-21, in Fixed.md) is about the Persian word for Staff in the CV. The second (registered 2026-12-21, Queued, in Issues.md) is about building the CV PDFs for every language. It is the only id in the database that stands in both places. CAUSE: workable-items add --id refuses an id that exists in Issues but accepts one that exists only in Fixed. Tested on scratch copies: on the database before commit 5d1cef8d, add --id VSC-475 succeeds, while add without --id gives VSC-478. EFFECT: the second item can never be closed, because close refuses an id that is already in Fixed; and validate reports no problem. Update without --location changes the Issues row only. HOW TO RESOLVE (nothing is renumbered here): the older item keeps the id, because its evidence files carry it. Register the PDF work as a new item with a new id, and make the Issues row of VSC-475 a pointer to it. No CLI command removes or retires such a row (close refuses, update refuses a closing status), so its final form needs a CLI change in the constitution repository. ACCEPTANCE: the PDF work has its own id; VSC-475 leads to one item; CONTINUATION.md, which names both, is corrected; add --id refuses an id that exists in either place, with a test; validate reports two different items under one id. OWNER: agent. Roadmap: VSC-436.
 
-## VSC-594 — deploy-langs.sh: two proof modes fail falsely when TMPDIR is a relative path
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** low
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: with TMPDIR set to a relative folder, _tools/deploy-langs.sh --prove-args ends with exit 1 (9 of 23 checks fail) and --prove-deploy-scope with exit 1 (3 of 34 fail). With an absolute TMPDIR both exit 0. Measured 2026-12-29 on main 037caa95. The script is correct; only the proof gives a wrong answer. CAUSE, as reported by pull request 255: the scratch path is relative like TMPDIR. --prove-args changes folder before it writes there, and --prove-deploy-scope gives git -C <site> a relative URL of the bare origin, so the path no longer names the same folder. PR 255 also reports that the two other proof modes, --prove-build-fatality and --prove-buildyear, exit 0 with a relative TMPDIR. FIX: pull request 255 (d4e986b5a3b3) is open and in review (read 2026-12-29); it makes a relative TMPDIR absolute and adds cases for it. This item stays open until it is merged. ACCEPTANCE: all proof modes give the same result with a relative and an absolute TMPDIR, or stop with exit 2 and a clear message; a case covers it. OWNER: agent. Roadmap: VSC-436.
-
 ## VSC-595 — Site 2.1.7: finish the release follow-ups
 
 **Status:** In progress

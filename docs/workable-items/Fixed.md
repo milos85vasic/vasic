@@ -6450,3 +6450,14 @@ WHAT: scripts/pre-review-checklist.sh counted evidence-only ranges against the 4
 
 WHAT: the operator chose on 2026-12-28 the longer title of the profile, Senior Software Engineer, mobile team. The generator prints it since PR 248 (b37fb03e). Site pull request 39 (2.1.7) carried the rebuilt PDF and is merged (958a87618018, 2026-12-29). The live downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf (sha256 caba75ade45f) now shows the longer title. ACCEPTANCE: pdftotext of the live PDF shows the longer title; met on 2026-12-29. The copy of the PDF in the umbrella is still the old one and is part of VSC-595. OWNER: agent. Roadmap: VSC-436.
 
+## VSC-594 — deploy-langs.sh: two proof modes fail falsely when TMPDIR is a relative path
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/vsc-594-relative-tmpdir-2026-12-29.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: with TMPDIR set to a relative folder, _tools/deploy-langs.sh --prove-args ended with exit 1 (9 of 23 checks failed) and --prove-deploy-scope with exit 1 (3 of 34 failed), on main 037caa95. With an absolute TMPDIR both exited 0. The script was correct; only the proof gave a wrong answer. CAUSE: the scratch path was relative like TMPDIR. --prove-args changes folder before it writes there, and --prove-deploy-scope gives git -C <site> a relative URL of the bare origin, so the path no longer named the same folder. FIX: pull request 255 (merged as 6bbaebe27963, 2026-12-29) makes a relative TMPDIR absolute against the folder of the caller, and --prove-args guards it with T1, T2 and M19. ACCEPTANCE: all proof modes give the same result with a relative and an absolute TMPDIR, or stop with exit 2 and a clear message; a case covers it. Met: all four modes exit 0 with both on 6bbaebe2. OWNER: agent. Roadmap: VSC-436.
+
