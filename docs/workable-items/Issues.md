@@ -3639,7 +3639,7 @@ Owned gitlink not bumped. Observation: HelixDevelopment/LLMProvider and vasic-di
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
 
-The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). UPDATE 2026-12-29: PR 252 is merged (037caa95) and moved the gitlink from bbb73a91ed88 to b3317accee17. Upstream main is 6fcf88882485, 57 commits ahead and 0 behind (GitHub compare), with the same Constitution.md blob (b25ac3320334), so no new rule waits there. BEFORE THE NEXT BUMP: count the hardcoded-path occurrences of gate 0 at the new pin (not measured yet). The operator accepted 14 occurrences for b3317accee17 only; if the count grows, ask the operator again.
+The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). UPDATE 2026-12-29: PR 252 is merged (037caa95) and moved the gitlink from bbb73a91ed88 to b3317accee17. Upstream main is e6c466735d12, 95 commits ahead and 0 behind (GitHub compare, read 2026-12-29 18:04 UTC), with the same Constitution.md blob (b25ac3320334). Another agent is preparing the pull request for this bump. BEFORE THE NEXT BUMP: count the hardcoded-path occurrences of gate 0 at the new pin (not measured yet). The operator accepted 14 occurrences for b3317accee17 only; if the count grows, ask the operator again.
 
 ## VSC-362 — Decision record 2026-09-09: three findings from #12 not yet decided (row repair)
 
@@ -4401,7 +4401,7 @@ WHAT: the operator adopted the PILOT values for the umbrella, job_seeker and mil
 **Severity:** low
 **Created-By:** Claude
 
-WHAT: six nested submodules of the constitution lag their upstreams. Their pins are recorded in the constitution repository, to which this repository never pushes. Measured 2026-12-29 at pin b3317accee17, commits behind: MVT 3, claude_toolkit 3, containers 59, open_design 29, verfix 6, verify 35; none has diverged, and the other 23 are current. Constitution main 6fcf88882485 records the same pins, so moving the umbrella pin does not help. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
+WHAT: six nested submodules of the constitution lag their upstreams. Their pins are recorded in the constitution repository, to which this repository never pushes. Measured 2026-12-29 at pin b3317accee17, commits behind: MVT 3, claude_toolkit 3, containers 59, open_design 29, verfix 6, verify 35; none has diverged, and the other 23 are current. Constitution main e6c466735d12 records the same pins, so moving the umbrella pin does not help. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
 
 ## VSC-454 — Per-gate timing log and T0-T3 tiering in scripts/pre-push-gates.sh (§11.4.276(I); CON-PENDING-GATE-TIMING-STORE, CON-PENDING-GATE-RATCHETS)
 
@@ -5505,16 +5505,6 @@ WHAT: on 2026-12-29 the process list shows llmctl-decide serve and an onnx model
 
 Repaired in claude_toolkit v1.34.0: helix-constitution marketplace repair, claude-sync-plugins and the unloadable report. Evidence docs/releases/0.0.7.md and CONTINUATION.md; not re-executed in the closing session. REOPENED 2026-12-29: claude plugin list in one alias reports helix@helix-constitution failed to load (cache-miss). The marketplace path in plugins/known_marketplaces.json of all seven alias directories names a folder that no longer exists; in the alias that was tested it is a deleted scratch folder. Loading in the other six was not tested. ACCEPTANCE: the path points at a lasting checkout and the plugin loads in every alias.
 
-## VSC-577 — CV: rebuild and publish the AI Engineer PDF so that it shows the youngculture title from the profile
-
-**Status:** Queued
-**Type:** Task
-**Severity:** medium
-**Created-By:** Claude
-**Assigned-To:** conductor
-
-WHAT: the operator chose on 2026-12-28 the longer title of the profile, Senior Software Engineer, mobile team. The generator prints it since PR 248 (b37fb03e), but the published downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf still says Senior Software Engineer, youngculture AG (read live 2026-12-29). Site pull request 39 (2.1.7) carries the rebuilt PDF. It is open; its tag and GitHub release exist, and its merge waits for the operator (VSC-595). ACCEPTANCE: pdftotext of the live PDF shows the longer title. OWNER: agent. Roadmap: VSC-436.
-
 ## VSC-578 — CV: the AI Engineer PDF prints the address www.milosvasic.net/products/, which answers 404
 
 **Status:** Queued
@@ -5688,18 +5678,15 @@ WHAT: VSC-475 is used twice. The first item (registered 2026-12-20, completed 20
 
 WHAT: with TMPDIR set to a relative folder, _tools/deploy-langs.sh --prove-args ends with exit 1 (9 of 23 checks fail) and --prove-deploy-scope with exit 1 (3 of 34 fail). With an absolute TMPDIR both exit 0. Measured 2026-12-29 on main 037caa95. The script is correct; only the proof gives a wrong answer. CAUSE, as reported by pull request 255: the scratch path is relative like TMPDIR. --prove-args changes folder before it writes there, and --prove-deploy-scope gives git -C <site> a relative URL of the bare origin, so the path no longer names the same folder. PR 255 also reports that the two other proof modes, --prove-build-fatality and --prove-buildyear, exit 0 with a relative TMPDIR. FIX: pull request 255 (d4e986b5a3b3) is open and in review (read 2026-12-29); it makes a relative TMPDIR absolute and adds cases for it. This item stays open until it is merged. ACCEPTANCE: all proof modes give the same result with a relative and an absolute TMPDIR, or stop with exit 2 and a clear message; a case covers it. OWNER: agent. Roadmap: VSC-436.
 
-## VSC-595 — Site 2.1.7: merge the release and finish its follow-ups
+## VSC-595 — Site 2.1.7: finish the release follow-ups
 
-**Status:** Operator-blocked
+**Status:** In progress
 **Type:** Task
-**Operator-Block-Details:** WHAT: Will the operator merge site pull request 39, or allow an agent to do it? WHY: Merging deploys to production. The operator approved the release on 2026-12-29, but the permission check of the agent session refused the merge (both reported by the conductor) UNBLOCK: - [1] the operator merges pull request 39 with a merge commit (cost: one command)
-- [2] the operator adds a permission rule for this merge (cost: one setting)
-- [3] leave 2.1.6 live (cost: the tag and release page name a version that is not live) WHO: operator
-**Severity:** high
+**Severity:** medium
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: release 2.1.7 of milosvasic.ru is tagged but not live. Read on 2026-12-29: tag v2.1.7 (fae1a7797abc) points to 8a9cb98ce2c6 on GitHub milosvasic.ru, GitHub milosvasic.net.v2 and GitFlic; the GitHub release exists; site pull request 39 is open at that commit; the live site shows v2.1.6. Its only content change is one job title in the AI Engineer PDF (VSC-577). NO PUSH to the branch of pull request 39, because the tag must stay on its head. AFTER THE MERGE: (1) the live checks of step 8 of docs/RELEASING.md in the site repository; (2) a site pull request that sets 2.1.7 to released in VERSIONS.md and CHANGELOG.md; (3) an umbrella pull request that moves the milosvasic.ru gitlink with its helix-deps.yaml ref and replaces assets/milosvasic.ru/static/cv/Milos_Vasic_CV_AI_Engineer_EN.pdf, which is still the file of 2.1.6. ACCEPTANCE: all three are done with stored output, and scripts/verify-cv-positions.sh passes on the new pin. OWNER: agent, after the merge. Roadmap: VSC-436.
+WHAT: release 2.1.7 of milosvasic.ru is live. Site pull request 39 was merged on 2026-12-29 at 17:36:12 UTC (958a87618018), the pages.yml run on that commit succeeded, and the live footer shows v2.1.7. The tag v2.1.7 points to 8a9cb98ce2c6, the head of that pull request. Checked live so far: the footer, the pages run and the AI Engineer PDF (VSC-577). STILL OPEN: (1) the full live checks of step 8 of docs/RELEASING.md in the site repository; (2) site pull request 40, which records the release, was open at 18:04 UTC, and VERSIONS.md on site main still said PLANNED for 2.1.7; (3) an umbrella pull request that moves the milosvasic.ru gitlink, still 611107dccc9c, with its helix-deps.yaml ref, and replaces assets/milosvasic.ru/static/cv/Milos_Vasic_CV_AI_Engineer_EN.pdf (sha256 15f72110a5d7, live caba75ade45f). ACCEPTANCE: all three are done with stored output, and scripts/verify-cv-positions.sh passes on the new pin. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-596 — No pre-push gate runs the zero-findings sweep, and its ratchet gate fails for a missing file
 

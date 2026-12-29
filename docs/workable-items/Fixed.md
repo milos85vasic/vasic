@@ -6439,3 +6439,14 @@ WHAT: operator decision 2026-12-27. The files are still tracked on the site main
 
 WHAT: scripts/pre-review-checklist.sh counted evidence-only ranges against the 400-line slice limit, although the operator decided on 2026-12-27 that pull requests changing only evidence/ are exempt. The product side recorded the decision as data in JSK-130 (job_seeker PR 501); the checker ignored the key. HOW: slice_line_limit_exempt in docs/governance/review-budget.yaml, read from BASE; one other changed path and every line counts. Record: docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md. PROVE: --prove-failure passes with the VSC-559 cases (ev, evmix, evmix300, evcode, addkey and others), the script before the change fails the evidence-only case, and requirement JS-081 is MET on main. OWNER: agent. Roadmap: VSC-436.
 
+## VSC-577 — CV: rebuild and publish the AI Engineer PDF so that it shows the youngculture title from the profile
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-577-live-cv-title-2026-12-29.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator chose on 2026-12-28 the longer title of the profile, Senior Software Engineer, mobile team. The generator prints it since PR 248 (b37fb03e). Site pull request 39 (2.1.7) carried the rebuilt PDF and is merged (958a87618018, 2026-12-29). The live downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf (sha256 caba75ade45f) now shows the longer title. ACCEPTANCE: pdftotext of the live PDF shows the longer title; met on 2026-12-29. The copy of the PDF in the umbrella is still the old one and is part of VSC-595. OWNER: agent. Roadmap: VSC-436.
+
