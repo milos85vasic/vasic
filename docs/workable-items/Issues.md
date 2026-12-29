@@ -3639,7 +3639,7 @@ Owned gitlink not bumped. Observation: HelixDevelopment/LLMProvider and vasic-di
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
 
-The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). UPDATE 2026-12-29: the gitlink is still bbb73a91ed88; upstream main is 6fcf88882485, 129 commits ahead and 0 behind (GitHub compare). A bump to b3317accee17 is open as PR 252. Constitution.md is the same blob there, so it brings no new rule; it adds 14 hardcoded-path occurrences, which the operator accepted into the baseline.
+The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). UPDATE 2026-12-29: PR 252 is merged (037caa95) and moved the gitlink from bbb73a91ed88 to b3317accee17. Upstream main is 6fcf88882485, 57 commits ahead and 0 behind (GitHub compare), with the same Constitution.md blob (b25ac3320334), so no new rule waits there. BEFORE THE NEXT BUMP: count the hardcoded-path occurrences of gate 0 at the new pin (not measured yet). The operator accepted 14 occurrences for b3317accee17 only; if the count grows, ask the operator again.
 
 ## VSC-362 — Decision record 2026-09-09: three findings from #12 not yet decided (row repair)
 
@@ -4392,16 +4392,16 @@ WHAT: the checklist exists but nothing runs it before a review is dispatched, so
 
 WHAT: the operator adopted the PILOT values for the umbrella, job_seeker and milosvasic.ru; only the umbrella declares them (docs/governance/review-budget.yaml). Owner: conductor. Deadline: with the next checklist-wiring change. ACCEPTANCE: each of the two repositories carries the same keys as data, merged on its main.
 
-## VSC-448 — five lagging nested constitution pins are upstream-owned (F-pins): MVT, claude_toolkit, containers, open_design, verify
+## VSC-448 — six lagging nested constitution pins are upstream-owned (F-pins): MVT, claude_toolkit, containers, open_design, verfix, verify
 
 **Status:** Operator-blocked
 **Type:** Task
-**Operator-Block-Details:** WHAT: Upstream-owned pins: the owning repositories must move them; nothing in this repository can. Alternatives exhausted: a local bump would commit into repositories this project does not own. UNBLOCK: - [1] upstream owners bump the five pins (cost: waits on upstream)
-- [2] operator authorizes a per-bump ff-only move here (cost: operator decision per pin) WHO: Claude
+**Operator-Block-Details:** WHAT: May the six pins wait for the constitution repository, or should an agent move them there? WHY: The pins are recorded in the constitution repository, and the standing authorization forbids pushing to it UNBLOCK: - [1] wait until the constitution repository moves the six pins (cost: they stay behind until then)
+- [2] the operator allows a fast-forward change in the constitution repository (cost: one decision per change) WHO: operator
 **Severity:** low
 **Created-By:** Claude
 
-WHAT: five nested constitution pins lag their upstreams. This repository does not own those repositories. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
+WHAT: six nested submodules of the constitution lag their upstreams. Their pins are recorded in the constitution repository, to which this repository never pushes. Measured 2026-12-29 at pin b3317accee17, commits behind: MVT 3, claude_toolkit 3, containers 59, open_design 28, verfix 5, verify 35; none has diverged, and the other 23 are current. Constitution main 6fcf88882485 records the same pins, so moving the umbrella pin does not help. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
 
 ## VSC-454 — Per-gate timing log and T0-T3 tiering in scripts/pre-push-gates.sh (§11.4.276(I); CON-PENDING-GATE-TIMING-STORE, CON-PENDING-GATE-RATCHETS)
 
@@ -4546,7 +4546,7 @@ OPERATOR DECISION 2026-12-22: accepted as a RECORDED EXCEPTION, no history rewri
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-VSC-472 delivered the tracked driver scripts/build-cv-pdfs.sh (en plus every _content_<lang>/docs/cv.md) and its mutation proof, but only the EN CV was built and validated end to end (docs/qa/vsc-472-cv-pdf-build-2026-12-21.md). Other languages are covered by the same driver and were not run. Owner: conductor. Acceptance: the driver is run to scratch for every language, per-language build and validate output (rc and verdict) is recorded under docs/qa/, and any language that fails is registered as its own item. Roadmap: VSC-436.
+VSC-472 delivered the tracked driver scripts/build-cv-pdfs.sh (en plus every _content_<lang>/docs/cv.md) and its mutation proof, but only the EN CV was built and validated end to end (docs/qa/vsc-472-cv-pdf-build-2026-12-21.md). Other languages are covered by the same driver and were not run. Owner: conductor. Acceptance: the driver is run to scratch for every language, per-language build and validate output (rc and verdict) is recorded under docs/qa/, and any language that fails is registered as its own item. Roadmap: VSC-436. NOTE 2026-12-29: this id also belongs to a completed item in Fixed.md. Do not close or renumber this one; see VSC-593.
 
 ## VSC-478 — job_seeker: run only the affected gates on documentation-only pushes (section 11.4.276(I.2))
 
@@ -5419,7 +5419,7 @@ WHAT: scripts/pre-review-checklist.sh charged a branch behind main for everythin
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: verify_unmerged_have_prs.sh of the constitution, run live on 2026-12-29, exits 1 and names pr/workable-provenance-backfill, rescue/hostdeps-automation-umbrella, rescue/n7-010-umbrella, task/tracker-vsc470-close-pubread-red, task/v214-sources, task/vsc537-s2-generator and wip/pr/runner-matrix-b. The first rescue branch holds docs/decisions/operator-memo-decisions-2026-10-22.md, which main lacks; its commit message calls it the only surviving copy. Two of the seven had pull requests that were closed without a merge: pr/workable-provenance-backfill (26) and task/tracker-vsc470-close-pubread-red (185). OPERATOR DECISION 2026-12-25: open porting PRs for the two rescue branches. So the rescue branches may not go into an exemption file instead. ACCEPTANCE: the two rescue branches are ported by pull requests; each of the other five is compared with main, then landed by a pull request or listed with a reason in an exemption file; the instrument exits 0; it is registered in scripts/check-registry.tsv; it is also run on every owned submodule (not done yet). No branch is deleted before its comparison is recorded. OWNER: agent. Roadmap: VSC-436.
+WHAT: verify_unmerged_have_prs.sh of the constitution, run live on 2026-12-29, exits 1 and names pr/workable-provenance-backfill, rescue/hostdeps-automation-umbrella, rescue/n7-010-umbrella, task/tracker-vsc470-close-pubread-red, task/v214-sources, task/vsc537-s2-generator and wip/pr/runner-matrix-b. The first rescue branch holds docs/decisions/operator-memo-decisions-2026-10-22.md, which main lacks; its commit message calls it the only surviving copy. Two of the seven had pull requests that were closed without a merge: pr/workable-provenance-backfill (26) and task/tracker-vsc470-close-pubread-red (185). OPERATOR DECISION 2026-12-25: open porting PRs for the two rescue branches. So the rescue branches may not go into an exemption file instead. ACCEPTANCE: the two rescue branches are ported by pull requests; each of the other five is compared with main, then landed by a pull request or listed with a reason in an exemption file; the instrument exits 0; it is registered in scripts/check-registry.tsv; it is also run on every owned submodule (not done yet). No branch is deleted before its comparison is recorded. OWNER: agent. Roadmap: VSC-436. UPDATE 2026-12-29 on main 037caa95: still seven. The one commit of task/v214-sources is already in main as the same patch (git cherry), so only a recorded reason is missing. For the other six, git cherry finds patches that main does not have. NO OPERATOR ANSWER IS NEEDED YET: the two rescue branches are decided, and the other five are compared first. QUESTION FOR THE OPERATOR AFTER THAT, only for a branch whose content main still lacks: land it by a pull request, or keep the branch as a recorded reference?
 
 ## VSC-570 — Provider aliases on this host break the cheap-tier default (canon 11.4.301)
 
@@ -5441,7 +5441,7 @@ WHAT: cm_payg_default_cheap_tier.sh of the constitution, run on 2026-12-29, read
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: scripts/verify-governance-cascade.sh in a full checkout on 2026-12-29 exits 1 with 10 PASS and 2 FAIL. C2: jobseeker_firebase_config has none of the four agent carriers. C8: workshop/AGENTS.md differs from its three siblings after the header is normalised. The workshop is frozen, so the C8 half waits for VSC-557. VSC-543 asks for the run; this item is the repair. ACCEPTANCE: the four carriers are added to jobseeker_firebase_config by a pull request there and the pin moves; the C8 half is fixed after the freeze; the verifier exits 0. OWNER: agent. Roadmap: VSC-436.
+WHAT: scripts/verify-governance-cascade.sh in a full checkout on 2026-12-29 exits 1 with 10 PASS and 2 FAIL. C2: jobseeker_firebase_config has none of the four agent carriers. C8: workshop/AGENTS.md differs from its three siblings after the header is normalised. The workshop is frozen, so the C8 half waits for VSC-557. VSC-543 asks for the run; this item is the repair. ACCEPTANCE: the four carriers are added to jobseeker_firebase_config by a pull request there and the pin moves; the C8 half is fixed after the freeze; the verifier exits 0. OWNER: agent. Roadmap: VSC-436. UPDATE 2026-12-29: same result on main 037caa95 after the constitution bump of PR 252: exit 1, 10 PASS, 2 FAIL (C2 and C8). Main of jobseeker_firebase_config has no carriers either, so a pin move alone does not fix C2.
 
 ## VSC-572 — Root carriers still describe gate 0 as red with 869 occurrences
 
@@ -5451,7 +5451,7 @@ WHAT: scripts/verify-governance-cascade.sh in a full checkout on 2026-12-29 exit
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: CLAUDE.md, AGENTS.md, QWEN.md and GEMINI.md say that scripts/audit-hardcoded-paths.sh exits 1 with 869 occurrences in 185 files. Since PR 249 the gate exits 0: 965 occurrences in 235 submodule files are counted debt by the operator decision of 2026-12-28 (docs/governance/OPERATOR-DECISION-HARDCODED-PATHS-BASELINE-2026-12-28.md). ACCEPTANCE: the shared part of the four carriers names the baseline and its decision record, the old reading is marked historical, and cascade check C5 stays green. OWNER: agent. Roadmap: VSC-436.
+WHAT: CLAUDE.md, AGENTS.md, QWEN.md and GEMINI.md say that scripts/audit-hardcoded-paths.sh exits 1 with 869 occurrences in 185 files. Since PR 249 the gate exits 0: the occurrences in submodule files are counted debt (965 in 235 of them then, 979 in 245 since PR 252) by the operator decision of 2026-12-28 (docs/governance/OPERATOR-DECISION-HARDCODED-PATHS-BASELINE-2026-12-28.md). ACCEPTANCE: the shared part of the four carriers names the baseline and its decision record, the old reading is marked historical, and cascade check C5 stays green. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-573 — Gate 0 baseline: three follow-ups of the PR 249 review
 
@@ -5481,17 +5481,19 @@ WHAT: scripts/verify-name-in-path.sh passes every file name to one awk call. In 
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: scripts/audit/zero_findings_sweep.sh exits 1 on main 81f3d0b1 (run 2026-12-29): danger-zones 1 against 0, TOTAL 8 against 7. (1) NEW: line 180 of scripts/pre-review-checklist.sh, G rm -rfq . in the --prove-failure fixtures, came in with PR 250. The conductor starts a separate pull request for it; it must name this item. (2) OLD: the seven entries that VSC-432 left, six open gap rows of docs/constitution-adoption/INVENTORY.md and the kept file .github/workflows/ci.yml.disabled. Canon 11.4.302(C) says that tracked is not a final state. ACCEPTANCE: for (1) the sweep exits 0 with no ceiling raised and no detector weakened; for (2) each of the seven is fixed or carries a final state of 11.4.302(C) with its evidence, and the ceilings only go down. OWNER: agent. Roadmap: VSC-436.
+WHAT: scripts/audit/zero_findings_sweep.sh exits 1 on main 81f3d0b1 (run 2026-12-29): danger-zones 1 against 0, TOTAL 8 against 7. (1) NEW: line 180 of scripts/pre-review-checklist.sh, G rm -rfq . in the --prove-failure fixtures, came in with PR 250. The conductor starts a separate pull request for it; it must name this item. (2) OLD: the seven entries that VSC-432 left, six open gap rows of docs/constitution-adoption/INVENTORY.md and the kept file .github/workflows/ci.yml.disabled. Canon 11.4.302(C) says that tracked is not a final state. ACCEPTANCE: for (1) the sweep exits 0 with no ceiling raised and no detector weakened; for (2) each of the seven is fixed or carries a final state of 11.4.302(C) with its evidence, and the ceilings only go down. OWNER: agent. Roadmap: VSC-436. UPDATE 2026-12-29: pull request 254 (ad1ff1999a2b) is open and fixes part (1) only; part (2) stays open after its merge. The two gaps it names are VSC-596.
 
 ## VSC-576 — A local decision service runs on this host although the operator chose the hosted model only
 
-**Status:** Queued
+**Status:** Operator-blocked
 **Type:** Task
+**Operator-Block-Details:** WHAT: Is the local llmctl decision service meant to run on this host in spite of the hosted-only decision? WHY: The override allows only the hosted model for this umbrella, and agents must not stop a service they did not start UNBLOCK: - [1] yes, it serves other projects: record what it serves (cost: it keeps using memory)
+- [2] no: the operator disables the two user services or tells an agent to (cost: other users of the service lose it) WHO: operator
 **Severity:** medium
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: on 2026-12-29 the process list shows llmctl-decide serve and an onnx model server of llmctl. docs/governance/OVERRIDE-JEV-HOSTED-ONLY.md says that this umbrella uses only the hosted decision model. UNCONFIRMED: who started the service, and whether anything of this umbrella calls it; it may belong to another project. No check watches this. ACCEPTANCE: owner and callers are recorded; the service is stopped by its owner, or its use is shown to lie outside the override; a read-only check tells the two cases apart. Agents must not stop a process they did not start. QUESTION FOR THE OPERATOR: is this service meant to run on this host in spite of the hosted-only decision? If yes, record what it serves; if no, the operator stops it or tells an agent to. OWNER: agent. Roadmap: VSC-436.
+WHAT: on 2026-12-29 the process list shows llmctl-decide serve and an onnx model server of llmctl. docs/governance/OVERRIDE-JEV-HOSTED-ONLY.md says that this umbrella uses only the hosted decision model. They are two enabled user services, llmctl-decide-gateway and llmctl-onnx@decide-nli, and both run code of the separate llmctl project. UNCONFIRMED: whether anything of this umbrella calls them. No check watches this. ACCEPTANCE: owner and callers are recorded; the service is stopped by its owner, or its use is shown to lie outside the override; a read-only check tells the two cases apart. Agents must not stop a process they did not start. QUESTION FOR THE OPERATOR: is this service meant to run on this host in spite of the hosted-only decision? If yes, record what it serves; if no, the operator stops it or tells an agent to. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-400 — helix-constitution marketplace plugin unloadable in claude alias
 
@@ -5511,7 +5513,7 @@ Repaired in claude_toolkit v1.34.0: helix-constitution marketplace repair, claud
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: the operator chose on 2026-12-28 the longer title of the profile, Senior Software Engineer, mobile team. The generator prints it since PR 248 (b37fb03e), but the published downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf still says Senior Software Engineer, youngculture AG (read live 2026-12-29). Site pull request 39 (2.1.7) carries the rebuilt PDF; it is open. ACCEPTANCE: pdftotext of the live PDF shows the longer title. OWNER: agent. Roadmap: VSC-436.
+WHAT: the operator chose on 2026-12-28 the longer title of the profile, Senior Software Engineer, mobile team. The generator prints it since PR 248 (b37fb03e), but the published downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf still says Senior Software Engineer, youngculture AG (read live 2026-12-29). Site pull request 39 (2.1.7) carries the rebuilt PDF. It is open; its tag and GitHub release exist, and its merge waits for the operator (VSC-595). ACCEPTANCE: pdftotext of the live PDF shows the longer title. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-578 — CV: the AI Engineer PDF prints the address www.milosvasic.net/products/, which answers 404
 
@@ -5665,4 +5667,47 @@ WHAT: (1) job_seeker and milosvasic.ru have no ignore rule for agent worktrees; 
 **Assigned-To:** conductor
 
 WHAT: during the pre-push run of the author of PR 250, gate 5 (tests of the harness itself, _tests/run-harness-selfvalidation.sh) ended once with exit 2, cannot determine. It passed at the first try in the run of the reviewer and did not come back. CAUSE: UNKNOWN; reported, not reproduced here. NEXT: keep the gate log of any further exit 2 and look first at the missing-tool and time-limit paths, because exit 2 means that a check could not run. ACCEPTANCE: the cause is found and fixed, or 20 runs in a row under the normal load of this host give no exit 2 and that record is stored. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-593 — VSC-475 names two different items, and the tracker CLI allows it
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: VSC-475 is used twice. The first item (registered 2026-12-20, completed 2026-12-21, in Fixed.md) is about the Persian word for Staff in the CV. The second (registered 2026-12-21, Queued, in Issues.md) is about building the CV PDFs for every language. It is the only id in the database that stands in both places. CAUSE: workable-items add --id refuses an id that exists in Issues but accepts one that exists only in Fixed. Tested on scratch copies: on the database before commit 5d1cef8d, add --id VSC-475 succeeds, while add without --id gives VSC-478. EFFECT: the second item can never be closed, because close refuses an id that is already in Fixed; and validate reports no problem. Update without --location changes the Issues row only. HOW TO RESOLVE (nothing is renumbered here): the older item keeps the id, because its evidence files carry it. Register the PDF work as a new item with a new id, and make the Issues row of VSC-475 a pointer to it. No CLI command removes or retires such a row (close refuses, update refuses a closing status), so its final form needs a CLI change in the constitution repository. ACCEPTANCE: the PDF work has its own id; VSC-475 leads to one item; CONTINUATION.md, which names both, is corrected; add --id refuses an id that exists in either place, with a test; validate reports two different items under one id. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-594 — deploy-langs.sh: two proof modes fail falsely when TMPDIR is a relative path
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: with TMPDIR set to a relative folder, _tools/deploy-langs.sh --prove-args ends with exit 1 (9 of 23 checks fail) and --prove-deploy-scope with exit 1 (3 of 34 fail). With an absolute TMPDIR both exit 0. Measured 2026-12-29 on main 037caa95. CAUSE for --prove-args: the scratch folder comes from mktemp under TMPDIR, so its path is relative too, and the script then changes folder and no longer finds it (No such file or directory). The exact step in --prove-deploy-scope was not traced: its failing checks report that refs/remotes/origin/main is missing. The script is correct; only the proof gives a wrong answer. The two other proof modes were not tested. A separate pull request for deploy-langs.sh and relative TMPDIR is in preparation. ACCEPTANCE: all proof modes give the same result with a relative and an absolute TMPDIR, or stop with exit 2 and a clear message; a case covers it. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-595 — Site 2.1.7: merge the release and finish its follow-ups
+
+**Status:** Operator-blocked
+**Type:** Task
+**Operator-Block-Details:** WHAT: Will the operator merge site pull request 39, or allow an agent to do it? WHY: Merging deploys to production. The operator approved the release on 2026-12-29, but the permission check of the agent session refused the merge (both reported by the conductor) UNBLOCK: - [1] the operator merges pull request 39 with a merge commit (cost: one command)
+- [2] the operator adds a permission rule for this merge (cost: one setting)
+- [3] leave 2.1.6 live (cost: the tag and release page name a version that is not live) WHO: operator
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: release 2.1.7 of milosvasic.ru is tagged but not live. Read on 2026-12-29: tag v2.1.7 (fae1a7797abc) points to 8a9cb98ce2c6 on GitHub milosvasic.ru, GitHub milosvasic.net.v2 and GitFlic; the GitHub release exists; site pull request 39 is open at that commit; the live site shows v2.1.6. Its only content change is one job title in the AI Engineer PDF (VSC-577). NO PUSH to the branch of pull request 39, because the tag must stay on its head. AFTER THE MERGE: (1) the live checks of docs/RELEASING.md step 8; (2) a site pull request that sets 2.1.7 to released in VERSIONS.md and CHANGELOG.md; (3) an umbrella pull request that moves the milosvasic.ru gitlink with its helix-deps.yaml ref and replaces assets/milosvasic.ru/static/cv/Milos_Vasic_CV_AI_Engineer_EN.pdf, which is still the file of 2.1.6. ACCEPTANCE: all three are done with stored output, and scripts/verify-cv-positions.sh passes on the new pin. OWNER: agent, after the merge. Roadmap: VSC-436.
+
+## VSC-596 — No pre-push gate runs the zero-findings sweep, and its ratchet gate fails for a missing file
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: two gaps found while VSC-575 was fixed (pull request 254). (1) scripts/pre-push-gates.sh does not call scripts/audit/zero_findings_sweep.sh, so PR 250 could reach main with a new finding. (2) cm_zero_findings_monotone_ratchet.sh of the constitution exits 1 with CLASS_KINDS_MISSING, because docs/findings/zero_findings_class_kinds.tsv does not exist here (run 2026-12-29 on main 037caa95). ACCEPTANCE: a push with a finding above the ceiling is stopped, shown by a recorded negative run; the class file exists and the ratchet gate exits 0 with no ceiling raised. OWNER: agent. Roadmap: VSC-436.
 
