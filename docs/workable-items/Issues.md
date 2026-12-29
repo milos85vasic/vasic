@@ -4401,7 +4401,7 @@ WHAT: the operator adopted the PILOT values for the umbrella, job_seeker and mil
 **Severity:** low
 **Created-By:** Claude
 
-WHAT: six nested submodules of the constitution lag their upstreams. Their pins are recorded in the constitution repository, to which this repository never pushes. Measured 2026-12-29 at pin b3317accee17, commits behind: MVT 3, claude_toolkit 3, containers 59, open_design 28, verfix 5, verify 35; none has diverged, and the other 23 are current. Constitution main 6fcf88882485 records the same pins, so moving the umbrella pin does not help. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
+WHAT: six nested submodules of the constitution lag their upstreams. Their pins are recorded in the constitution repository, to which this repository never pushes. Measured 2026-12-29 at pin b3317accee17, commits behind: MVT 3, claude_toolkit 3, containers 59, open_design 29, verfix 6, verify 35; none has diverged, and the other 23 are current. Constitution main 6fcf88882485 records the same pins, so moving the umbrella pin does not help. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
 
 ## VSC-454 — Per-gate timing log and T0-T3 tiering in scripts/pre-push-gates.sh (§11.4.276(I); CON-PENDING-GATE-TIMING-STORE, CON-PENDING-GATE-RATCHETS)
 
@@ -5473,15 +5473,15 @@ WHAT: (1) no proof case has two files with the same basename, so a mutant that m
 
 WHAT: scripts/verify-name-in-path.sh passes every file name to one awk call. In a checkout with all 27 submodules on 2026-12-29 the list was about 2 MB, over the limit of the host (ARG_MAX 2097152), so awk did not start and the script exited 2. It reported no false pass, but the full fleet has no verdict. CAUSE: line 636 expands the whole FILES array on the command line. ACCEPTANCE: the names reach awk in batches or through a file, the counts are added up over all batches, a proof case uses a list longer than ARG_MAX, and the full-fleet run exits 0 or 1. OWNER: agent. Roadmap: VSC-436.
 
-## VSC-575 — Zero-findings sweep is red on main: 8 findings against a ceiling of 7
+## VSC-575 — Seven old zero-findings entries still lack a final state (11.4.302(C))
 
 **Status:** Queued
 **Type:** Bug
-**Severity:** high
+**Severity:** medium
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: scripts/audit/zero_findings_sweep.sh exits 1 on main 81f3d0b1 (run 2026-12-29): danger-zones 1 against 0, TOTAL 8 against 7. (1) NEW: line 180 of scripts/pre-review-checklist.sh, G rm -rfq . in the --prove-failure fixtures, came in with PR 250. The conductor starts a separate pull request for it; it must name this item. (2) OLD: the seven entries that VSC-432 left, six open gap rows of docs/constitution-adoption/INVENTORY.md and the kept file .github/workflows/ci.yml.disabled. Canon 11.4.302(C) says that tracked is not a final state. ACCEPTANCE: for (1) the sweep exits 0 with no ceiling raised and no detector weakened; for (2) each of the seven is fixed or carries a final state of 11.4.302(C) with its evidence, and the ceilings only go down. OWNER: agent. Roadmap: VSC-436. UPDATE 2026-12-29: pull request 254 (ad1ff1999a2b) is open and fixes part (1) only; part (2) stays open after its merge. The two gaps it names are VSC-596.
+WHAT: scripts/audit/zero_findings_sweep.sh still counts seven old entries: six open gap rows of docs/constitution-adoption/INVENTORY.md and the kept file .github/workflows/ci.yml.disabled. VSC-432 left them, and the ceiling of 7 lets them pass. Canon 11.4.302(C) says that tracked is not a final state. ALREADY DONE: this item was opened because the sweep was red on main 81f3d0b1 (danger-zones 1 against 0, TOTAL 8 against 7) after PR 250. Pull request 254 fixed that and is merged (191138f3, 2026-12-29). On 191138f3 the sweep exits 0 with TOTAL 7 against 7, so the severity goes from high to medium. ACCEPTANCE: each of the seven is fixed or carries a final state of 11.4.302(C) with its evidence, no detector is weakened, and the ceilings only go down. OWNER: agent. Roadmap: VSC-436. The missing push gate and the failing ratchet gate are VSC-596.
 
 ## VSC-576 — A local decision service runs on this host although the operator chose the hosted model only
 
@@ -5686,7 +5686,7 @@ WHAT: VSC-475 is used twice. The first item (registered 2026-12-20, completed 20
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: with TMPDIR set to a relative folder, _tools/deploy-langs.sh --prove-args ends with exit 1 (9 of 23 checks fail) and --prove-deploy-scope with exit 1 (3 of 34 fail). With an absolute TMPDIR both exit 0. Measured 2026-12-29 on main 037caa95. CAUSE for --prove-args: the scratch folder comes from mktemp under TMPDIR, so its path is relative too, and the script then changes folder and no longer finds it (No such file or directory). The exact step in --prove-deploy-scope was not traced: its failing checks report that refs/remotes/origin/main is missing. The script is correct; only the proof gives a wrong answer. The two other proof modes were not tested. A separate pull request for deploy-langs.sh and relative TMPDIR is in preparation. ACCEPTANCE: all proof modes give the same result with a relative and an absolute TMPDIR, or stop with exit 2 and a clear message; a case covers it. OWNER: agent. Roadmap: VSC-436.
+WHAT: with TMPDIR set to a relative folder, _tools/deploy-langs.sh --prove-args ends with exit 1 (9 of 23 checks fail) and --prove-deploy-scope with exit 1 (3 of 34 fail). With an absolute TMPDIR both exit 0. Measured 2026-12-29 on main 037caa95. The script is correct; only the proof gives a wrong answer. CAUSE, as reported by pull request 255: the scratch path is relative like TMPDIR. --prove-args changes folder before it writes there, and --prove-deploy-scope gives git -C <site> a relative URL of the bare origin, so the path no longer names the same folder. PR 255 also reports that the two other proof modes, --prove-build-fatality and --prove-buildyear, exit 0 with a relative TMPDIR. FIX: pull request 255 (d4e986b5a3b3) is open and in review (read 2026-12-29); it makes a relative TMPDIR absolute and adds cases for it. This item stays open until it is merged. ACCEPTANCE: all proof modes give the same result with a relative and an absolute TMPDIR, or stop with exit 2 and a clear message; a case covers it. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-595 — Site 2.1.7: merge the release and finish its follow-ups
 
@@ -5699,7 +5699,7 @@ WHAT: with TMPDIR set to a relative folder, _tools/deploy-langs.sh --prove-args 
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: release 2.1.7 of milosvasic.ru is tagged but not live. Read on 2026-12-29: tag v2.1.7 (fae1a7797abc) points to 8a9cb98ce2c6 on GitHub milosvasic.ru, GitHub milosvasic.net.v2 and GitFlic; the GitHub release exists; site pull request 39 is open at that commit; the live site shows v2.1.6. Its only content change is one job title in the AI Engineer PDF (VSC-577). NO PUSH to the branch of pull request 39, because the tag must stay on its head. AFTER THE MERGE: (1) the live checks of docs/RELEASING.md step 8; (2) a site pull request that sets 2.1.7 to released in VERSIONS.md and CHANGELOG.md; (3) an umbrella pull request that moves the milosvasic.ru gitlink with its helix-deps.yaml ref and replaces assets/milosvasic.ru/static/cv/Milos_Vasic_CV_AI_Engineer_EN.pdf, which is still the file of 2.1.6. ACCEPTANCE: all three are done with stored output, and scripts/verify-cv-positions.sh passes on the new pin. OWNER: agent, after the merge. Roadmap: VSC-436.
+WHAT: release 2.1.7 of milosvasic.ru is tagged but not live. Read on 2026-12-29: tag v2.1.7 (fae1a7797abc) points to 8a9cb98ce2c6 on GitHub milosvasic.ru, GitHub milosvasic.net.v2 and GitFlic; the GitHub release exists; site pull request 39 is open at that commit; the live site shows v2.1.6. Its only content change is one job title in the AI Engineer PDF (VSC-577). NO PUSH to the branch of pull request 39, because the tag must stay on its head. AFTER THE MERGE: (1) the live checks of step 8 of docs/RELEASING.md in the site repository; (2) a site pull request that sets 2.1.7 to released in VERSIONS.md and CHANGELOG.md; (3) an umbrella pull request that moves the milosvasic.ru gitlink with its helix-deps.yaml ref and replaces assets/milosvasic.ru/static/cv/Milos_Vasic_CV_AI_Engineer_EN.pdf, which is still the file of 2.1.6. ACCEPTANCE: all three are done with stored output, and scripts/verify-cv-positions.sh passes on the new pin. OWNER: agent, after the merge. Roadmap: VSC-436.
 
 ## VSC-596 — No pre-push gate runs the zero-findings sweep, and its ratchet gate fails for a missing file
 

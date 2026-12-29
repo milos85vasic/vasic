@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Revision | 1 |
+| Revision | 2 |
 | Created | 2026-12-29 |
-| Base | umbrella main `037caa95`, fresh clone with its 27 submodules |
+| Base | umbrella main `191138f3`, merged into this branch; fresh clone with its 27 submodules. Rows that do not name a commit were measured for revision 1 on main `037caa95` |
 | Status of this document | Record of what was measured. It proves no closure. |
 
 "Reported" means it was taken from the named source and not run again.
@@ -12,15 +12,24 @@
 | Item | Basis |
 |---|---|
 | VSC-593, VSC-475 | measured on scratch copies of the database, output below |
-| VSC-594 | measured: `--prove-args` and `--prove-deploy-scope`, each with a relative and an absolute TMPDIR: exit 1 and exit 0 |
+| VSC-594 | measured: `--prove-args` and `--prove-deploy-scope`, each with a relative and an absolute TMPDIR: exit 1 and exit 0. Reported: the root cause and the exit 0 of the two other proof modes, from the text of pull request 255 (open at `d4e986b5` when read for revision 2) |
 | VSC-595, VSC-577 | measured: `git ls-remote --tags` on three remotes, GitHub release and pull request 39, footer and AI Engineer PDF of the live site, checksum of the umbrella copy. The operator approval and the refused merge are reported by the conductor |
 | VSC-596 | measured: the ratchet gate exits 1, `CLASS_KINDS_MISSING`; `scripts/pre-push-gates.sh` does not name the sweep |
-| VSC-575 | reported: text of pull request 254; the sweep was not run again |
-| CON-002, VSC-448 | measured: GitHub compare for the constitution; for each of its 29 nested pins, `git ls-remote` and GitHub compare |
+| VSC-575 | measured: pull request 254 is merged as `191138f3` (2026-12-29T15:24:46Z); the sweep on a clean checkout of `191138f3` exits 0, output below. Reported: the red run on `81f3d0b1`, from the text of pull request 254 |
+| CON-002, VSC-448 | measured: GitHub compare for the constitution; for each of its 29 nested pins, `git ls-remote` and GitHub compare. The compare of the 29 pins was repeated for revision 2: open_design is now 29 behind (was 28), verfix 6 (was 5) |
 | VSC-571 | measured: `scripts/verify-governance-cascade.sh` exits 1, 10 PASS, 2 FAIL |
 | VSC-572 | 979 in 245 is from amendment 1 of the baseline decision record |
 | VSC-569 | measured: `verify_unmerged_have_prs.sh --gh milos85vasic/vasic` exits 1, no-pr=7; `git cherry origin/main` for each of the seven |
 | VSC-576 | measured: process list and the two user service units |
+
+## VSC-575: the sweep on main 191138f3
+
+    $ bash scripts/audit/zero_findings_sweep.sh      (exit 0; class lines with a finding, danger-zones and TOTAL)
+    commit    : 191138f3
+    ✅ within ceiling    class=gaps                     live=6 <= ceiling=6
+    ✅ within ceiling    class=danger-zones             live=0 <= ceiling=0
+    ✅ within ceiling    class=skipped-tests            live=1 <= ceiling=1
+    ✅ within ceiling    class=TOTAL                    live=7 <= ceiling=7
 
 ## VSC-593: two items under one id
 
