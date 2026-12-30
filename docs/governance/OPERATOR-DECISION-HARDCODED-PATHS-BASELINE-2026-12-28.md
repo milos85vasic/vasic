@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Revision | 2 (2026-12-29: amendment 1, 14 more occurrences) |
+| Revision | 4 (2026-12-30: amendment 3, 7 more occurrences) |
 | Recorded | 2026-12-28 |
 | Decision date | 2026-12-28, 21:38 (answer to an interactive question; identifier UNCONFIRMED) |
 | Instrument | `scripts/audit-hardcoded-paths.sh` (pre-push gate 0, registered as `hardcoded-paths`, proof `--prove-failure`) |
@@ -88,3 +88,42 @@ It covers exactly these files under `submodules/constitution/`, at pin `b3317acc
 The table under "What is recorded" is the state before this amendment. With it, the constitution has 895 occurrences in 204
 files and the total is 979 in 245. Nothing else changes: any further occurrence still fails and needs its own decision.
 The proof cases B0 to B13 use planted fixtures and cover every row alike, so no case was added.
+
+## Amendment 2 (2026-12-29): 10 occurrences that arrive with the next constitution pin
+
+The question said that the bump to `e6c466735d12` (95 commits, no new rules) makes gate 0 report 10 new lines in 2
+constitution files, 9 of them invented test data and 1 a host path default. The operator chose the option (identifier
+UNCONFIRMED):
+
+> Accept all 10 (Recommended)
+
+It covers exactly these files under `submodules/constitution/`, at pin `e6c466735d12`:
+
+| File | Occurrences | Kind |
+|---|---|---|
+| `tests/context/hook_cases.py` | 9 | invented, test data |
+| `tests/speed/test_pr_metrics.sh` | 1 | real host path |
+
+With it, the constitution has 905 occurrences in 206 files and the total is 989 in 247. Any further occurrence still fails
+and needs its own decision.
+
+## Amendment 3 (2026-12-30): 7 occurrences that arrive with the pin after that
+
+The question said that the constitution moved again, to `ac64696d`, and that the bump adds 7 more gate 0 lines in 5
+constitution files (host paths and invented test paths) on top of the 10 of amendment 2. The operator chose the option
+(identifier UNCONFIRMED):
+
+> Accept these 7 (Recommended)
+
+It covers exactly these files under `submodules/constitution/`, at pin `ac64696d2665`:
+
+| File | Occurrences | Kind |
+|---|---|---|
+| `docs/scripts/cm_context_hooks_registered_mutation_test.md` | 1 | real host path |
+| `scripts/gates/cm_context_hooks_registered_mutation_test.sh` | 1 | real host path |
+| `scripts/gates/cm_decision_layer_rule_delivered.sh` | 1 | invented, probe input |
+| `tests/context/golden/63_jev_edit_path.json` | 1 | invented, test data |
+| `tests/context/test_install_context_hooks.sh` | 3 | 1 real host path, 2 invented |
+
+With it, the constitution has 912 occurrences in 211 files and the total is 996 in 252. This is not a standing rule: a
+standing acceptance for later constitution bumps was offered and not chosen, so each bump with new lines asks again.
