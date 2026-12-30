@@ -1,6 +1,8 @@
 # Counted baseline of machine-specific paths inside OWNED SUBMODULES, read by scripts/audit-hardcoded-paths.sh.
 # Operator decision 2026-12-28, option A: docs/governance/OPERATOR-DECISION-HARDCODED-PATHS-BASELINE-2026-12-28.md
 # Amendment 1 of that record (operator, 2026-12-28, "Accept the 14 into the baseline"): 10 more constitution files, 14 occurrences.
+# Amendment 2 of that record (operator, 2026-12-29, "Accept all 10"): 2 more constitution files, 10 occurrences.
+# Amendment 3 of that record (operator, 2026-12-30, "Accept these 7"): 5 more constitution files, 7 occurrences.
 # Format: path<TAB>count<TAB>reason. The count must equal the live count exactly; lower or remove a row when a pin bump
 # fixes its file. Every added or changed row needs a new add-allow row in docs/zero-gap/guard-waivers.tsv.
 # This is recorded, UNTRIAGED, UNFIXED debt; no row is a justification. Paths and counts only: never quote file content here.
@@ -166,6 +168,7 @@ submodules/constitution/docs/research/root_cause_mistake_pattern.md	1	untriaged 
 submodules/constitution/docs/reviews/s305/independent_review_r2.md	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/docs/scripts/agent_ext_hooks_config.md	2	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/docs/scripts/agent_stack_lib.md	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
+submodules/constitution/docs/scripts/cm_context_hooks_registered_mutation_test.md	1	real host path; accepted by the operator 2026-12-30 (amendment 3) for pin ac64696d2665; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/docs/scripts/cm_covenant_114_303_propagation.md	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/docs/scripts/cm_doc_reachability.md	2	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/docs/scripts/cm_jev_token_reduction.md	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
@@ -194,6 +197,8 @@ submodules/constitution/scripts/agent_extensions/README.md	1	untriaged debt of s
 submodules/constitution/scripts/agent_extensions/hooks.tsv	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/scripts/agent_extensions/host_pi_packages.tsv	2	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/scripts/fastcycle/tokens/test_dispatch_stamp.sh	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
+submodules/constitution/scripts/gates/cm_context_hooks_registered_mutation_test.sh	1	real host path; accepted by the operator 2026-12-30 (amendment 3) for pin ac64696d2665; debt of submodules/constitution, the fix lands there and returns as a pin bump
+submodules/constitution/scripts/gates/cm_decision_layer_rule_delivered.sh	1	invented path in a probe; accepted by the operator 2026-12-30 (amendment 3) for pin ac64696d2665; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/scripts/gates/cm_live_ab_harness_mutation_test.sh	1	real host path; accepted by the operator 2026-12-28 (amendment 1) for pin b3317accee17; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/scripts/gates/cm_payg_default_cheap_tier_mutation_test.sh	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/scripts/gates/cm_tracked_symlink_not_absolute_mutation_test.sh	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
@@ -208,15 +213,19 @@ submodules/constitution/scripts/workable-items/intake_lint.py	1	untriaged debt o
 submodules/constitution/specs/002-v77-efficiency-closure/plan.md	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/tests/context/golden/48_read_env.json	1	invented path in test data; accepted by the operator 2026-12-28 (amendment 1) for pin b3317accee17; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/tests/context/golden/49_write_key.json	1	invented path in test data; accepted by the operator 2026-12-28 (amendment 1) for pin b3317accee17; debt of submodules/constitution, the fix lands there and returns as a pin bump
+submodules/constitution/tests/context/golden/63_jev_edit_path.json	1	invented path in test data; accepted by the operator 2026-12-30 (amendment 3) for pin ac64696d2665; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/tests/context/golden_independent/33_read_env.json	1	invented path in test data; accepted by the operator 2026-12-28 (amendment 1) for pin b3317accee17; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/tests/context/golden_independent/34_edit_constitution.json	1	invented path in test data; accepted by the operator 2026-12-28 (amendment 1) for pin b3317accee17; debt of submodules/constitution, the fix lands there and returns as a pin bump
+submodules/constitution/tests/context/hook_cases.py	9	invented paths in test data; accepted by the operator 2026-12-29 (amendment 2) for pin e6c466735d12; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/tests/context/shell_allow_cases.py	1	invented path in test data; accepted by the operator 2026-12-28 (amendment 1) for pin b3317accee17; debt of submodules/constitution, the fix lands there and returns as a pin bump
+submodules/constitution/tests/context/test_install_context_hooks.sh	3	1 real host path, 2 invented paths in test data; accepted by the operator 2026-12-30 (amendment 3) for pin ac64696d2665; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/tests/context/test_live_ab.sh	1	real host path; accepted by the operator 2026-12-28 (amendment 1) for pin b3317accee17; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/tests/context/test_live_ab_mutation.sh	1	real host path; accepted by the operator 2026-12-28 (amendment 1) for pin b3317accee17; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/tests/decisions/test_round7.sh	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/tests/jev/test_pi_gate_calibration_sample.sh	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/tests/pi-constitution/lib.sh	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/tests/release/env_census.py	6	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
+submodules/constitution/tests/speed/test_pr_metrics.sh	1	real host path; accepted by the operator 2026-12-29 (amendment 2) for pin e6c466735d12; debt of submodules/constitution, the fix lands there and returns as a pin bump
 submodules/constitution/tests/sync/test_exit0_s2b.py	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/tests/sync/test_exit0_s2b1.py	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/constitution/tests/workable_items/secret_shape_fixtures_r11.py	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
