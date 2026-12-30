@@ -3639,7 +3639,7 @@ Owned gitlink not bumped. Observation: HelixDevelopment/LLMProvider and vasic-di
 **Created-By:** AI
 **Assigned-To:** zero-gap-sweep
 
-The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). UPDATE 2026-12-29: PR 252 is merged (037caa95) and moved the gitlink from bbb73a91ed88 to b3317accee17. Upstream main is e6c466735d12, 95 commits ahead and 0 behind (GitHub compare, read 2026-12-29 18:04 UTC), with the same Constitution.md blob (b25ac3320334). Another agent is preparing the pull request for this bump. BEFORE THE NEXT BUMP: count the hardcoded-path occurrences of gate 0 at the new pin (not measured yet). The operator accepted 14 occurrences for b3317accee17 only; if the count grows, ask the operator again.
+The pin went stale again (the carrier records five green-then-red cycles). Baseline remote tip 647f7553533a; re-probed 2026-09-26: origin HEAD now 0ff780dc4e4f. Under the STANDING AUTHORIZATION of 2026-09-09: fetch inside the submodule, require merge-base --is-ancestor TRUE and 0 divergent, git merge --ff-only, report diff --stat, re-measure Constitution.md on both sides (blob, lines, anchors, bytes, sha256), stage gitlink + helix-deps.yaml ref together, never push. Any divergence: stop and report. UPDATE 2026-12-27: stale again. The gitlink is bbb73a91ed88; upstream main was 5f94a90ce657 at the audit and 5fe68ab88fb0 when re-read later that day. Direction and divergence not classified here. PROVE: git ls-files -s submodules/constitution equals git ls-remote of the constitution main, and scripts/verify-manifest-pins.sh exits 0. SOURCE: requirements audit of 2026-12-27, PR-002, MG-065 (audit kept outside the repository). UPDATE 2026-12-30: PR 252 (037caa95) moved the gitlink from bbb73a91ed88 to b3317accee17, and PR 257 (daaa0023d072) moved it to ac64696d2665. The pin is behind again: upstream main is 49f577a13631, 3 commits ahead and 0 behind (GitHub compare, read 2026-12-30 10:03 UTC), with the same Constitution.md blob (b25ac3320334), so this item stays open. Gate 0: the operator accepted 10 more lines (amendment 2) and 7 more (amendment 3) for the bump of PR 257; the baseline is now 996 occurrences in 252 files. There is no standing acceptance for later bumps. BEFORE EACH BUMP: count the hardcoded-path occurrences of gate 0 at the new pin; if new lines arrive, ask the operator again.
 
 ## VSC-362 — Decision record 2026-09-09: three findings from #12 not yet decided (row repair)
 
@@ -4401,7 +4401,7 @@ WHAT: the operator adopted the PILOT values for the umbrella, job_seeker and mil
 **Severity:** low
 **Created-By:** Claude
 
-WHAT: six nested submodules of the constitution lag their upstreams. Their pins are recorded in the constitution repository, to which this repository never pushes. Measured 2026-12-29 at pin b3317accee17, commits behind: MVT 3, claude_toolkit 3, containers 59, open_design 29, verfix 6, verify 35; none has diverged, and the other 23 are current. Constitution main e6c466735d12 records the same pins, so moving the umbrella pin does not help. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
+WHAT: six nested submodules of the constitution lag their upstreams. Their pins are recorded in the constitution repository, to which this repository never pushes. Measured 2026-12-30 at pin ac64696d2665, commits behind: MVT 3, claude_toolkit 3, containers 59, open_design 29, verfix 6, verify 35; none has diverged, and the other 23 are current. Constitution main 49f577a13631 records the same pins, so moving the umbrella pin does not help. ACCEPTANCE: each pin equals its upstream main after an authorized ff-only move made by its owner.
 
 ## VSC-454 — Per-gate timing log and T0-T3 tiering in scripts/pre-push-gates.sh (§11.4.276(I); CON-PENDING-GATE-TIMING-STORE, CON-PENDING-GATE-RATCHETS)
 
@@ -5451,7 +5451,7 @@ WHAT: scripts/verify-governance-cascade.sh in a full checkout on 2026-12-29 exit
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: CLAUDE.md, AGENTS.md, QWEN.md and GEMINI.md say that scripts/audit-hardcoded-paths.sh exits 1 with 869 occurrences in 185 files. Since PR 249 the gate exits 0: the occurrences in submodule files are counted debt (965 in 235 of them then, 979 in 245 since PR 252) by the operator decision of 2026-12-28 (docs/governance/OPERATOR-DECISION-HARDCODED-PATHS-BASELINE-2026-12-28.md). ACCEPTANCE: the shared part of the four carriers names the baseline and its decision record, the old reading is marked historical, and cascade check C5 stays green. OWNER: agent. Roadmap: VSC-436.
+WHAT: CLAUDE.md, AGENTS.md, QWEN.md and GEMINI.md say that scripts/audit-hardcoded-paths.sh exits 1 with 869 occurrences in 185 files. Since PR 249 the gate exits 0: the occurrences in submodule files are counted debt (965 in 235 of them then, 979 in 245 since PR 252, 996 in 252 since PR 257) by the operator decision of 2026-12-28 (docs/governance/OPERATOR-DECISION-HARDCODED-PATHS-BASELINE-2026-12-28.md). ACCEPTANCE: the shared part of the four carriers names the baseline and its decision record, the old reading is marked historical, and cascade check C5 stays green. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-573 — Gate 0 baseline: three follow-ups of the PR 249 review
 
@@ -5687,4 +5687,14 @@ WHAT: release 2.1.7 of milosvasic.ru is live and recorded. Site pull request 39 
 **Assigned-To:** conductor
 
 WHAT: two gaps found while VSC-575 was fixed (pull request 254). (1) scripts/pre-push-gates.sh does not call scripts/audit/zero_findings_sweep.sh, so PR 250 could reach main with a new finding. (2) cm_zero_findings_monotone_ratchet.sh of the constitution exits 1 with CLASS_KINDS_MISSING, because docs/findings/zero_findings_class_kinds.tsv does not exist here (run 2026-12-29 on main 037caa95). ACCEPTANCE: a push with a finding above the ceiling is stopped, shown by a recorded negative run; the class file exists and the ratchet gate exits 0 with no ceiling raised. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-597 — workable-items: update --severity leaves the old severity in the stored body
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: workable-items update --severity changes the severity column, but the stored body of the item keeps the old **Severity:** line. sync db-to-md prints the new value, so the Markdown looks right, while workable-items diff exits 1 with body differs. Found in the review of pull request 256 on VSC-575 and VSC-595, and reproduced 2026-12-30 on a scratch copy of the database with VSC-596. WORKAROUND: run workable-items repair-bodies after such an update, then sync db-to-md again; diff then reports that both are in sync. The tool belongs to the constitution repository, to which this repository never pushes, so the fix has to be made there. ACCEPTANCE: after update --severity and sync db-to-md, diff exits 0 without repair-bodies, and a test of the tool covers it. OWNER: agent, through the constitution repository. Roadmap: VSC-436.
 
