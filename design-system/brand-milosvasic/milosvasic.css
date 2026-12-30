@@ -1295,6 +1295,8 @@ main[data-area] {
   max-width: 72ch;
   margin: 0 0 var(--od-space-4, 1rem);
 }
+/* Links inside running text need more than colour to stand out (WCAG 1.4.1). */
+.mv-area-story p a { text-decoration: underline; text-underline-offset: .2em; }
 .mv-area-project-blurbs {
   display: grid;
   gap: var(--od-space-4, 1rem);

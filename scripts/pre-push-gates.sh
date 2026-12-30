@@ -626,7 +626,7 @@ gate_6() {
     # genuine regression green, which is why the assertion count gates it.
     local _out _rc _net _assert
     [[ -f "$ADMIT" ]] || { echo "COULD NOT DETERMINE — admission controller missing: $ADMIT"; return 2; }
-    _out="$(bash "$ADMIT" --verdict3 --tag gate-6-playwright -- npx playwright test --project=chromium --grep-invert "all-language" 2>&1)"; _rc=$?
+    _out="$(bash "$ADMIT" --verdict3 --tag gate-6-playwright -m "${AGENT_ADMIT_MEM:-6G}" -- npx playwright test --project=chromium --grep-invert "all-language" 2>&1)"; _rc=$?
     printf '%s\n' "$_out"
     [[ $_rc -eq 0 ]] && return 0
     # rc 2 is agent-admit's COULD NOT DETERMINE (refused by pressure / no slot / timeout); Playwright itself

@@ -4,7 +4,7 @@
 |---|---|
 | Purpose | Operator manual, guide and FAQ for publishing the two static sites (`vasic.digital`, `milosvasic.ru`) with `_tools/deploy-langs.sh`, as the script behaves on 2026-11-23 |
 | Constitution | 11.4.257 (manual + guide + FAQ), 11.4.61 (metadata table + contents), 11.4.44 (revision header), 11.4.113 (never force-push), 11.4.151 (release-tag naming), 11.4.6 (no guessing) |
-| Revision | 1 (2026-11-23). First version |
+| Revision | 2 (2026-12-27). Section 8: check of the two old CV URLs. The rest is as measured on 2026-11-23 |
 | Status | Draft for independent review (11.4.142) |
 | Source of truth | `_tools/deploy-langs.sh` (header comments, `deploy_pathspecs`, `deploy_unrelated_dirty`, `build_gate`, live validation block). Read from the working tree, which may carry uncommitted changes to that file (diff-stat not quoted as current) |
 | Not covered | Building the career PDFs (`site-build-guide.md`), the vault (`vault-guide.md`), workshop platform releases |
@@ -169,6 +169,12 @@ After a successful push the script waits `LIVE_VALIDATE_GRACE` seconds, probes `
 ```
 
 with `VD_BASE`, `MV_BASE`, `VASIC_BASE`, `MILOS_BASE` pointed at production. Specs run: `all-languages-link-integrity`, `restyle-seo-regression`, `v170-fixes`, `v171-hardcoding`, `milosvasic-ru-unpublished-files` (read-only, chromium). Domains come from `vasic.digital/CNAME` and `milosvasic.ru/_site/CNAME` (else `milosvasic.ru/CNAME`).
+
+It then checks the two old CV URLs of `milosvasic.ru`, which no page links to: `assets/pdf/Milos_Vasic_CV_EN.pdf` must be the current English CV, and `assets/pdf/Milos_Vasic_CV_FULL.pdf`, removed by operator decision on 2026-12-27, must answer 404. A wrong URL makes the result FAIL; a check that reaches no verdict makes it UNVERIFIED. To run it alone:
+
+```bash
+python3 _tools/career/check_unlinked_cv_pdfs.py --base-url https://milosvasic.ru
+```
 
 The result is classified: PASS (exit 0), FAIL (exit 1: real assertion failures), or UNVERIFIED (exit 2: toolchain missing, or every failure is a transport fault). Re-run validation alone, with no deploy:
 

@@ -127,6 +127,18 @@ _SR_EXTRA = [
     # handles that appear verbatim in contact/body prose and must stay Latin.
     "vasic-digital", "Server-Factory", "Helix-Track", "Mail-Server-Factory",
     "milos85vasic", "Tree-of-Thoughts", "Increment-Loop",
+    # CV/career proper nouns, products and tech tokens (operator review 2026-12-20:
+    # letter-by-letter transliteration of these is a defect; keep them Latin).
+    "Svord Industries", "Feature Flag SDK", "Connected Vehicles SDK",
+    "Fundamental Kotlin", "Packt Publishing", "Deploy Inc.", "Globex Data",
+    "Tehnicom Solutions", "Red Elf", "Leica Geosystems", "Leica 3D", "Mail Server Factory",
+    "A/B update_engine", "A/B", "update_engine", "dm-verity", "Wi-Fi", "Android-Toolkit",
+    "Network-Binder", "Android TV", "llama.cpp", "open-source", "cloud", "build",
+    "release engineering", "engine", "Enreach", "Summa", "Feller KNX", "Feller", "KNX",
+    "zeptrion", "Sophisticode AG", "Sophisticode", "mBrainTrain", "Smarting",
+    "youngculture AG", "youngculture", "AG", "Swisscom", "Gelato", "Heerbrugg", "Harness",
+    "Bosch", "MVC", "MVP", "VPN", "AVB", "OTA", "SDK", "API", "Toolkit", "Compose",
+    "Backend", "Metal", "Redux", "TN-TECH", "Leica", "HelixOTA", "React Native", "Native",
 ]
 _TERMS = sorted(set(_TERMS) | set(_SR_EXTRA), key=lambda s: (-len(s), s))
 
@@ -164,6 +176,9 @@ class Protector:
         text = re.sub(r"\b(?:mailto|tel):[^\s)>\]}\"']+", lambda m: self._sub(m.group(0)), text)
         # 6) emails
         text = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
+                      lambda m: self._sub(m.group(0)), text)
+        # 6b) bare domains / hostnames (harness.io, tn-tech.co.rs, bosch.rs ...) stay Latin
+        text = re.sub(r"(?<![A-Za-z0-9.-])[A-Za-z0-9][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\.(?:com|io|rs|ru|dev|org|net|co|me|app|cpp)(?:\.[A-Za-z]{2})?(?![A-Za-z0-9])",
                       lambda m: self._sub(m.group(0)), text)
         # 7) glossary + SR-extra terms (whole-token, case-sensitive, longest-first)
         for term in _TERMS:

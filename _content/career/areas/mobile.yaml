@@ -3,6 +3,8 @@ id: mobile
 order: 7
 accent: "#ec4899"
 icon: mobile
+# Smaller type and margins: this area lists the most jobs and must fit 3 pages.
+compact: true
 title_i18n: area.mobile.title
 title: "Mobile Engineering"
 tagline_i18n: area.mobile.tagline
@@ -39,11 +41,18 @@ projects:
   - proj.coursescreator
   - proj.visionengine
 experience:
+  - exp.svord
+  - exp.increment
   - exp.harness
+  - exp.gelato
+  - exp.enreach
+  - exp.tntech
   - exp.leica
   - exp.bosch
-  - exp.tntech
-  - exp.increment
+  - exp.deploy
+  - exp.youngculture
+  - exp.tehnicom
+  - exp.redelf
 cover_letter:
   angle: "one engineer owning the whole mobile surface"
   opening_i18n: cl.open.mobile

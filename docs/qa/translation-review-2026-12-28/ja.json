@@ -1,0 +1,17 @@
+{
+"lang":"ja","reviewed_on":"2026-12-28","native_speaker_review":false,"site_ref":"v2.1.5 906a26c6fe3a",
+"files_sha256":{"cover-letter/ja/index.html": "5836a5689b785db500adf8bdad19c8ad0874d9cf71ee8b013e1a0738416eca7b", "expertise/android/ja/index.html": "81198a584022b64e5645c02e6852daf40337019a752fa85d149489c4ec65bf69", "expertise/mobile/ja/index.html": "1a3a9f4b4681f9741631b9ed70c3084e86da2230b271d50574b87d2c0d24b152", "umbrella:_content_ja/docs/cv.md": "1e3af4a53de448e61299af2819277f15c75e909ece6835716f13bb36403555bd"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"dc177d9af3522181b33dfc12e54430830b0df3e03fb984cf72a0539b3df3eaac","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p1", "found": "モバイル開発責任者として15年以上にわたりプロフェッショナルとしてAndroidソフトウェアを構築してきました", "correction": "モバイル開発責任者として、15年以上にわたり職業としてAndroidソフトウェアの開発に携わってきました", "why": "Two consecutive \"として\" phrases and a literal \"プロフェッショナルとして\" read awkwardly."},
+  {"severity": "minor", "where": "p1", "found": "React Native、Flutter、Swiftも活用しています", "correction": "React Native、Flutter、Swiftでも製品をリリースしています", "why": "\"Ship with\" means releasing products; \"活用\" (make use of) is weaker."},
+  {"severity": "minor", "where": "p5", "found": "M.Sc.を取得", "correction": "修士号（M.Sc.）を取得", "why": "The Japanese term for the degree is clearer to a Japanese recruiter than the bare abbreviation."},
+  {"severity": "minor", "where": "p6", "found": "慎重な設計", "correction": "丁寧なエンジニアリング", "why": "The source says \"careful engineering\", which is broader than design (設計)."},
+  {"severity": "minor", "where": "p6", "found": "ホームページのお問い合わせ欄", "correction": "トップページのお問い合わせ欄", "why": "\"ホームページ\" usually means a whole website in Japanese; the site's home page is \"トップページ\"."},
+  {"severity": "minor", "where": "p6", "found": "Android 専門知識ページ", "correction": "Android専門知識ページ", "why": "Stray space between Latin and Japanese text, inconsistent with the rest of the letter."}]}]},
+"increment_loop":{"verdict":"PASS","reviewed_text_sha256":"0a96050189294ac5e8635d5e28b6bc7aa5f16ee1355c944a87e852b03acb88c2","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "PASS", "accuracy": 4, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "cv", "found": "契約社員、パートタイム", "correction": "契約、パートタイム", "why": "\"契約社員\" denotes a fixed-term employee, which the source does not state, and it differs from \"契約\" in the entry and timeline; unsure whether it is factually wrong."}]}]}
+}

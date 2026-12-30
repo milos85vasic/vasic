@@ -151,6 +151,12 @@ deploy_commit_args() {
 # went on to commit and push both site submodules. Derive it from the script's
 # own location instead, and make the cd fatal.
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+# A relative TMPDIR means "relative to the CALLER's directory". This script and
+# its proofs change directory (cd, git -C), so a relative temp path stops naming
+# the same place: --prove-args and --prove-deploy-scope then failed on correct
+# code. Make it absolute once, before the cd. A missing directory still makes
+# mktemp fail, which the proofs report as rc 2. Proved by T1/T2 + M19.
+case "${TMPDIR:-}" in ''|/*) ;; *) TMPDIR="$PWD/$TMPDIR" ;; esac
 cd "$ROOT" || { echo "FATAL: cannot cd to repository root '$ROOT'" >&2; exit 1; }
 GEN="$ROOT/_tools/gen"
 PDF="$ROOT/_tools/pdf/build-pdfs.sh"
@@ -582,7 +588,8 @@ fi
 # no real site is touched. Mutants are sed edits of the SHIPPED parser region /
 # deploy_commit_args text, each judged by the same predicate the real code must
 # satisfy: M9 unknown args swallowed, M9b --help before validation, M9c combos
-# unchecked, M10 hardcoded trailer, M10b DEPLOY_COAUTHOR ignored.
+# unchecked, M10 hardcoded trailer, M10b DEPLOY_COAUTHOR ignored, M19 relative
+# TMPDIR not made absolute.
 PROVE_ARGS=0
 for a in "$@"; do case "$a" in --prove-args) PROVE_ARGS=1 ;; esac; done
 if [ "$PROVE_ARGS" = "1" ]; then
@@ -593,7 +600,7 @@ if [ "$PROVE_ARGS" = "1" ]; then
   [ -r "$AP_SELF" ] || { echo "◍ COULD NOT DETERMINE — cannot read $AP_SELF"; exit 2; }
   AP_TMP="$(mktemp -d "${TMPDIR:-/tmp}/deploy-args.XXXXXX")" || { echo "◍ COULD NOT DETERMINE — mktemp failed"; exit 2; }
   trap 'rm -rf "${AP_TMP:?}"' EXIT
-  AP_PASS=0; AP_FAIL=0; AP_MUT9=0; AP_MUT9B=0; AP_MUT9C=0; AP_MUT10=0; AP_MUT10B=0
+  AP_PASS=0; AP_FAIL=0; AP_MUT9=0; AP_MUT9B=0; AP_MUT9C=0; AP_MUT10=0; AP_MUT10B=0; AP_MUT19=0
   ap_ok()  { AP_PASS=$((AP_PASS+1)); printf '✅ %-24s %s\n' "$1" "$2"; }
   ap_bad() { AP_FAIL=$((AP_FAIL+1)); printf '❌ %-24s %s\n' "$1" "$2"; }
   AP_R="$AP_TMP/repo"; mkdir -p "$AP_R/_tools" "$AP_R/vasic.digital" "$AP_R/milosvasic.ru"
@@ -705,10 +712,28 @@ if [ "$PROVE_ARGS" = "1" ]; then
   sed 's/COMMIT_MSG_ARGS+=(-m "$DEPLOY_COAUTHOR")/COMMIT_MSG_ARGS+=(-m "fixed trailer")/' "$AP_TMP/commit.real.sh" > "$AP_TMP/commit.m10b.sh"
   cmp -s "$AP_TMP/commit.real.sh" "$AP_TMP/commit.m10b.sh" && { echo "◍ COULD NOT DETERMINE — M10b mutation did not apply"; exit 2; }
   if ! pred_c3 "$AP_TMP/commit.m10b.sh"; then AP_MUT10B=1; ap_ok "M10b env-ignored-mutant" "env-ignoring variant of the real function: C3 is FALSE on it"; else ap_bad "M10b env-ignored-mutant" "mutant passed C3"; fi
+  # T — relative TMPDIR. The whole script (a copy, in the scratch repo) runs its
+  # --prove-deploy-scope battery with TMPDIR=rel_tmp: T1 from the repository root,
+  # T2 from another directory (rel_tmp exists only there). M19 is the shipped
+  # script without the normalisation line: it must fail T1 with rc 1 (relative
+  # bare origin, the reported defect) and T2 with rc 2 (mktemp has no directory).
+  mkdir -p "$AP_R/rel_tmp" "$AP_TMP/caller/rel_tmp2"; cp -R "$ROOT/_tools/lib" "$AP_R/_tools/lib"
+  sed '/^case "${TMPDIR:-}" in /d' "$AP_SELF" > "$AP_R/_tools/deploy-langs.m19.sh"
+  cmp -s "$AP_SELF" "$AP_R/_tools/deploy-langs.m19.sh" && { echo "◍ COULD NOT DETERMINE — M19 mutation did not apply"; exit 2; }
+  # ap_rel <script> <cwd> <relative TMPDIR> -> AP_RC AP_OUT (stdout + stderr)
+  ap_rel() { AP_RC=0; AP_OUT="$(cd "$2" && TMPDIR="$3" timeout 300 bash "$1" --prove-deploy-scope 2>&1)" || AP_RC=$?; }
+  ap_rel "$AP_REAL" "$AP_R" rel_tmp
+  [ "$AP_RC" = "0" ] && ap_ok "T1 relative-tmpdir" "--prove-deploy-scope with a relative TMPDIR -> rc 0" || ap_bad "T1 relative-tmpdir" "rc=$AP_RC: $(printf '%s\n' "$AP_OUT" | tail -n 1)"
+  ap_rel "$AP_REAL" "$AP_TMP/caller" rel_tmp2
+  [ "$AP_RC" = "0" ] && ap_ok "T2 caller-relative" "a relative TMPDIR is resolved against the caller's directory, not the repository root" || ap_bad "T2 caller-relative" "rc=$AP_RC: $(printf '%s\n' "$AP_OUT" | tail -n 1)"
+  ap_rel "$AP_R/_tools/deploy-langs.m19.sh" "$AP_R" rel_tmp; T1M=$AP_RC; T1O="$AP_OUT"
+  ap_rel "$AP_R/_tools/deploy-langs.m19.sh" "$AP_TMP/caller" rel_tmp2
+  if [ "$T1M" = "1" ] && [ "$AP_RC" = "2" ] && printf '%s' "$T1O" | grep -q '❌ P10a synced-main-ok'; then AP_MUT19=1; ap_ok "M19 tmpdir-mutant-caught" "without the normalisation T1 is rc 1 (P10a false failure) and T2 is rc 2"
+  else ap_bad "M19 tmpdir-mutant-caught" "mutant not discriminated (T1 rc=$T1M, T2 rc=$AP_RC)"; fi
   echo "----------------------------------------------------------------------"
   if [ "$AP_FAIL" -gt 0 ]; then echo "❌ args §1.1 PROOF: FAIL — ${AP_FAIL} of $((AP_PASS+AP_FAIL)) assertion(s) did not hold."; exit 1; fi
-  if [ "$AP_MUT9" -eq 0 ] || [ "$AP_MUT9B" -eq 0 ] || [ "$AP_MUT9C" -eq 0 ] || [ "$AP_MUT10" -eq 0 ] || [ "$AP_MUT10B" -eq 0 ]; then echo "◍ args §1.1 PROOF: COULD NOT DETERMINE — mutant not shown to fail."; exit 2; fi
-  echo "✅ args §1.1 MUTATION PROOF: PASS — ${AP_PASS} assertions incl. mutants M9, M9b, M9c, M10, M10b."
+  if [ "$AP_MUT9" -eq 0 ] || [ "$AP_MUT9B" -eq 0 ] || [ "$AP_MUT9C" -eq 0 ] || [ "$AP_MUT10" -eq 0 ] || [ "$AP_MUT10B" -eq 0 ] || [ "$AP_MUT19" -eq 0 ]; then echo "◍ args §1.1 PROOF: COULD NOT DETERMINE — mutant not shown to fail."; exit 2; fi
+  echo "✅ args §1.1 MUTATION PROOF: PASS — ${AP_PASS} assertions incl. mutants M9, M9b, M9c, M10, M10b, M19."
   exit 0
 fi
 
@@ -742,7 +767,7 @@ for a in "$@"; do case "$a" in --dry-run|-n) DRY_RUN=1 ;; esac; done
 #   gen         index.html, <lang>/index.html, products/[<lang>/]*.html,
 #               portfolio/[<lang>/]index.html, sitemap.xml, robots.txt
 #   build.sh    assets/od/**                       (sync_assets)
-#   build-pdfs  downloads/**
+#   build-pdfs  downloads/**, assets/pdf/Milos_Vasic_CV_EN.pdf
 #
 # `_site/**` USED to be listed here for milosvasic.ru and is NOT any more.
 # Operator decision #13 (2026-09-07) untracked it: `milosvasic.ru/.gitignore:70`
@@ -798,7 +823,8 @@ deploy_pathspecs() {
   local site="$1" l p
   local cands=(index.html sitemap.xml robots.txt products portfolio assets/od downloads
                expertise assets/og _data/ui.json _layouts/default.html
-               expertise_localized.json)
+               expertise_localized.json
+               assets/pdf/Milos_Vasic_CV_EN.pdf)
   if [ "${DEPLOY_INCLUDE_ADMIN:-0}" = "1" ]; then
     cands+=(admin assets/js/vault.js assets/js/vault-console.js _layouts/admin_console.html)
   fi
@@ -1160,10 +1186,26 @@ if [ "$PROVE_DEPLOY_SCOPE" = "1" ]; then
     *) ds_ok "P11 localized-json-owned" "expertise_localized.json is deploy-owned (no abort)" ;; esac
   case "$( deploy_pathspecs() { pre_fix_pathspecs "$@"; }; DEPLOY_INCLUDE_ADMIN=0 deploy_unrelated_dirty s11 )" in *expertise_localized.json*) DS_MUTS=$((DS_MUTS+1)); ds_ok "M16 json-mutant-caught" "the pre-fix whitelist reports it unrelated: P11 discriminates" ;;
     *) ds_bad "M16 json-mutant-caught" "pre-fix whitelist did not report it" ;; esac
+
+  # P12 — the unlinked CV copy that build-pdfs.sh writes is deploy-owned. P13 — the
+  # removed FULL CV is not: if it comes back, pre-flight aborts instead of publishing it.
+  DS_CV=assets/pdf/Milos_Vasic_CV_EN.pdf; DS_CV_FULL=assets/pdf/Milos_Vasic_CV_FULL.pdf
+  ds_mkrepo s12
+  mkdir -p "$ROOT/s12/assets/pdf"; echo a > "$ROOT/s12/$DS_CV"; echo a > "$ROOT/s12/$DS_CV_FULL"
+  got="$(deploy_unrelated_dirty s12)"
+  case "$got" in *"$DS_CV"*) ds_bad "P12 unlinked-cv-owned" "$DS_CV reported unrelated: a real run would abort (exit 3)" ;;
+    *) ds_ok "P12 unlinked-cv-owned" "$DS_CV is deploy-owned (no abort)" ;; esac
+  case "$got" in *"$DS_CV_FULL"*) ds_ok "P13 removed-cv-refused" "a new $DS_CV_FULL is reported unrelated" ;;
+    *) ds_bad "P13 removed-cv-refused" "$DS_CV_FULL is deploy-owned: a deploy would publish the removed file" ;; esac
+  case "$( deploy_pathspecs() { pre_fix_pathspecs "$@"; }; deploy_unrelated_dirty s12 )" in *"$DS_CV"*) DS_MUTS=$((DS_MUTS+1)); ds_ok "M17 cv-mutant-caught" "a whitelist without the path reports it unrelated: P12 discriminates" ;;
+    *) ds_bad "M17 cv-mutant-caught" "whitelist without the path did not report it" ;; esac
+  ds_mutate deploy_pathspecs mut18_pathspecs "s|expertise_localized.json|& $DS_CV_FULL|"
+  case "$( deploy_pathspecs() { mut18_pathspecs "$@"; }; deploy_unrelated_dirty s12 )" in *"$DS_CV_FULL"*) ds_bad "M18 full-mutant-caught" "a whitelist with FULL still reported it: P13 proves nothing" ;;
+    *) DS_MUTS=$((DS_MUTS+1)); ds_ok "M18 full-mutant-caught" "a whitelist with FULL accepts it: P13 discriminates" ;; esac
   echo "----------------------------------------------------------------------"
   if [ "$DS_FAIL" -gt 0 ]; then echo "❌ deploy-scope §1.1 PROOF: FAIL — ${DS_FAIL} of $((DS_PASS+DS_FAIL)) assertion(s) did not hold."; exit 1; fi
-  if [ "$DS_MUT" -eq 0 ] || [ "$DS_MUT8" -eq 0 ] || [ "$DS_MUTS" -lt 6 ]; then echo "◍ deploy-scope §1.1 PROOF: COULD NOT DETERMINE — mutant not shown to fail (new-mutants caught: ${DS_MUTS}/6)."; exit 2; fi
-  echo "✅ deploy-scope §1.1 MUTATION PROOF: PASS — ${DS_PASS} assertions incl. mutants M7, M8, M11-M16."
+  if [ "$DS_MUT" -eq 0 ] || [ "$DS_MUT8" -eq 0 ] || [ "$DS_MUTS" -lt 8 ]; then echo "◍ deploy-scope §1.1 PROOF: COULD NOT DETERMINE — mutant not shown to fail (new-mutants caught: ${DS_MUTS}/8)."; exit 2; fi
+  echo "✅ deploy-scope §1.1 MUTATION PROOF: PASS — ${DS_PASS} assertions incl. mutants M7, M8, M11-M18."
   exit 0
 fi
 
@@ -1593,8 +1635,19 @@ classify_live_result() {
   printf 'fail|assertion|the live suite ran and asserted at least one real defect on production (broken link or shipped-state regression)\n'
 }
 
+# merge_cv_verdict <suite verdict> <rc of check_unlinked_cv_pdfs.py> — echo the worse
+# of the two as "<state>|<kind>|<reason>": fail, then unverified, then pass. An rc
+# other than 0 or 1 (2 = undetermined, 127 = no python3) is never a pass.
+merge_cv_verdict() {
+  case "$2:${1%%|*}" in
+    0:*|*:fail|[!1]*:unverified) printf '%s\n' "$1" ;;
+    1:*) printf 'fail|assertion|the old CV URLs are wrong on production: see the FAIL lines of check_unlinked_cv_pdfs.py above\n' ;;
+    *)   printf 'unverified|cvcheck|the check of the old CV URLs reached no verdict (rc=%s)\n' "$2" ;;
+  esac
+}
+
 LIVE_STATE="pass"        # pass | fail | unverified | skipped
-LIVE_KIND="ok"           # ok | assertion | toolchain | network | inconclusive | skip
+LIVE_KIND="ok"           # ok | assertion | toolchain | network | inconclusive | cvcheck | skip
 LIVE_REASON=""
 if [ "${SKIP_LIVE_VALIDATE:-0}" = "1" ]; then
   LIVE_STATE="skipped"; LIVE_KIND="skip"
@@ -1643,6 +1696,10 @@ else
       ) 2>&1 | tee ${LIVE_LOG:+"$LIVE_LOG"}
       LIVE_RC="${PIPESTATUS[0]}"
       LIVE_VERDICT="$(classify_live_result "$LIVE_RC" "$LIVE_LOG" "$LIVE_JSON")"
+      # The two old CV URLs, which no page links to and the crawl therefore never
+      # visits: EN serves the current CV, FULL answers 404.
+      python3 "$ROOT/_tools/career/check_unlinked_cv_pdfs.py" --base-url "https://$MV_DOMAIN" 2>&1 | sed 's/^/[deploy-langs] old CV URLs: /'
+      LIVE_VERDICT="$(merge_cv_verdict "$LIVE_VERDICT" "${PIPESTATUS[0]}")"
       LIVE_STATE="${LIVE_VERDICT%%|*}"
       LIVE_KIND="${LIVE_VERDICT#*|}"; LIVE_KIND="${LIVE_KIND%%|*}"
       LIVE_REASON="${LIVE_VERDICT##*|}"
@@ -1668,7 +1725,8 @@ case "$LIVE_STATE" in
   pass)
     echo "[deploy-langs] LIVE validation: PASS — the suite RAN and every assertion held:"
     echo "[deploy-langs]   0 broken links across all languages on both sites, and the v1.6.1 /"
-    echo "[deploy-langs]   v1.7.0 / v1.7.1 shipped-state regressions are all still clean." ;;
+    echo "[deploy-langs]   v1.7.0 / v1.7.1 shipped-state regressions are all still clean."
+    echo "[deploy-langs]   The old CV URLs are right: EN is the current CV, FULL is gone." ;;
   fail)
     echo "[deploy-langs] LIVE validation: FAIL — the suite RAN, reached production, and found a"
     echo "[deploy-langs]   real defect there (broken link and/or shipped-state regression)."
@@ -1690,6 +1748,9 @@ case "$LIVE_STATE" in
         echo "[deploy-langs]     curl -sSI https://$VD_DOMAIN/ https://$MV_DOMAIN/"
         echo "[deploy-langs]   then re-run validation alone (no deploy needed):"
         echo "[deploy-langs]     (cd _tests && npx playwright test --config=playwright.live.config.js)" ;;
+      cvcheck)
+        echo "[deploy-langs]   Re-run this check alone (no deploy needed):"
+        echo "[deploy-langs]     python3 _tools/career/check_unlinked_cv_pdfs.py --base-url https://$MV_DOMAIN" ;;
       inconclusive)
         echo "[deploy-langs]   The validator aborted before recording a verdict. Read its output"
         echo "[deploy-langs]   above, then re-run validation alone (no deploy needed):"

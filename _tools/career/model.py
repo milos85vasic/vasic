@@ -41,6 +41,8 @@ PLACEHOLDER_PATTERNS = (
 )
 
 _MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+#: Experience dates may be year-only (YYYY) where the verified record carries no month.
+_JOB_DATE_RE = re.compile(r"^(\d{4})(-(0[1-9]|1[0-2]))?$")
 _HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
@@ -74,6 +76,12 @@ class Area:
     cover_closing_i18n: str
     cover_closing: str
     path: Path
+    #: Jobs shown on the expertise web page only.  The CV PDF has a page budget;
+    #: the web page does not.
+    page_experience: list[str] = field(default_factory=list)
+    #: Smaller type and side margins in the CV PDF, for an area whose job list
+    #: does not fit the page budget otherwise.
+    compact: bool = False
 
     @property
     def slug(self) -> str:
@@ -210,6 +218,8 @@ def load_areas(root: Path | None = None) -> list[Area]:
                 cover_closing_i18n=str(cover.get("closing_i18n") or ""),
                 cover_closing=str(cover.get("closing") or ""),
                 path=path,
+                page_experience=[str(s) for s in (raw.get("page_experience") or [])],
+                compact=raw.get("compact") is True,
             )
         )
     areas.sort(key=lambda a: (a.order, a.id))
@@ -323,10 +333,10 @@ def validate(profile: Profile, areas: list[Area]) -> list[str]:
             value = job.get(key)
             if value in ("", None):
                 continue
-            if not _MONTH_RE.match(str(value)):
-                errors.append(f"{where}.{key}: expected YYYY-MM, got {value!r}")
+            if not _JOB_DATE_RE.match(str(value)):
+                errors.append(f"{where}.{key}: expected YYYY-MM or YYYY, got {value!r}")
         start, end = job.get("start"), job.get("end")
-        if _MONTH_RE.match(str(start or "")) and _MONTH_RE.match(str(end or "")):
+        if _JOB_DATE_RE.match(str(start or "")) and _JOB_DATE_RE.match(str(end or "")):
             if str(end) < str(start):
                 errors.append(f"{where}: end {end} precedes start {start}")
         if job.get("current") and job.get("end"):
@@ -404,6 +414,7 @@ def validate(profile: Profile, areas: list[Area]) -> list[str]:
             ("emphasis", area.emphasis),
             ("projects", area.projects),
             ("experience", area.experience),
+            ("page_experience", area.page_experience),
             ("cover_letter.project_ids", area.cover_project_ids),
         ):
             for reference in values:

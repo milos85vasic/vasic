@@ -674,7 +674,7 @@ if [[ $LIST_ONLY -eq 0 ]]; then
     _cb_admit="$SELF_REPO/scripts/agent-admit.sh"
     [[ -f "$_cb_admit" ]] || { say "COULD NOT DETERMINE: admission controller missing ($_cb_admit); refusing an unadmitted scan"; exit 2; }
     if ! bash "$_cb_admit" --is-admitted; then
-        bash "$_cb_admit" --verdict3 --tag content-boundary -- bash "$SELF_REPO/scripts/verify-content-boundary.sh" "${_CB_ARGV[@]}"
+        bash "$_cb_admit" --verdict3 --tag content-boundary -m "${AGENT_ADMIT_MEM:-6G}" -- bash "$SELF_REPO/scripts/verify-content-boundary.sh" "${_CB_ARGV[@]}"
         exit $?
     fi
 fi

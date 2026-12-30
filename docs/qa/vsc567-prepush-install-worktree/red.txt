@@ -1,0 +1,6 @@
+commit 5899eaf33b9492e100903a8bbe65eb5d13c3cd61, linked worktree, git version 2.53.0, 2026-12-28; the scratch folder is shown as SCRATCH
+$ bash reproduce.sh SCRATCH/wt
+Installed SCRATCH/main/.git/worktrees/wt/hooks/pre-push
+git reads: SCRATCH/main/.git/hooks/pre-push
+DEFECT: nothing at the path git reads, so a push runs no gate
+rc=1

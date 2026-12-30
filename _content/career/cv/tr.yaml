@@ -1,0 +1,49 @@
+schema: career.cv.v1
+lang: tr
+line: '- **{role} — {company}**{url}, {place} · {dates}. {text} *{tech_label}: {tech}.*'
+month: '{mm}/{y}'
+year: '{y}'
+range: '{start} – {end}'
+present: Günümüz
+tech_label: Teknolojiler
+tech_sep: ', '
+positions:
+  exp.svord:
+    tech: AOSP 15, Android platformu, Kotlin, Java, Go, SELinux, VPN, OTA, ADB
+    text: 'Android 15 (AOSP) tabanlı işletim sistemi projesi: sistem imajından ve derleme yapılandırmasından ayrıcalıklı sistem uygulamalarına ve servislerine kadar tam OS özelleştirmesi. VPN ve güvenlik entegrasyonu, cihaz sağlama ve HelixOTA ile sunulan OTA sistem güncellemeleri (A/B update_engine imajları, AVB / dm-verity, kademeli yayınımlar).'
+    range: '{start} - {end}'
+    replaces: {tech: 2b6dd844}
+  exp.increment:
+    text: Yuno uygulaması.
+  exp.gelato:
+    text: React Native'da mobil geliştirme.
+  exp.harness:
+    role: SDK Geliştirici, Kıdemli Yazılım Mühendisi
+    text: Tüm ana mobil platformlar ve ötesi için Feature Flag SDK ürün ailesinin lider geliştiricisi; müşteriler ve ortaklar arasında AWS, Google ve bankalar yer alıyordu. Paylaşılan değerlendirme motoruna ve platforma özgü idiyomatik API'lere sahip SDK'lar piyasaya sürüldü; yedi dil ve dört paket ekosistemi genelinde yayın mühendisliği yönetildi.
+    replaces: {role: ac284e87}
+  exp.enreach:
+    role: Kıdemli Android Geliştirici
+    text: Enreach'te Android geliştirmeyi yönettim; Avrupa kökenli bulut telefon ve birleşik iletişim yazılım grubu.
+    line: '- **{role} — {company}**{url}{place} · {dates}. {text} *{tech_label}: {tech}.*'
+    replaces: {role: 085aa7b6}
+  exp.tntech:
+    text: 'Globex Data (Kanada, İsviçre) için güvenli mesajlaşma, e-posta ve paket istemcileri (Sekur: SekurMessenger, SekurMail, SekurSuite) ve BusRide platformunun mobil istemcisi.'
+  exp.leica:
+    text: 'Leica 3D lazer tarayıcılar için Android ve iOS uygulamaları: Bluetooth ve Wi-Fi üzerinden gerçek zamanlı donanım iletişimi, veri işleme ve senkronizasyon; ortak: Autodesk. Mevcut tablet uygulamasına akıllı telefon desteği eklendi; hatalar giderildi ve kod tabanı optimize edildi.'
+  exp.bosch:
+    text: 'Bağlı Araçlar SDK: OBD2 veri yolu ile gerçek zamanlı Bluetooth iletişimi ve yüksek performanslı veri işleme ve kalıcılığı.'
+  exp.deploy:
+    text: Android ekibini yönettim.
+  exp.youngculture:
+    role: Kıdemli Yazılım Mühendisi, mobil ekibi
+    text: 'Swisscom TV Android istemcisi (03-11/2013), proje lideri tarafından "yeri doldurulamaz bir takım üyesi" olarak tanımlanmıştır. Feller KNX ve zeptrion (12/2013-06/2014, Sophisticode AG ile): her iki iOS uygulamasını Android''e, zamanında taşıdı. Ayrıca mobil EEG sistemleri için ilk mobil Android uygulamasına (mBrainTrain Smarting, 2013) katkıda bulundu.'
+    replaces: {role: d5b46367}
+  exp.tehnicom:
+    role: Senior Android ve Web Geliştiricisi
+    text: 'Sırbistan ve Birleşik Krallık''taki önemli müşteri projelerinde kıdemli geliştirici: Sırp medyası için Android uygulamaları ve web projeleri.'
+    line: '- **{role} — {company}**{url}{place} · {dates}. {text} *{tech_label}: {tech}.*'
+    replaces: {role: 033f2e79}
+  exp.redelf:
+    role: Kurucu, kendi işinin sahibi
+    text: Açık kaynak Android ve mobil araçlar (Android-Toolkit ve diğerleri).
+    replaces: {role: ba6eca93}

@@ -48,8 +48,8 @@ test.describe('milosvasic.ru — download popup honours the current UI language'
     });
   }
 
-  test('every language CV / Cover Letter / Portfolio PDF resolves 200 (all 15)', async ({ page }) => {
-    const docs = ['Milos_Vasic_CV', 'Milos_Vasic_Cover_Letter', 'Portfolio'];
+  test('every language CV / Portfolio PDF resolves 200 (all 15)', async ({ page }) => {
+    const docs = ['Milos_Vasic_CV', 'Portfolio'];
     for (const doc of docs) {
       for (const L of ALL15) {
         const resp = await page.request.get(`${MV}/downloads/${doc}_${L}.pdf`);

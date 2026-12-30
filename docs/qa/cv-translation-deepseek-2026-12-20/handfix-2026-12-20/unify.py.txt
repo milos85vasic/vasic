@@ -1,0 +1,27 @@
+import yaml,re
+order=['svord','harness','gelato','enreach','tntech','leica','bosch','deploy','youngculture','tehnicom','redelf']
+for l in ['fr','sr','be','fa','kk']:
+    yp=f'_content/career/locales/{l}.yaml'
+    y=yaml.safe_load(open(yp,encoding='utf-8'))
+    flat={}
+    def w(d):
+        for k,v in d.items():
+            if isinstance(v,dict): w(v)
+            else: flat[k]=str(v)
+    w(y)
+    if l=='be': flat['exp.gelato.location']=None  # handled: yaml follows cv
+    cp=f'_content_{l}/docs/cv.md'; L=open(cp,encoding='utf-8').read().split('\n')
+    idx=[i for i,x in enumerate(L) if x.startswith('- **') and ' · ' in x and re.search(r'\d{4}',x.split(' · ')[1][:20] if ' · ' in x else '')]
+    # take the 11 experience bullets in order (those under the Experience heading)
+    start=next(i for i,x in enumerate(L) if i>70 and x.startswith('- **') and 'Svord' in x)
+    bl=list(range(start,start+11))
+    for k,name in zip(bl,order):
+        x=L[k]; m=re.match(r'^- \*\*(.*?) — (.*?)\*\*(\s*\(.*?\))?,\s*(.*?) · ',x)
+        # role is before ' — ' ; company+optional paren; location after
+        mm=re.match(r'^- \*\*(?P<role>.*?) — (?P<co>[^*]*)\*\*(?P<web>\s*\([^)]*\))?[,،]\s*(?P<loc>.*?) · ',x)
+        if not mm: print('NOPARSE',l,name,x[:60]); continue
+        yr=flat.get(f'exp.{name}.role'); yl=flat.get(f'exp.{name}.location')
+        if yr and yr!=mm['role']: x=x.replace('- **'+mm['role']+' — ','- **'+yr+' — ',1); print(l,name,'role',mm['role'],'->',yr)
+        if yl and yl!=mm['loc']: x=x.replace(', '+mm['loc']+' · ',', '+yl+' · ',1).replace('، '+mm['loc']+' · ','، '+yl+' · ',1); print(l,name,'loc',mm['loc'],'->',yl)
+        L[k]=x
+    open(cp,'w',encoding='utf-8').write('\n'.join(L))

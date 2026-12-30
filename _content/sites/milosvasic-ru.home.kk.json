@@ -29,10 +29,10 @@
           "label": "CV жүктеу"
         },
         {
-          "dl": "cl",
           "variant": "secondary",
+          "href": "/cover-letter/kk/",
           "i18n": "hero.cl",
-          "label": "Қамту хаты"
+          "label": "Ілеспе хат"
         },
         {
           "dl": "portfolio",

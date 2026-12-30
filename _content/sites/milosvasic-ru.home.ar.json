@@ -29,10 +29,10 @@
           "label": "تحميل السيرة الذاتية"
         },
         {
-          "dl": "cl",
           "variant": "secondary",
+          "href": "/cover-letter/ar/",
           "i18n": "hero.cl",
-          "label": "خطاب تغطية"
+          "label": "خطاب التقديم"
         },
         {
           "dl": "portfolio",

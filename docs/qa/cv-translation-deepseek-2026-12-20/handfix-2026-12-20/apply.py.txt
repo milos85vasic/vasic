@@ -1,0 +1,6 @@
+import sys,re,importlib.util
+def run(E,label):
+    for f,o,n in E:
+        t=open(f,encoding='utf-8').read()
+        if o not in t: print('MISS',label,f,o[:50]); continue
+        open(f,'w',encoding='utf-8').write(t.replace(o,n)); print('ok',label,t.count(o),o[:40])

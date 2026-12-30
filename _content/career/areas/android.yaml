@@ -3,6 +3,8 @@ id: android
 order: 2
 accent: "#3ddc84"
 icon: android
+# Smaller type and margins: this area lists the most jobs and must fit 3 pages.
+compact: true
 title_i18n: area.android.title
 title: "Android Engineering"
 tagline_i18n: area.android.tagline
@@ -43,11 +45,20 @@ projects:
   - proj.visionengine
   - proj.helixconstitution
 experience:
+  - exp.svord
+  - exp.increment
   - exp.harness
+  - exp.enreach
+  - exp.tntech
   - exp.leica
   - exp.bosch
-  - exp.tntech
-  - exp.increment
+  - exp.deploy
+  - exp.youngculture
+  - exp.tehnicom
+# Web page only: with this job the engine's CV PDF passes the 3-page budget in
+# fewer languages (measured 2026-12-27: fa, hi and zh grow to 4 pages).
+page_experience:
+  - exp.redelf
 cover_letter:
   angle: "Android engineering from the SDK boundary to the shipping app"
   opening_i18n: cl.open.android

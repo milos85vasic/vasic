@@ -50,7 +50,7 @@
 #     the body, so it cannot leak as raw markup in the extracted text.
 #
 # Inputs:
-#   _content/docs/{cv,cover-letter,portfolio}.md   (EN masters)
+#   _content/docs/{cv,portfolio}.md                (EN masters)
 #   design-system/brand-milosvasic/milosvasic.css  (OpenDesign tokens)
 #   submodules/constitution/styles/default-pdf.css (A4 print stylesheet)
 #   design-system/diagrams/*.svg                   (architecture diagrams)
@@ -58,8 +58,9 @@
 #
 # Outputs:
 #   milosvasic.ru/downloads/Milos_Vasic_CV_EN.pdf
-#   milosvasic.ru/downloads/Milos_Vasic_Cover_Letter_EN.pdf
 #   milosvasic.ru/downloads/Portfolio_EN.pdf
+#   milosvasic.ru/assets/pdf/Milos_Vasic_CV_EN.pdf  (English build only:
+#     a copy of the CV above for an old URL, see UNLINKED_CV_DIR)
 #
 # Dependencies: pandoc, weasyprint, pdftoppm, python3, base64.
 #
@@ -192,6 +193,63 @@ portable_mtime() {
   done
   return 1
 }
+
+# ---- page-counter footer content (VSC-476) -----------------------------------
+# ONE shared definition of the "N / M" footer, used by brand_css for every
+# document and language. In an RTL document (ar/fa/he/ur) the neutral " / "
+# between the two numbers makes the bidi algorithm lay the run out right-to-left,
+# so page 4 of 5 printed "5 / 4" (measured on the fa CV PDF, 2026-12-20). U+2066
+# (LEFT-TO-RIGHT ISOLATE) .. U+2069 (POP DIRECTIONAL ISOLATE) pins the run to
+# left-to-right; in LTR documents it is a no-op. Written as CSS escapes so the
+# source stays ASCII.
+PAGE_COUNTER_CONTENT='"\2066" counter(page) " / " counter(pages) "\2069"'
+
+# ---- §1.1 paired-mutation gate for the RTL page-counter footer (VSC-476) ----
+#   bash _tools/pdf/build-pdfs.sh --prove-page-counter
+# Three-valued: 0 the footer reads "4 / 5" on page 4 of a 5-page RTL document,
+# 1 it does not, 2 COULD NOT DETERMINE (missing tool, or the mutation control
+# failed to reproduce the defect, which would make a pass meaningless). It
+# renders a synthetic 5-page document with the REAL PAGE_COUNTER_CONTENT and
+# needs only weasyprint + pdftotext (no pandoc, no tracked artifact touched).
+# Mutation M1: the old unisolated content (counter(page) " / " counter(pages))
+# MUST still print "5 / 4" in the RTL fixture, else the fixture proves nothing.
+if [ "${1:-}" = "--prove-page-counter" ]; then
+  for tool in weasyprint pdftotext; do
+    command -v "$tool" >/dev/null 2>&1 || { echo "UNDETERMINED: '$tool' not on PATH" >&2; exit 2; }
+  done
+  pw="$(mktemp -d)"; trap 'rm -rf "$pw"' EXIT
+  render() {   # $1 name  $2 dir  $3 content
+    {
+      printf '<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><style>\n' \
+        "$([ "$2" = rtl ] && echo fa || echo en)" "$2"
+      printf '@page { size: A4; margin: 20mm; @bottom-right { content: %s; font-size: 9pt; } }\n' "$3"
+      printf 'section { break-after: page; } section:last-child { break-after: auto; }\n</style></head><body>\n'
+      for n in 1 2 3 4 5; do printf '<section><p>page %s</p></section>\n' "$n"; done
+      printf '</body></html>\n'
+    } > "$pw/$1.html"
+    weasyprint "$pw/$1.html" "$pw/$1.pdf" >/dev/null 2>&1 || return 1
+  }
+  foot() { pdftotext -f "$2" -l "$2" "$pw/$1.pdf" - 2>/dev/null | grep -Eo '[0-9]+ ?/ ?[0-9]+' | head -1 | tr -d ' '; }
+  pf=0
+  render rtl_fix rtl "$PAGE_COUNTER_CONTENT" && render ltr_fix ltr "$PAGE_COUNTER_CONTENT" \
+    && render rtl_mut rtl 'counter(page) " / " counter(pages)' || { echo "UNDETERMINED: fixture render failed" >&2; exit 2; }
+  mut="$(foot rtl_mut 4)"
+  echo "--prove-page-counter: M1 unisolated RTL page 4 footer = <<<$mut>>>"
+  if [ "$mut" != "5/4" ]; then
+    echo "UNDETERMINED: control did not reproduce the defect on this host - a pass would prove nothing" >&2; exit 2
+  fi
+  for chk in rtl_fix:4:4/5 rtl_fix:1:1/5 rtl_fix:5:5/5 ltr_fix:4:4/5 ltr_fix:2:2/5; do
+    f="${chk%%:*}"; rest="${chk#*:}"; pg="${rest%%:*}"; want="${rest#*:}"
+    got="$(foot "$f" "$pg")"
+    if [ "$got" = "$want" ]; then echo "  PASS  $f page $pg = '$got'"
+    else echo "  FAIL  $f page $pg = '$got' (expected '$want')"; pf=1; fi
+  done
+  # The python-rendered career PDFs carry the same footer; assert it is isolated too.
+  if grep -q '"\\\\2066" counter(page) " / " counter(pages) "\\\\2069"' "$HERE/../career/render/html.py"; then
+    echo "  PASS  _tools/career/render/html.py footer is LRI/PDI-isolated"
+  else echo "  FAIL  _tools/career/render/html.py footer is not LRI/PDI-isolated"; pf=1; fi
+  exit "$pf"
+fi
 
 # ---- §1.1 paired-mutation gate for the mtime probe --------------------------
 #   bash _tools/pdf/build-pdfs.sh --prove-mtime
@@ -337,6 +395,13 @@ PHOTO="$ROOT/milosvasic.ru/assets/images/milosvasic.png"
 # Output dir is overridable (OUT_DIR_OVERRIDE) so verification builds can target a
 # scratch dir WITHOUT touching the committed site downloads/. Unset in deploy runs.
 OUT_DIR="${OUT_DIR_OVERRIDE:-$ROOT/milosvasic.ru/downloads}"
+# No page links to assets/pdf/Milos_Vasic_CV_EN.pdf, but the URL is old and must
+# serve the current CV, so the English build copies it there. Do not write
+# Milos_Vasic_CV_FULL.pdf: it was removed (operator decisions 2026-12-27). A scratch
+# build (OUT_DIR_OVERRIDE) copies nothing unless UNLINKED_CV_DIR_OVERRIDE is set.
+# Check: _tools/career/check_unlinked_cv_pdfs.py
+UNLINKED_CV_DIR="${UNLINKED_CV_DIR_OVERRIDE:-}"
+[ -n "$UNLINKED_CV_DIR${OUT_DIR_OVERRIDE:-}" ] || UNLINKED_CV_DIR="$ROOT/milosvasic.ru/assets/pdf"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -440,7 +505,7 @@ brand_css() {
                   text-transform: uppercase; color: ${accent}; }
   @bottom-left  { content: "milosvasic.ru · digital.vasic.dev"; font-size: 7.5pt;
                   color: var(--od-text-muted); }
-  @bottom-right { content: counter(page) " / " counter(pages); font-size: 7.5pt;
+  @bottom-right { content: ${PAGE_COUNTER_CONTENT}; font-size: 7.5pt;
                   color: var(--od-text-muted); }
   @bottom-center { content: ""; }
 }
@@ -737,6 +802,9 @@ FIG
 </style>
 RTLCSS
     fi
+    # CV only: slightly closer list items, so a new job does not push one or two
+    # lines of Education onto an extra page (EN and FA, 2026-12-27).
+    if [ "$base" = "cv" ]; then echo '<style>.od-doc li { margin-bottom: 0.5mm; }</style>'; fi
     # Non-Latin glyph fallback (ar/fa Arabic, zh/ja/ko CJK); prints nothing for
     # Latin langs so the EN/Latin generated HTML stays byte-identical.
     lang_font_css
@@ -791,9 +859,14 @@ RTLCSS
 echo "Building OpenDesign-themed A4 PDFs [lang=${LANG_CODE} dir=${HTML_DIR}] -> $OUT_DIR"
 echo "  source docs: $DOCS_DIR$([ "$DOCS_FALLBACK" = "yes" ] && echo '  (EN fallback — _content_'"${LANG_CODE}"'/docs not present yet)')"
 
-# CV / Cover Letter = personal crimson brand (accent-700).
+# CV = personal crimson brand (accent-700).
 build "cv"           "Milos_Vasic_CV_${LANG_UP}"           "var(--od-accent-700)"
-build "cover-letter" "Milos_Vasic_Cover_Letter_${LANG_UP}" "var(--od-accent-700)"
+if [ "$LANG_CODE" = "en" ] && [ -n "$UNLINKED_CV_DIR" ]; then
+  mkdir -p "$UNLINKED_CV_DIR"
+  cp -f "$OUT_DIR/Milos_Vasic_CV_EN.pdf" "$UNLINKED_CV_DIR/"
+  echo "  -> $UNLINKED_CV_DIR/Milos_Vasic_CV_EN.pdf (copy of Milos_Vasic_CV_EN.pdf)"
+fi
+# No cover-letter PDF: it is an HTML page on the site, /cover-letter/ (operator decision 2026-12-27).
 # Portfolio = the unified accent (accent-800), shared by vasic.digital & milosvasic.ru.
 build "portfolio"    "Portfolio_${LANG_UP}"                "var(--od-accent-800)"
 

@@ -55,7 +55,9 @@ def _as_of(profile):
 
 
 def _earliest_start(profile):
-    y, mo = min(tuple(map(int, e["start"].split("-"))) for e in profile["experience"])
+    y, mo = min(
+        (lambda p: (p[0], p[1] if len(p) > 1 else 1))(tuple(map(int, str(e["start"]).split("-"))))
+        for e in profile["experience"])
     return dt.date(y, mo, 1)
 
 
@@ -81,7 +83,7 @@ class ProfileFacts(unittest.TestCase):
         p = _prof()
         m = _by_id(p["metrics"], "metric.years")
         self.assertEqual(int(m["value"].rstrip("+")), p["identity"]["years_experience"])
-        earliest = min(p["experience"], key=lambda e: e["start"])
+        earliest = min(p["experience"], key=lambda e: str(e["start"]))
         self.assertIn(earliest["start"], m["evidence"])
         self.assertIn(earliest["company"].split()[0], m["evidence"])
 

@@ -77,6 +77,8 @@ def _templates(profile: Any, bundle: LocaleBundle) -> dict[str, str]:
 
 
 def _fmt_month(value: str, bundle: LocaleBundle) -> str:
+    if "-" not in str(value):  # year-only date: the record carries no month
+        return str(year_number(value))
     month = bundle.months[month_number(value)]
     return bundle.date_month_year.format(month=month, year=year_number(value))
 
@@ -137,7 +139,11 @@ def _experience(
         out.append(
             {
                 "id": job.get("id", ""),
-                "company": job.get("company", ""),
+                # Most names are proper nouns with no ``company_i18n``; ``t`` then
+                # falls back to the English label.
+                "company": bundle.t(
+                    str(job.get("company_i18n") or ""), str(job.get("company") or "")
+                ),
                 "url": job.get("url", ""),
                 "role": bundle.t(
                     str(job.get("role_i18n") or ""), str(job.get("role") or "")
@@ -392,6 +398,7 @@ def resolve(
             "id": area.id,
             "order": area.order,
             "accent": area.accent,
+            **({"compact": True} if area.compact else {}),
             "icon": area.icon,
             "title": area_title,
             "tagline": bundle.t(area.tagline_i18n, area.tagline),

@@ -1,0 +1,10 @@
+fa career-strings deepseek-flash try1 maxchars=600 rc=0 output=yes
+kk career-strings deepseek-flash try1 maxchars=600 rc=0 output=yes
+be cv-experience deepseek-flash try1 maxchars=600 rc=1 output=no
+be cv-experience deepseek-flash try2 maxchars=300 rc=1 output=no
+be cv-experience deepseek-flash try3 maxchars=300 rc=0 output=yes
+be career-strings deepseek-flash try1 maxchars=600 rc=1 output=yes
+be career-strings deepseek-flash try2 maxchars=300 rc=0 output=yes
+be career-strings deepseek-flash try3 maxchars=300 rc=1 output=yes
+be career-strings deepseek-v4-pro try4 maxchars=300 rc=1 output=no
+RERUN9DONE

@@ -1,0 +1,4 @@
+fr cv-experience deepseek-flash rc=1
+fr cv-experience deepseek-flash rc=1
+fr cv-experience deepseek-v4-pro rc=1
+fr career-strings deepseek-flash rc=0

@@ -9,7 +9,7 @@ or override any universal clause.
 
 When this file disagrees with the constitution submodule, the constitution wins.
 
-> Base agent rules: `submodules/constitution/CLAUDE.md` — READ IT FIRST.
+> Base agent rules: submodules/constitution/CLAUDE.md — READ IT FIRST.
 > The base file is authoritative for any topic not covered here.
 > Locate it from any nested depth with
 > `submodules/constitution/find_constitution.sh`.
@@ -25,9 +25,11 @@ byte-identical across all four; only this opening section differs.
 
 Nothing is copied here. This file is a pointer; the authority is the submodule.
 
+Full text of each carrier, for when upstream makes the root carriers thin (VSC-499, option c, a plain path and NOT an import, so no context is loaded): `submodules/constitution/carriers/full/CLAUDE.full.md`, `AGENTS.full.md`, `QWEN.full.md` and `GEMINI.full.md`. The `> Base agent rules:` line above is kept unchanged because `consumer_mode.sh check` rejects a text pointer aimed at the full files.
+
 | What | Canonical path in this repository |
 |---|---|
-| The universal constitution (13,585 lines, 287 `### §` anchors, 2,440,750 bytes, blob `0e64476ca14c`, sha256 `8ed59d04f016…`, re-measured 2026-12-19 at the index pin `289c137b9a89` with `wc -l`, `grep -c '^### §'`, `wc -c`, `git rev-parse HEAD:Constitution.md` and `sha256sum` on `Constitution.md`; re-derive, do not quote; historical and withdrawn as current: 13,174 lines, 281 anchors, 2,284,976 bytes, blob `bfb1759f2ac2`, sha256 `fbcc519647e7…` at `2c0b3ad16a12` (2026-12-01); 2,283,524 bytes, blob `1cab1d0726bb`, sha256 `d72bd3b45236…` at `0d9e638f69d9` (2026-11-25); 11,965 lines, 257 anchors, 1,908,339 bytes at `a71b1767b402` (2026-10-12), and the 11,787 lines, 255 anchors, 1,801,862 bytes, sha256 `973e473c823b4a13…` of 2026-09-03) | `submodules/constitution/Constitution.md` |
+| The universal constitution (13,615 lines, 287 `### §` anchors, 2,476,445 bytes, blob `b25ac3320334`, sha256 `95cadbe6f0bb…`, re-measured 2026-12-30 at the index pin `ac64696d2665` with `wc -l`, `grep -c '^### §'`, `wc -c`, `git rev-parse HEAD:Constitution.md` and `sha256sum` on `Constitution.md`; re-derive, do not quote; historical and withdrawn as current: 13,611 lines, 287 anchors, 2,474,006 bytes, blob `b329e4bf21e3`, sha256 `c975081ad1b6…` at `ea6ee462338d` (2026-12-24); 13,609 lines, 287 anchors, 2,463,289 bytes, blob `34d6bd3baf8d`, sha256 `5ca28c03736b…` at `3cbb5656246b` (2026-12-24) and `2fca6975a1f2` (2026-12-22); 13,609 lines, 287 anchors, 2,463,034 bytes, blob `77fc44bc92ff`, sha256 `29ef310e8a14…` at `d15431cad466` (2026-12-21); 13,585 lines, 287 anchors, 2,440,750 bytes, blob `0e64476ca14c`, sha256 `8ed59d04f016…` at `289c137b9a89` (2026-12-19); 13,174 lines, 281 anchors, 2,284,976 bytes, blob `bfb1759f2ac2`, sha256 `fbcc519647e7…` at `2c0b3ad16a12` (2026-12-01); 2,283,524 bytes, blob `1cab1d0726bb`, sha256 `d72bd3b45236…` at `0d9e638f69d9` (2026-11-25); 11,965 lines, 257 anchors, 1,908,339 bytes at `a71b1767b402` (2026-10-12), and the 11,787 lines, 255 anchors, 1,801,862 bytes, sha256 `973e473c823b4a13…` of 2026-09-03) | `submodules/constitution/Constitution.md` |
 | Claude Code carrier | `submodules/constitution/CLAUDE.md` |
 | Codex / Cursor / Aider / OpenCode / Crush / Kimi CLI carrier | `submodules/constitution/AGENTS.md` |
 | Qwen Code carrier | `submodules/constitution/QWEN.md` |
@@ -266,14 +268,14 @@ above, a `--fetch` may then be run to classify WHICH WAY:
 git -C submodules/constitution rev-parse HEAD                   # the local pin
 git ls-remote git@github.com:HelixDevelopment/HelixConstitution.git HEAD
 git -C submodules/constitution rev-parse HEAD:Constitution.md   # blob identity
-grep -c '^### §' submodules/constitution/Constitution.md        # 287 (re-measured 2026-12-19 at pin 289c137b9a89; 281, 280, 279 and 257 SUPERSEDED)
-wc -l < submodules/constitution/Constitution.md                 # 13585 (re-measured 2026-12-19 at pin 289c137b9a89; 13174, 13142, 13108 and 11965 SUPERSEDED)
+grep -c '^### §' submodules/constitution/Constitution.md        # 287 (re-measured 2026-12-30 at pin ac64696d2665; 281, 280, 279 and 257 SUPERSEDED)
+wc -l < submodules/constitution/Constitution.md                 # 13615 (re-measured 2026-12-30 at pin ac64696d2665; 13611, 13609, 13585, 13174, 13142, 13108 and 11965 SUPERSEDED)
 bash scripts/verify-manifest-pins.sh                            # 0 = ref == gitlink
 ```
 
-**Current gitlinks of the five modules whose pins this carrier narrates — a dated reading, 2026-12-15, from the index.**
+**Current gitlinks of the five modules whose pins this carrier narrates — a dated reading, 2026-12-30, from the index.**
 Re-derive each with `git ls-files -s <path>`; these move with every bump and the `pointer-drift` sweep class
-reports the carrier again when one does: `submodules/constitution` `289c137b9a89`, `design-toolkit` `e5fee6c660b9`, `submodules/containers` `39b4865ae717`, `submodules/curriculum-kit` `277b96efcca4`, `workshop` `fdd84aa85f63`.
+reports the carrier again when one does: `submodules/constitution` `ac64696d2665`, `design-toolkit` `e5fee6c660b9`, `submodules/containers` `39b4865ae717`, `submodules/curriculum-kit` `277b96efcca4`, `workshop` `fdd84aa85f63`.
 
 **Re-measured 2026-09-09, and the whole fleet is level — no move was made and
 none was needed.** `git -C submodules/constitution rev-parse HEAD` and
@@ -329,11 +331,17 @@ Read the canonical text on demand, not eagerly. Useful entry points:
 # Locate the submodule from any nested depth
 bash submodules/constitution/find_constitution.sh
 
+# Find which anchors govern a topic: generated 5 KB index, trigger words -> anchor ids
+cat submodules/constitution/progressive/index.md
+
 # Read one anchor instead of the whole corpus
 grep -n '^### §11.4.35 ' submodules/constitution/Constitution.md
 awk '/^### §11.4.35 /{f=1} f{print} f&&/^### §11.4.36 /{exit}' \
     submodules/constitution/Constitution.md
 ```
+
+`progressive/cards.json` (one short excerpt per anchor) is for navigation only: the §11.4.276
+card, for example, leaves out its clauses (H) and (J). Read the block before relying on a rule.
 
 ## Critical base rules restated (for agents that do not resolve pointers)
 
@@ -373,7 +381,7 @@ read them; do not guess.
 
 ## Anchors 11.4.289 through 11.4.299, and the recorded PR-delivery decision
 
-Re-measured 2026-12-19 at the pin `289c137b9a89`: `Constitution.md` defines anchors through `11.4.305` (the list below is a pointer and stops at `11.4.300`). Read each block in
+Re-measured 2026-12-30 at the pin `ac64696d2665`: `Constitution.md` defines anchors through `11.4.305` (the list below is a pointer and reaches `11.4.305`). Read each block in
 `submodules/constitution/Constitution.md` before relying on it; this list is a pointer, not the rule (the canon wins).
 
 - `11.4.289` no stub, mock or fixture server as evidence: results are validated LIVE; a test double proves only the
@@ -389,6 +397,11 @@ Re-measured 2026-12-19 at the pin `289c137b9a89`: `Constitution.md` defines anch
 - `11.4.298` release gate per product: deploy or tag only after a full live run on connected target hardware.
 - `11.4.299` merged is not delivered until fast-forward pushed to EVERY declared upstream and read back per upstream with `git ls-remote`, for the root and every own-org submodule touched (submodule first, then the parent pointer plus `helix-deps.yaml` ref); a partial push is a defect; a blocked push is reported BLOCKED, never bypassed; the constitution submodule itself is always the latest upstream `main` with nested submodules current.
 - `11.4.300` workable items are mirrored one way, database to the Issues of every declared upstream, as a mechanism that is default OFF until a project turns it on; an undetermined or write-unproven leg is UNCONFIRMED, never in sync. Present in the pin `71c5e178707d` (since 2026-11-25). This repository has turned it on PLAN-ONLY (`.workable-items-sync.yaml`, `mode: dry-run`, no `apply_decision`); see the 2026-11-25 operator decision below. Read the block before relying on it.
+- `11.4.301` cost-tier default-deny: a pay-as-you-go provider alias defaults to its cheap model tier; an expensive tier needs `HELIX_ALLOW_EXPENSIVE_MODELS` set to exactly `1`. Changing a host alias is the operator's act.
+- `11.4.302` every spotted issue becomes its own workable item at once and is driven to FIXED; tracked, mitigated or out of scope is not an end state; every change reaches `main` through a pull request.
+- `11.4.303` sensitive data under version control lives only in a private nested submodule, encrypted at rest, with visibility read back before and after every push; an absent private submodule makes dependent steps refuse.
+- `11.4.304` a host that runs Pi for the project carries the declared Pi extension set (the working spinner is a CPU sink).
+- `11.4.305` a defect in a third-party component follows fork, fix, pin with an expiry, contribute upstream, return to mainstream; a fork never becomes permanent without a recorded operator decision.
 
 **Recorded operator decision (the §11.4.297(A) declaration), 2026-11-23/24:** "PR-driven work: task branch, one PR per
 task, independent review agents, merge to main by the agent." Record:

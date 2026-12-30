@@ -1,0 +1,19 @@
+{
+"lang":"fr","reviewed_on":"2026-12-28","native_speaker_review":false,"site_ref":"v2.1.5 906a26c6fe3a",
+"files_sha256":{"cover-letter/fr/index.html": "74e237ba3a485ad82af6ec16a5462a5f82f427ab3ed3fe4b91c7f7b8cc53eeb1", "expertise/android/fr/index.html": "6b36e192d13251dd9dfe0a8a9d1a571405843147fcf27f097cdcc85fe09479e4", "expertise/mobile/fr/index.html": "0d9adf4605680c76cdf7e35450895d3d901eeb6ea18f344ae085dc1a4890a83f", "umbrella:_content_fr/docs/cv.md": "d048e78ef2e587083f4aa5af499be1079a1f4fb2b6aa6702cf87b6bd55217f2d"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"c49ab0eb002c409bc56c2c96559f6949417ebb953aaaa0b0fc80dd0dca93dfa1","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p2", "found": "Je travaille également avec React Native, Flutter et Swift.", "correction": "Je livre également des applications avec React Native, Flutter et Swift.", "why": "'Ship' means delivering released software; 'travaille avec' weakens the claim slightly."},
+  {"severity": "minor", "where": "p3", "found": "la famille Feature Flag SDK", "correction": "la famille de SDK Feature Flag", "why": "English noun order is kept; French needs 'famille de SDK'."},
+  {"severity": "minor", "where": "p4", "found": "sur les applications Android et iOS pour scanners laser 3D", "correction": "sur des applications Android et iOS pour scanners laser 3D", "why": "The source is indefinite ('apps'); 'les' suggests all of them."},
+  {"severity": "minor", "where": "p4", "found": "le support smartphone", "correction": "la prise en charge des smartphones", "why": "'Support' in this sense is an anglicism."},
+  {"severity": "minor", "where": "p5", "found": "des clients sécurisés de messagerie, de courrier et de suite logicielle", "correction": "des applications clientes sécurisées de messagerie, de courrier électronique et de suite logicielle", "why": "'Clients sécurisés' can be read as customers, and 'courrier' alone suggests postal mail."},
+  {"severity": "minor", "where": "p5", "found": "tels que Android-Toolkit", "correction": "tels qu'Android-Toolkit", "why": "'Que' normally elides before a vowel; non-elision before a product name is sometimes tolerated."},
+  {"severity": "minor", "where": "p7", "found": "contient les détails de cette lettre", "correction": "présente en détail les éléments évoqués dans cette lettre", "why": "The source means the detail behind the letter, not details about the letter itself."}]}]},
+"increment_loop":{"verdict":"PASS","reviewed_text_sha256":"eb1b1b14a51943722048d1d62862e29740a161a098ee59f1ad71403b896d1395","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","verdict": "PASS", "accuracy": 5, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": []},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language","verdict": "PASS", "accuracy": 5, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "entry", "found": "Ingénieur logiciel (contrat, temps partiel) — sept. 2023", "correction": "Ingénieur logiciel (contractuel, à temps partiel) — sept. 2023", "why": "Bare 'contrat' is vague in French and 'temps partiel' normally takes 'à'; same wording in timeline and CV line; unsure it is strictly an error."},
+  {"severity": "minor", "where": "entry", "found": "sept. 2023 – Aujourd’hui", "correction": "sept. 2023 – aujourd’hui", "why": "No capital is needed after the dash, and the CV line uses lower case."}]}]}
+}

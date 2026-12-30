@@ -1,0 +1,15 @@
+{"lang":"be","reviewed_on":"2026-12-28","native_speaker_review":false,
+"files_sha256":{"cover-letter/be/index.html": "081844b5de4101bbda0416212723c7e5b1a831ef8259db84d1a6036f2d3ab460", "expertise/android/be/index.html": "a84ddae02dea48868ac0e259af74567a633dcd59f62c2b1e4ec6d6afa7606f6b", "expertise/mobile/be/index.html": "6a164c4169828b3b0d0bb246e5f2d5629378dd13dfa421b81c7f960e14c779eb", "umbrella:_content_be/docs/cv.md": "5eed186a3491992fb6f1a4c2d8158c52f5798e397e1ab0200c963bc1aa237356"},
+"cover_letter":{"verdict":"PASS","reviewed_text_sha256":"8f02db759d9598ddf66f96a3825287f7c7c00dbc3ce0d006c06174b33c519fe9","reviews":[
+ {"reviewer":"review_translation.py groq openai/gpt-oss-120b","all_runs":["PASS: title slightly deviates from \"Mobile Engineer\""],"verdict": "PASS", "accuracy": 4, "fluency": 5, "completeness": 5, "script_ok": true, "untranslated_leftovers": false, "issues": ["title slightly deviates from \"Mobile Engineer\""]},
+ {"reviewer":"Claude Opus 5.6 subagent, one per language, own directory","verdict": "PASS", "accuracy": 4, "fluency": 4, "completeness": 5, "script_ok": true, "untranslated_leftovers": false,"issues":[
+  {"severity": "minor", "where": "p2", "found": "Я таксама працую з React Native, Flutter і Swift.", "correction": "Я таксама выпускаю праграмы на React Native, Flutter і Swift.", "why": "'Ship with' means delivering released software; 'work with' slightly weakens the claim."},
+  {"severity": "minor", "where": "p3", "found": "серверныя асяроддзі выканання, пабудаваныя вакол агульнага рухавіка вылічэнняў з ідыяматычным API на кожнай платформе", "correction": "серверныя асяроддзі выканання; яны пабудаваныя вакол агульнага рухавіка вылічэння флагаў і маюць ідыяматычны API на кожнай платформе", "why": "The participle reads as describing the runtimes rather than the SDKs, and 'рухавік вылічэнняў' suggests a general computation engine instead of flag evaluation."},
+  {"severity": "minor", "where": "p4", "found": "да існуючай планшэтнай праграмы", "correction": "да наяўнай планшэтнай праграмы", "why": "Active participles in -уч- are discouraged in standard Belarusian; an adjective is the normal choice."},
+  {"severity": "minor", "where": "p6", "found": "Я маю ступень M.Sc. у галіне сучасных інфармацыйных тэхналогій універсітэта Singidunum у Бялградзе.", "correction": "Я маю ступень магістра (M.Sc.) у галіне сучасных інфармацыйных тэхналогій, атрыманую ва ўніверсітэце Singidunum у Бялградзе.", "why": "The bare genitive attaches the university to 'technologies' instead of to the degree, and the degree name is clearer in Belarusian."}
+ ]}]},
+"changes_in_v2.1.6":[
+  {"text": "cover letter", "old": ">Дадому<", "new": ">Галоўная<"},
+  {"text": "cover letter", "old": "праграмнае забеспячэнне Android", "new": "праграмнае забеспячэнне для Android"},
+  {"text": "cover letter", "old": "3D-лазерных сканераў", "new": "лазерных 3D-сканераў"}
+]}

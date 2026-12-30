@@ -32,6 +32,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 CLS = REPO / "_tools" / "career" / "latex" / "miloscv.cls"
 sys.path.insert(0, str(REPO / "_tools"))
+sys.path.insert(0, str(HERE))
+import positions  # noqa: E402
 
 EMAIL = "milos85vasic@gmail.com"
 SITE1 = "https://www.milosvasic.net"
@@ -95,61 +97,36 @@ SKILLS = [
                                "(fluent), Russian (basic)"),
 ]
 
-# (role, employer, location, period, summary, bullets, tech)
-EXPERIENCE = [
-    ("Android AOSP Engineer (contract)", "Svord Industries", "Kazakhstan, remote", "2025 - Present",
-     "",
-     ["Android 15 (AOSP) base operating-system project: full OS customisation, from the system image and build "
+# (profile id, summary, bullets, tech): role, employer, place and period come from profile.yaml (positions.py)
+POSITIONS = [
+    ("exp.svord", "", ["Android 15 (AOSP) base operating-system project: full OS customisation, from the system image and build "
       "configuration to privileged system apps and services.",
       "VPN and security integration, device provisioning and over-the-air system updates delivered with "
-      "HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)."],
-     "AOSP 15, Android platform, Kotlin, Java, Go, VPN, OTA, ADB"),
-    ("SDK Developer, Staff Software Engineer", "Harness", "Belgrade, Serbia", "05/2021 - 12/2024",
-     "",
-     ["Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond; customers and "
+      "HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts)."], "AOSP 15, Android platform, Kotlin, Java, Go, VPN, OTA, ADB"),
+    ("exp.increment", "", ["Engineering the Yuno Android application in Kotlin."], "Android, Kotlin"),
+    ("exp.gelato", "", ["Mobile development in React Native."], "React Native, TypeScript"),
+    ("exp.harness", "", ["Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond; customers and "
       "partners included AWS, Google and banks.",
       "Shipped SDKs with a shared evaluation engine and idiomatic per-platform APIs; owned release engineering "
-      "across seven languages and four package ecosystems."],
-     "Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby"),
-    ("Mobile Developer (React Native)", "Gelato", "Oslo, Norway (remote)", "07/2022 - 07/2023",
-     "", ["Mobile development in React Native."], "React Native, TypeScript"),
-    ("Lead Android Developer", "Enreach (formerly Summa)", "Belgrade, Serbia", "02/2020 - 05/2021",
-     "", ["Led Android development at Enreach, the European cloud-telephony and unified-communications "
-          "software group."],
-     "Android, Kotlin, Java"),
-    ("Head of Mobile Development (contract, part-time)", "TN-TECH", "Novi Sad, Serbia", "03/2017 - Present",
-     "",
-     ["Secure messaging, mail and suite clients (Sekur: SekurMessenger, SekurMail, SekurSuite) for Globex Data "
-      "(Canada, Switzerland) and the mobile client of the BusRide platform."],
-     "Android, Java, Kotlin, C++, Qt"),
-    ("Software Engineer", "Leica Geosystems", "Heerbrugg, Switzerland", "05/2019 - 01/2020",
-     "",
-     ["Android and iOS apps for Leica 3D laser scanners: real-time hardware communication over Bluetooth and "
+      "across seven languages and four package ecosystems."], "Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby"),
+    ("exp.enreach", "", ["Led Android development at Enreach, the European cloud-telephony and unified-communications "
+          "software group."], "Android, Kotlin, Java"),
+    ("exp.tntech", "", ["Secure messaging, mail and suite clients (Sekur: SekurMessenger, SekurMail, SekurSuite) for Globex Data "
+      "(Canada, Switzerland) and the mobile client of the BusRide platform."], "Android, Java, Kotlin, C++, Qt"),
+    ("exp.leica", "", ["Android and iOS apps for Leica 3D laser scanners: real-time hardware communication over Bluetooth and "
       "Wi-Fi, data processing and synchronisation; partner: Autodesk.",
-      "Added smartphone support to the existing tablet application; fixed defects and optimised the codebase."],
-     "Android, iOS, Java, Kotlin, Swift, C++"),
-    ("Android SDK Developer", "Bosch", "Belgrade, Serbia", "04/2016 - 01/2018",
-     "",
-     ["Connected Vehicles SDK: real-time Bluetooth communication with the OBD2 bus and high-performance data "
-      "processing and persistence."],
-     "Android, Java"),
-    ("Android Team Lead", "Deploy Inc.", "Belgrade, Serbia", "09/2014 - 04/2016",
-     "", ["Led the Android team."], "Android, Java"),
-    ("Senior Software Engineer, mobile team", "youngculture AG", "Belgrade, Serbia (for youngculture AG, Zurich)",
-     "03/2013 - 07/2014",
-     "",
-     ["Swisscom TV Android client (03-11/2013), described by the project lead as an irreplaceable team member.",
+      "Added smartphone support to the existing tablet application; fixed defects and optimised the codebase."], "Android, iOS, Java, Kotlin, Swift, C++"),
+    ("exp.bosch", "", ["Connected Vehicles SDK: real-time Bluetooth communication with the OBD2 bus and high-performance data "
+      "processing and persistence."], "Android, Java"),
+    ("exp.deploy", "", ["Led the Android team."], "Android, Java"),
+    ("exp.youngculture", "", ["Swisscom TV Android client (03-11/2013), described by the project lead as an irreplaceable team member.",
       "Feller KNX and zeptrion (12/2013-06/2014, with Sophisticode AG): ported both iOS apps to Android, on time.",
-      "Also contributed to the first mobile Android app for mobile EEG systems (mBrainTrain Smarting, 2013)."],
-     "Android, Java, MVC"),
-    ("Senior Developer, Android and Web", "Tehnicom Solutions", "Belgrade, Serbia", "11/2010 - 03/2013",
-     "",
-     ["Lead developer on key client projects in Serbia and the United Kingdom: Android apps for Serbian media "
-      "and web projects (see portfolio)."],
-     "Android, Java, Web"),
-    ("Founder, self-employed", "Red Elf", "Belgrade, Serbia", "04/2020 - Present",
-     "", ["Open-source Android and mobile tooling (Android-Toolkit and others)."], "Kotlin, Android"),
+      "Also contributed to the first mobile Android app for mobile EEG systems (mBrainTrain Smarting, 2013)."], "Android, Java, MVC"),
+    ("exp.tehnicom", "", ["Lead developer on key client projects in Serbia and the United Kingdom: Android apps for Serbian media "
+      "and web projects (see portfolio)."], "Android, Java, Web"),
+    ("exp.redelf", "", ["Open-source Android and mobile tooling (Android-Toolkit and others)."], "Kotlin, Android"),
 ]
+EXPERIENCE = positions.experience(POSITIONS)
 
 # (name, employer/period note, description, tech note, play link or None, screens, caption)
 PORTFOLIO = [
@@ -249,7 +226,8 @@ def render() -> str:
 
     o.append(t("Written references on request: Leica Geosystems, Tehnicom Solutions, youngculture AG, Sophisticode AG, "
       "mBrainTrain.") + r"\par")
-    o.append(r"\clearpage")
+    # No page break here: Education continues onto page 3, and the screenshot
+    # heights below are set so the whole CV stays inside the 3-page budget.
     o.append(section("Android portfolio: apps published on Google Play"))
     for name, note, desc, role, play, shots in PORTFOLIO:
         pid = play.split("id=")[1]
@@ -261,9 +239,9 @@ def render() -> str:
     strip = lambda ids, h: r"\noindent\hfill" + r"\hspace{2mm}".join(
         rf"\includegraphics[height={h}mm,alt={{App screenshot from Google Play}}]{{{(HERE / 'screens' / (s + '.jpg')).as_posix()}}}"
         for s in ids) + r"\hfill\null\par"
-    o.append(r"\vspace{4pt}" + strip(["knx1", "knx2", "zep1", "zep2", "sc1", "sc2"], 48))
+    o.append(r"\vspace{4pt}" + strip(["knx1", "knx2", "zep1", "zep2", "sc1", "sc2"], 40))
     o.append(r"{\scriptsize\color{milosmuted}Feller KNX (2), Feller zeptrion (2), Swisscom blue TV (2)}\par\vspace{3pt}")
-    o.append(strip(["wx1", "wx2", "globus1", "exl1", "exl2", "nov1"], 53))
+    o.append(strip(["wx1", "wx2", "globus1", "exl1", "exl2", "nov1"], 44))
     o.append(r"{\scriptsize\color{milosmuted}" + t(
         "Weather Alarm (2), Globus, Ex Libris (2), Vecernje Novosti. All images are from the public Google Play "
         "listings and may show newer releases than the version I worked on.") + r"\par}")

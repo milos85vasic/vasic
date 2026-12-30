@@ -39,6 +39,7 @@ projects:
   - proj.helixconstitution
 experience:
   - exp.harness
+  - exp.gelato
   - exp.leica
   - exp.tntech
 cover_letter:

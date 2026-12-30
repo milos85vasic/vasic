@@ -1,0 +1,82 @@
+schema: career.cv.v1
+lang: zh
+line: '- **{role}— {company}**{url}，{place} · {dates}。{text} *{tech_label}：{tech}。*'
+month: '{y}年{m}月'
+year: '{y} 年'
+range: '{start} – {end}'
+present: 至今
+tech_label: 技术
+tech_sep: 、
+positions:
+  exp.svord:
+    place: 哈萨克斯坦，远程
+    tech: AOSP 15、Android 平台、Kotlin、Java、Go、SELinux、VPN、OTA、ADB
+    text: 基于 Android 15 (AOSP) 的操作系统基础项目：全栈操作系统定制，涵盖系统镜像、构建配置至特权系统应用与服务。VPN 与安全集成、设备配置及空中下载 (OTA) 系统更新，基于 HelixOTA 交付（A/B update_engine 镜像、AVB / dm-verity、分阶段推送）。
+    line: '- **{role}— {company}**{url}{place} · {dates}。{text} *{tech_label}：{tech}。*'
+    open: '{start}至今'
+    replaces: {place: a173816b, tech: 51e65637}
+  exp.increment:
+    text: Yuno应用程序开发。
+    line: '- **{role} — {company}**{url}，{place} · {dates}。{text}*{tech_label}：{tech}。*'
+  exp.gelato:
+    place: 奥斯陆, 挪威 (远程)
+    tech: React Native，TypeScript
+    text: 负责 React Native 移动端开发。
+    line: '- **{role} — {company}**{url}，{place} · {dates}. {text} *{tech_label}：{tech}。*'
+    replaces: {place: 396e8953, tech: a0e9d9ef}
+  exp.harness:
+    place: 塞尔维亚贝尔格莱德
+    text: 担任 SDK 功能标志系列的首席开发工程师，覆盖所有主流移动平台及更多场景；客户与合作伙伴包括 AWS、Google 及多家银行。交付了具备共享评估引擎与符合各平台惯用范式 API 的 SDK；全权负责跨七种语言与四大包管理生态系统的发布工程。
+    line: '- **{role} — {company}**{url}，{place} · {dates}。{text} *{tech_label}：{tech}。*'
+    replaces: {place: f9e36388}
+  exp.enreach:
+    role: Android 开发负责人
+    place: 贝尔格莱德，塞尔维亚
+    tech: 安卓，Kotlin，Java
+    text: 在Enreach领导Android开发，该公司为欧洲云电话与统一通信软件集团。
+    line: '- **{role} — {company}**{url}{place} · {dates}。{text} *{tech_label}：{tech}。*'
+    replaces: {role: 200984fa, place: f9e36388, tech: 2960d9ea}
+  exp.tntech:
+    place: 诺维萨德，塞尔维亚
+    text: 为Globex Data（加拿大、瑞士）开发安全通讯、邮件和套件客户端（Sekur：SekurMessenger、SekurMail、SekurSuite）以及BusRide平台的移动客户端。
+    replaces: {place: 0035ff15}
+  exp.leica:
+    place: 瑞士海尔布鲁格
+    text: 面向徕卡 3D 激光扫描仪的 Android 与 iOS 应用：基于 Bluetooth 与 Wi-Fi 的实时硬件通信、数据处理与同步；合作伙伴：Autodesk。为现有平板应用新增智能手机支持；修复缺陷并优化代码库。
+    month: '{y} 年 {m} 月'
+    line: '- **{role} — {company}**{url}，{place} · {dates}。{text} *{tech_label}：{tech}。*'
+    replaces: {place: '67122318'}
+  exp.bosch:
+    role: 安卓 SDK 开发者 —
+    place: 贝尔格莱德，塞尔维亚
+    text: Connected Vehicles SDK：与 OBD2 总线进行实时 Bluetooth 通信，以及高性能数据处理与持久化。
+    month: '{y}年{mm}月'
+    replaces: {role: cb324ee8, place: f9e36388}
+  exp.deploy:
+    role: Android 团队负责人 —
+    place: 贝尔格莱德，塞尔维亚
+    tech: Android, Java
+    text: 领导安卓团队。
+    line: '- **{role}— {company}**{url}{place} · {dates}。{text} *{tech_label}：{tech}.*'
+    replaces: {role: ec9e3cb1, place: f9e36388, tech: bf6bde8a}
+  exp.youngculture:
+    role: 高级软件工程师，移动端团队
+    place: 贝尔格莱德，塞尔维亚（为 youngculture AG，苏黎世工作）
+    text: Swisscom TV Android 客户端（2013年3-11月），被项目负责人评价为不可或缺的团队成员。Feller KNX 和 zeptrion（2013年12月-2014年6月，与 Sophisticode AG 合作）：将两个 iOS 应用移植至 Android，按时交付。还参与了移动 EEG 系统的首个移动 Android 应用开发（mBrainTrain Smarting，2013年）。
+    line: '- **{role} — {company}**{url}{place} · {dates}。{text} *{tech_label}：{tech}。*'
+    replaces: {role: 2410ad89, place: affd02ef}
+  exp.tehnicom:
+    role: 高级 Android 与 Web 开发工程师
+    place: 贝尔格莱德，塞尔维亚
+    text: 主导塞尔维亚与英国核心客户项目：开发塞尔维亚媒体安卓应用及网页项目。
+    line: '- **{role} — {company}**{url}, {place} · {dates}。{text} *{tech_label}：{tech}。*'
+    range: '{start} — {end}'
+    tech_label: 技术栈
+    replaces: {role: 0179ce29, place: f9e36388}
+  exp.redelf:
+    role: 创始人，自由职业者 —
+    company: 红精灵
+    place: 贝尔格莱德，塞尔维亚
+    tech: Kotlin，Android
+    text: 开源 Android 及移动工具（Android-Toolkit 等）。
+    replaces: {role: 6ed4ae3f, company: c24a042b, place: 2f0f4b25, tech: dd4d9c42}

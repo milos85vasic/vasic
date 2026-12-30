@@ -5891,15 +5891,6 @@ Done 2026-10-28/29: override documented in docs/governance/OVERRIDE-JEV-HOSTED-O
 
 Done for release 0.0.7: submodules/constitution fast-forwarded to 6374feb7fa93, Constitution.md 12420 to 12602 lines and 267 to 271 anchors, gitlink and helix-deps.yaml ref in one change. Evidence docs/releases/0.0.7.md and CONTINUATION.md.
 
-## VSC-400 — helix-constitution marketplace plugin unloadable in claude alias
-
-**Status:** Fixed (→ Fixed.md)
-**Type:** Bug
-**Evidence:** docs/releases/0.0.7.md
-**Severity:** medium
-
-Repaired in claude_toolkit v1.34.0: helix-constitution marketplace repair, claude-sync-plugins and the unloadable report. Evidence docs/releases/0.0.7.md and CONTINUATION.md; not re-executed in the closing session.
-
 ## VSC-401 — claude_toolkit v1.34.0 released and tagged
 
 **Status:** Completed (→ Fixed.md)
@@ -6042,7 +6033,7 @@ WHAT: rebuild all 300 career PDFs with link annotations, tagged PDF/XMP and keyw
 **Severity:** medium
 **Created-By:** Claude
 
-WHAT: the §11.4.261 sweep refused the seam at 63 findings against ceilings totalling 23. Operator decision 2026-11-24: burn-down. Acceptance: live count at or under every class ceiling, no ceiling raised, no detector weakened; remainder listed with reasons.
+WHAT: the §11.4.261 sweep refused the seam at 63 findings against ceilings totalling 23. Operator decision 2026-11-24: burn-down. Acceptance: live count at or under every class ceiling, no ceiling raised, no detector weakened; remainder listed with reasons. CORRECTION 2026-12-29: this item was closed with seven entries left. Its acceptance allows that, because the rest is listed with reasons in docs/qa/ratchet-burndown-2026-11-24.md. Main now has 8 and the sweep is red since PR 250. The new finding and the seven old ones are VSC-575.
 
 ## VSC-422 — operator item: zero-gap ratchet baseline 63 versus 23
 
@@ -6249,4 +6240,202 @@ WHAT: scripts/pre-review-checklist.sh at 5a2b9cfc read delta_scanned_binaries fr
 **Investigation:** root-cause-found-with-evidence — root-cause `trailers rule is case-sensitive by design; the gap was documentation and a proof case` — evidence `docs/qa/review-v2-followups-2026-12-19.md` — updated 2026-12-19T21:57:42Z — by `Claude`
 
 WHAT: the trailers rule matches Co-Authored-By case-sensitively. HOW IT MANIFESTS: a lowercase trailer is reported as missing. Follow-up under §11.4.276 H.4 from the independent review of PR #175. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: either accept case-insensitively or document the strict form in the usage header, with a case in --prove-failure.
+
+## VSC-470 — CV sr, fa, kk non-blocking terminology items from the independent review of PR #162
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-470-closure-2026-12-20.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+Non-blocking findings, to be judged by a native-quality reviewer before any edit. fa: Android is written in more than one form (اندروید and Android variants) and Lead versus Senior titles are not consistent across roles. kk: Аға versus жетекші for the lead title, ЖИ versus AI for artificial intelligence, the Constitution naming, and mixed tense and person. sr: job-title capitalisation is inconsistent. Owner: conductor. Acceptance: each point is decided and applied consistently per language through the translation pipeline, with an independent per-language review recorded (11.4.256), and the CV PDFs for those languages regenerated and validated.
+
+## VSC-476 — CV fa PDF: page-4 footer shows '5 / 4'; check whether it is RTL display or a real page-count defect (VSC-470 follow-up)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-475-476-477-closure-2026-12-21.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+**Reproduction:** reproduced-host-fixture — REPRODUCED — surface host-only — evidence `docs/qa/vsc-476-rtl-footer-2026-12-20.md` — red-command `bash _tools/pdf/build-pdfs.sh fa; pdftotext -f 4 -l 4 on the CV_FA pdf` — green-command `bash _tools/pdf/build-pdfs.sh --prove-page-counter` — env `host: bash _tools/pdf/build-pdfs.sh fa, pdftotext (poppler)` — signature `base fa CV p2-5 footer pdftotext showed 5/2 5/3 5/4 5/5 (reversed counter order; page count 5 is real)` — updated 2026-12-20T23:46:08Z — by `Claude`
+**Investigation:** root-cause-found-with-evidence — root-cause `RTL bidi reorders counter(page) ' / ' counter(pages); wrapped in LRI/PDI` — evidence `docs/qa/vsc-476-rtl-footer-2026-12-20.md` — updated 2026-12-20T21:00:35Z — by `Claude`
+
+Found while closing VSC-470: the page-4 footer of the fa CV PDF reads 5 / 4. It may be an RTL display of 4 / 5 or a real numbering defect. Not yet determined. Owner: conductor. Acceptance: the footer is inspected with pdftotext and a rendered page image, the cause is stated as measured, and either the display is confirmed correct or fixed with the PDF regenerated and validated.
+
+## VSC-477 — CV sr: the key-projects sentence containing 'Главни програмер' has not been checked by a native-quality reviewer (VSC-470 follow-up)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-475-476-477-closure-2026-12-21.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+**Reproduction:** reproduced-host-fixture — REPRODUCED — surface host-only — evidence `docs/qa/vsc-475-477-cv-terms-2026-12-20.md` — red-command `git show 147893d3^:_content_sr/docs/cv.md | grep -c 'Главни програмер' (1) and git show 147893d3^:_content/career/locales/sr.yaml | grep -c 'Главни програмер' (2): 3 in total` — green-command `pdftotext -layout Milos_Vasic_CV_SR.pdf - | grep -c 'Главни програмер' (live: 0; 'Водећи програмер': 2)` — env `host: git show + grep on the sr source at the base commit, pdftotext on the live sr CV` — signature `base sr source renders Lead developer as Главни програмер x3, contradicting the VSC-470 convention (Staff=главни, Lead=Водећи)` — updated 2026-12-21T11:23:17Z — by `Claude`
+
+Found while closing VSC-470: the sr key-projects sentence that uses Главни програмер was not reviewed in the VSC-470 polish. Needs a native-quality read for term choice and consistency with the other sr job titles, then an independent per-language review (11.4.256). Owner: conductor. Acceptance: the sentence is judged, applied through the translation pipeline if changed, and the sr CV PDF is regenerated and validated.
+
+## VSC-475 — CV fa: Harness role title 'Staff' renders as ارشد, the same word used for Senior (VSC-470 follow-up)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-475-476-477-closure-2026-12-21.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+**Reproduction:** reproduced-host-fixture — REPRODUCED — surface host-only — evidence `docs/qa/vsc-475-fa-lead-wording-2026-12-21.md` — red-command `grep -n 'توسعه‌دهندهٔ ارشد' _content/career/locales/fa.yaml _content_fa/docs/cv.md` — green-command `grep -c 'سرپرست فنی' _content/career/locales/fa.yaml _content_fa/docs/cv.md` — env `host: grep on fa source at origin/main 0c7909c2` — signature `base fa.yaml:138,157 and cv.md:80,88 render Lead developer as the Senior word ارشد (recorded RED in the evidence doc)` — updated 2026-12-21T11:17:18Z — by `Claude`
+
+Found while closing VSC-470: in the fa CV the Harness entry title Staff is rendered as ارشد, which is also the rendering of Senior, so the two levels are indistinguishable. Needs a native-quality decision on a distinct fa term for Staff and a consistent application through the translation pipeline with an independent per-language review (11.4.256). Owner: conductor. Acceptance: Staff and Senior render differently in fa, the CV PDF for fa is regenerated and validated. 2026-12-21: closed. fa Lead developer renders as سرپرست فنی, Senior keeps ارشد, Staff stays Staff; the live fa CV PDF was regenerated (milosvasic.ru PR #23) and checked on rendered page images. The fa/sr per-language review (11.4.256) returned GO on 2026-12-21; that is an operator-session fact and is not stored as a repository file (see docs/qa/vsc-475-476-477-closure-2026-12-21.md).
+
+## VSC-460 — review-budget.yaml: delta_scanned_binaries exists only in the umbrella copy and the header does not say so (PR #177 review)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md says job_seeker and milosvasic.ru need the same data in their own repositories, while the key delta_scanned_binaries exists only in the umbrella docs/governance/review-budget.yaml (the file's own header does not say it is umbrella-only). HOW IT MANIFESTS: the other copies lack the key and nothing says that is intended. Raised in the PR #177 review as the 'same keys' header concern. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change or VSC-447. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: review-budget.yaml names delta_scanned_binaries as umbrella-only optional (script default stated), or the key is declared in the other copies.
+
+## VSC-461 — review-v2 decision record should carry the operator quotation verbatim (PR #177 review)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: docs/governance/OPERATOR-DECISION-REVIEW-V2-2026-12-19.md quotes the operator's order and the two multiple-choice answers, but the decision identifier is recorded as UNCONFIRMED and the operator's wording for the pilot-value and DB-delta choices is not carried verbatim. HOW IT MANIFESTS: a later reader cannot tell the operator's wording from the conductor's paraphrase. Raised in the PR #177 review. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next review-protocol change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the decision record carries the operator quotation verbatim with its date, or states that the exact wording is not preserved.
+
+## VSC-466 — verify-upstream-sync.sh reports undetermined for the uninitialised private submodules jobseeker_android_keys and jobseeker_firebase_config: document the expected state
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+Both are private submodules that a plain clone leaves uninitialised, so the check exits 2 (could not determine) for them, which is never a pass. Document in the check usage header and the release process which fleet rows are expected to be undetermined without access, how an operator with access initialises them, and that the exit code must not be silenced. Tracker-only; no script change in this item.
+
+## VSC-458 — pre-review-checklist: document the [] fallback of delta_scanned_binaries (PR #177 review)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: when delta_scanned_binaries is written as an empty list [] the script's dlist() sed captures an empty string and silently falls back to the default docs/workable_items.db. HOW IT MANIFESTS: an operator who writes [] to disable delta scanning still gets the default DB delta-scanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: either [] means no delta-scanned DBs, or the fallback is stated in the usage header and in docs/governance/review-budget.yaml, with a case in --prove-failure.
+
+## VSC-459 — pre-review-checklist: BLOB blind spot of the DB delta scan documented where operators read it (PR #177 review)
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/review-v2-followups-2026-12-19.md
+**Severity:** low
+**Created-By:** Claude
+
+WHAT: a username stored in a BLOB column appears as X'hex' in the sqlite3 dump and is not seen by the delta scan. The limit is stated in the script header and docs/check-registry.md only. HOW IT MANIFESTS: a reader of docs/governance/review-budget.yaml or the review protocol does not learn that BLOB columns are unscanned. Follow-up under §11.4.276 H.4. Owner: conductor. Deadline: with the next checklist change. Evidence note: docs/qa/review-v2-followups-2026-12-19.md. ACCEPTANCE: the limit is stated beside delta_scanned_binaries in docs/governance/review-budget.yaml, or the dump is hex-decoded for BLOB values, with a case in --prove-failure.
+
+## VSC-472 — CV PDF build step lives only in a work directory: scripts/pdfs.sh used wrong validate-pdf.js flags; move a corrected build step into the repository or document it
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-472-cv-pdf-build-2026-12-21.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+The script that built the CV PDFs for PR #162 (scripts/pdfs.sh, in a work directory only, not tracked) called validate-pdf.js with wrong flags, so its validation step did not do what it claimed. Owner: conductor. Acceptance: a tracked script or documented procedure builds the CV PDFs for every language and runs the validator with the flags it actually accepts (read from the validator), its output is recorded, and a mutation (a deliberately broken PDF) is shown to fail it. CLOSURE (PR #194, merge 8c59f0c1): scripts/build-cv-pdfs.sh builds the CV for every language (en plus every _content_<lang>/docs/cv.md) into a scratch dir and validates each with the flags validate-pdf.js accepts; validate-pdf.js now rejects unknown flags (root cause: they were silently ignored, so a typo gave PASS). Mutations (broken, missing, truncated PDF, unknown flag) fail via --prove-failure rc 0. Hardened after review (physical-path guard, check-before-write, option-value check, arms with paired mutations). HONEST BOUNDARY: only the EN CV was built and validated end to end; other languages are covered by the same driver but were not run, so the recorded output is EN only. Closed Completed on that scope; the multi-language end-to-end run is registered as VSC-475. Evidence: docs/qa/vsc-472-cv-pdf-build-2026-12-21.md.
+
+## VSC-409 — Disposition of docs/BUILD-2026-11-20.md
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/archive/INDEX.md
+**Severity:** low
+**Created-By:** Claude
+
+The untracked or unreferenced file docs/BUILD-2026-11-20.md needs a disposition: keep and commit, move into the docs chain, or remove. Removal needs the 11.4.122 operator decision and a git history check per 11.4.124; its content was not assessed by this record.
+
+OPERATOR DECISION 2026-12-22: ARCHIVE IT (ballot answer). The only tracked file of that name was docs/plans/2026-11-19-milosvasic-ru-rework/BUILD-2026-11-20.md (no file exists at docs/BUILD-2026-11-20.md); moved with git mv to docs/archive/plans/2026-11-19-milosvasic-ru-rework/BUILD-2026-11-20.md with an archive header, indexed in docs/archive/INDEX.md, docs-chain context updated. Nothing deleted. Closure evidence class: documentary (operator decision plus file move); no live reproduction applies.
+
+## VSC-500 — Release v2.1.3 of milosvasic.ru is not shipped: old CV URLs still serve the full CV and the old chronology
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** high
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the live site still answers 200 for the full-form CV PDF and the old English CV text carries the old Harness and Increment Loop lines; site PR #31 and umbrella PRs #224 and #226 are open and no v2.1.3 tag exists. ACCEPTANCE: merge in the RELEASING.md order, annotated tag on every host, GitHub release page answers 200, the live CV URLs serve the current CV, check_unlinked_cv_pdfs.py exits 0 against the live site. Audit rows MG-001, MG-002 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-501 — Hindi spelling of Android is mixed on the site and in the Hindi CV (two spellings in use)
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator-approved Hindi spelling is the one with the long vowel sign; a count over the site main branch and the umbrella tree still finds the other spelling many times and a live Hindi expertise page mixes both. ACCEPTANCE: git grep for the wrong spelling returns nothing outside CHANGELOG.md in milosvasic.ru and the umbrella, the Hindi CV PDF contains none, the live Hindi Android page shows zero. Audit row MG-003. Roadmap: VSC-436.
+
+## VSC-527 — CV: the Harness position must read 05/2021 - 07/2022 in the source and in every published CV
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator decided the end month on 2026-12-27; profile.yaml on main still ends the position at 2024-12 and the served English CV was built from it. PROVE: _content/career/profile.yaml has exp.harness start 2021-05 and end 2022-07, and pdftotext of all published CV PDFs (language CVs and the two specialised ones) shows 05/2021 - 07/2022 and never 12/2024 on the Harness line. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-012, MG-010 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-528 — CV: the Increment Loop position (09/2023 - Present) is missing, and the live CV check on main still bans its name
+
+**Status:** Fixed (→ Fixed.md)
+**Type:** Bug
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the operator decided on 2026-12-27 that the position is listed. profile.yaml and the English CV on main do not hold it, and _tools/career/check_unlinked_cv_pdfs.py lists Increment Loop as forbidden text, so the check would fail a correct release. PROVE: git grep finds the position in profile.yaml with start 2023-09 and no end, every published CV PDF shows it, and check_unlinked_cv_pdfs.py with its unit tests passes on a CV that names it and still refuses the old chronology. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-013 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-529 — Site: remove the public cover letter PDFs in all 15 languages
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: operator decision 2026-12-27. The files downloads/Milos_Vasic_Cover_Letter_<LANG>.pdf are still served (EN and DE answered 200 when this item was written). PROVE: curl -s -o /dev/null -w '%{http_code}' https://milosvasic.ru/downloads/Milos_Vasic_Cover_Letter_<LANG>.pdf gives 404 for each language, and no page links to them. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-015, MG-012 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-530 — Site: delete the five legacy downloads/src/cover-letter*.md files
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/milosvasic-ru-2.1.4-2.1.5-closure-2026-12-28.md
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: operator decision 2026-12-27. The files are still tracked on the site main branch. PROVE: git -C milosvasic.ru ls-files | grep -c '^downloads/src/cover-letter' prints 0 on main. OWNER: agent. SOURCE: requirements audit of 2026-12-27, MV-016 (audit kept outside the repository). Roadmap: VSC-436.
+
+## VSC-559 — The umbrella slice check applies the evidence-only exemption
+
+**Status:** Completed (→ Fixed.md)
+**Type:** Task
+**Evidence:** docs/qa/vsc-559-evidence-slice-exempt-2026-12-28.md
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: scripts/pre-review-checklist.sh counted evidence-only ranges against the 400-line slice limit, although the operator decided on 2026-12-27 that pull requests changing only evidence/ are exempt. The product side recorded the decision as data in JSK-130 (job_seeker PR 501); the checker ignored the key. HOW: slice_line_limit_exempt in docs/governance/review-budget.yaml, read from BASE; one other changed path and every line counts. Record: docs/governance/OPERATOR-DECISION-EVIDENCE-SLICES-2026-12-27.md. PROVE: --prove-failure passes with the VSC-559 cases (ev, evmix, evmix300, evcode, addkey and others), the script before the change fails the evidence-only case, and requirement JS-081 is MET on main. OWNER: agent. Roadmap: VSC-436.
 
