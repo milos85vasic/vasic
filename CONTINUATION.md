@@ -2,7 +2,7 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-29T23:51:02Z
+    Last-Updated: 2026-12-30T15:20:37Z
     Synced-Commit: 191138f3e46a
     Authority-Root: submodules/constitution
 
@@ -534,6 +534,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2026-12-30 (tracker follow-ups; branch `task/tracker-followups-2026-12-29`; VSC-436)
+
+Pull request 256 registers VSC-593 to VSC-597 and closes VSC-577 and VSC-594 with stored evidence. What was measured for each item is in `docs/qa/tracker-followups-2026-12-29.md`; `README.md` now links that file and `docs/workable-items/Issues.md`. Still open after it: the follow-ups of site release 2.1.7 (VSC-595) and the constitution pin, which is behind its upstream again (CON-002). After `workable-items update --severity`, run `workable-items repair-bodies` before `sync db-to-md` (VSC-597).
 
 ## UPDATE 2026-12-30 (constitution pin bump b3317accee17 -> ac64696d2665; branch `task/constitution-pin-2026-12-29`; VSC-436)
 
