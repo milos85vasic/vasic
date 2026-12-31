@@ -3,6 +3,7 @@
 # Amendment 1 of that record (operator, 2026-12-28, "Accept the 14 into the baseline"): 10 more constitution files, 14 occurrences.
 # Amendment 2 of that record (operator, 2026-12-29, "Accept all 10"): 2 more constitution files, 10 occurrences.
 # Amendment 3 of that record (operator, 2026-12-30, "Accept these 7"): 5 more constitution files, 7 occurrences.
+# Amendment 4 of that record (operator, 2026-12-31, "Baseline both files via a small PR"): 2 more containers files, 12 occurrences.
 # Format: path<TAB>count<TAB>reason. The count must equal the live count exactly; lower or remove a row when a pin bump
 # fixes its file. Every added or changed row needs a new add-allow row in docs/zero-gap/guard-waivers.tsv.
 # This is recorded, UNTRIAGED, UNFIXED debt; no row is a justification. Paths and counts only: never quote file content here.
@@ -232,6 +233,8 @@ submodules/constitution/tests/workable_items/secret_shape_fixtures_r11.py	1	untr
 submodules/constitution/tests/workable_items/test_intake_lint.sh	1	untriaged debt of submodules/constitution (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/containers/pkg/emulator/host_direct_macos_test.go	1	untriaged debt of submodules/containers (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/containers/pkg/runtime/cont_deny_table_test.go	2	untriaged debt of submodules/containers (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
+submodules/containers/pkg/supervise/command_test.go	11	untriaged debt of submodules/containers test fixtures (invented test paths); operator decision 2026-12-31 (amendment 4) for pin d14b089338dd; the fix lands upstream in containers and returns as a pin bump
+submodules/containers/pkg/supervise/mount_binding_test.go	1	untriaged debt of submodules/containers test fixtures (invented test paths); operator decision 2026-12-31 (amendment 4) for pin d14b089338dd; the fix lands upstream in containers and returns as a pin bump
 submodules/containers/pkg/supervise/supervise_test.go	7	untriaged debt of submodules/containers (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 submodules/llms_verifier/llm-verifier/pkg/bridge/discovery_test.go	2	untriaged debt of submodules/llms_verifier (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump
 workshop/AGENTS.md	1	untriaged debt of workshop (operator decision 2026-12-28, option A); the fix lands there and returns as a pin bump

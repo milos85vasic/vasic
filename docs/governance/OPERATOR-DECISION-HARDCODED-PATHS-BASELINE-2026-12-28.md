@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Revision | 4 (2026-12-30: amendment 3, 7 more occurrences) |
+| Revision | 5 (2026-12-31: amendment 4, 12 more occurrences) |
 | Recorded | 2026-12-28 |
 | Decision date | 2026-12-28, 21:38 (answer to an interactive question; identifier UNCONFIRMED) |
 | Instrument | `scripts/audit-hardcoded-paths.sh` (pre-push gate 0, registered as `hardcoded-paths`, proof `--prove-failure`) |
@@ -127,3 +127,21 @@ It covers exactly these files under `submodules/constitution/`, at pin `ac64696d
 
 With it, the constitution has 912 occurrences in 211 files and the total is 996 in 252. This is not a standing rule: a
 standing acceptance for later constitution bumps was offered and not chosen, so each bump with new lines asks again.
+
+## Amendment 4 (2026-12-31): 12 occurrences in two containers test files
+
+Umbrella PR #258 bumps `submodules/containers` to `d14b089338dd`. Two test files that exist only from that commit on fail
+gate 0: `pkg/supervise/command_test.go` (11 lines) and `pkg/supervise/mount_binding_test.go` (1 line), all invented
+test paths. The operator chose the option (identifier UNCONFIRMED):
+
+> Baseline both files via a small PR (Recommended)
+
+It covers exactly these files under `submodules/containers/`, at pin `d14b089338dd`:
+
+| File | Occurrences | Kind |
+|---|---|---|
+| `pkg/supervise/command_test.go` | 11 | invented, test data |
+| `pkg/supervise/mount_binding_test.go` | 1 | invented, test data |
+
+With it, `submodules/containers` has 22 occurrences in 5 files. This is debt, not fixed; the fix lands upstream in
+containers and returns as a pin bump. This is not a standing rule.
