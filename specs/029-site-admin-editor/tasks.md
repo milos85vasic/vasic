@@ -10,6 +10,7 @@
 
 - [ ] SA-T001 [Test] Router-enumerating refusal test with paired mutation (FR-001; SC-001)
 - [ ] SA-T002 [Test] Secret-leak gate and seeding refusals with mutations (FR-002; SC-002, SC-003)
+- [ ] SA-T002a [Test] Pre-authentication session limits, limiter and lockout, forced change, rotation precondition, password alone gives no full session (FR-002..FR-005; SC-005, SC-019)
 - [ ] SA-T003 Account seeding, argon2id, forced change, second factor, sessions, limiter (FR-002..FR-005)
 - [ ] SA-T004 [Test] Revision, audit chain, import-export round trip (FR-006, FR-008; SC-007, SC-008)
 - [ ] SA-T005 Position and cover-letter model, editor pages, stale marking (FR-007, FR-009)
@@ -24,7 +25,7 @@
 ## Stage 1 (BLOCKED until the operator supplies the VPS, the DNS record and the certificate path)
 
 - [ ] SA-T020 Separate admin origin on the VPS, cookies scoped to it (FR-013, FR-014)
-- [ ] SA-T021 Live run of SC-001..SC-018 on the public origin, independent verification
+- [ ] SA-T021 Live run of SC-001..SC-019 on the public origin, independent verification
 
 ## Retirement (own PRs, operator-confirmed)
 
