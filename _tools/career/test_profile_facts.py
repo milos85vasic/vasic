@@ -68,6 +68,7 @@ def _summary_body(profile):
 class ProfileFacts(unittest.TestCase):
     def test_years_floor_from_experience(self):
         """Professional basis: earliest experience start -> pinned date (whole years).
+        The claim is a conservative "N+" lower bound, so it must be <= the floor.
         Engineering-since basis (2009): calendar-year difference. The profile
         claim must be >= the professional floor and <= the 'since' ceiling."""
         p = _prof()
@@ -76,7 +77,10 @@ class ProfileFacts(unittest.TestCase):
         floor = int(floor)
         ceiling = as_of.year - p["identity"]["since"]
         claim = p["identity"]["years_experience"]
-        self.assertGreaterEqual(claim, floor, f"claims {claim} < floor {floor} from {start}")
+        # The published claim is the conservative lower bound "15+" (operator ruling D-7,
+        # 2026-12-31): it must never overstate the floor, and may trail it by at most 2 years.
+        self.assertLessEqual(claim, floor, f"claims {claim} > floor {floor} from {start}")
+        self.assertGreaterEqual(claim, floor - 2, f"claims {claim} is stale vs floor {floor}")
         self.assertLessEqual(claim, ceiling, f"claims {claim} > since-basis ceiling {ceiling}")
 
     def test_metric_years_matches_identity(self):
@@ -122,9 +126,10 @@ class ProfileFacts(unittest.TestCase):
     def test_no_stale_strings(self):
         for f in ("_tools/career/expertise_pages.py", "_content/docs/cv.md"):
             t = (ROOT / f).read_text(encoding="utf-8")
-            self.assertNotIn("15+ years", t, f)
+            self.assertNotIn("16+ years", t, f)
+            self.assertNotIn("16 years", t, f)
             self.assertNotIn("17 years", t, f)
-            self.assertNotIn("Over 15 years", t, f)
+            self.assertNotIn("Over 16 years", t, f)
 
     def test_locales_years(self):
         years = _prof()["identity"]["years_experience"]

@@ -26,7 +26,7 @@ identity:
   role: AI Engineer / Software Engineer
   location_i18n: identity.location
   location: Belgrade, Serbia · Remote (EU)
-  years_experience: 16
+  years_experience: 15
   since: 2009
   email: milos85vasic@gmail.com
   email_public: i@mvasic.ru
@@ -56,7 +56,7 @@ summary:
   - id: summary.body
     i18n: summary.body
     text: >-
-      Over 16 years of professional engineering across mobile SDKs, real-time hardware
+      Over 15 years of professional engineering across mobile SDKs, real-time hardware
       integration, and distributed backends now converge on one focus: making autonomous AI
       development trustworthy at scale. I architect fleets, not monoliths — large product
       applications standing on dozens of small, decoupled, independently-tested modules, every
@@ -782,7 +782,7 @@ metrics:
     label: evidence-backed products
     evidence: _content/products/*.md (33 product entries (33 files, Markdown only per §11.4.65 amendment 2026-11-24))
   - id: metric.years
-    value: "16+"
+    value: "15+"
     i18n: metric.years.label
     label: years shipping software
     evidence: Experience section, earliest start Tehnicom 2010-11 = 16.0 years as of 2026-12-18; engineering since 2009
