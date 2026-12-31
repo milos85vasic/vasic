@@ -5676,7 +5676,7 @@ WHAT: VSC-475 is used twice. The first item (registered 2026-12-20, completed 20
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: release 2.1.7 of milosvasic.ru is live and recorded. Site pull request 39 was merged on 2026-12-29 at 17:36:12 UTC (958a87618018); the tag v2.1.7 points to its head, 8a9cb98ce2c6. Site pull request 40, which records the release in VERSIONS.md and CHANGELOG.md, was merged at 20:11:26 UTC (3f908be79556), and the pages.yml run on it succeeded. STILL OPEN: (1) stored output for the live checks of step 8 of docs/RELEASING.md in the site repository. Every point was read as good on 2026-12-29: the site agent reports a crawl of 705 of 705 pages with no dead link among 749 targets and PDFs identical to the repository; the footer, the release link, the 404 page and the paths that must answer 404 were read again at 20:16 UTC. The crawl output is not in this repository yet. (2) the umbrella pull request that moves the milosvasic.ru gitlink from 611107dccc9c to 3f908be79556 with its helix-deps.yaml ref, and replaces assets/milosvasic.ru/static/cv/Milos_Vasic_CV_AI_Engineer_EN.pdf (sha256 15f72110a5d7, live caba75ade45f). It is prepared on the branch task/pin-milosvasic-ru-2.1.7 and was not open at 20:16 UTC. The address in that PDF that answers 404 is VSC-578 and not part of this item. ACCEPTANCE: both are done with stored output, and scripts/verify-cv-positions.sh passes on the new pin. OWNER: agent. Roadmap: VSC-436.
+WHAT: release 2.1.7 of milosvasic.ru is live and recorded. Site pull request 39 was merged on 2026-12-29 at 17:36:12 UTC (958a87618018); the tag v2.1.7 points to its head, 8a9cb98ce2c6. Site pull request 40, which records the release in VERSIONS.md and CHANGELOG.md, was merged at 20:11:26 UTC (3f908be79556), and the pages.yml run on it succeeded. UPDATE 2026-12-31: site release 2.1.8 is live (tag v2.1.8; milosvasic.ru pull requests 41, 42 and 43 merged, mains a131774, 3cbcb3f6 and 67d1b595), so the pin target of part (2) is now the 2.1.8 head and not 3f908be79556; the gitlink move is still not done in this repository. STILL OPEN: (1) stored output for the live checks of step 8 of docs/RELEASING.md in the site repository. Every point was read as good on 2026-12-29: the site agent reports a crawl of 705 of 705 pages with no dead link among 749 targets and PDFs identical to the repository; the footer, the release link, the 404 page and the paths that must answer 404 were read again at 20:16 UTC. The crawl output is not in this repository yet. (2) the umbrella pull request that moves the milosvasic.ru gitlink from 611107dccc9c to the current site main (3f908be79556 was the 2.1.7 head) with its helix-deps.yaml ref, and replaces assets/milosvasic.ru/static/cv/Milos_Vasic_CV_AI_Engineer_EN.pdf (sha256 15f72110a5d7, live caba75ade45f). It is prepared on the branch task/pin-milosvasic-ru-2.1.7 and was not open at 20:16 UTC. The address in that PDF that answers 404 is VSC-578 and not part of this item. ACCEPTANCE: both are done with stored output, and scripts/verify-cv-positions.sh passes on the new pin. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-596 — No pre-push gate runs the zero-findings sweep, and its ratchet gate fails for a missing file
 
@@ -5697,4 +5697,24 @@ WHAT: two gaps found while VSC-575 was fixed (pull request 254). (1) scripts/pre
 **Assigned-To:** conductor
 
 WHAT: workable-items update --severity changes the severity column, but the stored body of the item keeps the old **Severity:** line. sync db-to-md prints the new value, so the Markdown looks right, while workable-items diff exits 1 with body differs. Found in the review of pull request 256 on VSC-575 and VSC-595, and reproduced 2026-12-30 on a scratch copy of the database with VSC-596. WORKAROUND: run workable-items repair-bodies after such an update, then sync db-to-md again; diff then reports that both are in sync. The tool belongs to the constitution repository, to which this repository never pushes, so the fix has to be made there. ACCEPTANCE: after update --severity and sync db-to-md, diff exits 0 without repair-bodies, and a test of the tool covers it. OWNER: agent, through the constitution repository. Roadmap: VSC-436.
+
+## VSC-598 — Carrier measurement text still names the old constitution pin ac64696d2665 after pull request 259 lands
+
+**Status:** Queued
+**Type:** Task
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: after pull request 259 moves the constitution pin, the measurement text in CLAUDE.md (lines about 32, 271-272 and 278) and in AGENTS.md, QWEN.md and GEMINI.md still names the old pin ac64696d2665. ACCEPTANCE: one lockstep edit of all four carriers (shared region identical, gate C5 green) updates the text to the new pin and re-measured figures, and the gate 0 baseline check is run and recorded. OWNER: agent. Roadmap: VSC-436.
+
+## VSC-599 — Generate host-slice marker TSV and render the hot guides' planned/exists tables with a --check mode
+
+**Status:** Queued
+**Type:** Task
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: generate docs/operator/host-slices.tsv, the host-slice markers, and render the planned/exists tables of the hot guides from it, with a --check mode that fails when a guide table differs from the TSV. Asked for by the flow-tooling author. ACCEPTANCE: the generator writes the TSV and the tables, --check exits 0 on a clean tree and 1 after a table is edited by hand, shown by a recorded negative run. OWNER: agent. Roadmap: VSC-436.
 
