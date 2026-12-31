@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2026-12-29T23:51:02Z
-    Synced-Commit: 191138f3e46a
+    Last-Updated: 2026-12-31T16:30:00Z
+    Synced-Commit: 8dac17adee8a
     Authority-Root: submodules/constitution
 
 
@@ -26,6 +26,8 @@ quoted from `submodules/constitution/Constitution.md`:
 >    any CLI agent.
 > 6. **Document MUST be self-contained.** No hyperlinks to ephemeral
 >    external systems as the only source of truth.
+
+> **2026-12-31 gitlink regression repair (PR #258, branch `task/gitlink-restore-2026-12-31`; Roadmap-Item VSC-436).** Two commits on `main` with the message "Auto-commit <epoch-ms>" were pushed without review: `61b2fd40` (changes only five gitlinks) and `ad477744` (a merge of `61b2fd40` and the reviewed `daaa0023d072`; `git diff daaa0023d072 ad477744` is the same five gitlinks and nothing else, so the carriers, this file, `_content/career`, `.hardcoded-paths-baseline-allow` and `.docs_chain` content it also shows against its first parent is the reviewed #255/#257 content and is kept). The five gitlinks they set were stale checkouts: `job_seeker` 2f6a70be63a7 -> fe990666c588 (1293 commits behind job_seeker main 320efe0655cc), `submodules/constitution` ac64696d2665 -> e74ca256f69f, `vasic.digital` 8d06d21bfcce -> 3d7ccb3d2bb4, `submodules/containers` 39b4865ae717 -> 8d701549b2aa, `milosvasic.ru` 611107dccc9c -> 9b2e7287ad4e. PR #258 (commit `8dac17adee8a`) restores `job_seeker` 2f6a70be63a7 and `submodules/constitution` ac64696d2665 (the operator decided: no job_seeker pointer bump and no constitution bump until after the 0.1.0 tag) and `vasic.digital` 8d06d21bfcce (equals the remote HEAD from `git ls-remote` and the manifest ref), and applies the two bumps the operator approved on 2026-12-30: `submodules/containers` d14b089338dd (ff of 39b4865ae717, 8 ahead / 0 behind) and `milosvasic.ru` 3f908be79556 (site main, ff of 611107dccc9c, 4 ahead / 0 behind). `helix-deps.yaml` refs for `containers` and `milosvasic.ru` moved in the same commit; `scripts/verify-manifest-pins.sh` read 25 MATCH / 0 DRIFT / 0 UNDETERMINED. Cause of the regression: the auto-commit job staged the gitlinks of the operator's primary checkout, whose submodules sat at old commits (the same class as the 2026-11-24 gitlink-revert repair below). Synced-Commit advanced from `191138f3e46a` to `8dac17adee8a`: that commit changed `helix-deps.yaml` without this file, which `continuation-check.sh` C3 reported as DRIFT; this commit supplies the update. Open: the auto-commit job itself is not changed by this PR; a doc or pointer commit still needs the `git diff --raw HEAD~1 HEAD | grep 160000` check before push.
 
 > **2026-12-22 operator decisions: release model (Roadmap-Item VSC-436).** `milosvasic.ru` and `job_seeker` are released SEPARATELY, each with its own version and version codes; an umbrella tag is not a product release identifier, and none is cut now (VSC-408; the operator-named `vasic-1.0.0-dev-0.0.8` is recorded only). Both Android phones stay attached, awake and unlocked until RC 0.0.7 ends. The in-memory live-approval switch stays, docs stay conservative (the system never sends an application). The HelixQA vision test is not required for the dev baseline (stays NOT RUN). Firebase dev distribution is dry-run first, then an explicit operator APPROVE per build. The `jobseeker_firebase_config` pointer is bumped together with the VSC-468 `job_seeker` pin bump after the RC and its tag. VSC-473 deletion is approved; execution is tracked separately and is not claimed here. VSC-433/434 stay open as standing trackers; VSC-464 is armed only after the first Job Seeker dev release; VSC-424 branches are kept; VSC-409 archived under `docs/archive/` (separate PR); VSC-471 exception accepted but the item stays Queued until VSC-446. Record: `docs/governance/OPERATOR-DECISION-RELEASE-MODEL-2026-12-22.md`.
 
