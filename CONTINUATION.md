@@ -559,6 +559,10 @@ deviation is not an override** and must never be written up as one.
 
 ## §3 Active work
 
+## UPDATE 2027-01-01 (tracker closure VSC-605..615; branch `task/vsc-closure-605-615`; VSC-436)
+
+VSC-605, 606, 607, 608, 609, 613 and 615 are closed through the workable-items tool, each pointing at its merged pull request (277, 278, 279, 275, 276, 280, 281) and at `docs/qa/tracker-closure-vsc-605-615-2027-01-01.md`, which `README.md` links (a watched-file change that `scripts/continuation-check.sh` C3 requires to travel with this paragraph). VSC-610, 611, 612 and 614 are untouched.
+
 ## UPDATE 2027-01-01 (vault test counts; branch `task/vsc-607-career-skip-counts`; VSC-436)
 
 Pull request 279 corrects the test counts written in VSC-603 (94 tests in both clones; 89 ran and 5 skipped with the private files, 80 ran and 14 skipped without them: 9 for the absent private `vault.js`, 5 for node/playwright) and links the evidence document `docs/qa/career/vault-test-skip-counts-2027-01-01.md` from `README.md`. This paragraph exists because the README link is a watched-file change that `scripts/continuation-check.sh` (C3) requires to travel with a CONTINUATION.md update.

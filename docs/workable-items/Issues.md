@@ -5768,61 +5768,6 @@ WHAT: test_vault_browser and test_vault_throttle read _layouts/admin_console.htm
 
 WHAT: the child reads ru_maxrss, which the kernel carries across fork and exec, so the reading was the runner's peak (264 MiB against a 250 MiB ceiling; probe: ru_maxrss 314 MiB, VmHWM 13 MiB for the same child). FIX: read VmHWM from /proc/self/status in the child, skip with a reason when unavailable, ceilings unchanged, two tests prove the instrument (no parent inheritance; a real 300 MiB blow-up exceeds the ceiling). Measured 300 slots: 35 MiB. PR 272. ACCEPTANCE: test_vault_stress.py Ran 8 tests OK.
 
-## VSC-605 — The _tools/career unittest suite runs in no gate; only test_cv_md.py is reached (PRs 269-273)
-
-**Status:** Queued
-**Type:** Task
-**Severity:** medium
-**Created-By:** Claude
-**Reproduction:** reproduced-host-fixture — UNREPRODUCED — surface host-only — evidence `docs/qa/spotted-issues-2026-12-31.md` — red-command `git grep -nE 'test_vault|discover -s|_tools/career/test' -- scripts Makefile` — signature `one hit, verify-cv-positions.sh:28` — updated 2027-01-01T10:02:42Z — by `Claude`
-**Investigation:** root-cause-found-with-evidence — root-cause `no gate script invokes the suite; only scripts/verify-cv-positions.sh:28 runs one test file` — evidence `docs/qa/spotted-issues-2026-12-31.md` — updated 2027-01-01T10:02:42Z — by `Claude`
-
-WHAT: scripts/verify-cv-positions.sh:28 runs test_cv_md.py; every other test_*.py under _tools/career (vault, follow-ups, job facts) runs in no registered gate, and a fresh-clone run of the vault tests reports 94 tests, 14 skipped. EVIDENCE STATE: REPRODUCED. ACCEPTANCE: a registered gate runs the suite and reports skips as not-a-pass. OWNER: agent. Roadmap: VSC-436.
-
-## VSC-606 — test_memory_bound_300_slots ceiling is 250 MiB while the measured peak is 35 MiB (VSC-604 follow-up)
-
-**Status:** Queued
-**Type:** Task
-**Severity:** low
-**Created-By:** Claude
-**Reproduction:** reproduced-host-fixture — UNREPRODUCED — surface host-only — evidence `docs/qa/spotted-issues-2026-12-31.md` — red-command `python3 -I -m unittest discover -s _tools/career -p 'test_vault_stress.py' -t . | grep '300 slots'` — signature `300 slots rss=35MiB (ceiling 250)` — updated 2027-01-01T10:02:42Z — by `Claude`
-**Investigation:** not-started — evidence `docs/qa/spotted-issues-2026-12-31.md` — updated 2027-01-01T10:02:47Z — by `Claude`
-
-WHAT: _tools/career/test_vault_stress.py line 35 sets CEILING_RSS_300_SLOTS to 250 MiB; one run printed 35 MiB. A ceiling seven times the peak cannot catch a five-fold regression. EVIDENCE STATE: REPRODUCED for one run; the spread across runs and hosts is INVESTIGATION-NEEDED. ACCEPTANCE: the ceiling is backed by recorded repeated measurements. OWNER: agent. Roadmap: VSC-436.
-
-## VSC-607 — VSC-603 states 5 skipped tests without the private files; a fresh clone reports 14 skipped of 94
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** low
-**Created-By:** Claude
-**Reproduction:** reproduced-host-fixture — UNREPRODUCED — surface host-only — evidence `docs/qa/spotted-issues-2026-12-31.md` — red-command `python3 -I -m unittest discover -s _tools/career -p 'test_vault*.py' -t .` — signature `Ran 94 tests, OK (skipped=14)` — updated 2027-01-01T10:02:42Z — by `Claude`
-**Investigation:** root-cause-found-with-evidence — root-cause `the VSC-603 text conflated the node/playwright skips (5) with the private-file skips (9); both clones run 94 tests` — evidence `docs/qa/career/vault-test-skip-counts-2027-01-01.md` — updated 2027-01-01T14:00:46Z — by `Claude`
-
-WHAT: the VSC-603 description says 89 tests OK with the private files and 5 skipped without. A fresh-clone run reports Ran 94, OK (skipped=14). How many of the 14 are due to the missing private files is UNCONFIRMED (reasons not listed). EVIDENCE STATE: REPRODUCED. ACCEPTANCE: the item text and PR 271 text carry measured counts with the skip reasons. OWNER: agent. Roadmap: VSC-436.
-
-## VSC-608 — continuation-check.sh reports 40 C5 DRIFT rows in a clone where a submodule directory is empty, instead of UNDETERMINED
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** medium
-**Created-By:** Claude
-**Reproduction:** reproduced-host-fixture — UNREPRODUCED — surface host-only — evidence `docs/qa/spotted-issues-2026-12-31.md` — red-command `bash scripts/continuation-check.sh (fresh clone)` — signature `6 PASS, 40 DRIFT, 3 UNDET, rc=1` — updated 2027-01-01T10:02:42Z — by `Claude`
-**Investigation:** root-cause-found-with-evidence — root-cause `scripts/continuation-check.sh lines 460-466 test the parent directory's existence only; an uninitialised submodule is an existing empty directory` — evidence `docs/qa/spotted-issues-2026-12-31.md` — updated 2027-01-01T10:02:42Z — by `Claude`
-
-WHAT: in a fresh clone workshop/ exists but is empty, so scripts/continuation-check.sh names 40 missing entry points as DRIFT and exits 1, while C2 and C8 already report the same uninitialised state as UNDET. EVIDENCE STATE: REPRODUCED, ROOT-CAUSE KNOWN at scripts/continuation-check.sh lines 460-466. ACCEPTANCE: an empty submodule working tree yields UNDET and exit 2, with a case in the paired proof. OWNER: agent. Roadmap: VSC-436.
-
-## VSC-609 — continuation-check.sh C3 lists merge commits as governance commits without CONTINUATION.md
-
-**Status:** Queued
-**Type:** Bug
-**Severity:** low
-**Created-By:** Claude
-**Reproduction:** reproduced-host-fixture — UNREPRODUCED — surface host-only — evidence `docs/qa/spotted-issues-2026-12-31.md` — red-command `git show --name-only --format= <merge commit> on the fixture in the evidence file` — signature `README.md listed, CONTINUATION.md absent` — updated 2027-01-01T10:02:42Z — by `Claude`
-**Investigation:** root-cause-found-with-evidence — root-cause `scripts/continuation-check.sh lines 355-358 read git show --name-only for every commit from git log over the watched paths, merge commits included` — evidence `docs/qa/spotted-issues-2026-12-31.md` — updated 2027-01-01T10:02:42Z — by `Claude`
-
-WHAT: for a merge commit that differs from all parents in a watched file, git show --name-only lists that file and not CONTINUATION.md even when a merged branch commit updated it, so C3 can list the merge as an offender; the workaround has been to move Synced-Commit. Whether a merge of main should count is the policy question. EVIDENCE STATE: REPRODUCED the listing on a throwaway repository; the DRIFT verdict itself was not run on a real history. ACCEPTANCE: the policy is recorded and C3 follows it, with a proof case. OWNER: agent. Roadmap: VSC-436.
-
 ## VSC-610 — verify-upstream-sync.sh exit 1 has one undetermined row that its output does not name
 
 **Status:** Queued
@@ -5856,17 +5801,6 @@ WHAT: _tools/cv_android/build.py:39 sets SITE1 to www.milosvasic.net and build.p
 
 WHAT: the pin adds one more host path to that file, so the counted baseline row (.hardcoded-paths-baseline-allow:28, 9) is short by one; the edit of the row, of docs/zero-gap/guard-waivers.tsv:142 and of the decision record was blocked for agents four times. PR 265 is open and conflicting. EVIDENCE STATE: REPRODUCED (PR state), the count 9 to 10 is the coordinator's record and was not re-measured. ACCEPTANCE: the operator approves or refuses the row; the pin lands or is closed. OWNER: operator. Roadmap: VSC-436.
 
-## VSC-613 — No check that the two tracked CV PDFs match their sources
-
-**Status:** Queued
-**Type:** Task
-**Severity:** medium
-**Created-By:** Claude
-**Reproduction:** reproduced-host-fixture — UNREPRODUCED — surface host-only — evidence `docs/qa/spotted-issues-2026-12-31.md` — red-command `grep -n 'static/cv' _tools/career/check_positions.py` — signature `no match (exit 1)` — updated 2027-01-01T10:02:42Z — by `Claude`
-**Investigation:** not-started — evidence `docs/qa/spotted-issues-2026-12-31.md` — updated 2027-01-01T10:02:42Z — by `Claude`
-
-WHAT: assets/milosvasic.ru/static/cv tracks two PDFs; _tools/career/check_positions.py does not read that path, and commits 62d7a364 and f5aa9164 show they had drifted. Whether a byte comparison is possible is INVESTIGATION-NEEDED. EVIDENCE STATE: REPRODUCED as an absence. ACCEPTANCE: a check fails when a tracked PDF differs from what the sources produce. OWNER: agent. Roadmap: VSC-436.
-
 ## VSC-614 — Question: merge commits of main carry no Roadmap-Item trailer and precheck skips them
 
 **Status:** Queued
@@ -5877,15 +5811,4 @@ WHAT: assets/milosvasic.ru/static/cv tracks two PDFs; _tools/career/check_positi
 **Investigation:** root-cause-found-with-evidence — root-cause `precheck_run.py lines 213-215: nparents > 1 is skipped` — evidence `docs/qa/spotted-issues-2026-12-31.md` — updated 2027-01-01T10:02:42Z — by `Claude`
 
 WHAT: the constitution precheck skips commits with more than one parent (precheck_run.py lines 213-215) and the default merge message of main has no trailer. Whether that meets section 11.4.293 is a policy question. EVIDENCE STATE: ROOT-CAUSE KNOWN for the behaviour. ACCEPTANCE: the policy is recorded. OWNER: operator. Roadmap: VSC-436.
-
-## VSC-615 — agent-admit.sh admits by polling, not in arrival order, so a large memory request can wait behind smaller later ones
-
-**Status:** Queued
-**Type:** Task
-**Severity:** medium
-**Created-By:** Claude
-**Reproduction:** none — UNREPRODUCED — surface host-only — evidence `docs/qa/spotted-issues-2026-12-31.md` — red-command `(none yet: needs two waiters, a large and a small request, under a full budget)` — signature `a later small request is admitted while an earlier large one waits` — updated 2027-01-01T10:02:42Z — by `Claude`
-**Investigation:** root-cause-unconfirmed — root-cause `scripts/agent-admit.sh lines 328-357: independent polling loop under a ledger lock, no ordering (read in the code; effect not run)` — evidence `docs/qa/spotted-issues-2026-12-31.md` — updated 2027-01-01T10:19:46Z — by `Claude`
-
-WHAT: scripts/agent-admit.sh lines 328-357 (the wait loop): each waiter polls every 2 seconds under the ledger lock and is admitted when a slot and the budget fit; there is no queue. EVIDENCE STATE: mechanism READ in the code (no ordering between waiters); that it starves a large request was not run (UNREPRODUCED), so the cause of the reported wait is UNCONFIRMED. The reported DATA7TB script path did not reproduce (the script is tracked here and the checkout is on the root disk). ACCEPTANCE: a recorded run shows or refutes starvation; admission order is stated. OWNER: agent. Roadmap: VSC-436. Related: VSC-484.
 
