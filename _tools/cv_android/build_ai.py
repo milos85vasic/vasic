@@ -20,7 +20,7 @@ OUT_NAME = "Milos_Vasic_CV_AI_Engineer_EN.pdf"
 
 SUMMARY = [
     "AI engineer who builds AI-development systems end to end: multi-provider LLM infrastructure, autonomous agents, "
-    "memory and RAG layers, and the QA and governance that keep them honest. 16+ years of professional engineering "
+    "memory and RAG layers, and the QA and governance that keep them honest. 15+ years of professional engineering "
     "(since 2009) in mobile SDKs, real-time hardware integration and distributed Go backends now converge on one focus: "
     "making autonomous AI development trustworthy at scale.",
     "Architect of fleets, not monoliths: product applications built on dozens of small, decoupled, independently tested "
@@ -28,7 +28,7 @@ SUMMARY = [
     "discipline. A feature is done only when a real user can use it and captured evidence proves it.",
 ]
 METRICS = ("140+ repositories under one constitution  |  43 LLM providers behind one interface  |  "
-           "33 evidence-backed products  |  16+ years")
+           "33 evidence-backed products  |  15+ years")
 
 SKILLS = [
     ("AI and LLM systems", "multi-provider LLM abstraction (43 providers), MCP tool integration, RAG, vector databases "
@@ -146,8 +146,9 @@ def render() -> str:
     o.append(r"\miloskv{M.Sc., Contemporary Information Technologies}{University Singidunum, Belgrade, Serbia, 2014}")
     o.append(r"\miloskv{B.Sc., Informatics and Computing}{University Singidunum, Belgrade, Serbia, 2008}")
     o.append(section("Architecture of the core platforms"))
-    o.append(r"{\small\color{milosmuted}" + t("Diagrams from the product pages at www.milosvasic.net/products/. "
-             "Each platform is open source under the HelixDevelopment organization.") + r"\par}")
+    o.append(r"{\small\color{milosmuted}" + t("Diagrams from the product pages, for example ") + link("milosvasic.ru/products/helixagent.html",
+             "https://milosvasic.ru/products/helixagent.html") + t(". Each platform is open source under the "
+             "HelixDevelopment organization.") + r"\par}")
     def img(n):
         return rf"\includegraphics[width=80mm,alt={{Architecture diagram of {n}}}]{{{(HERE / 'screens_ai' / (n + '.jpg')).as_posix()}}}"
     for a, b, cap in (("helixagent", "helixllm", "HelixAgent ensemble debate flow (left); HelixLLM scored provider fallback chain (right)"),
