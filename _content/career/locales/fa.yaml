@@ -53,6 +53,16 @@ strings:
   area.react-native.title: 'React Native'
   area.web-frontend.tagline: 'TypeScript، React و Angular — سیستم‌های طراحی، دسترس‌پذیری و بودجهٔ کارایی.'
   area.web-frontend.title: 'وب و فرانت‌اند'
+  cl.angle.ai-engineering: "سامانه‌های هوش مصنوعی عملیاتی با رفتار قابل راستی‌آزمایی"
+  cl.angle.android-aosp: "کار روی AOSP، جایی که سخت‌افزار خود الزام است"
+  cl.angle.android-tv: "تجربه‌های Android TV که روی دستگاه‌های واقعی دوام می‌آورند، نه فقط روی شبیه‌ساز"
+  cl.angle.android: "مهندسی Android از مرز SDK تا برنامهٔ منتشرشده"
+  cl.angle.desktop: "محصولات دسکتاپ که منتشر می‌شوند، به‌روز می‌شوند و امضاشده می‌مانند"
+  cl.angle.flutter: "Flutter به‌عنوان سطح SDK، نه فقط ابزار ساخت رابط کاربری"
+  cl.angle.go: "سرویس‌های Go که برای اجرا و بهره‌برداری ساخته شده‌اند، نه صرفاً برای کامپایل"
+  cl.angle.mobile: "یک مهندس که مسئول کل سطح موبایل است"
+  cl.angle.react-native: "React Native در لایهٔ SDK، جایی که پل خودش محصول است"
+  cl.angle.web-frontend: "فرانت‌اندهایی سریع، دسترس‌پذیر و ترجمه‌شده از پایه"
   cl.close.ai-engineering: 'خوشحال می‌شوم این ترکیب را به تیم شما بیاورم.'
   cl.close.android: 'خوشحال می‌شوم این ترکیب را به تیم شما بیاورم.'
   cl.close.android-aosp: 'خوشحال می‌شوم این ترکیب را به تیم شما بیاورم.'

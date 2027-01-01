@@ -56,6 +56,16 @@ strings:
   area.react-native.title: React Native
   area.web-frontend.tagline: TypeScript, React ve Angular — tasarım sistemleri, erişilebilirlik ve performans bütçeleri.
   area.web-frontend.title: Web ve Frontend
+  cl.angle.ai-engineering: "doğrulanabilir davranışa sahip üretim yapay zekâ sistemleri"
+  cl.angle.android-aosp: "donanımın gereksinim olduğu AOSP çalışması"
+  cl.angle.android-tv: "yalnızca emülatörde değil gerçek cihazlarda da ayakta kalan Android TV deneyimleri"
+  cl.angle.android: "SDK sınırından yayınlanan uygulamaya Android mühendisliği"
+  cl.angle.desktop: "yayınlanan, güncellenen ve imzalı kalan masaüstü ürünleri"
+  cl.angle.flutter: "yalnızca UI araç takımı olarak değil, SDK yüzeyi olarak kullanılan Flutter"
+  cl.angle.go: "yalnızca derlenmek için değil, işletilmek için yazılmış Go servisleri"
+  cl.angle.mobile: "tüm mobil yüzeyi tek başına üstlenen bir mühendis"
+  cl.angle.react-native: "köprünün ürünün kendisi olduğu SDK katmanında React Native"
+  cl.angle.web-frontend: "hızlı, erişilebilir ve yapısı gereği baştan çevrilmiş ön yüzler"
   cl.close.ai-engineering: Bu birikimi ekibinize taşıma fırsatını memnuniyetle değerlendiririm.
   cl.close.android: Bu birikimi ekibinize taşıma fırsatını memnuniyetle değerlendiririm.
   cl.close.android-aosp: Bu birikimi ekibinize taşıma fırsatını memnuniyetle değerlendiririm.

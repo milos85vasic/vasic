@@ -53,6 +53,16 @@ strings:
   area.react-native.title: React Native
   area.web-frontend.tagline: TypeScript、React、Angular — デザインシステム、アクセシビリティ、パフォーマンスバジェット。
   area.web-frontend.title: Web・フロントエンド
+  cl.angle.ai-engineering: "検証可能な挙動を持つ本番AIシステム"
+  cl.angle.android-aosp: "ハードウェアが要件となるAOSPの開発"
+  cl.angle.android-tv: "エミュレーターだけでなく実機でも耐えるAndroid TV体験"
+  cl.angle.android: "SDKの境界から出荷アプリまでのAndroidエンジニアリング"
+  cl.angle.desktop: "出荷・更新され、署名が維持されるデスクトップ製品"
+  cl.angle.flutter: "単なるUIツールキットではなく、SDKの接点として使うFlutter"
+  cl.angle.go: "コンパイルが通るだけでなく、運用できるように作られたGoサービス"
+  cl.angle.mobile: "モバイル領域全体を一人で担うエンジニア"
+  cl.angle.react-native: "ブリッジ自体がプロダクトとなるSDK層のReact Native"
+  cl.angle.web-frontend: "高速でアクセシブルで、構造上はじめから翻訳されたフロントエンド"
   cl.close.ai-engineering: こうした強みの組み合わせを貴社のチームで発揮する機会をいただければ幸いです。ご検討のほど、よろしくお願い申し上げます。
   cl.close.android: こうした強みの組み合わせを貴社のチームで発揮する機会をいただければ幸いです。ご検討のほど、よろしくお願い申し上げます。
   cl.close.android-aosp: こうした強みの組み合わせを貴社のチームで発揮する機会をいただければ幸いです。ご検討のほど、よろしくお願い申し上げます。

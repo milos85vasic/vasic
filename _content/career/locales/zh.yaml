@@ -53,6 +53,16 @@ strings:
   area.react-native.title: React Native
   area.web-frontend.tagline: TypeScript、React 与 Angular——设计系统、无障碍与性能预算。
   area.web-frontend.title: Web 前端
+  cl.angle.ai-engineering: "行为可验证的生产级 AI 系统"
+  cl.angle.android-aosp: "以硬件为需求的 AOSP 工作"
+  cl.angle.android-tv: "不只在模拟器上，也能在真实设备上稳定运行的 Android TV 体验"
+  cl.angle.android: "从 SDK 边界到上架应用的 Android 工程"
+  cl.angle.desktop: "可发布、可更新并保持签名的桌面产品"
+  cl.angle.flutter: "把 Flutter 当作 SDK 层来用，而不只是界面工具包"
+  cl.angle.go: "为运维而构建、而不只是能编译的 Go 服务"
+  cl.angle.mobile: "由一名工程师负责整个移动端"
+  cl.angle.react-native: "在 SDK 层使用 React Native，桥接本身就是产品"
+  cl.angle.web-frontend: "速度快、可访问、从构建之初就已翻译的前端"
   cl.close.ai-engineering: 期待有机会将这些经验带入贵团队。
   cl.close.android: 期待有机会将这些经验带入贵团队。
   cl.close.android-aosp: 期待有机会将这些经验带入贵团队。
