@@ -5698,7 +5698,7 @@ WHAT: two gaps found while VSC-575 was fixed (pull request 254). (1) scripts/pre
 
 WHAT: workable-items update --severity changes the severity column, but the stored body of the item keeps the old **Severity:** line. sync db-to-md prints the new value, so the Markdown looks right, while workable-items diff exits 1 with body differs. Found in the review of pull request 256 on VSC-575 and VSC-595, and reproduced 2026-12-30 on a scratch copy of the database with VSC-596. WORKAROUND: run workable-items repair-bodies after such an update, then sync db-to-md again; diff then reports that both are in sync. The tool belongs to the constitution repository, to which this repository never pushes, so the fix has to be made there. ACCEPTANCE: after update --severity and sync db-to-md, diff exits 0 without repair-bodies, and a test of the tool covers it. OWNER: agent, through the constitution repository. Roadmap: VSC-436.
 
-## VSC-598 — Carrier measurement text still names the old constitution pin ac64696d2665 after pull request 259 lands
+## VSC-598 — Carrier measurement text still names the old constitution pin ac64696d2665 after the pin bump (pull request 265, replaced 259) lands
 
 **Status:** Queued
 **Type:** Task
@@ -5706,7 +5706,7 @@ WHAT: workable-items update --severity changes the severity column, but the stor
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: after pull request 259 moves the constitution pin, the measurement text in CLAUDE.md (lines about 32, 271-272 and 278) and in AGENTS.md, QWEN.md and GEMINI.md still names the old pin ac64696d2665. ACCEPTANCE: one lockstep edit of all four carriers (shared region identical, gate C5 green) updates the text to the new pin and re-measured figures, and the gate 0 baseline check is run and recorded. OWNER: agent. Roadmap: VSC-436.
+WHAT: pull request 259 was replaced by pull request 265 (chore(constitution): pin fbf8326a506e, ff-only), which is parked on a gate 0 baseline decision at this writing, so the pin has not moved on main yet. Once it moves the pin, the measurement text in CLAUDE.md (lines about 32, 271-272 and 278) and in AGENTS.md, QWEN.md and GEMINI.md still names the old pin ac64696d2665. ACCEPTANCE: one lockstep edit of all four carriers (shared region identical, gate C5 green) updates the text to the new pin and re-measured figures, and the gate 0 baseline check is run and recorded. OWNER: agent. Roadmap: VSC-436.
 
 ## VSC-599 — Generate host-slice marker TSV and render the hot guides' planned/exists tables with a --check mode
 
