@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Revision** | 1 |
+| **Revision** | 2 (2027-01-01) |
 | **Feature Branch** | `029-site-admin-editor` (planning branch `task/spec-029-site-admin-editor`) |
-| **Created** | 2026-12-31 |
+| **Created** | 2026-12-31 (revised 2027-01-01) |
 | **Status** | Draft for review (spec and tasks only; NO code, NO plan, NO ingress, NO change to the live site) |
 | **Roadmap-Item** | `VSC-436` |
 | **Release** | Ships AFTER 0.1.0, as 0.2.0 or the next release the operator names; nothing here enters 0.1.0 |
@@ -59,7 +59,7 @@
 * **FR-015**: Withdrawing the public CV and cover-letter downloads and the public cover-letter page (D4) is a SEPARATE pull request against the site repository, opened only after the admin service passes its live gates and the admin can export every file the public site offered today; the PR names every removed path. Git history keeps the old files; this spec does not claim they are erased.
 * **FR-016**: The service MUST serve HTTP/3 and Brotli.
 * **FR-017**: The cover-letter page of milosvasic.ru MUST be visible to the logged-in admin only; an anonymous or non-admin request to it MUST receive no cover-letter content. The page and the PDF of FR-011 share one source.
-* **FR-018**: The admin MUST be able to view and edit everything editable on the site (every CV and cover-letter position, date, description, block and language, and every setting the service holds); a test MUST fail when an editable object class has no admin read route and no admin write route. Write routes MUST NOT accept state-transition fields and MUST NOT change the listener, authentication policy, session limits or publish target; an edit after a publish pull request is opened MUST make that pull request stale and re-publishable only by a new explicit publish.
+* **FR-018**: The admin MUST be able to view and edit everything editable on the site (every CV and cover-letter position, date, description, block and language, and every setting the service holds); a test MUST fail when an editable object class has no admin read route and no admin write route. Write routes MUST NOT accept state-transition fields and MUST NOT change the listener, authentication policy, session limits or publish target; an edit after a publish pull request is opened MUST make that pull request stale and re-publishable only by a new explicit publish. **Role edits are bounded:** wherever the service lets the admin edit users or roles, an `admin` or `owner` session MUST be refused (named error, audit row) when it grants the `member` role or any of the permissions approve, assert-fact, live mode, handoff or send to any account including `milosvasic`; a test MUST fail when that refusal is missing (the matching job_seeker rule is FR-416 and SC-317 of `specs/003-admin-cv-editor` in the private job_seeker repository).
 * **FR-019**: The CV PDF and the cover-letter PDF MUST each be downloadable by the admin, for the current and any past revision, in every language (FR-010).
 * **FR-020**: The service MUST contain no code path that sends or submits a job application, and no feature of this spec may add one.
 

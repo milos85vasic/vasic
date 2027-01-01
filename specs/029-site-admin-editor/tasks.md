@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Revision** | 1 |
+| **Revision** | 2 (2027-01-01) |
 | **Epic** | `VSC-436`. Spec `specs/029-site-admin-editor/spec.md` |
 | **Rule** | Ships AFTER 0.1.0 (0.2.0 or next). Test tasks first (section 11.4.224); one PR per task with one `Roadmap-Item: VSC-436`; no task touches `.github/workflows/pages.yml`, `workshop`, `ai_interviewing`, `monetization` or any gitlink. |
 
