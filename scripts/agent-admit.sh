@@ -283,7 +283,40 @@ is_admitted() {
     return 0
 }
 
+# ---- arrival-order queue (VSC-615) ----------------------------------------------------------------
+# Before this, every waiter polled on its own and whoever polled first after a release took the slot, so
+# admission was not in arrival order: measured 2027-01-01, six equal requests queued behind one holder were
+# started in the order w2 w5 w3 w6 w1 w4 (the oldest, w1, fifth), and a small request could overtake a large
+# one for its whole --wait. Each waiter now takes a numbered ticket under the ledger lock and may pick a slot
+# only while its ticket is the lowest LIVE one. Strict order: a large head waiting for memory holds the queue
+# until it is admitted or its --wait ends, which is the price of it not being starved.
+TICKET=''
+ticket_take() { # under the ledger lock: number the new ticket
+    local q="$SLOTS_DIR/queue" n
+    mkdir -p -- "$q" 2>/dev/null || return 1
+    n=$(cat "$q/.seq" 2>/dev/null); n=$(( ${n:-0} + 1 ))
+    printf '%s\n' "$n" >"$q/.seq" || return 1
+    TICKET="$q/$(printf '%012d' "$n")-$$"
+    printf 'pid=%s\nboot=%s\ntag=%s\n' "$$" "$(boot_id)" "$tag" >"$TICKET" || return 1
+}
+ticket_live() { # $1 = ticket file: is its owner an agent-admit process of this boot?
+    local f="$1" pid b
+    pid=$(sed -n 's/^pid=//p' "$f" 2>/dev/null); b=$(sed -n 's/^boot=//p' "$f" 2>/dev/null)
+    [ -n "$pid" ] && [ "$b" = "$(boot_id)" ] && [ -r "/proc/$pid/cmdline" ] && tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null | grep -q 'agent-admit'
+}
+ticket_is_head() { # under the ledger lock: drop dead tickets, then is mine the lowest?
+    local f
+    for f in "$SLOTS_DIR/queue"/[0-9]*; do
+        [ -e "$f" ] || continue
+        if ticket_live "$f"; then [ "$f" = "$TICKET" ]; return; fi
+        rm -f -- "$f"
+    done
+    return 1
+}
+ticket_drop() { [ -n "$TICKET" ] && rm -f -- "$TICKET"; TICKET=''; }
+
 refuse() { # $1 = 1 refused | 2 undet; maps under --verdict3
+    ticket_drop
     if [ "$VERDICT3" -eq 1 ]; then say "VERDICT=$([ "$1" -eq 1 ] && echo refused || echo undetermined) -> rc 2 (never a pass)"; exit 2; fi
     exit "$1"
 }
@@ -325,10 +358,22 @@ admit_and_run() {
     fi
     local deadline=$(( $(date +%s) + wait )) i fd='' slot='' lfd
     exec {lfd}>>"$SLOTS_DIR/ledger.lock" || { say "CANNOT DETERMINE: cannot open $SLOTS_DIR/ledger.lock"; refuse 2; }
+    trap 'ticket_drop' EXIT; trap 'exit 143' TERM; trap 'exit 130' INT   # a waiter that dies leaves no ticket (SIGKILL: swept as dead)
     while :; do
         # Slot pick, budget sum and holder record are one step under the ledger lock (held for milliseconds).
         flock -w 5 "$lfd" || { say "CANNOT DETERMINE: $SLOTS_DIR/ledger.lock stayed locked for 5s"; refuse 2; }
         slot=''; held=''
+        if [ -z "$TICKET" ]; then   # first pass: number the ticket under this same lock
+            ticket_take || { flock -u "$lfd"; say "CANNOT DETERMINE: cannot write a queue ticket under $SLOTS_DIR/queue"; refuse 2; }
+        fi
+        if ! ticket_is_head; then
+            flock -u "$lfd"
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+                say "REFUSED: metric=slots — waited ${wait}s in arrival order behind older request(s) (tag=$tag); run it in a later wave"
+                refuse 1
+            fi
+            sleep 2; continue
+        fi
         for ((i = 0; i < slots; i++)); do
             # Slot files are ephemeral state: after a reboot no lock is held and every file is free again.
             # A stale file left unwritable (e.g. mode 000) is repaired once; only a second failure is rc 2.
@@ -355,6 +400,7 @@ admit_and_run() {
         fi
         sleep 2
     done
+    ticket_drop; trap - EXIT TERM INT   # admitted: the queue entry is spent (the ledger lock is still held)
     chmod 600 -- "$slot" 2>/dev/null || true
     # holder record for the nesting check and the budget (the lock is on the fd; this rewrite does not drop it)
     printf 'pid=%s\nboot=%s\ntag=%s\nstarted=%s\nmem=%s\n' "$$" "$(boot_id)" "$tag" "$(date -Is)" "$want" >"$slot" 2>/dev/null \
@@ -567,6 +613,19 @@ prove() {
     # A31 --check reports the budget and what is claimed
     hold c1 -m 8G; out=$(A --check 2>&1); rc=$?; drop c1
     [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q 'admitted_mem=8.00 GiB budget=12.70 GiB free=4.70 GiB' && ok "A31 --check prints 8.00 of 12.70 GiB claimed" || bad "A31 rc=$rc out=$out"
+    # A32 admission is in arrival order: six equal requests queued behind one holder start as q1..q6 (VSC-615;
+    # measured before the queue, against the same single slot: q2 q5 q3 q6 q1 q4)
+    fifo_run() { # $1 = script to run -> the order the six waiters started in
+        local k w; rm -f "$T/fifo.order"; hold f0 --slots 1 -m 1G
+        for k in 1 2 3 4 5 6; do
+            AGENT_SCRATCH_ROOT="$T/scr" AGENT_ADMIT_PSI_FILE="$T/psi" AGENT_ADMIT_CGROUP="$T/cg" AGENT_ADMIT_TMPFS="$T/absent-mount" \
+              AGENT_ADMIT_MEMINFO="$T/meminfo" AGENT_ADMIT_NPROC_LIMIT=10000 AGENT_ADMIT_THREADS_LIVE=100 AGENT_ADMIT_BOUNDED_RUN="$T/fake-br" \
+              AGENT_ADMIT_BOOT_ID_FILE="$T/bootid" bash "$1" --slots 1 --wait 60 -m 1G --tag "q$k" -- bash -c "echo q$k >>'$T/fifo.order'" >/dev/null 2>&1 &
+            sleep 0.7
+        done
+        touch "$T/go-f0"; wait; tr '\n' ' ' <"$T/fifo.order"; }
+    local o32; o32=$(fifo_run "$SELF")
+    [ "$o32" = "q1 q2 q3 q4 q5 q6 " ] && ok "A32 six queued requests start in arrival order (q1..q6)" || bad "A32 order=$o32"
     # W1-W3 wiring: each heavy entry point turns an admission refusal into rc 2 (never a pass, never a finding)
     psi 40
     local E=(AGENT_SCRATCH_ROOT="$T/scr" AGENT_ADMIT_PSI_FILE="$T/psi" AGENT_ADMIT_CGROUP="$T/cg" AGENT_ADMIT_TMPFS="$T/absent-mount" AGENT_ADMIT_MEMINFO="$T/meminfo" AGENT_ADMIT_NPROC_LIMIT=10000 AGENT_ADMIT_THREADS_LIVE=100 AGENT_ADMIT_BOUNDED_RUN="$T/fake-br" AGENT_ADMIT_WAIT=0)
@@ -673,6 +732,10 @@ sys.exit(3) if o not in s else open(sys.argv[4],"w").write(s.replace(o,n,1))' "$
     mut m16 'flock -w 5 "$lfd" ||' 'true ||'
     rc=$(SCRIPT="$T/m16.sh" ledger_busy)
     [ "$rc" = 0 ] && ok "M16 a mutant that skips the ledger lock admits during another sum (A30 would FAIL)" || bad "M16 rc=$rc"
+    # M18 ticket order ignored => A32's six waiters no longer start in arrival order
+    mut m18 '        if ! ticket_is_head; then' '        if false; then'
+    o18=$(fifo_run "$T/m18.sh")
+    [ "$o18" != "q1 q2 q3 q4 q5 q6 " ] && ok "M18 a mutant that ignores the queue starts them out of order: $o18(A32 would FAIL)" || bad "M18 order stayed $o18"
     # M17 ceiling loosened to 100% => A24's 13G is admitted
     mut m17 'MEM_PCT=60 ' 'MEM_PCT=100 '
     SCRIPT="$T/m17.sh" A -m 13G -- true 2>/dev/null; rc=$?
