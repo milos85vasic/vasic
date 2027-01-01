@@ -28,7 +28,7 @@ note: Skills and projects are evidence-based (repository READMEs + analysis). Ex
 
 ## Özet
 
-Uçtan uca AI geliştirme sistemleri inşa eden bir AI/yazılım mühendisi — çoklu sağlayıcı LLM altyapısından otonom ajanlara ve bunları güvenilir kılan QA ve yönetişim katmanlarına kadar. Demo sunmuyorum; platform teslim ediyorum. 16 yılı aşkın profesyonel mühendislik deneyimim (2009’dan bu yana) mobil SDK’lar, gerçek zamanlı donanım entegrasyonları ve dağıtık arka uç sistemleri üzerineydi; şimdi tüm bu birikim tek bir odak noktasında buluşuyor: otonom AI geliştirmeyi ölçekte güvenilir kılmak.
+Uçtan uca AI geliştirme sistemleri inşa eden bir AI/yazılım mühendisi — çoklu sağlayıcı LLM altyapısından otonom ajanlara ve bunları güvenilir kılan QA ve yönetişim katmanlarına kadar. Demo sunmuyorum; platform teslim ediyorum. 15 yılı aşkın profesyonel mühendislik deneyimim (2009’dan bu yana) mobil SDK’lar, gerçek zamanlı donanım entegrasyonları ve dağıtık arka uç sistemleri üzerineydi; şimdi tüm bu birikim tek bir odak noktasında buluşuyor: otonom AI geliştirmeyi ölçekte güvenilir kılmak.
 
 Monolitler değil, filolar tasarlıyorum — düzinelerce küçük, birbirinden bağımsız, ayrı ayrı test edilmiş modül üzerine kurulu büyük ürün uygulamaları. Her bir modül, ortak bir mühendislik Constitution’ini devralır ve sahtekârlığa karşı korumalı, kanıta dayalı bir QA disipliniyle doğrulanır. Ana dilim Go; Kotlin/KMP, TypeScript/React, Python, Swift ve Shell dillerini de kullanıyorum. Mekanik olarak uygulanan temel ilkem şu: bir özellik, ancak gerçek bir kullanıcı tarafından kullanılabildiğinde ve bunun kanıtı yakalandığında tamamlanmış sayılır.
 

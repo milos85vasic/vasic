@@ -67,7 +67,7 @@ def section(title: str) -> str:
 # --------------------------------------------------------------------------- #
 
 SUMMARY = [
-    "Senior Android engineer with 16+ years of professional software engineering (since 2009): native Android in "
+    "Senior Android engineer with 15+ years of professional software engineering (since 2009): native Android in "
     "Kotlin and Java, Android 15 AOSP custom operating systems, mobile SDKs, real-time hardware integration over Bluetooth and Wi-Fi, and consumer apps "
     "published on Google Play for Swiss and Serbian clients. Extends from mobile into full-stack delivery: Go, "
     "Spring Boot, Python and Ruby on Rails backends, React/Angular/TypeScript web clients, PostgreSQL and Docker.",
