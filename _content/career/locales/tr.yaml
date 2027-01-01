@@ -243,7 +243,7 @@ strings:
   skills.frontend: Frontend ve masaüstü
   skills.infra: Altyapı ve DevOps
   skills.languages: Diller
-  summary.body: '16 yılı aşkın profesyonel mühendislik deneyimim — mobil SDK''lar, gerçek zamanlı donanım entegrasyonu ve dağıtık backend''ler — şimdi tek bir odakta buluşuyor: otonom yapay zekâ geliştirmeyi
+  summary.body: '15 yılı aşkın profesyonel mühendislik deneyimim — mobil SDK''lar, gerçek zamanlı donanım entegrasyonu ve dağıtık backend''ler — şimdi tek bir odakta buluşuyor: otonom yapay zekâ geliştirmeyi
     ölçekte güvenilir kılmak. Monolit değil, filo tasarlarım: onlarca küçük, birbirinden ayrık, bağımsız test edilen modülün üzerinde yükselen büyük ürün uygulamaları; her biri ortak bir mühendislik Anayasası''nı
     miras alır ve anti-bluff, kanıta dayalı bir QA disiplini ile doğrulanır.'
   summary.lead: Yapay zekâ geliştirme sistemlerini baştan sona inşa eden bir yapay zekâ/yazılım mühendisi — çok sağlayıcılı LLM altyapısı ve otonom ajanlardan, bunları dürüst tutan QA ve yönetişim katmanlarına

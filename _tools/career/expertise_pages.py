@@ -67,7 +67,7 @@ HUB_EN: dict[str, str] = {
     "eyebrow": "10 technology areas — 15 languages",
     "title": "Expertise",
     "lede": "Verified career paths by technology area — ",
-    "stat_label": "15 languages · 10 areas · 16 years shipping",
+    "stat_label": "15 languages · 10 areas · 15 years shipping",
 }
 
 
@@ -320,7 +320,7 @@ PERSON_NAME = "Miloš Vasić"
 PERSON_JOB_TITLE = "AI Engineer — LLM infrastructure, autonomous agents, and the governance that makes them trustworthy"
 PERSON_DESCRIPTION = (
     "AI engineer building verifiable AI-development systems: autonomous coding agents, "
-    "LLM orchestration, and constitution-governed tooling. 16+ years shipping production "
+    "LLM orchestration, and constitution-governed tooling. 15+ years shipping production "
     "software across mobile SDKs, real-time hardware integration, and distributed backends."
 )
 
@@ -874,7 +874,7 @@ def generate() -> dict[str, str]:
         docs[a.id] = resolve.resolve(m, a.id, "en", kind="cv", epoch=EPOCH)
         cover_docs[a.id] = resolve.resolve(m, a.id, "en", kind="cover", epoch=EPOCH)
     years_experience = int(
-        m.profile.raw.get("identity", {}).get("years_experience", 16) or 16
+        m.profile.raw.get("identity", {}).get("years_experience", 15) or 15
     )
 
     loc_narrative = _load_loc_narrative()
