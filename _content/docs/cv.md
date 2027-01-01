@@ -28,7 +28,7 @@ note: Skills and projects are evidence-based (repository READMEs + analysis). Ex
 
 ## Summary
 
-AI/software engineer who builds AI-development systems end to end — from multi-provider LLM infrastructure and autonomous agents to the QA and governance layers that keep them honest. I don't ship demos; I ship platforms. Over 16 years of professional engineering (since 2009) across mobile SDKs, real-time hardware integration, and distributed backends now converge on one focus: making autonomous AI development trustworthy at scale.
+AI/software engineer who builds AI-development systems end to end — from multi-provider LLM infrastructure and autonomous agents to the QA and governance layers that keep them honest. I don't ship demos; I ship platforms. Over 15 years of professional engineering (since 2009) across mobile SDKs, real-time hardware integration, and distributed backends now converge on one focus: making autonomous AI development trustworthy at scale.
 
 I architect fleets, not monoliths — large product applications standing on dozens of small, decoupled, independently-tested modules, every one of them inheriting a shared engineering Constitution and verified by an anti-bluff, evidence-gated QA discipline. Primary language Go, with Kotlin/KMP, TypeScript/React, Python, Swift, and Shell. Guiding principle, enforced mechanically rather than merely stated: a feature is done only when a real user can use it and there is captured evidence to prove it.
 
