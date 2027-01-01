@@ -14,14 +14,21 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from career import vault  # noqa: E402
+from career import private_site, vault  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 PW_LIB = HERE.parents[1] / "_tests" / "node_modules" / "playwright-core"
+# The console page, its layout and scripts are operator-private (git-ignored in milosvasic.ru); the tests use the
+# copies in submodules/_private when present and otherwise SKIP with this reason -- a skip is not a pass.
+CONSOLE_FILES = ("_layouts/admin_console.html", "admin/console.html", "assets/js/vault.js",
+                 "assets/js/vault-console.js", "assets/css/admin-console.css")
+HAVE_CONSOLE = not private_site.missing(*CONSOLE_FILES)
+SKIP_CONSOLE = private_site.missing_reason(*private_site.missing(*CONSOLE_FILES)) if not HAVE_CONSOLE else ""
 
 
 @unittest.skipUnless(shutil.which("node") and PW_LIB.is_dir(),
                      "node/playwright missing -- browser proof CANNOT run (not a pass)")
+@unittest.skipUnless(HAVE_CONSOLE, SKIP_CONSOLE)
 class Browser(unittest.TestCase):
     def test_console_unlock_and_download(self):
         letters = "abcdefghijklmnopqrstuvwxyz"

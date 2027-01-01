@@ -1,7 +1,7 @@
 // Review-finding tests for vault.js: size limits on bytes actually read; every slot record validated in openVault.
 // Usage: node test_vault_review.js   (self-contained: builds a vault with node:crypto; exit 1 on any failure)
 const crypto = require("crypto");
-const V = require("../../milosvasic.ru/assets/js/vault.js");
+const V = require(require("./private_site.js").need("assets/js/vault.js"));
 const results = [];
 const rec = (n, ok, d) => { results.push(ok); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " :: " + d : "")); };
 

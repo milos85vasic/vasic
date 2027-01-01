@@ -1,7 +1,7 @@
 // DOM-stub tests for vault-console.js lifecycle: per-operation abort controllers + generation counter.
 // Usage: node test_vault_console.js   (no browser needed; exit 1 on failure)
 const fs = require("fs"), path = require("path"), vm = require("vm");
-const SRC = fs.readFileSync(path.join(__dirname, "../../milosvasic.ru/assets/js/vault-console.js"), "utf8");
+const SRC = fs.readFileSync(require("./private_site.js").need("assets/js/vault-console.js"), "utf8");
 const results = [];
 const rec = (n, ok, d) => { results.push(ok); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " :: " + d : "")); };
 const tick = () => new Promise((r) => setImmediate(r));

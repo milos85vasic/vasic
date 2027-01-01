@@ -2,7 +2,7 @@
 // env: VAULT_DIR, VAULT_PW, EXPECT (json file: {slot: sha256hex}), VECTOR (json: {aad_inputs..., aad})
 // Prints one JSON object {results:[{name,ok,detail}]}; exit 0 always (Python judges).
 const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto");
-const V = require("../../milosvasic.ru/assets/js/vault.js");
+const V = require(require("./private_site.js").need("assets/js/vault.js"));
 const dir = process.env.VAULT_DIR, pw = process.env.VAULT_PW;
 const expect = JSON.parse(fs.readFileSync(process.env.EXPECT, "utf8"));
 const vector = JSON.parse(fs.readFileSync(process.env.VECTOR, "utf8"));

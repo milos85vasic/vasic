@@ -1,7 +1,7 @@
 // Batch helper for test_vault_fuzz.py (ONE node invocation for many cases).
 // argv[2]: json file {mode:"aad"|"canon"|"vault", ...}.  Prints one JSON object to stdout.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
-const V = require("../../milosvasic.ru/assets/js/vault.js");
+const V = require(require("./private_site.js").need("assets/js/vault.js"));
 const job = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const sha = (ab) => crypto.createHash("sha256").update(Buffer.from(ab)).digest("hex");
 (async () => {
