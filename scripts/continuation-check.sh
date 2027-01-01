@@ -242,6 +242,38 @@ if [[ "$MODE" == "prove" ]]; then
     c5_case "C5 uninit submodule is UNDET"      no  no  UNDET "submodule 'sub' is not initialised"
     c5_case "C5 init submodule, script gone"    yes no  DRIFT "sub/scripts/x.sh"
     c5_case "C5 init submodule, script present" yes yes PASS  "1 repo-internal"
+
+    # ---- C3 merge commits (VSC-609; real clean-merge history in a fixture repo) ----
+    printf '\n%s=== C3 merge commits ===%s\n' "$B" "$N"
+    c3_case() {                        # name | side commit updates doc (yes|no) | expect DRIFT|PASS | needle
+        local name="$1" w="$2" want="$3" needle="$4" d out line e
+        d="$(mktemp -d)"; e=(-c user.name=t -c user.email=t@t)
+        git -C "$d" init -q -b main 2>/dev/null
+        seq 1 40 | sed 's/^/line /' > "$d/CLAUDE.md"
+        git -C "$d" add -A; git "${e[@]}" -C "$d" commit -qm base
+        { printf 'Last-Updated: 2027-01-01T00:00:00Z\nSynced-Commit: %s\n' "$(git -C "$d" rev-parse HEAD)"
+          seq 1 30 | sed 's/^/doc /'; } > "$d/CONTINUATION.md"
+        git -C "$d" add -A; git "${e[@]}" -C "$d" commit -qm doc
+        git -C "$d" checkout -q -b side 2>/dev/null
+        sed -i.bak '2s/.*/side edit/' "$d/CLAUDE.md"
+        [[ "$w" == yes ]] && sed -i.bak '3s/.*/same note/' "$d/CONTINUATION.md"
+        rm -f "$d"/*.bak; git "${e[@]}" -C "$d" commit -qam side
+        git -C "$d" checkout -q main
+        sed -i.bak '38s/.*/main edit/' "$d/CLAUDE.md"; sed -i.bak '3s/.*/same note/' "$d/CONTINUATION.md"
+        rm -f "$d"/*.bak; git "${e[@]}" -C "$d" commit -qam mainedit
+        git "${e[@]}" -C "$d" merge -q --no-ff side -m merge >/dev/null 2>&1
+        out="$(bash "${BASH_SOURCE[0]}" "$d" 2>&1)"
+        line="$(grep -F -A3 '[C3]' <<<"$out" | head -n4)"
+        rm -rf "$d"
+        if [[ "$line" == *"$want"* ]] && grep -qF -- "$needle" <<<"$line" && { [[ "$want" == DRIFT ]] || ! grep -q ' merge ->' <<<"$line"; }; then
+            printf '%sPROOF OK%s   %-34s C3 %s, named: %s\n' "$G" "$N" "$name" "$want" "$needle"
+        else
+            printf '%sPROOF FAIL%s %-34s wanted C3 %s + %s, got: %s\n' "$R" "$N" "$name" "$want" "$needle" "${line:-<no C3 line>}"
+            fails=$((fails+1))
+        fi
+    }
+    c3_case "C3 merge carrying doc update" yes PASS  "no unsynced governance commit"
+    c3_case "C3 side commit lacks doc update" no DRIFT " side -> CLAUDE.md"
     printf '\n%s=== rc=2 branch (could not determine) ===%s\n' "$B" "$N"
     # A STRUCTURALLY VALID document in an environment that cannot answer:
     # no git repository, no carriers, no constitution, no gate runner. Drift
@@ -367,6 +399,30 @@ else
     if [[ ${#WATCHED[@]} -eq 0 ]]; then
         undet C3 "none of the watched governance files exist — nothing to measure."
     else
+    # VSC-609: `git show --name-only` on a MERGE prints only the combined diff
+    # (paths differing from EVERY parent), so a CONTINUATION.md update that one
+    # side of the merge already carried — or that both sides carried identically
+    # — is invisible and the merge is falsely accused. For a merge, the question
+    # is "did the merge bring in a CONTINUATION.md update?": any commit in
+    # `<first-parent>..<merge>` touching it (`--full-history`: default history
+    # simplification prunes the side that is TREESAME, which is the bug) says yes,
+    # and the paths it changed are read against the first parent.
+    commit_paths() {
+        if [[ "$(git -C "$ROOT" rev-list --parents -n1 "$1" 2>/dev/null | wc -w)" -gt 2 ]]; then
+            git -C "$ROOT" diff --name-only "$1^1" "$1" 2>/dev/null
+        else
+            git -C "$ROOT" show --name-only --format= "$1" 2>/dev/null
+        fi
+    }
+    commit_updates_doc() {
+        if [[ "$(git -C "$ROOT" rev-list --parents -n1 "$1" 2>/dev/null | wc -w)" -gt 2 ]]; then
+            [[ -n "$(git -C "$ROOT" rev-list -n1 --full-history --no-merges "$1^1..$1" -- CONTINUATION.md 2>/dev/null)" ]] ||
+                grep -qx 'CONTINUATION.md' <<<"$(git -C "$ROOT" show --name-only --format= "$1" 2>/dev/null)"
+        else
+            # <<< of a captured string, not a pipe: see the SIGPIPE note below.
+            grep -qx 'CONTINUATION.md' <<<"$(commit_paths "$1")"
+        fi
+    }
         offenders=""
         while read -r c; do
             [[ -n "$c" ]] || continue
@@ -376,8 +432,8 @@ else
             # update CONTINUATION.md as a §12.10 protection-2 offender. A false
             # accusation, not a missed finding. Same reproduction: commit
             # 12ecc0bc, 57,755 bytes after the match.
-            if ! grep -qx 'CONTINUATION.md' <<<"$(git -C "$ROOT" show --name-only --format= "$c" 2>/dev/null)"; then
-                touched="$(git -C "$ROOT" show --name-only --format= "$c" 2>/dev/null | grep -Fx -f <(printf '%s\n' "${WATCHED[@]}") | tr '\n' ' ')"
+            if ! commit_updates_doc "$c"; then
+                touched="$(commit_paths "$c" | grep -Fx -f <(printf '%s\n' "${WATCHED[@]}") | tr '\n' ' ')"
                 offenders+="    ${c:0:12} $(git -C "$ROOT" log -1 --format=%s "$c" 2>/dev/null) -> ${touched}"$'\n'
             fi
         done < <(git -C "$ROOT" log --format=%H "${SYNCED}..HEAD" -- "${WATCHED[@]}" 2>/dev/null)
