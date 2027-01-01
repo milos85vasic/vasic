@@ -2,9 +2,31 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2027-01-01T15:50:00Z
+    Last-Updated: 2027-01-01T16:10:00Z
     Synced-Commit: 83c893ca0272
     Authority-Root: submodules/constitution
+
+
+## RESUME — read this first when the operator types only "continue"
+
+After a system reinstall the operator clones every repository fresh and starts a
+Claude Code session in this umbrella checkout with the single prompt
+`continue`. The durable handoff is NOT in this public repository: it lives in
+the PRIVATE repository `vasic-digital/job_seeker` under
+`evidence/handoff/2027-01-01/` (pointer only; nothing from it is copied here).
+
+1. Read `evidence/handoff/2027-01-01/RESTORE.md` and
+   `handoff/CONTINUE-2027-01-01.md` in that private repository (a submodule
+   checkout at `job_seeker/`, or `gh repo clone vasic-digital/job_seeker`, or
+   `gh api`, with the operator's own `gh` login).
+2. Restore the Claude memory and the handoff directory exactly as
+   `RESTORE.md` says.
+3. Re-verify the pull-request, `main` and mirror state with `gh` and
+   `git ls-remote` before acting; treat the handoff text as a claim, not a
+   fact.
+4. Obey the standing rules: never use sudo, never force-push, never merge your
+   own pull requests, never tag without the operator's approval.
+5. Then continue with the rest of this document (§0 and §3).
 
 
 This file is the single canonical handoff document mandated by **Constitution

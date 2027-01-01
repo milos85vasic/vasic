@@ -224,7 +224,8 @@ smaller of RAM and the `app.slice` limit. On this host (measured 2026-12-26): RA
 | 8G + 6G | 14 GiB | the second is BLOCKED (rc 2) after `--wait`; a job above the whole budget is BLOCKED at once |
 
 Pre-push gate 6, `zero-gap-verify` and the content-boundary scan ask for their former 6G explicitly; gate 1 uses 4G (peak 0.45
-GiB on a cold cache). `bash scripts/agent-admit.sh --check` prints what is claimed and free. There is no queue, and the budget
+GiB on a cold cache). `bash scripts/agent-admit.sh --check` prints what is claimed and free. Waiters are admitted in arrival order (a numbered ticket per waiter; a large request at the head holds
+younger ones until it is admitted or its `--wait` ends), and the budget
 is cooperative: older copies, environment overrides, another scratch root and a SIGKILLed `agent-admit` escape it (HONEST
 LIMITS in the script). Never set those overrides to get a job admitted.
 

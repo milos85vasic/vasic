@@ -218,6 +218,62 @@ if [[ "$MODE" == "prove" ]]; then
     c7_case "C7c single-char missing"      "E 0 1"     "E 1"       DRIFT "gate '0'"
     c7_case "C7d lowercase/3-char/empty ignored" "E 0" "E 0 z0 ZZ0 q"  PASS "E 0"
     c7_case "C7d 3-char is not a gate"     "E 0"       "E 0 ZZ0"   PASS "2 gate"
+    # ---- C5 uninitialised gitlink (VSC-608; fixture repos, live document untouched) ----
+    printf '\n%s=== C5 uninitialised submodule ===%s\n' "$B" "$N"
+    c5_case() {                        # name | init(yes|no) | script exists(yes|no) | expect tag | needle
+        local name="$1" init="$2" have="$3" want="$4" needle="$5" d out line
+        d="$(mktemp -d)"
+        git -C "$d" init -q 2>/dev/null
+        git -C "$d" update-index --add --cacheinfo 160000,1111111111111111111111111111111111111111,sub 2>/dev/null
+        mkdir -p "$d/sub"
+        [[ "$init" == yes ]] && : > "$d/sub/.git"
+        [[ "$have" == yes ]] && { mkdir -p "$d/sub/scripts"; echo 'echo ok' > "$d/sub/scripts/x.sh"; }
+        printf '# Doc\n\nRun sub/scripts/x.sh to start.\n' > "$d/CONTINUATION.md"
+        out="$(bash "${BASH_SOURCE[0]}" "$d" 2>&1)"
+        line="$(grep -F '[C5]' <<<"$out" | grep -v '^NOTE' | head -n1)"
+        rm -rf "$d"
+        if [[ "$line" == "$want"* ]] && grep -qF -- "$needle" <<<"$line"; then
+            printf '%sPROOF OK%s   %-34s C5 %s, named: %s\n' "$G" "$N" "$name" "$want" "$needle"
+        else
+            printf '%sPROOF FAIL%s %-34s wanted C5 %s + %s, got: %s\n' "$R" "$N" "$name" "$want" "$needle" "${line:-<no C5 line>}"
+            fails=$((fails+1))
+        fi
+    }
+    c5_case "C5 uninit submodule is UNDET"      no  no  UNDET "submodule 'sub' is not initialised"
+    c5_case "C5 init submodule, script gone"    yes no  DRIFT "sub/scripts/x.sh"
+    c5_case "C5 init submodule, script present" yes yes PASS  "1 repo-internal"
+
+    # ---- C3 merge commits (VSC-609; real clean-merge history in a fixture repo) ----
+    printf '\n%s=== C3 merge commits ===%s\n' "$B" "$N"
+    c3_case() {                        # name | side commit updates doc (yes|no) | expect DRIFT|PASS | needle
+        local name="$1" w="$2" want="$3" needle="$4" d out line e
+        d="$(mktemp -d)"; e=(-c user.name=t -c user.email=t@t)
+        git -C "$d" init -q -b main 2>/dev/null
+        seq 1 40 | sed 's/^/line /' > "$d/CLAUDE.md"
+        git -C "$d" add -A; git "${e[@]}" -C "$d" commit -qm base
+        { printf 'Last-Updated: 2027-01-01T00:00:00Z\nSynced-Commit: %s\n' "$(git -C "$d" rev-parse HEAD)"
+          seq 1 30 | sed 's/^/doc /'; } > "$d/CONTINUATION.md"
+        git -C "$d" add -A; git "${e[@]}" -C "$d" commit -qm doc
+        git -C "$d" checkout -q -b side 2>/dev/null
+        sed -i.bak '2s/.*/side edit/' "$d/CLAUDE.md"
+        [[ "$w" == yes ]] && sed -i.bak '3s/.*/same note/' "$d/CONTINUATION.md"
+        rm -f "$d"/*.bak; git "${e[@]}" -C "$d" commit -qam side
+        git -C "$d" checkout -q main
+        sed -i.bak '38s/.*/main edit/' "$d/CLAUDE.md"; sed -i.bak '3s/.*/same note/' "$d/CONTINUATION.md"
+        rm -f "$d"/*.bak; git "${e[@]}" -C "$d" commit -qam mainedit
+        git "${e[@]}" -C "$d" merge -q --no-ff side -m merge >/dev/null 2>&1
+        out="$(bash "${BASH_SOURCE[0]}" "$d" 2>&1)"
+        line="$(grep -F -A3 '[C3]' <<<"$out" | head -n4)"
+        rm -rf "$d"
+        if [[ "$line" == *"$want"* ]] && grep -qF -- "$needle" <<<"$line" && { [[ "$want" == DRIFT ]] || ! grep -q ' merge ->' <<<"$line"; }; then
+            printf '%sPROOF OK%s   %-34s C3 %s, named: %s\n' "$G" "$N" "$name" "$want" "$needle"
+        else
+            printf '%sPROOF FAIL%s %-34s wanted C3 %s + %s, got: %s\n' "$R" "$N" "$name" "$want" "$needle" "${line:-<no C3 line>}"
+            fails=$((fails+1))
+        fi
+    }
+    c3_case "C3 merge carrying doc update" yes PASS  "no unsynced governance commit"
+    c3_case "C3 side commit lacks doc update" no DRIFT " side -> CLAUDE.md"
     printf '\n%s=== rc=2 branch (could not determine) ===%s\n' "$B" "$N"
     # A STRUCTURALLY VALID document in an environment that cannot answer:
     # no git repository, no carriers, no constitution, no gate runner. Drift
@@ -343,6 +399,30 @@ else
     if [[ ${#WATCHED[@]} -eq 0 ]]; then
         undet C3 "none of the watched governance files exist — nothing to measure."
     else
+    # VSC-609: `git show --name-only` on a MERGE prints only the combined diff
+    # (paths differing from EVERY parent), so a CONTINUATION.md update that one
+    # side of the merge already carried — or that both sides carried identically
+    # — is invisible and the merge is falsely accused. For a merge, the question
+    # is "did the merge bring in a CONTINUATION.md update?": any commit in
+    # `<first-parent>..<merge>` touching it (`--full-history`: default history
+    # simplification prunes the side that is TREESAME, which is the bug) says yes,
+    # and the paths it changed are read against the first parent.
+    commit_paths() {
+        if [[ "$(git -C "$ROOT" rev-list --parents -n1 "$1" 2>/dev/null | wc -w)" -gt 2 ]]; then
+            git -C "$ROOT" diff --name-only "$1^1" "$1" 2>/dev/null
+        else
+            git -C "$ROOT" show --name-only --format= "$1" 2>/dev/null
+        fi
+    }
+    commit_updates_doc() {
+        if [[ "$(git -C "$ROOT" rev-list --parents -n1 "$1" 2>/dev/null | wc -w)" -gt 2 ]]; then
+            [[ -n "$(git -C "$ROOT" rev-list -n1 --full-history --no-merges "$1^1..$1" -- CONTINUATION.md 2>/dev/null)" ]] ||
+                grep -qx 'CONTINUATION.md' <<<"$(git -C "$ROOT" show --name-only --format= "$1" 2>/dev/null)"
+        else
+            # <<< of a captured string, not a pipe: see the SIGPIPE note below.
+            grep -qx 'CONTINUATION.md' <<<"$(commit_paths "$1")"
+        fi
+    }
         offenders=""
         while read -r c; do
             [[ -n "$c" ]] || continue
@@ -352,8 +432,8 @@ else
             # update CONTINUATION.md as a §12.10 protection-2 offender. A false
             # accusation, not a missed finding. Same reproduction: commit
             # 12ecc0bc, 57,755 bytes after the match.
-            if ! grep -qx 'CONTINUATION.md' <<<"$(git -C "$ROOT" show --name-only --format= "$c" 2>/dev/null)"; then
-                touched="$(git -C "$ROOT" show --name-only --format= "$c" 2>/dev/null | grep -Fx -f <(printf '%s\n' "${WATCHED[@]}") | tr '\n' ' ')"
+            if ! commit_updates_doc "$c"; then
+                touched="$(commit_paths "$c" | grep -Fx -f <(printf '%s\n' "${WATCHED[@]}") | tr '\n' ' ')"
                 offenders+="    ${c:0:12} $(git -C "$ROOT" log -1 --format=%s "$c" 2>/dev/null) -> ${touched}"$'\n'
             fi
         done < <(git -C "$ROOT" log --format=%H "${SYNCED}..HEAD" -- "${WATCHED[@]}" 2>/dev/null)
@@ -454,13 +534,33 @@ if [[ ${#SH_TOKENS[@]} -eq 0 ]]; then
     undet C5 "the document names no script paths at all — there are no entry points to verify."
     undet C6 "no entry points to test for executability."
 else
-    c5_bad=0; c5_n=0; c6_bad=0; c6_n=0
+    c5_bad=0; c5_n=0; c6_bad=0; c6_n=0; c5_uninit=()
+    # uninit_gitlink_of PATH: print the outermost gitlink prefix of PATH whose
+    # working tree is not initialised (no .git entry); rc 0 if one exists.
+    uninit_gitlink_of() {
+        local p="" part
+        IFS=/ read -ra _parts <<<"${1%/*}"
+        for part in "${_parts[@]}"; do
+            p="${p:+$p/}$part"
+            if git -C "$ROOT" ls-files -s -- "$p" 2>/dev/null | awk -v p="$p" '$1 == 160000 && $4 == p { f = 1 } END { exit !f }'; then
+                [[ -e "$ROOT/$p/.git" ]] || { printf '%s' "$p"; return 0; }
+                return 1
+            fi
+        done
+        return 1
+    }
     for t in "${SH_TOKENS[@]}"; do
         seg="${t%%/*}"
         if [[ -e "$ROOT/$t" ]]; then
             if [[ -s "$ROOT/$t" ]]; then c5_n=$((c5_n+1)); else
                 drift C5 "named entry point '$t' exists but is EMPTY — a zero-byte script is not a working entry point."; c5_bad=1
             fi
+        elif sub="$(uninit_gitlink_of "$t")"; then
+            # VSC-608: the path lies under a gitlink that is not checked out, so
+            # its absence says nothing about the document. COULD NOT DETERMINE
+            # (one row per submodule), never DRIFT — the same stance C2/C8 take.
+            case " ${c5_uninit[*]} " in *" $sub "*) ;; *) c5_uninit+=("$sub");; esac
+            continue
         elif [[ -e "$ROOT/$seg" ]]; then
             drift C5 "named entry point '$t' does not exist (its parent '$seg/' does) — the document points at a script that is gone or renamed."
             c5_bad=1
@@ -476,6 +576,9 @@ else
                 c6_bad=1
             fi
         fi
+    done
+    for sub in "${c5_uninit[@]}"; do
+        undet C5 "submodule '$sub' is not initialised — entry points under it cannot be verified here. Run: git submodule update --init --recursive $sub"
     done
     if [[ $c5_bad -eq 0 ]]; then
         if [[ $c5_n -eq 0 ]]; then
