@@ -5718,3 +5718,53 @@ WHAT: pull request 259 was replaced by pull request 265 (chore(constitution): pi
 
 WHAT: generate docs/operator/host-slices.tsv, the host-slice markers, and render the planned/exists tables of the hot guides from it, with a --check mode that fails when a guide table differs from the TSV. Asked for by the flow-tooling author. ACCEPTANCE: the generator writes the TSV and the tables, --check exits 0 on a clean tree and 1 after a table is edited by hand, shown by a recorded negative run. OWNER: agent. Roadmap: VSC-436.
 
+## VSC-600 — career tests: test_pdf_pipeline fixture has empty experience/education/skills, so six locale tests fail the heading gate
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: test_pdf_pipeline _doc() carries empty experience, education and skills lists and placeholder labels; render/latex.py emits a heading only for a non-empty list, so the heading gate (commit 271bf8be) refuses the ja, zh, ko, hi, ar and fa builds (6 failures measured on main 96f68000d72b with python3 -I -m unittest discover -s _tools/career from the repo root: Ran 413 tests, failures=8). FIX: fixture uses each locale's real heading words and one synthetic entry per section; no gate loosened. PR 269. ACCEPTANCE: test_pdf_pipeline.py Ran 59 tests OK; full suite shows no pdf failure.
+
+## VSC-601 — career tests: test_link_must_match_visible_label asserts the raw contact label that commit 9ccd5ca8 now redacts
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** low
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: test_gates_render LinkAnnotations.test_link_must_match_visible_label looks for the raw label in the failure reason, but failure reasons carry the redacted form since 9ccd5ca8. FIX: assert the redacted form is named, that neither the raw label nor the link target leaks, and that the mismatch is still refused. PR 269. ACCEPTANCE: test_gates_render.py Ran 23 tests OK.
+
+## VSC-602 — career tests: vault chaos and concurrency children are shadowed by _tools/career/career.py when run from _tools/career (17 failures)
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the children run python -c 'from career import vault'; -c puts the cwd first on sys.path and _tools/career/career.py shadows the package career (ImportError: cannot import name screen). Measured from _tools/career: Ran 32 tests in 462.230s, failures=17. FIX: explicit empty scratch cwd for every child; pw() redrawn until vault.check_strength accepts it (low-rate flake). PR 270. ACCEPTANCE: both invocation styles Ran 35 tests OK.
+
+## VSC-603 — career tests: vault browser and throttle tests read private console files from milosvasic.ru, where they are git-ignored
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: test_vault_browser and test_vault_throttle read _layouts/admin_console.html, admin/console.html and the console scripts from milosvasic.ru (ENOENT); the files live in submodules/_private (docs/governance/MILOSVASIC-RU-PRIVATE-VAULT-2026-11-25.md). FIX: private_site.py and private_site.js resolve submodules/_private first, then milosvasic.ru; tests skip with an explicit not-a-pass reason when both lack the files. PR 271. ACCEPTANCE: test_vault*.py Ran 89 tests OK with the private files, 5 skipped with the reason without them.
+
+## VSC-604 — career tests: test_memory_bound_300_slots measures the runner's inherited ru_maxrss instead of the child's own peak
+
+**Status:** Queued
+**Type:** Bug
+**Severity:** medium
+**Created-By:** Claude
+**Assigned-To:** conductor
+
+WHAT: the child reads ru_maxrss, which the kernel carries across fork and exec, so the reading was the runner's peak (264 MiB against a 250 MiB ceiling; probe: ru_maxrss 314 MiB, VmHWM 13 MiB for the same child). FIX: read VmHWM from /proc/self/status in the child, skip with a reason when unavailable, ceilings unchanged, two tests prove the instrument (no parent inheritance; a real 300 MiB blow-up exceeds the ceiling). Measured 300 slots: 35 MiB. PR 272. ACCEPTANCE: test_vault_stress.py Ran 8 tests OK.
+
