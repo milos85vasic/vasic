@@ -36,6 +36,11 @@ HERE = Path(__file__).resolve().parent
 VAULT_PY = HERE / "vault.py"
 PARENT = str(Path(__file__).resolve().parents[1])
 
+# Children run `python -c "from career import vault"` with PYTHONPATH=_tools.  Their cwd must NOT be `_tools/career`:
+# `python -c` puts the cwd first on sys.path, so `_tools/career/career.py` (the CLI script) would shadow the
+# package `career`.  Give every child an explicit, empty scratch cwd instead of inheriting the runner's.
+_CHILD_CWD = tempfile.TemporaryDirectory(prefix="vault-child-cwd-")
+
 # VAULT_SHOW_DEFECTS=1 unwraps the defect tests so their real assertion messages are visible.
 known_defect = (lambda f: f) if os.environ.get("VAULT_SHOW_DEFECTS") else unittest.expectedFailure
 
@@ -51,8 +56,19 @@ DEFECTS = {
 
 
 def pw() -> str:
+    """A random 7-word passphrase that is GUARANTEED to satisfy the vault's own strength check.
+
+    Seven random 7-letter strings occasionally contain a run/sequence ("aaa", "abcd") or repeat a word, which
+    ``vault.check_strength`` correctly refuses; re-drawing until the product gate accepts removes that low-rate
+    flake without weakening the gate (the oracle is the product's own check)."""
     letters = "abcdefghijklmnopqrstuvwxyz"
-    return " ".join("".join(secrets.choice(letters) for _ in range(7)) for _ in range(7))
+    while True:
+        cand = " ".join("".join(secrets.choice(letters) for _ in range(7)) for _ in range(7))
+        try:
+            vault.check_strength(cand)
+        except vault.VaultError:
+            continue
+        return cand
 
 
 def two_items(tag: bytes = b"A"):
@@ -62,7 +78,7 @@ def two_items(tag: bytes = b"A"):
 
 def child(code: str, env: dict, timeout=120) -> subprocess.CompletedProcess:
     e = dict(os.environ, **env, PYTHONPATH=PARENT)
-    return subprocess.run([sys.executable, "-c", textwrap.dedent(code)], env=e,
+    return subprocess.run([sys.executable, "-c", textwrap.dedent(code)], env=e, cwd=_CHILD_CWD.name,
                           capture_output=True, text=True, timeout=timeout)
 
 
@@ -362,6 +378,35 @@ class KillMidSeal(Base):
         on_disk = {p.relative_to(self.root).as_posix() for p in self.root.rglob("*.bin")}
         self.assertEqual(on_disk, live, f"unreferenced blobs left after next seal: {sorted(on_disk - live)}")
         self.assertGreater(len(before - live), 0, "no orphan existed before the next seal (test would be vacuous)")
+
+
+class HarnessIsolation(unittest.TestCase):
+    """The harness itself: children must import the package, and pw() must never be refused by the vault."""
+
+    def test_child_import_is_not_shadowed_by_a_career_py_in_the_runner_cwd(self):
+        """`python -c` puts its cwd first on sys.path.  Reproduces `_tools/career` as the runner's cwd (where the
+        CLI script career.py shadows the package): a child must still import the real package."""
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "career.py").write_text("raise SystemExit('decoy career.py imported')\n", encoding="utf-8")
+            old = os.getcwd()
+            os.chdir(d)
+            self.addCleanup(os.chdir, old)
+            r = child("import career.vault as v, os; print(os.path.realpath(v.__file__))", {})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(Path(r.stdout.strip()), (Path(PARENT) / "career" / "vault.py").resolve())
+
+    def test_pw_always_satisfies_the_vault_strength_check(self):
+        for _ in range(300):
+            vault.check_strength(pw())
+
+    def test_pw_redraws_a_weak_draw_instead_of_returning_it(self):
+        from unittest import mock
+        real = secrets.choice
+        weak = iter("a" * 49)                      # first candidate: seven copies of "aaaaaaa" -> refused
+        with mock.patch.object(secrets, "choice", side_effect=lambda seq: next(weak, None) or real(seq)):
+            got = pw()
+        vault.check_strength(got)
+        self.assertNotIn("aaa", got)
 
 
 if __name__ == "__main__":
