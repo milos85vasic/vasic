@@ -93,7 +93,7 @@ SRC="$ROOT/assets/milosvasic.ru/static/cv"
 variant() { mkdir -p "$T/$1"; cp "$SRC/$A" "$T/$1/$A"; cp "$SRC/$I" "$T/$1/$I"; }
 case_() {  # name want-rc needle [env assignment]
   local out rc
-  out=$(env ${4:-CVPDF_X=} bash "${BASH_SOURCE[0]}" --root "$ROOT" --pdf-dir "$T/$1" --only android 2>&1); rc=$?
+  out=$(env "${4:-CVPDF_X=}" bash "${BASH_SOURCE[0]}" --root "$ROOT" --pdf-dir "$T/$1" --only android 2>&1); rc=$?
   if [ "$rc" = "$2" ] && grep -qF -- "$3" <<<"$out"; then printf 'PROOF OK   %-22s rc=%s and named: %s\n' "$1" "$rc" "$3"
   else printf 'PROOF FAIL %-22s rc=%s (wanted %s) needle=%s\n%s\n' "$1" "$rc" "$2" "$3" "$out"; fails=$((fails+1)); fi
 }
