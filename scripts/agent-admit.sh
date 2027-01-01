@@ -259,7 +259,7 @@ show_budget() { # --check only
 }
 
 # ---- nesting: is THIS process inside an admitted run? (the slot must be real AND locked) ---------------
-ppid_of() { local st; st=$(cat "/proc/$1/stat" 2>/dev/null) || return 1; st=${st##*) }; set -- $st; printf '%s' "$2"; }
+ppid_of() { local st f; st=$(cat "/proc/$1/stat" 2>/dev/null) || return 1; st=${st##*) }; read -ra f <<<"$st"; printf '%s' "${f[1]}"; }
 is_ancestor() { # $1 pid: is it $$ or an ancestor of $$?
     local p=$$ n=0
     while [ -n "$p" ] && [ "$p" -gt 1 ] && [ "$n" -lt 128 ]; do
