@@ -177,7 +177,11 @@ class LinkAnnotations(unittest.TestCase):
         with mock.patch.object(gates, "_link_annotations",
                                return_value=[("URI", "https://evil.example/x")]):
             problems = gates._check_link_annotations(Path("x.pdf"), ["github.com/someone"])
-        self.assertTrue(any("github.com/someone" in p for p in problems), problems)
+        # A failure reason never prints the contact itself (JSK-T179): it names the redacted, stable form.
+        label = "github.com/someone"
+        self.assertTrue(any(gates._redact_contact(label) in p for p in problems), problems)
+        self.assertFalse(any(label in p for p in problems), "the raw contact label leaked into a reason")
+        self.assertFalse(any("evil.example" in p for p in problems), "the link target leaked into a reason")
 
     def test_non_uri_actions_rejected(self):
         for kind in ("GoToR", "Launch", "GoTo"):
