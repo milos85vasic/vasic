@@ -454,13 +454,33 @@ if [[ ${#SH_TOKENS[@]} -eq 0 ]]; then
     undet C5 "the document names no script paths at all — there are no entry points to verify."
     undet C6 "no entry points to test for executability."
 else
-    c5_bad=0; c5_n=0; c6_bad=0; c6_n=0
+    c5_bad=0; c5_n=0; c6_bad=0; c6_n=0; c5_uninit=()
+    # uninit_gitlink_of PATH: print the outermost gitlink prefix of PATH whose
+    # working tree is not initialised (no .git entry); rc 0 if one exists.
+    uninit_gitlink_of() {
+        local p="" part
+        IFS=/ read -ra _parts <<<"${1%/*}"
+        for part in "${_parts[@]}"; do
+            p="${p:+$p/}$part"
+            if git -C "$ROOT" ls-files -s -- "$p" 2>/dev/null | awk -v p="$p" '$1 == 160000 && $4 == p { f = 1 } END { exit !f }'; then
+                [[ -e "$ROOT/$p/.git" ]] || { printf '%s' "$p"; return 0; }
+                return 1
+            fi
+        done
+        return 1
+    }
     for t in "${SH_TOKENS[@]}"; do
         seg="${t%%/*}"
         if [[ -e "$ROOT/$t" ]]; then
             if [[ -s "$ROOT/$t" ]]; then c5_n=$((c5_n+1)); else
                 drift C5 "named entry point '$t' exists but is EMPTY — a zero-byte script is not a working entry point."; c5_bad=1
             fi
+        elif sub="$(uninit_gitlink_of "$t")"; then
+            # VSC-608: the path lies under a gitlink that is not checked out, so
+            # its absence says nothing about the document. COULD NOT DETERMINE
+            # (one row per submodule), never DRIFT — the same stance C2/C8 take.
+            case " ${c5_uninit[*]} " in *" $sub "*) ;; *) c5_uninit+=("$sub");; esac
+            continue
         elif [[ -e "$ROOT/$seg" ]]; then
             drift C5 "named entry point '$t' does not exist (its parent '$seg/' does) — the document points at a script that is gone or renamed."
             c5_bad=1
@@ -476,6 +496,9 @@ else
                 c6_bad=1
             fi
         fi
+    done
+    for sub in "${c5_uninit[@]}"; do
+        undet C5 "submodule '$sub' is not initialised — entry points under it cannot be verified here. Run: git submodule update --init --recursive $sub"
     done
     if [[ $c5_bad -eq 0 ]]; then
         if [[ $c5_n -eq 0 ]]; then
