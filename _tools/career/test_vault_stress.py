@@ -4,7 +4,7 @@
 Large inputs (1 MiB, 50 MiB), many slots (300) and a measured memory ceiling.
 Throwaway random passphrase, scratch temp dirs only, deterministic payloads
 (seeded PRNG, no wall-clock assertions).  Memory is measured in a CHILD process
-(ru_maxrss + tracemalloc) so the parent's footprint cannot mask it.
+(VmHWM + tracemalloc) so the parent's footprint cannot mask it.
 
 Run: python3 -m unittest _tools/career/test_vault_stress.py   (or run the file)
 """
@@ -34,10 +34,34 @@ CEILING_RSS_50MIB = 320 * MIB
 CEILING_TRACED_50MIB = 220 * MIB
 CEILING_RSS_300_SLOTS = 250 * MIB
 
+# Peak RSS of THE CHILD ITSELF.  ``ru_maxrss`` is NOT usable here: the kernel carries it across fork+exec, so a child
+# spawned from a large test runner reports the RUNNER's peak (measured: parent 400 MiB -> child ru_maxrss 414 MiB,
+# child VmHWM 14 MiB), which made the 300-slot ceiling depend on how much the runner had already imported.  VmHWM
+# (/proc/self/status, the per-mm high-water mark) starts fresh at exec.  Prepended to every child script.
+PEAK_RSS_PY = """
+def peak_rss_bytes():
+    try:
+        with open("/proc/self/status", encoding="ascii") as fh:
+            for line in fh:
+                if line.startswith("VmHWM:"):
+                    return int(line.split()[1]) * 1024
+    except OSError:
+        pass
+    return None     # no per-process high-water mark on this OS: the caller SKIPS, it never passes
+"""
+NO_RSS = "no /proc VmHWM on this OS: the child's own peak RSS cannot be measured (skipped, NOT passed)"
+
 
 def pw() -> str:
+    """Random 7-word passphrase, re-drawn until the vault's own strength check accepts it (no low-rate flake)."""
     letters = "abcdefghijklmnopqrstuvwxyz"
-    return " ".join("".join(secrets.choice(letters) for _ in range(7)) for _ in range(7))
+    while True:
+        cand = " ".join("".join(secrets.choice(letters) for _ in range(7)) for _ in range(7))
+        try:
+            vault.check_strength(cand)
+        except vault.VaultError:
+            continue
+        return cand
 
 
 def payload(n: int, seed: int) -> bytes:
@@ -47,7 +71,7 @@ def payload(n: int, seed: int) -> bytes:
 def run_child(code: str, env_extra: dict) -> dict:
     """Run python code in a child; it must print one JSON line last."""
     env = dict(os.environ, **env_extra, PYTHONPATH=str(Path(__file__).resolve().parents[1]))
-    r = subprocess.run([sys.executable, "-I", "-c", textwrap.dedent(code)], env=env,
+    r = subprocess.run([sys.executable, "-I", "-c", PEAK_RSS_PY + textwrap.dedent(code)], env=env,
                        capture_output=True, text=True, timeout=600)
     if r.returncode != 0:
         raise AssertionError(f"child failed rc={r.returncode}: {r.stderr[-1500:]}")
@@ -55,7 +79,7 @@ def run_child(code: str, env_extra: dict) -> dict:
 
 
 CHILD_ROUNDTRIP = """
-import hashlib, json, os, random, resource, tracemalloc, sys
+import hashlib, json, os, random, tracemalloc, sys
 sys.path.insert(0, os.environ["PYTHONPATH"])
 from pathlib import Path
 from career import vault
@@ -69,7 +93,7 @@ rec, pt = vault.unseal_slot(m, key, "a/en/cv", root)
 got = hashlib.sha256(pt).hexdigest(); ln = len(pt)
 cur, peak = tracemalloc.get_traced_memory()
 print(json.dumps({"ok": got == want, "len": ln, "blob": (root/m["slots"]["a/en/cv"]["file"]).stat().st_size,
-  "rss": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024, "traced_peak": peak}))
+  "rss": peak_rss_bytes(), "traced_peak": peak}))
 """
 
 
@@ -84,10 +108,12 @@ class LargeInput(unittest.TestCase):
 
     def test_1mib_roundtrip(self):
         res = self._roundtrip(1 * MIB)
-        print(f"  1MiB  rss={res['rss']/MIB:.0f}MiB traced_peak={res['traced_peak']/MIB:.1f}MiB")
+        print(f"  1MiB  rss={(res['rss'] or 0)/MIB:.0f}MiB traced_peak={res['traced_peak']/MIB:.1f}MiB")
 
     def test_50mib_roundtrip_and_memory_ceiling(self):
         res = self._roundtrip(50 * MIB)
+        if res["rss"] is None:
+            self.skipTest(NO_RSS)
         print(f"  50MiB rss={res['rss']/MIB:.0f}MiB traced_peak={res['traced_peak']/MIB:.1f}MiB "
               f"(ceilings rss<{CEILING_RSS_50MIB//MIB} traced<{CEILING_TRACED_50MIB//MIB})")
         self.assertLess(res["rss"], CEILING_RSS_50MIB)
@@ -143,7 +169,7 @@ class ManySlots(unittest.TestCase):
 
     def test_memory_bound_300_slots(self):
         code = """
-        import json, os, resource, sys, random
+        import json, os, sys, random
         sys.path.insert(0, os.environ["PYTHONPATH"])
         from pathlib import Path
         from career import vault
@@ -151,13 +177,42 @@ class ManySlots(unittest.TestCase):
         root = Path(os.environ["ROOT"])
         vault.seal_items(items, passphrase=os.environ["PW"], out_root=root)
         n = len(vault.verify_vault(os.environ["PW"], root))
-        print(json.dumps({"n": n, "rss": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024}))
+        print(json.dumps({"n": n, "rss": peak_rss_bytes()}))
         """
         with tempfile.TemporaryDirectory() as d:
             res = run_child(code, {"ROOT": str(Path(d) / "v"), "PW": pw()})
-        print(f"  300 slots rss={res['rss']/MIB:.0f}MiB (ceiling {CEILING_RSS_300_SLOTS//MIB})")
         self.assertEqual(res["n"], 300)
+        if res["rss"] is None:
+            self.skipTest(NO_RSS)
+        print(f"  300 slots rss={res['rss']/MIB:.0f}MiB (ceiling {CEILING_RSS_300_SLOTS//MIB})")
         self.assertLess(res["rss"], CEILING_RSS_300_SLOTS)
+
+
+class RssMeasurement(unittest.TestCase):
+    """The instrument behind the ceilings above: it must see the CHILD, and it must see a real blow-up."""
+
+    def test_child_peak_rss_is_not_inherited_from_a_large_parent(self):
+        big = bytearray(300 * MIB)                 # the runner's own footprint, touched so it is resident
+        for i in range(0, len(big), 4096):
+            big[i] = 1
+        res = run_child("import json; print(json.dumps({'rss': peak_rss_bytes()}))", {})
+        del big
+        if res["rss"] is None:
+            self.skipTest(NO_RSS)
+        self.assertLess(res["rss"], 100 * MIB, "child RSS includes the parent's peak (inherited ru_maxrss)")
+
+    def test_a_real_memory_blowup_in_the_child_exceeds_the_300_slot_ceiling(self):
+        """Mutation proof: a child that really holds 300 MiB must read above the 250 MiB ceiling."""
+        res = run_child("""
+            import json
+            blob = bytearray(300 * 1024 * 1024)
+            for i in range(0, len(blob), 4096):
+                blob[i] = 1
+            print(json.dumps({'rss': peak_rss_bytes()}))
+        """, {})
+        if res["rss"] is None:
+            self.skipTest(NO_RSS)
+        self.assertGreater(res["rss"], CEILING_RSS_300_SLOTS)
 
 
 if __name__ == "__main__":
