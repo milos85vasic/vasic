@@ -67,8 +67,51 @@ HUB_EN: dict[str, str] = {
     "eyebrow": "10 technology areas — 15 languages",
     "title": "Expertise",
     "lede": "Verified career paths by technology area — ",
-    "stat_label": "15 languages · 10 areas · 15 years shipping",
+    "stat_label": "15 languages · 10 areas · {years} years shipping",
 }
+
+_NUM_RE = re.compile(r"[0-9\u0660-\u0669\u06f0-\u06f9]+")
+#: Every digit system of the 15 locales folded to ASCII.
+_DIGITS = {**{0x660 + i: 0x30 + i for i in range(10)}, **{0x6F0 + i: 0x30 + i for i in range(10)}}
+
+
+def normalise_digits(text: str) -> str:
+    """One digit system for all generated expertise pages: ASCII digits.
+
+    Measured 2026-12-31: the fa hub mixed Persian digits from the locale bundle
+    ("۱۵ سال") with the Latin "15+" of the profile claim, while ar, hi and every
+    other locale already used Latin digits. The rule is Latin everywhere (the
+    claim, years, versions and product names such as "HTTP/3" are Latin by
+    construction); this single function applies it to every generated page.
+    """
+    return text.translate(_DIGITS)
+
+
+def years_claim(profile_raw: dict) -> str:
+    """The published experience claim ("15+"), read from the profile metric."""
+    for m in profile_raw.get("metrics", []) or []:
+        if m.get("id") == "metric.years" and str(m.get("value", "")).strip():
+            return str(m["value"]).strip()
+    raise ValueError("profile.yaml: metric.years is missing; the hub cannot state the claim")
+
+
+def apply_years(stat: str, claim: str) -> str:
+    """Put the profile claim into a hub stat line.
+
+    A ``{years}`` placeholder is replaced. A line that predates it holds exactly
+    three numbers (languages, areas, years), the years one last in all 14 shipped
+    translations; that last number is replaced. A line without numbers is left
+    alone; any other count is refused rather than guessed.
+    """
+    if "{years}" in stat:
+        return stat.replace("{years}", claim)
+    nums = list(_NUM_RE.finditer(stat))
+    if not nums:  # a line that states no number has no claim to render
+        return stat
+    if len(nums) != 3:
+        raise ValueError(f"hub stat_label needs {{years}} or exactly 3 numbers: {stat!r}")
+    last = nums[-1]
+    return stat[:last.start()] + claim + stat[last.end():]
 
 
 def _read_loc() -> dict:
@@ -307,6 +350,8 @@ _COLLECT: dict[str, "str | bytes"] = {}
 
 
 def write_file(rel: str, text: "str | bytes") -> Path:
+    if isinstance(text, str) and rel.endswith(".html"):
+        text = normalise_digits(text)
     _COLLECT[rel] = text
     return SITE / rel
 
@@ -718,7 +763,7 @@ def hub_tile(area: model.Area, doc: dict) -> str:
 
 
 def hub_page_body(titles: list[dict], areas: list[model.Area], docs: dict[str, dict],
-                  years_experience: int) -> str:
+                  years_experience: str) -> str:
     tiles = "".join(hub_tile(a, docs[a.id]) for a in areas)
     area_list = ", ".join(a.title for a in areas)
     return f"""
@@ -726,7 +771,7 @@ def hub_page_body(titles: list[dict], areas: list[model.Area], docs: dict[str, d
     <p class="mv-expertise-eyebrow"><span class="od-chip">10 technology areas — 15 languages</span></p>
     <h1 class="mv-expertise-title">Expertise</h1>
     <p class="mv-expertise-lede">Verified career paths by technology area — {escape(area_list)}. Each area links to the full experience behind it.</p>
-    <p class="mv-expertise-stat">15 languages · 10 areas · {years_experience} years shipping</p>
+    <p class="mv-expertise-stat">{escape(apply_years(HUB_EN["stat_label"], years_experience))}</p>
   </section>
 
   <div class="mv-expertise-tiles">{tiles}</div>
@@ -873,9 +918,7 @@ def generate() -> dict[str, str]:
     for a in areas:
         docs[a.id] = resolve.resolve(m, a.id, "en", kind="cv", epoch=EPOCH)
         cover_docs[a.id] = resolve.resolve(m, a.id, "en", kind="cover", epoch=EPOCH)
-    years_experience = int(
-        m.profile.raw.get("identity", {}).get("years_experience", 15) or 15
-    )
+    years_experience = years_claim(m.profile.raw)
 
     loc_narrative = _load_loc_narrative()
     hub_blocks = _load_hub_blocks()
@@ -889,14 +932,22 @@ def generate() -> dict[str, str]:
         if translated_hub:
             blk = hub_blocks[lang]
             hero.update({"eyebrow": blk["eyebrow"], "title": blk["title"],
-                         "lede": blk["lede"], "stat": blk["stat_label"]})
+                         "lede": blk["lede"],
+                         "stat": apply_years(blk["stat_label"], years_experience)})
             hero.pop("_fallback", None)
+        else:
+            hero["stat"] = apply_years(hero["stat"], years_experience)
         tiles = []
         local_titles: list[str] = []
         local_ld: list[dict[str, str]] = []
         for a in areas:
             doc = docs[a.id]
             tile_doc = resolve.resolve(m, a.id, lang, kind="cv", epoch=EPOCH)
+            # The cover section is resolved per language too: resolving it once
+            # in English left the closing "Across these projects..." sentence
+            # (profile tmpl.cl.emphasis, translated in all 14 locale bundles) in
+            # English on every localized page (P2).
+            loc_cover = resolve.resolve(m, a.id, lang, kind="cover", epoch=EPOCH)
             loc_nar = loc_narrative.get(lang, {}).get(a.id)
             nar = loc_nar if loc_nar else {**NARRATIVE[a.id], "_fallback": True}
             # Localized area page
@@ -916,7 +967,7 @@ def generate() -> dict[str, str]:
                         "seo_hreflang": hreflang_links(hub_paths(a.id)),
                     }
                 )
-                + area_page_body(a, tile_doc, cover_docs[a.id], nar, lang=lang),
+                + area_page_body(a, tile_doc, loc_cover, nar, lang=lang),
             )
             local_titles.append(tile_doc["area"]["title"])
             local_ld.append({"title": tile_doc["area"]["title"], "tagline": tile_doc["area"]["tagline"],

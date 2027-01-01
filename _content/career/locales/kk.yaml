@@ -63,6 +63,16 @@ strings:
   area.react-native.title: React Native
   area.web-frontend.tagline: TypeScript, React және Angular — дизайн-жүйелер, қолжетімділік және өнімділік бюджеттері.
   area.web-frontend.title: Web және Frontend
+  cl.angle.ai-engineering: "тексерілетін мінез-құлқы бар өндірістік AI жүйелері"
+  cl.angle.android-aosp: "жабдық талап болып табылатын AOSP жұмысы"
+  cl.angle.android-tv: "эмуляторда ғана емес, нақты құрылғыларда да төтеп беретін Android TV тәжірибесі"
+  cl.angle.android: "SDK шегінен бастап жеткізілетін қолданбаға дейінгі Android инженериясы"
+  cl.angle.desktop: "жеткізіліп, жаңартылып, қол қойылған күйде қалатын десктоп өнімдері"
+  cl.angle.flutter: "тек UI құралдар жинағы емес, SDK беті ретінде қолданылатын Flutter"
+  cl.angle.go: "тек компиляция үшін емес, пайдалануға арналып жасалған Go сервистері"
+  cl.angle.mobile: "бүкіл мобильді бетті жалғыз инженер жүргізеді"
+  cl.angle.react-native: "көпір өнімнің өзі болатын SDK деңгейіндегі React Native"
+  cl.angle.web-frontend: "жылдам, қолжетімді және құрылымы бойынша бастан аударылған фронтендтер"
   cl.close.ai-engineering: Осы тәжірибемді сіздердің командаңызда қолдана алатыныма қуанамын.
   cl.close.android: Осы тәжірибемді сіздердің командаңызда қолдана алатыныма қуанамын.
   cl.close.android-aosp: Осы тәжірибемді сіздердің командаңызда қолдана алатыныма қуанамын.

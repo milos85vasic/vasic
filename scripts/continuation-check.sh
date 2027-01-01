@@ -249,6 +249,31 @@ if [[ "$MODE" == "prove" ]]; then
     }
     c3_case "C3 merge carrying doc update" yes PASS  "no unsynced governance commit"
     c3_case "C3 side commit lacks doc update" no DRIFT " side -> CLAUDE.md"
+
+    # ---- C5 uninitialised gitlink (VSC-608; fixture repos, live document untouched) ----
+    printf '\n%s=== C5 uninitialised submodule ===%s\n' "$B" "$N"
+    c5_case() {                        # name | init(yes|no) | script exists(yes|no) | expect tag | needle
+        local name="$1" init="$2" have="$3" want="$4" needle="$5" d out line
+        d="$(mktemp -d)"
+        git -C "$d" init -q 2>/dev/null
+        git -C "$d" update-index --add --cacheinfo 160000,1111111111111111111111111111111111111111,sub 2>/dev/null
+        mkdir -p "$d/sub"
+        [[ "$init" == yes ]] && : > "$d/sub/.git"
+        [[ "$have" == yes ]] && { mkdir -p "$d/sub/scripts"; echo 'echo ok' > "$d/sub/scripts/x.sh"; }
+        printf '# Doc\n\nRun sub/scripts/x.sh to start.\n' > "$d/CONTINUATION.md"
+        out="$(bash "${BASH_SOURCE[0]}" "$d" 2>&1)"
+        line="$(grep -F '[C5]' <<<"$out" | grep -v '^NOTE' | head -n1)"
+        rm -rf "$d"
+        if [[ "$line" == "$want"* ]] && grep -qF -- "$needle" <<<"$line"; then
+            printf '%sPROOF OK%s   %-34s C5 %s, named: %s\n' "$G" "$N" "$name" "$want" "$needle"
+        else
+            printf '%sPROOF FAIL%s %-34s wanted C5 %s + %s, got: %s\n' "$R" "$N" "$name" "$want" "$needle" "${line:-<no C5 line>}"
+            fails=$((fails+1))
+        fi
+    }
+    c5_case "C5 uninit submodule is UNDET"      no  no  UNDET "submodule 'sub' is not initialised"
+    c5_case "C5 init submodule, script gone"    yes no  DRIFT "sub/scripts/x.sh"
+    c5_case "C5 init submodule, script present" yes yes PASS  "1 repo-internal"
     printf '\n%s=== rc=2 branch (could not determine) ===%s\n' "$B" "$N"
     # A STRUCTURALLY VALID document in an environment that cannot answer:
     # no git repository, no carriers, no constitution, no gate runner. Drift
@@ -509,13 +534,33 @@ if [[ ${#SH_TOKENS[@]} -eq 0 ]]; then
     undet C5 "the document names no script paths at all — there are no entry points to verify."
     undet C6 "no entry points to test for executability."
 else
-    c5_bad=0; c5_n=0; c6_bad=0; c6_n=0
+    c5_bad=0; c5_n=0; c6_bad=0; c6_n=0; c5_uninit=()
+    # uninit_gitlink_of PATH: print the outermost gitlink prefix of PATH whose
+    # working tree is not initialised (no .git entry); rc 0 if one exists.
+    uninit_gitlink_of() {
+        local p="" part
+        IFS=/ read -ra _parts <<<"${1%/*}"
+        for part in "${_parts[@]}"; do
+            p="${p:+$p/}$part"
+            if git -C "$ROOT" ls-files -s -- "$p" 2>/dev/null | awk -v p="$p" '$1 == 160000 && $4 == p { f = 1 } END { exit !f }'; then
+                [[ -e "$ROOT/$p/.git" ]] || { printf '%s' "$p"; return 0; }
+                return 1
+            fi
+        done
+        return 1
+    }
     for t in "${SH_TOKENS[@]}"; do
         seg="${t%%/*}"
         if [[ -e "$ROOT/$t" ]]; then
             if [[ -s "$ROOT/$t" ]]; then c5_n=$((c5_n+1)); else
                 drift C5 "named entry point '$t' exists but is EMPTY — a zero-byte script is not a working entry point."; c5_bad=1
             fi
+        elif sub="$(uninit_gitlink_of "$t")"; then
+            # VSC-608: the path lies under a gitlink that is not checked out, so
+            # its absence says nothing about the document. COULD NOT DETERMINE
+            # (one row per submodule), never DRIFT — the same stance C2/C8 take.
+            case " ${c5_uninit[*]} " in *" $sub "*) ;; *) c5_uninit+=("$sub");; esac
+            continue
         elif [[ -e "$ROOT/$seg" ]]; then
             drift C5 "named entry point '$t' does not exist (its parent '$seg/' does) — the document points at a script that is gone or renamed."
             c5_bad=1
@@ -531,6 +576,9 @@ else
                 c6_bad=1
             fi
         fi
+    done
+    for sub in "${c5_uninit[@]}"; do
+        undet C5 "submodule '$sub' is not initialised — entry points under it cannot be verified here. Run: git submodule update --init --recursive $sub"
     done
     if [[ $c5_bad -eq 0 ]]; then
         if [[ $c5_n -eq 0 ]]; then

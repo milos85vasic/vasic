@@ -32,7 +32,11 @@ MIB = 1024 * 1024
 CEILING_RSS_50MIB = 320 * MIB
 # tracemalloc (Python-level allocations only) for the same operation.
 CEILING_TRACED_50MIB = 220 * MIB
-CEILING_RSS_300_SLOTS = 250 * MIB
+# 300 slots: measured 2027-01-01 over 30 fresh child runs on a loaded host (load average 42): 34.61 .. 34.96 MiB, a
+# spread of 0.35 MiB (the peak is the interpreter plus the crypto libraries, not the payload: 300 x 4 KiB = 1.2 MiB).
+# The ceiling is about 1.8x the measured maximum: room for another Python or library version, but a regression that
+# holds a further ~30 MiB is caught.  Was 250 MiB (7x), which let a 200 MiB blow-up pass.  VSC-606.
+CEILING_RSS_300_SLOTS = 64 * MIB
 
 # Peak RSS of THE CHILD ITSELF.  ``ru_maxrss`` is NOT usable here: the kernel carries it across fork+exec, so a child
 # spawned from a large test runner reports the RUNNER's peak (measured: parent 400 MiB -> child ru_maxrss 414 MiB,
@@ -202,10 +206,10 @@ class RssMeasurement(unittest.TestCase):
         self.assertLess(res["rss"], 100 * MIB, "child RSS includes the parent's peak (inherited ru_maxrss)")
 
     def test_a_real_memory_blowup_in_the_child_exceeds_the_300_slot_ceiling(self):
-        """Mutation proof: a child that really holds 300 MiB must read above the 250 MiB ceiling."""
+        """Mutation proof: a child that really holds 64 MiB (the ceiling itself) must read above the ceiling."""
         res = run_child("""
             import json
-            blob = bytearray(300 * 1024 * 1024)
+            blob = bytearray(64 * 1024 * 1024)
             for i in range(0, len(blob), 4096):
                 blob[i] = 1
             print(json.dumps({'rss': peak_rss_bytes()}))

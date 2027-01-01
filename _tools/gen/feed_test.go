@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/xml"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -211,5 +212,39 @@ func TestWriteFeeds_StripsIllegalXMLCharacters(t *testing.T) {
 	}
 	if f.Entries[0].Title != "ABC" || f.Entries[0].Summary != "de" {
 		t.Errorf("illegal characters must be dropped, got %q / %q", f.Entries[0].Title, f.Entries[0].Summary)
+	}
+}
+
+// P8 (2026-12-31 audit): <updated> was the rendered file's mtime, which is the
+// CHECKOUT day in a fresh clone, so the served feed said 2026-09-25 while the
+// sitemap <lastmod> of the same pages said 2026-12-28. The date must come from
+// the same deterministic source as the sitemap: the last git commit date.
+func TestWriteFeeds_UpdatedFollowsGitCommitDateNotMtime(t *testing.T) {
+	root := t.TempDir()
+	writePage(t, root, "products/helixtrack.html", "HelixTrack", "Tracker") // mtime 2026-09-24
+	writePage(t, root, "products/catalogizer.html", "Catalogizer", "Media")
+	git := func(env []string, args ...string) {
+		c := exec.Command("git", args...)
+		c.Dir = root
+		c.Env = append(os.Environ(), env...)
+		if out, err := c.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	git(nil, "init", "-q")
+	git(nil, "add", ".")
+	git([]string{"GIT_AUTHOR_DATE=2026-12-28T10:00:00Z", "GIT_COMMITTER_DATE=2026-12-28T10:00:00Z"},
+		"-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x")
+	if err := writeFeeds(feedSite(), root); err != nil {
+		t.Fatalf("writeFeeds: %v", err)
+	}
+	f, raw := readFeed(t, filepath.Join(root, "feed.xml"))
+	if f.Updated != "2026-12-28T00:00:00Z" {
+		t.Errorf("feed <updated> must be the newest entry's git date 2026-12-28, got %q\n%s", f.Updated, raw)
+	}
+	for _, e := range f.Entries {
+		if e.Updated != "2026-12-28T00:00:00Z" {
+			t.Errorf("entry %s <updated> must be its git commit date, got %q", e.ID, e.Updated)
+		}
 	}
 }

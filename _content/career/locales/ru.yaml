@@ -59,6 +59,16 @@ strings:
   area.react-native.title: React Native
   area.web-frontend.tagline: 'TypeScript, React и Angular: дизайн-системы, доступность и бюджеты производительности.'
   area.web-frontend.title: Веб и фронтенд
+  cl.angle.ai-engineering: "продуктовые ИИ-системы с проверяемым поведением"
+  cl.angle.android-aosp: "работа с AOSP, где требованием является железо"
+  cl.angle.android-tv: "Android TV, который выдерживает реальные устройства, а не только эмуляторы"
+  cl.angle.android: "Android-разработка от границы SDK до выпущенного приложения"
+  cl.angle.desktop: "десктопные продукты, которые выпускаются, обновляются и остаются подписанными"
+  cl.angle.flutter: "Flutter как поверхность SDK, а не просто набор инструментов для UI"
+  cl.angle.go: "Go-сервисы, созданные для эксплуатации, а не только для компиляции"
+  cl.angle.mobile: "один инженер отвечает за всю мобильную поверхность"
+  cl.angle.react-native: "React Native на уровне SDK, где мост — это и есть продукт"
+  cl.angle.web-frontend: "фронтенды, которые быстры, доступны и переведены по построению"
   cl.close.ai-engineering: Буду рад обсудить, как мой опыт может быть полезен вашей команде.
   cl.close.android: Буду рад обсудить, как мой опыт может быть полезен вашей команде.
   cl.close.android-aosp: Буду рад обсудить, как мой опыт может быть полезен вашей команде.

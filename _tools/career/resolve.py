@@ -402,7 +402,7 @@ def resolve(
             "icon": area.icon,
             "title": area_title,
             "tagline": bundle.t(area.tagline_i18n, area.tagline),
-            "angle": area.cover_angle,
+            "angle": bundle.t(area.cover_angle_i18n, area.cover_angle),
             "keywords": [str(k) for k in area.keywords],
         },
         "identity": {
@@ -538,7 +538,7 @@ def _cover(
         ),
         "salutation": templates.get("tmpl.cl.salutation", "Dear Hiring Team,"),
         "opening": bundle.t(area.cover_opening_i18n, area.cover_opening),
-        "angle": area.cover_angle,
+        "angle": bundle.t(area.cover_angle_i18n, area.cover_angle),
         "paragraphs": paragraphs,
         "closing": bundle.t(area.cover_closing_i18n, area.cover_closing),
         "regards": "",

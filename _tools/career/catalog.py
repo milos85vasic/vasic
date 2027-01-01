@@ -135,6 +135,7 @@ def extract(profile: Profile, areas: list[Area]) -> list[CatalogEntry]:
         for key, text in (
             (area.title_i18n, area.title),
             (area.tagline_i18n, area.tagline),
+            (area.cover_angle_i18n, area.cover_angle),
             (area.cover_opening_i18n, area.cover_opening),
             (area.cover_closing_i18n, area.cover_closing),
         ):
