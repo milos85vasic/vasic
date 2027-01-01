@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2027-01-01T04:16:21Z
-    Synced-Commit: e148318b
+    Last-Updated: 2027-01-01T15:50:00Z
+    Synced-Commit: 83c893ca0272
     Authority-Root: submodules/constitution
 
 
