@@ -67,7 +67,7 @@ HUB_EN: dict[str, str] = {
     "eyebrow": "10 technology areas — 15 languages",
     "title": "Expertise",
     "lede": "Verified career paths by technology area — ",
-    "stat_label": "15 languages · 10 areas · 15 years shipping",
+    "stat_label": "15 languages · 10 areas · 15+ years shipping",
 }
 
 
@@ -726,7 +726,7 @@ def hub_page_body(titles: list[dict], areas: list[model.Area], docs: dict[str, d
     <p class="mv-expertise-eyebrow"><span class="od-chip">10 technology areas — 15 languages</span></p>
     <h1 class="mv-expertise-title">Expertise</h1>
     <p class="mv-expertise-lede">Verified career paths by technology area — {escape(area_list)}. Each area links to the full experience behind it.</p>
-    <p class="mv-expertise-stat">15 languages · 10 areas · {years_experience} years shipping</p>
+    <p class="mv-expertise-stat">15 languages · 10 areas · {years_experience}+ years shipping</p>
   </section>
 
   <div class="mv-expertise-tiles">{tiles}</div>

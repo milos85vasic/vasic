@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/xml"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -211,5 +212,52 @@ func TestWriteFeeds_StripsIllegalXMLCharacters(t *testing.T) {
 	}
 	if f.Entries[0].Title != "ABC" || f.Entries[0].Summary != "de" {
 		t.Errorf("illegal characters must be dropped, got %q / %q", f.Entries[0].Title, f.Entries[0].Summary)
+	}
+}
+
+// P8 (live audit 2026-12-31): the feed <updated> was the product pages' mtime, which is
+// the day a checkout/generation happened, while the sitemap <lastmod> is the last git
+// commit date. The two disagreed (2026-09-25 vs 2026-12-28). A tracked page's feed date
+// must be its last commit date, exactly like the sitemap; mtime stays the fallback for
+// files git does not know.
+func TestWriteFeeds_UpdatedFromGitNotMtime(t *testing.T) {
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("git not available") // SKIP-OK: VSC-436 conditional on git on PATH
+	}
+	root := t.TempDir()
+	writePage(t, root, "products/a.html", "A", "a")    // mtime 2026-09-24
+	writePage(t, root, "products/ru/a.html", "А", "а") // mtime 2026-09-24
+	run := func(env []string, args ...string) {
+		c := exec.Command("git", args...)
+		c.Dir = root
+		c.Env = append(os.Environ(), env...)
+		if out, err := c.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v %s", args, err, out)
+		}
+	}
+	run(nil, "init", "-q")
+	run(nil, "add", "products/a.html", "products/ru/a.html")
+	run([]string{"GIT_AUTHOR_DATE=2026-12-28T10:00:00Z", "GIT_COMMITTER_DATE=2026-12-28T10:00:00Z"},
+		"-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x")
+	writePage(t, root, "products/untracked.html", "U", "u") // git does not know it: mtime fallback
+	if err := writeFeeds(feedSite(), root); err != nil {
+		t.Fatal(err)
+	}
+	en, _ := readFeed(t, filepath.Join(root, "feed.xml"))
+	for _, e := range en.Entries {
+		want := "2026-12-28T00:00:00Z"
+		if strings.HasSuffix(e.ID, "untracked.html") {
+			want = "2026-09-24T00:00:00Z"
+		}
+		if e.Updated != want {
+			t.Errorf("entry %s updated = %s, want %s", e.ID, e.Updated, want)
+		}
+	}
+	if en.Updated != "2026-12-28T00:00:00Z" {
+		t.Errorf("feed updated = %s, want the newest entry date 2026-12-28T00:00:00Z", en.Updated)
+	}
+	ru, _ := readFeed(t, filepath.Join(root, "ru", "feed.xml"))
+	if ru.Updated != "2026-12-28T00:00:00Z" {
+		t.Errorf("ru feed updated = %s, want 2026-12-28T00:00:00Z", ru.Updated)
 	}
 }

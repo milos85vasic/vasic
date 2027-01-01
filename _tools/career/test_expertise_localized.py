@@ -196,5 +196,29 @@ class MetadataAndStructuredData(unittest.TestCase):
         self.assertEqual(ep.headings(doc, "zh")["cover"], "X \u2014 Go")
 
 
+class HubYearsClaim(unittest.TestCase):
+    """P4: every hub says "15+" years, never a bare "15", in all 15 languages (the
+    profile claim is "15+"; the tiles already say it)."""
+
+    YEARS = model.load_model().profile.raw["identity"]["years_experience"]
+    PLUS = re.compile(r"(?:%d|%s)\s*\+" % (YEARS, str(YEARS).translate(str.maketrans("0123456789", "\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9"))))
+
+    def _stat(self, path: Path) -> str:
+        html = path.read_text(encoding="utf-8")
+        return re.search(r'class="mv-expertise-stat">([^<]*)<', html).group(1)
+
+    def test_every_hub_stat_line_has_plus(self):
+        paths = {"en": SITE / "expertise" / "index.html"}
+        paths.update({l: SITE / "expertise" / l / "index.html" for l in OVERLAYS})
+        bad = {l: self._stat(p) for l, p in paths.items() if not self.PLUS.search(self._stat(p))}
+        self.assertEqual(bad, {})
+
+    def test_source_labels_have_plus(self):
+        self.assertRegex(ep.HUB_EN["stat_label"], r"%d\+" % self.YEARS)
+        bad = {l: b["stat_label"] for l, b in ep._load_hub_blocks().items()
+               if not self.PLUS.search(b["stat_label"])}
+        self.assertEqual(bad, {})
+
+
 if __name__ == "__main__":
     unittest.main()

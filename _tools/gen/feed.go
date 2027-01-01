@@ -28,10 +28,13 @@ import (
 // replaces. Only Jekyll sites (front-matter pages carrying title/description) get
 // one; vasic.digital's self-contained pages are not touched.
 //
-// DETERMINISM. <updated> is the rendered file's mtime (the generation day) at day
-// granularity (the same rule as seo.go's sitemap <lastmod>), never the time of the feed write, so two
-// generations on the same day are byte-identical and the feed files' own mtimes
-// cannot leak into their content. Entries are sorted by id.
+// DETERMINISM. <updated> follows the same rule as seo.go's sitemap <lastmod>: the
+// day of the page's last git commit (gitLastModDates), so it is identical across
+// checkouts and agrees with the sitemap. Only a file git does not know falls back
+// to its mtime at day granularity. The time of the feed write never enters, so two
+// generations are byte-identical and the feed files' own mtimes cannot leak into
+// their content. The feed-level <updated> is the newest entry date. Entries are
+// sorted by id.
 func writeFeeds(site *Site, out string) error {
 	if !site.Jekyll {
 		return nil
@@ -44,8 +47,9 @@ func writeFeeds(site *Site, out string) error {
 		}
 		return err
 	}
+	gitMods := gitLastModDates(out)
 	// English = the files directly under products/; every subdirectory is a language.
-	if err := writeOneFeed(site, out, "en", "feed.xml", "", pdir, "products/"); err != nil {
+	if err := writeOneFeed(site, out, gitMods, "en", "feed.xml", "", pdir, "products/"); err != nil {
 		return err
 	}
 	for _, e := range entries {
@@ -53,7 +57,7 @@ func writeFeeds(site *Site, out string) error {
 			continue
 		}
 		lang := e.Name()
-		if err := writeOneFeed(site, out, lang, filepath.Join(lang, "feed.xml"), lang+"/",
+		if err := writeOneFeed(site, out, gitMods, lang, filepath.Join(lang, "feed.xml"), lang+"/",
 			filepath.Join(pdir, lang), "products/"+lang+"/"); err != nil {
 			return err
 		}
@@ -66,7 +70,7 @@ type feedEntry struct {
 	updated            time.Time
 }
 
-func writeOneFeed(site *Site, out, lang, feedRel, urlDir, dir, urlPrefix string) error {
+func writeOneFeed(site *Site, out string, gitMods map[string]string, lang, feedRel, urlDir, dir, urlPrefix string) error {
 	files, err := os.ReadDir(dir)
 	if err != nil {
 		return err
@@ -89,7 +93,12 @@ func writeOneFeed(site *Site, out, lang, feedRel, urlDir, dir, urlPrefix string)
 		if title == "" {
 			continue // not a titled page: never invent an entry title
 		}
-		d := info.ModTime().UTC()
+		d := info.ModTime().UTC() // fallback for files git does not know
+		if day, ok := gitMods[urlPrefix+name]; ok {
+			if g, err := time.Parse("2006-01-02", day); err == nil {
+				d = g
+			}
+		}
 		es = append(es, feedEntry{
 			id:      site.URL(urlPrefix + name),
 			title:   title,
