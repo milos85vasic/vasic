@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | `docs/qa/spotted-issues-2026-12-31.md` |
-| Revision | 1 |
+| Revision | 2 (review correction: VSC-615 line range and state) |
 | Date | 2027-01-01 |
 | Status | Evidence for eleven tracker items; read at main `5b8d8c7b5a8c`, in a fresh clone with no submodule checked out |
 | Rule | States are recorded as found (§11.4.294). No fix is proposed here. |
@@ -52,7 +52,7 @@ State: REPRODUCED as an absence. `assets/milosvasic.ru/static/cv/` tracks two PD
 State: ROOT-CAUSE KNOWN for the behaviour: the constitution's `scripts/review/lib/precheck_run.py` lines 213-215 skip commits with more than one parent (`merge commits carry no authored trailers`). The default merge message of main (`Merge pull request #273 ...`) has no `Roadmap-Item:` trailer. Whether that is the intended policy for §11.4.293 is the open question.
 
 ## VSC-615 (agent-admit.sh does not admit in arrival order)
-State: ROOT-CAUSE KNOWN by reading, effect UNREPRODUCED. `scripts/agent-admit.sh` lines 99-129 (the wait loop): each waiter independently polls every 2 seconds, takes the ledger lock, and is admitted if a slot and the memory budget fit; there is no queue, so a small request can be admitted ahead of an older large one. Starvation of a large request was not run. Related: VSC-484 (budget bypasses), VSC-481.
+State: MECHANISM READ IN THE CODE, effect UNREPRODUCED, so the cause of any reported wait is ROOT-CAUSE-UNCONFIRMED. `scripts/agent-admit.sh` lines 328-357 (the wait loop; lines 99-129 of revision 1 are configuration, not the loop): each waiter independently polls every 2 seconds, takes the ledger lock, and is admitted if a slot and the memory budget fit; there is no queue, so a small request can be admitted ahead of an older large one. Starvation of a large request was not run. Related: VSC-484 (budget bypasses), VSC-481.
 
 ## Not registered (did not reproduce)
 - "agent-admit.sh is read from the faulted DATA7TB path": the canonical copy is tracked in this repository (`scripts/agent-admit.sh`) and the working tree of the operator checkout is on the root NVMe (`df` shows `/dev/nvme0n1p2` for it). No reference to DATA7TB appears in the script.
