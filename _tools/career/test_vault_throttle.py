@@ -29,11 +29,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from career import vault  # noqa: E402
-from career.test_vault_browser import HERE, PW_LIB  # noqa: E402  (imported, not edited)
+from career.test_vault_browser import HAVE_CONSOLE, HERE, PW_LIB, SKIP_CONSOLE  # noqa: E402
 
 
 @unittest.skipUnless(shutil.which("node") and PW_LIB.is_dir(),
                      "node/playwright missing -- browser throttle proof CANNOT run (not a pass)")
+@unittest.skipUnless(HAVE_CONSOLE, SKIP_CONSOLE)
 class Throttle(unittest.TestCase):
     res = None
     out = ""
