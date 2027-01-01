@@ -218,6 +218,31 @@ if [[ "$MODE" == "prove" ]]; then
     c7_case "C7c single-char missing"      "E 0 1"     "E 1"       DRIFT "gate '0'"
     c7_case "C7d lowercase/3-char/empty ignored" "E 0" "E 0 z0 ZZ0 q"  PASS "E 0"
     c7_case "C7d 3-char is not a gate"     "E 0"       "E 0 ZZ0"   PASS "2 gate"
+    # ---- C5 uninitialised gitlink (VSC-608; fixture repos, live document untouched) ----
+    printf '\n%s=== C5 uninitialised submodule ===%s\n' "$B" "$N"
+    c5_case() {                        # name | init(yes|no) | script exists(yes|no) | expect tag | needle
+        local name="$1" init="$2" have="$3" want="$4" needle="$5" d out line
+        d="$(mktemp -d)"
+        git -C "$d" init -q 2>/dev/null
+        git -C "$d" update-index --add --cacheinfo 160000,1111111111111111111111111111111111111111,sub 2>/dev/null
+        mkdir -p "$d/sub"
+        [[ "$init" == yes ]] && : > "$d/sub/.git"
+        [[ "$have" == yes ]] && { mkdir -p "$d/sub/scripts"; echo 'echo ok' > "$d/sub/scripts/x.sh"; }
+        printf '# Doc\n\nRun sub/scripts/x.sh to start.\n' > "$d/CONTINUATION.md"
+        out="$(bash "${BASH_SOURCE[0]}" "$d" 2>&1)"
+        line="$(grep -F '[C5]' <<<"$out" | grep -v '^NOTE' | head -n1)"
+        rm -rf "$d"
+        if [[ "$line" == "$want"* ]] && grep -qF -- "$needle" <<<"$line"; then
+            printf '%sPROOF OK%s   %-34s C5 %s, named: %s\n' "$G" "$N" "$name" "$want" "$needle"
+        else
+            printf '%sPROOF FAIL%s %-34s wanted C5 %s + %s, got: %s\n' "$R" "$N" "$name" "$want" "$needle" "${line:-<no C5 line>}"
+            fails=$((fails+1))
+        fi
+    }
+    c5_case "C5 uninit submodule is UNDET"      no  no  UNDET "submodule 'sub' is not initialised"
+    c5_case "C5 init submodule, script gone"    yes no  DRIFT "sub/scripts/x.sh"
+    c5_case "C5 init submodule, script present" yes yes PASS  "1 repo-internal"
+
     # ---- C3 merge commits (VSC-609; real clean-merge history in a fixture repo) ----
     printf '\n%s=== C3 merge commits ===%s\n' "$B" "$N"
     c3_case() {                        # name | side commit updates doc (yes|no) | expect DRIFT|PASS | needle
@@ -249,31 +274,6 @@ if [[ "$MODE" == "prove" ]]; then
     }
     c3_case "C3 merge carrying doc update" yes PASS  "no unsynced governance commit"
     c3_case "C3 side commit lacks doc update" no DRIFT " side -> CLAUDE.md"
-
-    # ---- C5 uninitialised gitlink (VSC-608; fixture repos, live document untouched) ----
-    printf '\n%s=== C5 uninitialised submodule ===%s\n' "$B" "$N"
-    c5_case() {                        # name | init(yes|no) | script exists(yes|no) | expect tag | needle
-        local name="$1" init="$2" have="$3" want="$4" needle="$5" d out line
-        d="$(mktemp -d)"
-        git -C "$d" init -q 2>/dev/null
-        git -C "$d" update-index --add --cacheinfo 160000,1111111111111111111111111111111111111111,sub 2>/dev/null
-        mkdir -p "$d/sub"
-        [[ "$init" == yes ]] && : > "$d/sub/.git"
-        [[ "$have" == yes ]] && { mkdir -p "$d/sub/scripts"; echo 'echo ok' > "$d/sub/scripts/x.sh"; }
-        printf '# Doc\n\nRun sub/scripts/x.sh to start.\n' > "$d/CONTINUATION.md"
-        out="$(bash "${BASH_SOURCE[0]}" "$d" 2>&1)"
-        line="$(grep -F '[C5]' <<<"$out" | grep -v '^NOTE' | head -n1)"
-        rm -rf "$d"
-        if [[ "$line" == "$want"* ]] && grep -qF -- "$needle" <<<"$line"; then
-            printf '%sPROOF OK%s   %-34s C5 %s, named: %s\n' "$G" "$N" "$name" "$want" "$needle"
-        else
-            printf '%sPROOF FAIL%s %-34s wanted C5 %s + %s, got: %s\n' "$R" "$N" "$name" "$want" "$needle" "${line:-<no C5 line>}"
-            fails=$((fails+1))
-        fi
-    }
-    c5_case "C5 uninit submodule is UNDET"      no  no  UNDET "submodule 'sub' is not initialised"
-    c5_case "C5 init submodule, script gone"    yes no  DRIFT "sub/scripts/x.sh"
-    c5_case "C5 init submodule, script present" yes yes PASS  "1 repo-internal"
     printf '\n%s=== rc=2 branch (could not determine) ===%s\n' "$B" "$N"
     # A STRUCTURALLY VALID document in an environment that cannot answer:
     # no git repository, no carriers, no constitution, no gate runner. Drift
