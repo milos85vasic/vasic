@@ -59,6 +59,16 @@ strings:
   area.react-native.title: React Native
   area.web-frontend.tagline: TypeScript, React і Angular — дызайн-сістэмы, даступнасць і бюджэты прадукцыйнасці.
   area.web-frontend.title: Вэб і frontend
+  cl.angle.ai-engineering: "прадукцыйныя сістэмы ШІ з правяральным паводзінамі"
+  cl.angle.android-aosp: "праца з AOSP, дзе жалеза — гэта патрабаванне"
+  cl.angle.android-tv: "досвед Android TV, які вытрымлівае рэальныя прылады, а не толькі эмулятары"
+  cl.angle.android: "Android-распрацоўка ад мяжы SDK да гатовага прыкладання"
+  cl.angle.desktop: "настольныя прадукты, якія выпускаюцца, абнаўляюцца і застаюцца падпісанымі"
+  cl.angle.flutter: "Flutter як паверхня SDK, а не проста набор інструментаў для UI"
+  cl.angle.go: "Go-сэрвісы, створаныя для эксплуатацыі, а не толькі для кампіляцыі"
+  cl.angle.mobile: "адзін інжынер адказвае за ўсю мабільную паверхню"
+  cl.angle.react-native: "React Native на ўзроўні SDK, дзе мост — гэта і ёсць прадукт"
+  cl.angle.web-frontend: "франтэнды, якія хуткія, даступныя і перакладзеныя па самой канструкцыі"
   cl.close.ai-engineering: Буду рады прапанаваць вашай камандзе гэтае спалучэнне кампетэнцый.
   cl.close.android: Буду рады прапанаваць вашай камандзе гэтае спалучэнне кампетэнцый.
   cl.close.android-aosp: Буду рады прапанаваць вашай камандзе гэтае спалучэнне кампетэнцый.

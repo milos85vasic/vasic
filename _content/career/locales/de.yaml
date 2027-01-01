@@ -77,6 +77,16 @@ strings:
   area.react-native.title: React Native
   area.web-frontend.tagline: TypeScript, React und Angular — Designsysteme, Barrierefreiheit und Performance-Budgets.
   area.web-frontend.title: Web & Frontend
+  cl.angle.ai-engineering: "produktive KI-Systeme mit überprüfbarem Verhalten"
+  cl.angle.android-aosp: "AOSP-Arbeit, bei der die Hardware die Anforderung ist"
+  cl.angle.android-tv: "Android-TV-Erlebnisse, die echte Geräte überstehen, nicht nur Emulatoren"
+  cl.angle.android: "Android-Entwicklung von der SDK-Grenze bis zur ausgelieferten App"
+  cl.angle.desktop: "Desktop-Produkte, die ausgeliefert, aktualisiert und signiert bleiben"
+  cl.angle.flutter: "Flutter als SDK-Oberfläche, nicht nur als UI-Toolkit"
+  cl.angle.go: "Go-Services, gebaut um betrieben zu werden, nicht nur um zu kompilieren"
+  cl.angle.mobile: "ein Entwickler verantwortet die gesamte mobile Oberfläche"
+  cl.angle.react-native: "React Native auf der SDK-Ebene, wo die Bridge das Produkt ist"
+  cl.angle.web-frontend: "Frontends, die schnell, barrierefrei und von Grund auf übersetzt sind"
   cl.close.ai-engineering: Ich würde diese Kombination gern in Ihr Team einbringen.
   cl.close.android: Ich würde diese Kombination gern in Ihr Team einbringen.
   cl.close.android-aosp: Ich würde diese Kombination gern in Ihr Team einbringen.

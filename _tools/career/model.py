@@ -70,6 +70,7 @@ class Area:
     projects: list[str]
     experience: list[str]
     cover_angle: str
+    cover_angle_i18n: str
     cover_opening_i18n: str
     cover_opening: str
     cover_project_ids: list[str]
@@ -212,6 +213,7 @@ def load_areas(root: Path | None = None) -> list[Area]:
                 projects=[str(s) for s in (raw.get("projects") or [])],
                 experience=[str(s) for s in (raw.get("experience") or [])],
                 cover_angle=str(cover.get("angle") or ""),
+                cover_angle_i18n=str(cover.get("angle_i18n") or f"cl.angle.{path.stem}"),
                 cover_opening_i18n=str(cover.get("opening_i18n") or ""),
                 cover_opening=str(cover.get("opening") or ""),
                 cover_project_ids=[str(s) for s in (cover.get("project_ids") or [])],

@@ -59,6 +59,16 @@ strings:
   area.react-native.title: React Native
   area.web-frontend.tagline: TypeScript, React और Angular — डिज़ाइन सिस्टम, एक्सेसिबिलिटी और परफ़ॉर्मेंस बजट।
   area.web-frontend.title: वेब और फ़्रंटएंड
+  cl.angle.ai-engineering: "सत्यापन योग्य व्यवहार वाले प्रोडक्शन AI सिस्टम"
+  cl.angle.android-aosp: "AOSP का काम, जहाँ हार्डवेयर ही आवश्यकता है"
+  cl.angle.android-tv: "Android TV अनुभव जो केवल एमुलेटर पर नहीं, असली डिवाइस पर भी टिकते हैं"
+  cl.angle.android: "SDK सीमा से लेकर शिप होने वाले ऐप तक Android इंजीनियरिंग"
+  cl.angle.desktop: "डेस्कटॉप प्रोडक्ट जो शिप होते हैं, अपडेट होते हैं और साइन किए रहते हैं"
+  cl.angle.flutter: "Flutter का उपयोग SDK सतह के रूप में, केवल UI टूलकिट के रूप में नहीं"
+  cl.angle.go: "Go सेवाएँ जो केवल कंपाइल होने के लिए नहीं, चलाए जाने के लिए बनी हैं"
+  cl.angle.mobile: "एक इंजीनियर, जिसके पास पूरी मोबाइल सतह की ज़िम्मेदारी है"
+  cl.angle.react-native: "SDK परत पर React Native, जहाँ ब्रिज ही प्रोडक्ट है"
+  cl.angle.web-frontend: "फ्रंटएंड जो तेज़, सुलभ और निर्माण के समय से ही अनूदित हैं"
   cl.close.ai-engineering: आपकी टीम में यही संयोजन लाने का अवसर मिले तो मुझे प्रसन्नता होगी।
   cl.close.android: आपकी टीम में यही संयोजन लाने का अवसर मिले तो मुझे प्रसन्नता होगी।
   cl.close.android-aosp: आपकी टीम में यही संयोजन लाने का अवसर मिले तो मुझे प्रसन्नता होगी।
