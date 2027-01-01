@@ -36,6 +36,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from career import vault  # noqa: E402
 
 PARENT = str(Path(__file__).resolve().parents[1])
+
+# Children run `python -c "from career import vault"` with PYTHONPATH=_tools.  Their cwd must NOT be `_tools/career`:
+# `python -c` puts the cwd first on sys.path, so `_tools/career/career.py` (the CLI script) would shadow the
+# package `career`.  Give every child an explicit, empty scratch cwd instead of inheriting the runner's.
+_CHILD_CWD = tempfile.TemporaryDirectory(prefix="vault-child-cwd-")
 BARRIER_TIMEOUT = 90  # seconds; only a deadlock guard, never a timing assertion
 
 CHILD = """
@@ -75,8 +80,19 @@ except Exception as e:
 
 
 def pw() -> str:
+    """A random 7-word passphrase that is GUARANTEED to satisfy the vault's own strength check.
+
+    Seven random 7-letter strings occasionally contain a run/sequence ("aaa", "abcd") or repeat a word, which
+    ``vault.check_strength`` correctly refuses; re-drawing until the product gate accepts removes that low-rate
+    flake without weakening the gate (the oracle is the product's own check)."""
     letters = "abcdefghijklmnopqrstuvwxyz"
-    return " ".join("".join(secrets.choice(letters) for _ in range(7)) for _ in range(7))
+    while True:
+        cand = " ".join("".join(secrets.choice(letters) for _ in range(7)) for _ in range(7))
+        try:
+            vault.check_strength(cand)
+        except vault.VaultError:
+            continue
+        return cand
 
 
 class Base(unittest.TestCase):
@@ -98,7 +114,7 @@ class Base(unittest.TestCase):
     def start(self, name, *, slots, tag, merge, point="", peer=""):
         env = dict(os.environ, PYTHONPATH=PARENT, SYNC=str(self.sync), NAME=name, POINT=point, PEER=peer,
                    SLOTS=slots, TAG=tag, PW=self.pw, ROOT=str(self.root), MERGE="1" if merge else "0")
-        p = subprocess.Popen([sys.executable, "-c", textwrap.dedent(CHILD)], env=env,
+        p = subprocess.Popen([sys.executable, "-c", textwrap.dedent(CHILD)], env=env, cwd=_CHILD_CWD.name,
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         self.procs.append(p)
         return p
