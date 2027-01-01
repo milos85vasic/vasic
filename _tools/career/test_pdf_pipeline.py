@@ -22,7 +22,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from career import buildlib, gates, render  # noqa: E402
+from career import buildlib, extract_gates, gates, render  # noqa: E402
 from career.render import fonts, latex  # noqa: E402
 
 HAVE_TEX = bool(shutil.which("lualatex") and shutil.which("pdftotext"))
@@ -43,18 +43,31 @@ def _doc(lang: str, kind: str = "cv") -> dict:
     }
     head, summary_label, direction = heads.get(lang, ("AI engineer", "Profile", "ltr"))
     body = " ".join([head] * 40)
+    # The extraction gate (T174) requires the experience / education / skills headings to be recognisable as
+    # standalone lines in the locale, and the renderer only emits a heading for a NON-empty list.  So the fixture
+    # carries the locale's real heading words and one synthetic (invented, non-personal) entry per section.
+    def _h(section: str, fallback: str) -> str:
+        return extract_gates.HEADING_ALIASES[section].get(lang, [fallback])[0]
     return {
         "schema": "career.document.v1", "kind": kind, "lang": lang, "dir": direction,
         "locale_name": lang, "area": {"id": "x", "title": "T", "tagline": "t", "accent": "#7C5CFF"},
         "identity": {"name": "Miloš Vasić", "headline": head, "location": "Beograd",
                      "contact": [{"kind": "url", "label": "gitlab.com/milos85vasic",
                                   "href": "https://gitlab.com/milos85vasic"}]},
-        "labels": {"label.summary": summary_label, "label.competencies": "c", "label.experience": "e",
-                   "label.projects": "p", "label.skills": "s", "label.education": "d",
+        "labels": {"label.summary": summary_label, "label.competencies": "c", "label.experience": _h("experience", "Experience"),
+                   "label.projects": "p", "label.skills": _h("skills", "Skills"),
+                   "label.education": _h("education", "Education"),
                    "label.publications": "u", "label.languages": "l", "label.keywords": "k",
                    "label.cover.date": "d", "label.cover.regards": "r"},
-        "templates": {}, "summary": [body], "competencies": [], "skills": [], "experience": [],
-        "projects": [], "education": [], "publications": [], "languages": [], "metrics": [],
+        "templates": {}, "summary": [body], "competencies": [],
+        "skills": [{"label": "Platform", "items": ["Linux", "Python", "Go"]}],
+        "experience": [{"role": "Engineer", "company": "Example Corp", "location": "Beograd",
+                        "period": "2019 - 2024", "summary": "Built internal tooling.",
+                        "bullets": ["Reduced build time by a third.", "Wrote the release checklist."],
+                        "tech": ["Go", "Python"]}],
+        "projects": [],
+        "education": [{"degree": "BSc Computing", "institution": "Example University",
+                       "location": "Beograd", "year": "2014"}], "publications": [], "languages": [], "metrics": [],
         "ats": {"title": "Miloš Vasić", "keywords": ["k"]},
         "meta": {"version": "2", "model_hash": "0", "date": "d", "epoch": 1700000000},
         "cover": {"subject": "s", "salutation": "x", "paragraphs": [], "regards": "r"},
