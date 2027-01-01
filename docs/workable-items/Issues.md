@@ -5756,7 +5756,7 @@ WHAT: the children run python -c 'from career import vault'; -c puts the cwd fir
 **Created-By:** Claude
 **Assigned-To:** conductor
 
-WHAT: test_vault_browser and test_vault_throttle read _layouts/admin_console.html, admin/console.html and the console scripts from milosvasic.ru (ENOENT); the files live in submodules/_private (docs/governance/MILOSVASIC-RU-PRIVATE-VAULT-2026-11-25.md). FIX: private_site.py and private_site.js resolve submodules/_private first, then milosvasic.ru; tests skip with an explicit not-a-pass reason when both lack the files. PR 271. ACCEPTANCE: test_vault*.py Ran 89 tests OK with the private files, 5 skipped with the reason without them.
+WHAT: test_vault_browser and test_vault_throttle read _layouts/admin_console.html, admin/console.html and the console scripts from milosvasic.ru (ENOENT); the files live in submodules/_private (docs/governance/MILOSVASIC-RU-PRIVATE-VAULT-2026-11-25.md). FIX: private_site.py and private_site.js resolve submodules/_private first, then milosvasic.ru; tests skip with an explicit not-a-pass reason when both lack the files. PR 271. ACCEPTANCE: test_vault*.py ran 94 tests in both clones (measured 2027-01-01, docs/qa/career/vault-test-skip-counts-2027-01-01.md): with the private files 89 ran and passed and 5 were skipped for node/playwright; without them 80 ran and passed and 14 were skipped (9 for the absent private vault.js, 5 for node/playwright). Corrected by VSC-607.
 
 ## VSC-604 — career tests: test_memory_bound_300_slots measures the runner's inherited ru_maxrss instead of the child's own peak
 
@@ -5797,7 +5797,7 @@ WHAT: _tools/career/test_vault_stress.py line 35 sets CEILING_RSS_300_SLOTS to 2
 **Severity:** low
 **Created-By:** Claude
 **Reproduction:** reproduced-host-fixture — UNREPRODUCED — surface host-only — evidence `docs/qa/spotted-issues-2026-12-31.md` — red-command `python3 -I -m unittest discover -s _tools/career -p 'test_vault*.py' -t .` — signature `Ran 94 tests, OK (skipped=14)` — updated 2027-01-01T10:02:42Z — by `Claude`
-**Investigation:** root-cause-unconfirmed — root-cause `counts in the VSC-603 description predate later test additions or count only the browser and throttle files; not measured` — evidence `docs/qa/spotted-issues-2026-12-31.md` — updated 2027-01-01T10:02:42Z — by `Claude`
+**Investigation:** root-cause-found-with-evidence — root-cause `the VSC-603 text conflated the node/playwright skips (5) with the private-file skips (9); both clones run 94 tests` — evidence `docs/qa/career/vault-test-skip-counts-2027-01-01.md` — updated 2027-01-01T14:00:46Z — by `Claude`
 
 WHAT: the VSC-603 description says 89 tests OK with the private files and 5 skipped without. A fresh-clone run reports Ran 94, OK (skipped=14). How many of the 14 are due to the missing private files is UNCONFIRMED (reasons not listed). EVIDENCE STATE: REPRODUCED. ACCEPTANCE: the item text and PR 271 text carry measured counts with the skip reasons. OWNER: agent. Roadmap: VSC-436.
 

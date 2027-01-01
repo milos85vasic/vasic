@@ -2,8 +2,8 @@
 
 <!-- The three fields below are MACHINE-READ by scripts/continuation-check.sh.
      Keep the exact `Field: value` shape. -->
-    Last-Updated: 2027-01-01T15:59:08Z
-    Synced-Commit: 7b8e4353
+    Last-Updated: 2027-01-01T16:10:00Z
+    Synced-Commit: 83c893ca0272
     Authority-Root: submodules/constitution
 
 
@@ -558,6 +558,10 @@ deviation is not an override** and must never be written up as one.
 ---
 
 ## §3 Active work
+
+## UPDATE 2027-01-01 (vault test counts; branch `task/vsc-607-career-skip-counts`; VSC-436)
+
+Pull request 279 corrects the test counts written in VSC-603 (94 tests in both clones; 89 ran and 5 skipped with the private files, 80 ran and 14 skipped without them: 9 for the absent private `vault.js`, 5 for node/playwright) and links the evidence document `docs/qa/career/vault-test-skip-counts-2027-01-01.md` from `README.md`. This paragraph exists because the README link is a watched-file change that `scripts/continuation-check.sh` (C3) requires to travel with a CONTINUATION.md update.
 
 ## UPDATE 2027-01-01 (spotted issues; branch `task/vsc-register-spotted-issues-2026-12-31`; VSC-436)
 
